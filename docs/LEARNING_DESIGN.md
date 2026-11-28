@@ -142,8 +142,9 @@ primary source before quoting an effect size.
     ("Colder air, slower sound: a ∝ √T"), or the misconception answered in the takeaway ("A hot
     coffee holds internal energy U, not heat"). The square dot stays in the progress dots.
   - A blank's reveal animation plays once, when it opens, never again on later taps.
-  - While a Guess is open, the pieces before it fold into one bar ("The card so far · N pieces · tap
-    to look back"). That keeps it on one screen and makes the answer real recall.
+  - While a Guess is open, the pieces before it stay in view when the whole card fits the screen (b121; Seth:
+    "If it's asking a question why is it hiding the variables"). Only a card that would not fit folds them into one
+    bar ("The card so far · N pieces · tap to look back").
 - **Fill (word blank).**
   - One per card, on roughly a third of cards. Only a relation word or short phrase.
   - The gap is the hidden word's width. Tap the gap, or tap anywhere, to fill it; never skipped unseen.

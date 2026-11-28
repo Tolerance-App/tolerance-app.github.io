@@ -113,6 +113,8 @@ try:
             pg.screenshot(path=args[1] if len(args) > 1 else "shot.png"); print("saved", args[1] if len(args) > 1 else "shot.png")
         else:
             r = pg.evaluate(f"async()=>{{const r=await ({expr[mode]()});return Array.isArray(r)&&r.summary?{{summary:r.summary,issues:[...r]}}:r}}")
+            if os.environ.get("TOL_OUT"):  # full result to a file (stdout is cut at 20,000 chars)
+                with open(os.environ["TOL_OUT"], "w", encoding="utf-8") as fo: fo.write(r if isinstance(r, str) else json.dumps(r, indent=1, ensure_ascii=False))
             print(json.dumps(r, indent=1, ensure_ascii=False)[:20000])
             if isinstance(r, dict) and r.get("issues"): code = 1
             if isinstance(r, list) and r: code = 1

@@ -54,7 +54,7 @@ function ss119(v){const E=+v.E,Sy=+v.Sy,Su=Math.max(+v.Su,Sy),s=+v.s,q=s/Sy,brk=
  const half=(sg)=>{const hm=hg*(1-neck);return `M${150+sg*0} ${cy-hm}C${150+sg*25} ${cy-hm} ${150+sg*35} ${cy-hg} ${150+sg*50} ${cy-hg}L${150+sg*58} ${cy-hg}C${150+sg*66} ${cy-hg} ${150+sg*68} ${cy-hs} ${150+sg*78} ${cy-hs}L${150+sg*120} ${cy-hs}L${150+sg*120} ${cy+hs}L${150+sg*78} ${cy+hs}C${150+sg*68} ${cy+hs} ${150+sg*66} ${cy+hg} ${150+sg*58} ${cy+hg}L${150+sg*50} ${cy+hg}C${150+sg*35} ${cy+hg} ${150+sg*25} ${cy+hm} ${150} ${cy+hm}Z`};
  const gap=brk?5:0,shape=(fill,op)=>[-1,1].map(sg=>`<path d="${half(sg)}" transform="translate(${sg*gap} 0)" fill="${fill}" opacity="${op}" stroke="none"/><path d="${gap?half(sg):half(sg).replace(/Z$/,"")}" transform="translate(${sg*gap} 0)" fill="none" stroke="var(--fa)" stroke-width="1"/>`).join("");
  const grip=x=>`<rect x="${x}" y="${cy-21}" width="22" height="42" rx="3" fill="var(--s3)" stroke="var(--fa)" stroke-width="1"/><path d="M${x+4} ${cy-14}h14M${x+4} ${cy-7}h14M${x+4} ${cy}h14M${x+4} ${cy+7}h14M${x+4} ${cy+14}h14" stroke="var(--fa)" stroke-width="1"/>`;
- const K=K119(`0%{transform:scaleX(1);opacity:1}40%{transform:scaleX(${1+ex})}58%{transform:scaleX(${1+ex})}80%{transform:scaleX(${1+exP});opacity:1}94%{transform:scaleX(${1+exP});opacity:0}95%{transform:scaleX(1);opacity:0}100%{opacity:1}`),
+ const K=K119(`0%{transform:scaleX(1)}40%,58%{transform:scaleX(${1+ex})}80%,90%{transform:scaleX(${1+exP})}100%{transform:scaleX(1)}`) /* b121: eases back, no blink (Seth: it flashes) */,
   L=K119(`0%,100%{opacity:0}40%,58%{opacity:1}80%{opacity:${yl?.35:0}}`);
  let g=`<defs>${G.def}</defs><g class="m119" style="${TO119(150,cy)}transform:scaleX(${1+exP});${K.st(5,"ease-in-out")}">`+shape("color-mix(in srgb,var(--mu) 22%,var(--s2))",1)+`<g class="m119" style="opacity:1;${L.st(5,"ease-in-out")}">${shape(`url(#${G.id})`,1)}</g>`+grip(8)+grip(270)+`</g>`;
  g+=H85.a(26,cy+30,4,cy+30,"var(--mu)",1.4)+H85.a(274,cy+30,296,cy+30,"var(--mu)",1.4);
@@ -77,12 +77,14 @@ function sb119(v){const Sy=+v.Sy,E=+v.E,Rt=+v.Rt,a=+v.a,sb=a*Math.min(.9,3*Sy/(E
  const fl=sg=>{const G=G119([[0,"var(--orange)"],[.16,"var(--orange)"],[.42,"var(--blue)"],[1,"var(--blue)"]],P[0],P[0]+sg*Lf,0,0,1),r=d=>-sg*d;
   const A=K119(`0%,8%{transform:rotate(0deg)}30%,55%{transform:rotate(${r(fP)}deg)}68%,90%{transform:rotate(${r(fR)}deg)}100%{transform:rotate(0deg)}`);
   return {css:A.css,def:G.def,g:`<g class="m119" style="${TO119(P[0],P[1])}transform:rotate(${r(fR)}deg);${A.st(6,"ease-in-out")}"><path d="M${P[0]} ${P[1]}H${P[0]+sg*Lf}" stroke="url(#${G.id})" stroke-width="${T}" stroke-linecap="round" fill="none"/></g>`}};
- const L=fl(-1),R=fl(1),Pk=K119(`0%{transform:translateY(-34px)}10%,55%{transform:translateY(0)}64%,100%{transform:translateY(-34px)}`);
- let g=`<defs>${L.def}${R.def}</defs>`+die+L.g+R.g+`<g class="m119" style="transform:translateY(-34px);${Pk.st(6,"ease-in-out")}">${punch}</g>`;
+ const L=fl(-1),R=fl(1),dy=(top-T/2-P[1]).toFixed(1),Pk=K119(`0%{transform:translateY(${dy-30}px)}8%{transform:translateY(${dy}px)}30%,55%{transform:translateY(0)}64%,100%{transform:translateY(${dy-30}px)}`),
+  Sh=K119(`0%,8%{transform:translateY(${dy}px)}30%,90%{transform:translateY(0)}100%{transform:translateY(${dy}px)}`);
+ /* b121 (Seth: the sheet should start at the top and get pressed into the die): the flat blank rests on the die shoulders, the punch lands on it and pushes it down into the V */
+ let g=`<defs>${L.def}${R.def}</defs>`+die+`<g class="m119" style="${Sh.st(6,"ease-in-out")}">${L.g+R.g}</g>`+`<g class="m119" style="transform:translateY(${dy-30}px);${Pk.st(6,"ease-in-out")}">${punch}</g>`;
  g+=H85.t(316,12,k>1?`springback drawn ×${k}`:"springback to scale","end","var(--mu)",9);
  g+=H85.l(8,146,26,146,"var(--mu)",2,"5 4")+H85.t(32,150,`under the punch: ${f119(b,1)}°`,"start","var(--mu)",10.5)+H85.l(8,164,26,164,"var(--blue)",3.4)+H85.t(32,168,`after release: ${f119(a,0)}° (the target)`,"start","var(--blue)",10.5);
  g+=H85.t(160,188,`springback ${f119(sb,1)}°: bend past the target by that much`,"middle","var(--orange)",10.5);
- return {g,h:0,css:L.css+R.css+Pk.css,full:`<svg viewBox="0 0 320 196">`}}
+ return {g,h:0,css:L.css+R.css+Pk.css+Sh.css,full:`<svg viewBox="0 0 320 196">`}}
 
 /* ---------- 3. PWM: two LEDs ---------- */
 function pwm119(v){const D=Math.max(0,Math.min(100,+v.D)),f=D/100,V=+v.V,cy=30;
@@ -91,10 +93,10 @@ function pwm119(v){const D=Math.max(0,Math.min(100,+v.D)),f=D/100,V=+v.V,cy=30;
  const B=f<=0||f>=1?null:K119(`0%,${(f*100-.01).toFixed(2)}%{opacity:1}${(f*100).toFixed(2)}%,100%{opacity:0}`);
  const chip=`<rect x="10" y="${cy-16}" width="44" height="32" rx="3" fill="var(--s3)" stroke="var(--fa)" stroke-width="1"/>`+[0,1,2,3].map(i=>`<path d="M${16+i*10} ${cy-16}v-5M${16+i*10} ${cy+16}v5" stroke="var(--fa)" stroke-width="1.4"/>`).join("");
  let g=`<defs>${glow.def}</defs>`+chip+H85.t(32,cy+4,"pin","middle","var(--mu)",10)+`<path d="M54 ${cy}H246" stroke="var(--fa)" stroke-width="1.4" fill="none"/>`;
- g+=led(128,B?"m119":"",B?B.st(2,"linear"):"",B?1:f)+led(246,"","",(.06+.94*f).toFixed(2));
- g+=H85.t(128,cy+40,"1000× slower: blinks","middle","var(--mu)",9.5)+H85.t(246,cy+40,"real speed: glows","middle","var(--mu)",9.5);
+ g+=led(128,B?"m119":"",B?B.st(1,"linear"):"",B?1:f)+led(246,"","",(.06+.94*f).toFixed(2));
+ g+=H85.t(128,cy+40,"100 Hz PWM, 100× slower","middle","var(--mu)",9.5)+H85.t(246,cy+40,"real speed: glows","middle","var(--mu)",9.5);
  const Pk=K119(`0%{transform:translateX(0)}100%{transform:translateX(246px)}`);
- const over=`<path class="m119" d="M44 22V170" stroke="var(--orange)" stroke-width="1.4" opacity=".7" fill="none" style="${Pk.st(6,"linear")}"/>`;
+ const over=`<path class="m119" d="M44 22V170" stroke="var(--orange)" stroke-width="1.4" opacity=".7" fill="none" style="${Pk.st(3,"linear")}"/>`; /* b121: 100× slower (Seth), 1 blink/s, under 3 flashes/s */
  return {g,h:80,css:(B?B.css:"")+Pk.css,over}}
 
 /* ---------- 4. heat equation: the rod ---------- */
