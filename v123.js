@@ -25,10 +25,10 @@ try{FB.ver="b123"}catch(e){}
 try{NEWS.unshift({d:"2026-11-28",t:["Electronics demos show what is happening: electrons drifting through the wires, bulbs glowing in series and parallel, a diode letting current through or blocking it, an op-amp's input and output swinging, and a pull-up button."]})}catch(e){}
 
 /* dots along a polyline, speed sp[i] (px/s) on segment i, n dots evenly spaced in time */
-function along123(pts,sp,n,r,fill){const tk=[0];for(let i=1;i<pts.length;i++)tk.push(tk[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])/Math.max(.5,sp[i-1]));
+function along123(pts,sp,n,r,fill,off){const tk=[0];for(let i=1;i<pts.length;i++)tk.push(tk[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])/Math.max(.5,sp[i-1]));
  const T=Math.min(90,tk[tk.length-1]);if(!(T>0)||n<1)return {g:"",css:""};
  const K=K122(pts.map((p,i)=>`${(tk[i]/tk[tk.length-1]*100).toFixed(3)}%{transform:translate(${p[0]}px,${p[1]}px)}`).join(""));let g="";
- for(let k=0;k<n;k++){const d=(ph122(T)-k/n*T).toFixed(2);g+=`<circle class="m119" r="${r||2.2}" fill="${fill||"var(--blue)"}" style="transform:translate(${pts[0][0]}px,${pts[0][1]}px);animation:${K.nm} ${T.toFixed(2)}s linear ${d}s infinite"/>`}
+ for(let k=0;k<n;k++){const d=(ph122(T)-(k+(off||0))/n*T).toFixed(2);g+=`<circle class="m119" r="${r||2.2}" fill="${fill||"var(--blue)"}" style="transform:translate(${pts[0][0]}px,${pts[0][1]}px);animation:${K.nm} ${T.toFixed(2)}s linear ${d}s infinite"/>`}
  return {g,css:K.css}}
 const CU123="color-mix(in srgb,#c87533 72%,var(--s2))";
 const wire123=(d,w)=>`<path d="${d}" stroke="${CU123}" stroke-width="${w||5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#f3c08f" stroke-opacity=".45" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
