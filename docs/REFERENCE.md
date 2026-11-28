@@ -180,6 +180,14 @@ Seth's top rule: **a new build must never reset anyone's progress.**
   slider drag (which redraws the SVG) keeps the phase. Class `m119` = stops under prefers-reduced-motion, and the
   static pose is the end state. Motion stays calm: loops of 5–8 s, no flashing. Batch 1: mat-basics-2,
   mfg-sheet-3, elec-mcu-2, diffeq-pde-3, ctrl-pid-1. The remaining graph-only demos are listed in the v119 notes.
+  - b121–b130 (2026-11-28) worked through the open flags and most of that list with `PIC121` pictures: fluids (v122),
+    electronics with moving electrons (v123), motors (v124), aero (v125), mechanical + rebuilt Roche and datums demos
+    (v126), vocab/networking (v127), and the graph-only list (v128–v130). Each vNN.js header lists its demos. Left on
+    purpose (already a picture of the idea, or naturally a plot): ladder, Newton, Euler, ratio test, PCA, waves,
+    retries, group weighting, MATLAB ranges, thresholding. Shared helpers: `along123` (dots along a polyline at
+    piecewise speeds, used for electrons and flow), `flow122` (particles through a pipe of changing size),
+    `motor124`, `plane125`, `K122` (named keyframes), `smp126` (sampled keyframes).
+  - A demo object that replaces an `x:` lesson demo must carry `pic85:1`, or v85's `inst85` rebuilds it on `build()`.
 
 - **Top edge in the Home Screen app** (v35, class `sa35`): the strip under the clock and battery is solid
   `--bg`, and the top bar is solid instead of translucent. Seth disliked the fading bar there.
