@@ -12,7 +12,7 @@
    tall or anything is wider than the screen. Returns [{id:"lesson#cN", issues:[...]}] plus a summary line. */
 (function(){
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const TYPES={p:["x"],eq:["eq"],vars:["vars"],giv:["rows"],step:["f","v"],tbl:["head","rows"],term:["s","x"],vt:["l","v"],pc:["l","v","c"],chain:["items"],rel:["x"],take:["x"]};
+const TYPES={p:["x"],eq:["eq"],vars:["vars"],giv:["rows"],step:["f","v"],tbl:["head","rows"],term:["s","x"],vt:["l","v"],pc:["l","v","c"],chain:["items"],rel:["x"],take:["x"],code:["l"]};
 const MATHF=["eq","v","u","f","s"];
 function strs(o,path,out){if(typeof o=="string")out.push([path,o]);else if(Array.isArray(o))o.forEach((v,i)=>strs(v,path+"["+i+"]",out));else if(o&&typeof o=="object")for(const k in o)strs(o[k],path+"."+k,out);return out}
 function staticIssues(l,ci,sp){const iss=[];
