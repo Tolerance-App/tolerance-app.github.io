@@ -3,7 +3,7 @@
    cache is only a fallback when the network fails or a page load stalls past 6 s with a cached copy ready.
    Font and library CDNs (KaTeX, mathjs, Google Fonts) are cached on first use. Firebase/Google API traffic and
    version.json are never touched. To retire this: deploy a sw.js that calls self.registration.unregister(). */
-const C = "tol-v1", LIB = "tol-lib-v1";
+const C = "tol-v1", LIB = "tol-lib-v1"; // b137: sw.js changed (integrity-checked library loads)
 const CDN = /^https:\/\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 
 self.addEventListener("install", e => {
@@ -37,7 +37,8 @@ self.addEventListener("fetch", e => {
   if (CDN.test(q.url)) {
     e.respondWith(caches.open(LIB).then(async c => {
       const hit = await c.match(q);
-      if (hit) return hit;
+      /* b137: library scripts now load with an integrity check (CORS); an old no-cors (opaque) copy can't pass it */
+      if (hit && !(q.mode === "cors" && hit.type === "opaque")) return hit;
       const r = await fetch(q);
       if (r.ok || r.type === "opaque") c.put(q, r.clone());
       return r;
