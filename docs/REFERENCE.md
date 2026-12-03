@@ -41,7 +41,7 @@ don't rename anything in code or UI unless Seth asks.
   The last wrapper loaded wins, and every wrapper must call through to the one before it.
 - **A new build is a new file:** `vNN.js`, plus one `<script src="vNN.js">` tag placed after the previous one
   and before the boot line `<script>applyTheme();build();home();netInit();</script>`. Current order:
-  `fbsdk.js → fbnet.js → v32.js → v33.js → v34.js → v35.js → v36.js → v37.js → v38.js → v39.js → v40.js → v41.js → v42.js → v43.js → v44.js → v45.js → v46.js → v47.js → v48.js → v49.js → v50.js → v51.js → v52.js → v53.js → v54.js → v55.js → v56.js → v57.js → v58.js → v59.js → v60.js → v61.js → v62.js → v63.js → v64.js → v65.js → v66.js → v67.js → v68.js → v69.js → v70.js → v71.js → v72.js → v73.js → v74.js → v75.js → v76.js → v77.js → v78.js → v79.js → v80.js → v81.js → v82.js → v83.js → v84.js → v85.js → v86.js → v87.js → v88.js → v89.js → v90.js → v91.js → v92.js → v93.js → v94.js → v95.js → v96.js → v97.js → v98.js → v99.js → v100.js → v101.js → v102.js → v103.js → v104.js → v105.js → v106.js → v107.js → v108.js → v109.js → v110.js → v111.js → v112.js → v113.js → v114.js → v115.js → v116.js → v117.js → v118.js → v119.js → phys/kit.js → phys/demos-motion.js → phys/p1-1d.js → v120.js → v121.js → v122.js → v123.js → v124.js → v125.js → v126.js → v127.js → v128.js → v129.js → v130.js → v131.js → v132.js → v133.js → v134.js → boot`.
+  `fbsdk.js → fbnet.js → v32.js → v33.js → v34.js → v35.js → v36.js → v37.js → v38.js → v39.js → v40.js → v41.js → v42.js → v43.js → v44.js → v45.js → v46.js → v47.js → v48.js → v49.js → v50.js → v51.js → v52.js → v53.js → v54.js → v55.js → v56.js → v57.js → v58.js → v59.js → v60.js → v61.js → v62.js → v63.js → v64.js → v65.js → v66.js → v67.js → v68.js → v69.js → v70.js → v71.js → v72.js → v73.js → v74.js → v75.js → v76.js → v77.js → v78.js → v79.js → v80.js → v81.js → v82.js → v83.js → v84.js → v85.js → v86.js → v87.js → v88.js → v89.js → v90.js → v91.js → v92.js → v93.js → v94.js → v95.js → v96.js → v97.js → v98.js → v99.js → v100.js → v101.js → v102.js → v103.js → v104.js → v105.js → v106.js → v107.js → v108.js → v109.js → v110.js → v111.js → v112.js → v113.js → v114.js → v115.js → v116.js → v117.js → v118.js → v119.js → phys/kit.js → phys/demos-motion.js → phys/p1-1d.js → v120.js → v121.js → v122.js → v123.js → v124.js → v125.js → v126.js → v127.js → v128.js → v129.js → v130.js → v131.js → v132.js → v133.js → v134.js → v135.js → v136.js → boot`. `boot135.js` loads before the base script (load safety, see below).
   - Don't rewrite or reformat old layers inside `index.html`. Prefer small, targeted wrappers in the new file.
   - Set `FB.ver="bNN"`, and add a "What's new" entry with `NEWS.unshift({d, t:[…]})` when testers would notice the change.
   - **Bump `version.json` to `{"v":"bNN"}`** with every build. Since v42 the app fetches it (no-store) on open
@@ -317,6 +317,27 @@ Seth's top rule: **a new build must never reset anyone's progress.**
   and units with `ready:false` load only on a dev host (127.0.0.1/localhost), so testers see nothing until a unit is
   flipped ready. Demos are shared between tracks; `PH.mode()` switches labels (slope/area ↔ dx/dt, ∫v dt). Codex
   writes units in `codex/phys/` (`codex/tasks/physics.md`); Claude ships them and builds the demos.
+- **Launch safety (b135–b136, 2026-12-03).** Muse's vibe-coded launch guide was triaged against Tolerance: payments,
+  SQL, uploads, texting, Supabase and Netlify don't apply; Firebase Spark has no billing account, so it can't bill
+  (**never move to Blaze without a hard cap**). Firebase web config keys are public by design; locking the key to
+  domains and App Check wait for the iOS wrapper (new origin).
+  - `boot135.js` runs **before the base script**: an unreadable `tol3` is kept in `tol3_bad`; an unreadable `tol1`
+    (old key, read in the same try block as tol3) is moved to `tol1_bad` so it can't blank the load. Early layers save
+    st over tol3 before any vNN.js runs, so this guard can't live in a layer.
+  - Error reports (v135): uncaught errors/rejections go to `fb/{uid}.items` as `type:"error"`, `reason:"auto error"`
+    (shown on flags.html), max 3/day/device, queued in `tol_err135`.
+  - Friend cards are someone else's data: `fbnet.js cleanPerson()` keeps only streak/xp (numbers) and
+    last/today/title/nick (short strings), and firestore.rules pins those types. Before b135 a friend's `streak` went into
+    the Friends sheet unescaped.
+  - `privacy.html` / `terms.html` (style `legal.css`, dark unless the app theme is light): drafts for a lawyer's review.
+    Keep privacy.html matching what the app collects when adding data. Contact (`#contact`) still says "Send
+    feedback" until Seth's app email exists. Minimum age 13. Terms' "For learning only, not engineering advice" box
+    and the same line under the copyright in Settings must stay.
+  - **Delete my account and data** (v136, Settings → Privacy and account): type DELETE; stops sync (`NET.dead136`),
+    deletes own `ev/` records via a Firestore REST runQuery (fbsdk.js has no query export) first, then `fb/`,
+    `people/`, `progress_bak`, `progress`, then the auth user, then localStorage, then reloads. If the stats step fails
+    nothing is deleted. Needs the b136 rules (owner list/delete on ev, owner delete on people). New per-user data
+    paths must be added to this delete list.
 - **Old-app flags rechecked 2026-11-27:** all 47 triaged (35 already fixed by later builds, 10 won't-fix with a
   reason, 2 left open: collapse other sections on Learn so Friends is reachable without scrolling, and more setup
   figures for Joints and fatigue (mech3), done in b117).

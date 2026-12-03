@@ -22,6 +22,15 @@
   var FB = { ready: null, uid: null, err: "", db: null, auth: null, fs: null };
   window.TOLFB = FB;
 
+  /* b135: a friend card is written by someone else, so only these fields, with these types, reach the app
+     (the Friends sheet used to put streak into the page as is). */
+  function cleanPerson(d) {
+    d = d || {};
+    var str = function (v, n) { return typeof v == "string" ? v.slice(0, n) : "" };
+    var num = function (v) { v = Number(v); return isFinite(v) && v >= 0 ? Math.floor(v) : 0 };
+    return { streak: num(d.streak), xp: num(d.xp), last: str(d.last, 20), today: str(d.today, 20), title: str(d.title, 200), nick: str(d.nick, 30) };
+  }
+
   function friendIds() {
     try { return (st.friends || []).filter(function (x) { return typeof x == "string" }).slice(0, 200) }
     catch (e) { return [] }
@@ -87,7 +96,7 @@
               ids.forEach(function (id) {
                 try {
                   offs.push(fsMod.onSnapshot(docRef("people/" + id), function (s) {
-                    if (s.exists()) cache[id] = s.data(); else delete cache[id];
+                    if (s.exists()) cache[id] = cleanPerson(s.data()); else delete cache[id];
                     emit();
                   }, function (e) { if (errCb) errCb({ code: (e && e.code) || "error" }) }));
                 } catch (e) {}

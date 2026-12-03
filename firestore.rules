@@ -27,7 +27,14 @@ service cloud.firestore {
                    && request.resource.data.keys().hasOnly(['streak','last','today','title','xp','nick'])
                    && (!('nick' in request.resource.data) || request.resource.data.nick is string)
                    && (!('nick' in request.resource.data) || request.resource.data.nick.size() <= 30)
-                   && (!('xp' in request.resource.data) || request.resource.data.xp is number);
+                   && (!('xp' in request.resource.data) || request.resource.data.xp is number)
+                   // b135: friends' apps show these fields, so their types are fixed too
+                   && (!('streak' in request.resource.data) || request.resource.data.streak is number)
+                   && (!('last' in request.resource.data) || (request.resource.data.last is string && request.resource.data.last.size() <= 20))
+                   && (!('today' in request.resource.data) || (request.resource.data.today is string && request.resource.data.today.size() <= 20))
+                   && (!('title' in request.resource.data) || (request.resource.data.title is string && request.resource.data.title.size() <= 200));
+      // b136: "Delete my account and data" removes the owner's own friend card
+      allow delete: if request.auth != null && request.auth.uid == uid;
     }
 
     // In-app feedback. A tester can write and re-read their own feedback document.
@@ -46,10 +53,12 @@ service cloud.firestore {
                    && (!('note' in request.resource.data) || (request.resource.data.note is string && request.resource.data.note.size() <= 500));
     }
 
-    // Anonymous lesson stats (b34). Any device can add a record about itself; nobody can
-    // change or delete one, and only the stats page (isAdmin) can read them.
+    // Anonymous lesson stats (b34). Any device can add a record about itself; nobody can change one,
+    // only its owner can find and delete its own (b136), and only the stats page (isAdmin) reads them all.
     match /ev/{eid} {
       allow read: if isAdmin();
+      // b136: "Delete my account and data" finds and deletes the device's own records (query on u == own uid)
+      allow list, delete: if request.auth != null && resource.data.u == request.auth.uid;
       allow create: if request.auth != null
                     && eid.matches(request.auth.uid + '_[a-z0-9]+')
                     && request.resource.data.u == request.auth.uid

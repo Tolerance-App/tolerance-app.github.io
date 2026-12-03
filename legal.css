@@ -1,0 +1,11 @@
+/* b136: shared style for privacy.html and terms.html (app colours: dark default, blue #3B8BFF, orange accent).
+   Light only when the app's own theme setting (tol3.theme) is light: class lt, set by the pages' first script. */
+:root{--bg:#0f1115;--card:#171a20;--line:#272c34;--tx:#e8eaed;--mut:#9aa1a9;--acc:#3B8BFF;--or:#ff9f43}
+.lt{--bg:#f7f8fa;--card:#fff;--line:#dfe3e8;--tx:#15181d;--mut:#5b636d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:680px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 18px 48px}
+h1{font-size:26px;margin:10px 0 2px}h2{font-size:18px;margin:28px 0 8px;color:var(--or)}
+a{color:var(--acc)}.mut{color:var(--mut)}ul{padding-left:20px}li{margin:6px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:10px;padding:12px 14px;margin:14px 0}
+.box p:first-child{margin-top:0}.box p:last-child{margin-bottom:0}
