@@ -233,3 +233,40 @@ rc98("ml-nn-3",3,{p:[
   {t:"vt",l:"One 7 × 7 kernel layer",v:"49C^2",u:""}],
  {t:"p",x:"At the same field size, the stack uses fewer weights and gives more chances to apply nonlinear activations."}]});
 
+/* ---------- ml-nn-4 · Deploying models on hardware ---------- */
+/* 0 · Legend → formula → value rows, no interaction. One byte is 8 bits; 32/8 = 4, 16/8 = 2, 8/8 = 1 and two packed 4-bit values take one byte. */
+rc98("ml-nn-4",0,{p:[
+ {t:"p",x:"**Edge deployment** runs a model on a local device, such as a microcontroller. Memory limits the size of the model, and available compute limits how fast it runs."},
+ {t:"vars",vars:[["M","memory for stored parameters in bytes"],["P","number of stored parameters"],["B","bytes per parameter"]]},
+ {t:"eq",eq:"M = P·B",cap:"Uniform storage format. Excludes metadata and working memory."},
+ {t:"p",x:"A byte holds eight bits. Float32 uses four bytes per value, float16 uses two and int8 uses one. Packed int4 stores two values per byte."}]});
+
+/* 1 · Formula → value rows, Guess. Same 5×10⁶ values: 5×10⁶·4 = 20 MB and 5×10⁶·1 = 5 MB; 20/5 = 4. */
+rc98("ml-nn-4",1,{p:[
+ {t:"p",x:"**Quantization** maps values onto a smaller set of representable levels. Consider a model with five million parameters, stored as 20 MB of float32 values."},
+ {t:"take",x:"If one unchanged file still holds the float32 model, the two sets of weights use 25 MB in total after saving an int8 copy."},
+ {t:"p",x:"The int8 weights alone take 5 MB, one quarter of the float32 size. Here one MB is one million bytes."},
+ {t:"p",x:"Inference, or running the trained model, can be faster with hardware and software that support low-precision operations. Calibration chooses value ranges from representative data. Check accuracy after conversion."}],
+ g:{at:1,q:"You keep both formats. How much weight storage do the float32 and int8 copies take together?",o:[
+  ["5 MB",0,"That counts the int8 copy alone. The original still takes 20 MB."],
+  ["20 MB",0,"That counts the original only. The int8 copy adds 5 MB."],
+  ["25 MB",1,"Add 20 MB for the original to 5 MB for the int8 weights."]]}});
+
+/* 2 · Rule in words → formula, Fill "at every output location". For dense groups-one convection, MAC count = (H_outW_out)(k²C_in C_out); each weight is used H_outW_out times. */
+rc98("ml-nn-4",2,{p:[
+ {t:"p",x:"A **multiply-accumulate** (MAC) multiplies one input by one weight and adds the product to the running sum."},
+ {t:"p",x:"A convolution applies each filter [[at every output location]]."},
+ {t:"vars",vars:[["S","output height times output width"],["k","width of the square kernel"],["C_{in}","input channels per filter"],["C_{out}","number of filters, one per output channel"]]},
+ {t:"eq",lab:"Multiply-accumulates",eq:"S·k^2·C_{in}·C_{out}",cap:"Standard convolution covering all input channels. Counts the filter products and sums, excluding bias."},
+ {t:"p",x:"The memory counts each weight once. The compute counts its repeated use across the output grid."}]});
+
+/* 3 · Compare pair, Guess. */
+rc98("ml-nn-4",3,{p:[
+ {t:"p",x:"If weight storage exceeds the memory budget, reduce the number of stored weights or train a smaller model."},
+ {t:"take",x:"**Pruning** removes weights, often those with small magnitudes. Storage or compute falls if the implementation skips the removed weights."},
+ {t:"p",x:"In **distillation**, a smaller student model learns to mimic a larger teacher. Both approaches can trade away some accuracy for a smaller or faster model."}],
+ g:{at:1,q:"Which change can cut stored weights while keeping the remaining weights in the same format?",o:[
+  ["Remove low-impact connections",1,"Pruning can shrink storage if the file omits the removed connections."],
+  ["Send inputs in larger batches",0,"Batches change the number of inputs handled together, while the same weights still have to be stored."],
+  ["Use a higher learning rate",0,"Larger training steps change the parameter values. They leave the number stored unchanged."]]}});
+
