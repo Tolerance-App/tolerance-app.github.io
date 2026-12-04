@@ -34,3 +34,32 @@ rc98("code-python-1",3,{p:[
  {t:"code",l:["sigma = 12.34","print(f\"σ = {sigma:.1f} MPa\")"]},
  {t:"code",lab:"Printed",l:["σ = 12.3 MPa"]},
  {t:"take",x:"The format .1f rounds the display to one digit after the decimal point. The stored value stays the same."}]});
+
+/* ---------- code-python-2 · Lists and loops ---------- */
+/* 0 · Definition → code, no interaction. Loads are sample values; position 0 is 120 N, positions −1 and −2 hold 95 and 340 N. */
+rc98("code-python-2",0,{p:[
+ {t:"p",x:"A **list** keeps its items in order. An **index** selects one position, starting at zero."},
+ {t:"code",l:["loads = [120, 340, 95]  # N","loads[0]   # 120","loads[-1]  # 95","loads[-2]  # 340"]},
+ {t:"take",x:"Negative indices count from the end. Start with −1 for the last item."}]});
+
+/* 1 · Process chain → code, no interaction. range(3) yields 0, 1, 2. */
+rc98("code-python-2",1,{p:[
+ {t:"p",x:"A for loop visits items in order. The indented lines run once for each item."},
+ {t:"code",l:["for load in loads:","    print(load)"]},
+ {t:"p",x:"To run a loop a set number of times, range(n) supplies n indices in order, starting at zero."},
+ {t:"code",l:["for i in range(3):","    print(i)  # 0, 1, then 2"]}]});
+
+/* 2 · Rule in words → code, Fill "stops before". range(1,5) ends at 4; indices 0 and 1 give [120, 340]. */
+rc98("code-python-2",2,{p:[
+ {t:"p",x:"A **slice** selects a section of a list. As with a range, selection starts at the first bound and [[stops before]] the second."},
+ {t:"code",l:["list(range(1, 5))  # [1, 2, 3, 4]","loads[0:2]         # [120, 340]"]},
+ {t:"take",x:"An off-by-one bug is a mistake in where you start or stop. Check the last index you actually want to include."}]});
+
+/* 3 · Worked example + Guess. 0 + 120 + 340 + 95 = 555 N. */
+rc98("code-python-2",3,{p:[
+ {t:"p",x:"To sum the loads, start from zero and add one load on each pass. Keep the same running total across passes."},
+ {t:"code",l:["total = 0","for load in loads:","    total += load","print(total)  # 555 N"]},
+ {t:"take",x:"Print after the loop for one final total. The built-in sum(loads) gives the same result."}],
+ g:{at:1,q:"When should you print to see only the final total?",o:[
+  ["After the loop",1,"Then every load has been added, and the print runs once."],
+  ["Inside the loop",0,"That prints a running total each time a load is added."]]}});
