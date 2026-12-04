@@ -189,7 +189,7 @@ Must be done before launch: a paid app can't have half its lessons in the old pl
 | CAD | cad | 8 | 33 |
 | Computer science | cs | 10 | 28 |
 | Engineer, translated | plain | 2 | 14 |
-| Numerical methods, final exam prep (b138–b139) | numm | 14 | 14 (one card each: check whether these code-block lessons need `rc` or are fine as is) |
+| ~~Numerical methods, final exam prep~~ | numm | 0 | 0 (b140: b138/b139's rc entries were one slot early; shifted, card-0 intros added) |
 
 All other courses are done. `docs/CARD_CONVERSION.md`'s table is stale for numm; recount with the `eval` line in
 that file. Format, standard and checker: `codex/tasks/cards.md`, `lesson-cards` skill, `tools/check.py cards`.
@@ -221,7 +221,7 @@ Phase 0 flow once that exists. If Phase 5 changes card styling, conversion conte
 layout-independent).
 
 **Done when:** recount shows 0 cards without `rc` (or numm exceptions noted), `tools/check.py cards all` clean,
-CARD_CONVERSION.md updated. **Status:** started 2026-12-04. calc2 running in Codex cloud (sent 10:01 as a
+CARD_CONVERSION.md updated. **Status:** started 2026-12-04. numm check done in b140 (no exceptions needed). calc2 running in Codex cloud (sent 10:01 as a
 follow-up in the verified "Set up tolerance-app.github.io" chat, GPT-6.2 Sol High; that's how the mech run worked).
 The environment draft (install script + start skill) is waiting on Seth: "Finish review" / "Save and publish".
 

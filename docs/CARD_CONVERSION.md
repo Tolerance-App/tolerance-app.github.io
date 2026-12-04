@@ -8,7 +8,7 @@ of every lesson in it (`rc98(lessonId, cardIndex, spec)` in a new build file), r
 `python tools/check.py cards course <Name>` until it's clean, reread every card on `cardshot` screenshots, then set the
 row to "done" with the build number and give Seth the diff. Count a card as converted only when it has an `rc` entry.
 
-Counts are from `LS` at b98 (329 lessons, 1,403 cards). Courses include their older BASE lessons (those carry the
+Counts recounted from `LS` at b140 (2026-12-04): 344 lessons, 1,494 cards, 977 converted, 517 to go. Courses include their older BASE lessons (those carry the
 course code, e.g. `mech`, as `subName`); `cards course <Name>` covers them. Recount with:
 `python tools/check.py eval "(()=>{const m={};LS.forEach(l=>{const r=m[l.sub]=m[l.sub]||[0,0,0];r[0]++;r[1]+=l.cards.length;r[2]+=l.rc?Object.keys(l.rc).length:0});return m})()"`
 
@@ -18,7 +18,7 @@ course code, e.g. `mech`, as `subName`); `cards course <Name>` covers them. Reco
 | Aerospace | aero | 16 | 64 | 64 | done | b98, b113 |
 | Electrical | elec | 20 | 70 | 70 | done | b98, b109 |
 | Computer science | cs | 10 | 29 | 1 | reserved: Codex | b98 |
-| Manufacturing | mfg | 12 | 50 | 50 | done | b102 |
+| Manufacturing | mfg | 12 | 51 | 51 | done | b102 |
 | Drawings and GD&T | gdt | 8 | 33 | 33 | done | b103 |
 | Programming | code | 16 | 65 | 0 | reserved: Codex | |
 | CAM | cam | 8 | 36 | 0 | reserved: Codex | |
@@ -38,8 +38,9 @@ course code, e.g. `mech`, as `subName`); `cards course <Name>` covers them. Reco
 | Calculus III | calc3 | 24 | 96 | 96 | done (Codex) | b118 |
 | Differential equations | diffeq | 24 | 96 | 96 | done (Codex) | b118 |
 | Linear algebra | linalg | 24 | 96 | 96 | done (Codex) | b118 |
-| Numerical methods | numm | 5 | 30 | 30 | done (Codex) | b108 |
-| **Total** | | **329** | **1,403** | **887** | | |
+| Numerical methods | numm | 19 | 114 | 114 | done (Codex; fin lessons by Claude) | b108, b118, b138–b140 |
+| Physics 1 (algebra) | phys1a | 1 | 6 | 6 | done | phys module |
+| **Total** | | **344** | **1,494** | **977** | | |
 
 Rows marked **reserved: Codex** are converted by Codex (`codex/README.md`); Claude chats skip them. Claude ships
 them when Seth says "ship codex cards <code>".

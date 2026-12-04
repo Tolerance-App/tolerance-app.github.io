@@ -21,6 +21,9 @@ higher/lower, true/false) and **Fill** for words.
 - Card rendering: `cardScreen` (wrapped in ix:v17, ix:v18, v84, v98; see `docs/CODEMAP.md`). v98 renders reveal cards.
 
 ## Reveal cards (G+F format, b98)
+
+**Card indices are `LS` indices:** `cards[0]` is the "In plain English" card made from `plain` (and a `talk` card goes
+last), so for a new lesson `rc98(id, 0, …)` is the plain card and the first authored card is index 1 (b140).
 Cards are being converted, course by course, to reveal cards: one piece per tap, upright serif math, an occasional
 Guess or Fill. Progress tracker: `docs/CARD_CONVERSION.md`. Renderer, format and the first 9 cards: `v98.js`.
 - **Store** a card with `rc98(lessonId, cardIndex, spec)` in the course's build file (load after v98). `build()` copies
