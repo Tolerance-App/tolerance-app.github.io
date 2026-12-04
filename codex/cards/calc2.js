@@ -221,3 +221,27 @@ rc98("calc2-improper-numerical-4",3,{p:[
  {"t":"p","x":"In the [[leading-error regime]], finer grids follow the predicted rate because the lowest nonzero error power dominates."},
  {"t":"p","x":"The rules integrate simple polynomial terms exactly, canceling lower-order errors. A singularity or limited smoothness can spoil the rate."},
  {"t":"take","x":"Differences between grids help estimate error once the rate holds. They do not measure exact error in general."}]});
+
+/* ---------- calc2-applications-1 · Area between functions ---------- */
+/* 0 · Plain text, no interaction */
+rc98("calc2-applications-1",0,{p:[
+ {"t":"p","x":"A vertical strip between two graphs has a height equal to the gap between the graphs."},
+ {"t":"p","x":"Let the strips get thin and add their areas with an integral."}]});
+
+/* 1 · Plain text with existing figure, Fill "upper minus lower" */
+rc98("calc2-applications-1",1,{p:[
+ {"t":"p","x":"For each stretch with the same upper graph, integrate [[upper minus lower]] with respect to $x$."},
+ {"t":"p","x":"Split at crossings where the graphs switch order. Use the new upper graph on the next stretch."}]});
+
+/* 2 · Terms, Guess */
+rc98("calc2-applications-1",2,{p:[
+ {"t":"p","x":"Suppose you integrate the first graph minus the second across a crossing without splitting."},
+ {"t":"take","x":"The fixed difference gives signed contributions. A negative stretch can cancel a positive one."}],
+ g:{at:1,q:"When the first graph lies below the second, how does that stretch contribute to the integral?",o:[
+  ["Negatively",1,"The first value is smaller, so the fixed difference is negative there."],
+  ["Positively",0,"Area is positive, but this signed difference subtracts a larger value from a smaller one."]]}});
+
+/* 3 · Worked example, no interaction. For 0≤x≤1, x≥x²; [x²/2−x³/3]₀¹=1/2−1/3=1/6 */
+rc98("calc2-applications-1",3,{p:[
+ {"t":"p","x":"Between $y=x$ and $y=x^2$ on $[0,1]$, the strip height is $x−x^2$. Each piece counts positively toward geometric area."},
+ {"t":"step","f":"[x^2/2 − x^3/3]_{0}^{1}","v":"1/6","u":"","fin":1}]});
