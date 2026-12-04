@@ -142,3 +142,54 @@ rc98("cond-amplify",5,{p:[
  {t:"p",x:"“We're only using the bottom tenth of the range.” That's about 3.32 bits less code span than using the full range."},
  {t:"p",x:"“Leave headroom. It'll clip on transients.” Allow room for short peaks when you set the gain."},
  {t:"p",x:"“What's the CMRR at 60 Hz?” Rejection depends on frequency. Here the concern is interference at the local power-line frequency."}]});
+
+/* ---------- cond-bridge · Bridges and strain gauges ---------- */
+/* 0 · Definition + Guess (stretch changes the gauge's resistance). */
+rc98("cond-bridge",0,{p:[
+ {t:"p",x:"**Strain** is the length change divided by the original length. A thin metal strip bonded to the part stretches along with it."},
+ {t:"p",x:"The strip is a **strain gauge**. Stretch changes its electrical resistance, how strongly it opposes current."},
+ {t:"take",x:"A bridge circuit turns that tiny resistance change into a voltage you can measure."}],
+ g:{at:1,q:"When the strip stretches, which quantity can you measure to find the stretch?",o:[
+  ["Its electrical resistance",1,"Stretch changes the strip's dimensions and how easily current flows through it."],
+  ["Its generated voltage",0,"The strip is a resistor. To get a voltage from it, you need to supply the circuit with electrical power."]]}});
+
+/* 1 · Legend → formula, Fill "in proportion". GF ≈ 2 is a typical specified value for a metal-foil gauge, not a constant of all gauges. */
+rc98("cond-bridge",1,{p:[
+ {t:"p",x:"For small stretches at a steady temperature, a bonded metal-foil gauge's fractional resistance change grows [[in proportion]] to strain."},
+ {t:"vars",vars:[["R","starting resistance"],["ΔR","change in resistance"],["ε","strain"],["GF","gauge factor, about 2 for metal foil"]]},
+ {t:"eq",lab:"Strain gauge response",eq:"ΔR / R = GF · ε"}]});
+
+/* 2 · Worked example, no interaction. 1 µε = 10⁻⁶ strain; 1,000 µε = 0.00100; 2 × 0.00100 = 0.00200 = 0.200%; 350 × 0.00200 = 0.700 Ω. */
+rc98("cond-bridge",2,{p:[
+ {t:"p",x:"One **microstrain** (µε) is a change of one millionth of the starting length."},
+ {t:"giv",lab:"Metal-foil gauge in tension",rows:[["R","350","Ω"],["GF","2.00","gauge factor"],["ε","1,000","µε"]]},
+ {t:"step",f:"ΔR/R = 2 × 0.001",v:"0.200",u:"%"},
+ {t:"step",f:"ΔR = 350 × 0.002",v:"0.700",u:"Ω",fin:1}]});
+
+/* 3 · Rule in words → legend → formula, Fill "cancel". Balanced arms give Vex/2 at both midpoints; first-order quarter-bridge output magnitude is Vex·(ΔR/R)/4. */
+rc98("cond-bridge",3,{p:[
+ {t:"p",x:"A **Wheatstone bridge** puts the strain gauge and three matching resistors in a circuit with two branches. It measures between their midpoints."},
+ {t:"p",x:"At zero strain, the midpoint voltages [[cancel]] in the difference."},
+ {t:"vars",vars:[["V_o","bridge output voltage"],["V_{ex}","excitation voltage powering the bridge"],["GF","gauge factor"],["ε","strain"]]},
+ {t:"eq",eq:"V_o ≈ V_{ex} · GF · ε / 4",cap:"quarter bridge: one active gauge, small strain, leads chosen for positive output in tension"}]});
+
+/* 4 · Worked value, no interaction. 500 µε = 0.000500 strain; 10.0 × 2.00 × 0.000500/4 = 0.00250 V = 2.50 mV. */
+rc98("cond-bridge",4,{p:[
+ {t:"p",x:"A direct resistance reading has to resolve a tiny change on top of the gauge's starting resistance. A balanced bridge removes that baseline before amplification."},
+ {t:"giv",lab:"Quarter bridge · small tensile strain",rows:[["V_{ex}","10.0","V"],["GF","2.00","gauge factor"],["ε","500","µε"]]},
+ {t:"step",f:"10 × 2 × 0.0005 / 4",v:"2.50",u:"mV",fin:1}]});
+
+/* 5 · Scaling table + Guess (4× output). Equal strain magnitudes and additive wiring: N contributions of Vex·GF·ε/4 give ratios 1, 2 and 4 for N = 1, 2 and 4. */
+rc98("cond-bridge",5,{p:[
+ {t:"p",x:"Hold excitation and gauge factor fixed. In bending, put matched gauges where equal stretches and compressions can add to the output."},
+ {t:"tbl",head:["Bridge","Active gauges","Output"],rows:[["Quarter","1","1×"],["Half","2","2×"],["Full","4","4×"]],hi:[2,2]},
+ {t:"p",x:"These ratios hold at small strain when the gauges are wired to add. Matched gauges at the same temperature can also cancel thermal shifts."}],
+ g:{at:1,q:"With four equally strained gauges wired to add, how large is the output versus one active gauge?",o:[
+  ["2×",0,"Two equal contributions would double it. Here all four contribute."],
+  ["4×",1,"The four equal contributions add. The circuit puts opposing strains in arms that make their signals reinforce."]]}});
+
+/* 6 · Terms in context, no interaction. Rated sensitivity 2.00 mV/V × 5.00 V = 10.0 mV at rated load. */
+rc98("cond-bridge",6,{p:[
+ {t:"p",x:"“Let's go **ratiometric**.” Use the bridge excitation as the ADC's reference. The ADC measures a ratio, so a shared change in excitation cancels."},
+ {t:"p",x:"A **load cell** measures force using strain gauges. “2 mV per volt” means each volt of excitation gives 2 mV of output at rated load."},
+ {t:"vt",l:"At rated load · 5 V excitation",v:"10.0",u:"mV"}]});
