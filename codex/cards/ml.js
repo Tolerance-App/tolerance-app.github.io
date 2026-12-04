@@ -5,25 +5,25 @@
 /* ---------- ml-learning-1 · Fitting a line ---------- */
 /* 0 · Legend → formula, no interaction. */
 rc98("ml-learning-1",0,{p:[
- {t:"p",x:"**Supervised learning** fits a model to examples with known answers. The model takes an input feature, or measurement, and predicts the target, or known answer."},
+ {t:"p",x:"In **supervised learning**, a model learns from examples with known answers. It uses an input feature, such as a measurement, to predict the target, or answer."},
  {t:"vars",vars:[["x","input measurement"],["ŷ","predicted target"],["w","weight, the slope of the line"],["b","bias, the prediction at x = 0"]]},
- {t:"eq",lab:"Linear model",eq:"ŷ = w·x + b",cap:"One input feature in this model."},
- {t:"p",x:"Training adjusts the **parameters** $w$ and $b$. Settings chosen for training, such as the learning rate that controls update size, are **hyperparameters**."}]});
+ {t:"eq",lab:"Linear model",eq:"ŷ = w·x + b",cap:"One input feature. Keep the weight and bias fixed for a prediction."},
+ {t:"p",x:"Training adjusts the **parameters** $w$ and $b$. Settings chosen separately, such as the learning rate that scales each update, are **hyperparameters**."}]});
 
 /* 1 · Rule in words → formula, Fill "average". */
 rc98("ml-learning-1",1,{p:[
  {t:"p",x:"A **loss** measures prediction mistakes. Let $e$ be the error on one example, $ŷ$ its prediction and $y$ its known target."},
  {t:"eq",lab:"Signed error",eq:"e = ŷ − y",cap:"Compare prediction and target for the same example."},
- {t:"p",x:"For **mean squared error**, square each error first, then take the [[average]] of those squares."},
- {t:"p",x:"Add the squared errors and divide by the number of examples. Training chooses the line with the smallest mean squared error on the training data."}]});
+ {t:"p",x:"Square each error first, then take the [[average]] of those squares."},
+ {t:"p",x:"Add the squared errors and divide by the number of examples. This is **mean squared error**. Least-squares training minimizes it on the training data."}]});
 
 /* 2 · Compare pair, Guess. (−1)² = 1, (−10)² = 100 and 100/1 = 100. */
 rc98("ml-learning-1",2,{p:[
  {t:"p",x:"Squaring turns any nonzero error into a positive contribution, so misses above and below the target cannot cancel."},
  [{t:"pc",l:"Small miss",c:"Signed error of −1",v:"1"},
   {t:"pc",l:"Large miss",c:"Signed error of −10",v:"100",warn:1}],
- {t:"take",x:"A tenfold increase in error size gives a hundredfold increase in its squared contribution. An outlier, or unusually distant point, can pull the fitted line toward itself."}],
- g:{at:1,q:"How much does the squared contribution grow if the error goes from −1 to −10?",o:[
+ {t:"take",x:"With the same number of examples, a tenfold larger miss contributes a hundred times as much to the mean squared error. An unusually large miss can pull the fitted line toward that point."}],
+ g:{at:1,q:"How many times as large is the squared contribution when the error goes from −1 to −10?",o:[
   ["10 times",0,"That is the growth in the error's size. The loss squares that factor."],
   ["100 times",1,"The original square is 1 and the new square is 100."],
   ["1,000 times",0,"That would cube the growth factor. The loss squares it."]]}});
@@ -40,29 +40,29 @@ rc98("ml-learning-1",3,{p:[
 rc98("ml-learning-2",0,{p:[
  {t:"p",x:"**Gradient descent** adjusts a model parameter by following the local downhill direction of its loss."},
  {t:"vars",vars:[["w","weight being adjusted"],["L","loss being minimized"],["dL/dw","slope of loss at the current weight"],["η","positive learning rate, which scales each step"]]},
- {t:"eq",lab:"Update the weight",eq:"w ← w − η·dL/dw",cap:"One adjustable weight. The arrow means replace the old value."}]});
+ {t:"eq",lab:"Update the weight",eq:"w ← w − η·dL/dw",cap:"One weight and a differentiable loss. The arrow replaces the old weight."}]});
 
 /* 1 · Rule in words, Fill "smaller". */
 rc98("ml-learning-2",1,{p:[
  {t:"p",x:"The gradient points uphill. Subtracting the slope sends the step in the local downhill direction."},
  {t:"p",x:"With the learning rate fixed, flatter parts of the loss give [[smaller]] steps."},
- {t:"p",x:"Near a smooth minimum, the slope approaches zero. A flat patch away from a minimum, called a plateau, can slow training too."}]});
+ {t:"p",x:"The slope approaches zero near a smooth minimum. On a plateau, a nearly flat region farther away, the small slope can also slow training."}]});
 
-/* 2 · Rule in words → formula, Guess. For L = (w − a)², e′ = (w − 2η(w − a)) − a = (1 − 2η)e; at η = 1.2 the factor is −1.4. */
+/* 2 · Rule in words → formula, Guess. For L = (w − a)², e′ = (w − 2η(w − a)) − a = (1 − 2η)e. For η = 0.5, 1 and 1.2 the factors are 0, −1 and −1.4. */
 rc98("ml-learning-2",2,{p:[
- {t:"p",x:"A small learning rate often makes progress slow. Start away from the bottom of a bowl-shaped loss and use a large, fixed rate."},
- {t:"take",x:"Overshoots can get bigger on each step. Moving farther from the minimum on repeated steps is called **diverging**."},
- {t:"p",x:"For a squared-distance loss, let $e$ be the signed distance from the minimum before a step and $e_{new}$ the distance after it."},
- {t:"eq",eq:"e_{new} = (1 − 2η)e",cap:"Squared distance, with coefficient one."},
- {t:"p",x:"A negative factor flips sides. A size below one shrinks the distance, above one grows it and exactly one keeps it fixed."}],
- g:{at:1,q:"One step crosses the bottom and ends farther away. At the same rate, what happens to the next overshoots on this quadratic bowl?",o:[
+ {t:"p",x:"Start away from the bottom of a squared-distance loss. Hold the learning rate fixed."},
+ {t:"take",x:"The overshoots get bigger. Moving farther from the minimum each step is called **diverging**."},
+ {t:"p",x:"Let $e$ and $e_{new}$ be signed distances from the minimum before and after a step."},
+ {t:"eq",eq:"e_{new} = (1 − 2η)e",cap:"Squared distance with coefficient one. Fixed $η$."},
+ {t:"p",x:"A negative factor flips sides. Its absolute value sets whether distance shrinks (below 1), stays fixed (1) or grows (above 1)."}],
+ g:{at:1,q:"One step crosses the bottom and ends farther away. At the same rate, what happens to the next overshoots on this bowl?",o:[
   ["Overshoots get smaller",0,"The rate and bowl set the same factor for every step. Shrinking would require that factor to have size below one."],
   ["Overshoots get bigger",1,"The first step increased the distance. The same growth factor applies to the next step."]]}});
 
 /* 3 · Worked example, no interaction. d(w − 3)²/dw = 2(w − 3); g₀ = −6; w₁ = 0.600; g₁ = −4.8; w₂ = 1.080. */
 rc98("ml-learning-2",3,{p:[
- [{t:"eq",eq:"L = (w − 3)^2",cap:"Start at w = 0 and hold η = 0.1."},
-  {t:"eq",eq:"dL/dw = 2(w − 3)"}],
+ [{t:"eq",eq:"L = (w − 3)^2",cap:"Start at $w = 0$ and hold $η = 0.1$."},
+  {t:"eq",eq:"dL/dw = 2(w − 3)",cap:"Slope at the current $w$."}],
  {t:"step",f:"2(0 − 3)",v:"−6",u:""},
  {t:"step",f:"0 − 0.1·(−6)",v:"0.600",u:""},
  {t:"step",f:"2(0.600 − 3)",v:"−4.80",u:""},
@@ -72,29 +72,31 @@ rc98("ml-learning-2",3,{p:[
 /* 0 · Definition → compare pair, no interaction. */
 rc98("ml-learning-3",0,{p:[
  {t:"p",x:"**Generalization** means predicting well on new examples from the intended use setting."},
- {t:"p",x:"A model can learn accidental features of its training examples, such as random noise in the measurements."},
- {t:"take",x:"Low error on training examples and high error on comparable new examples suggest **overfitting**."}]});
+ {t:"p",x:"A model can learn accidental details of its training examples, such as random noise in the measurements."},
+ {t:"take",x:"Fitting those accidental details is **overfitting**. One sign is low training error and high error on new examples from the same setting."}]});
 
 /* 1 · Rule in words → process chain, Fill "lowest". Five equal folds give 1000/5 = 200 validation examples and 1000 − 200 = 800 training examples per fit. */
 rc98("ml-learning-3",1,{p:[
  {t:"p",x:"Fit model parameters on the training data. Set aside **validation data** to estimate how candidates do on unseen examples."},
  {t:"p",x:"When comparing the same error measure, favor the candidate with the [[lowest]] validation error."},
- {t:"p",x:"In **five-fold cross-validation**, split data into five groups. Fit on four and validate on the fifth, rotating the held-out group and averaging the scores."},
- {t:"p",x:"With 1,000 examples in equal folds, each fit uses 800 examples and validates on 200."}]});
+ {t:"p",x:"In **cross-validation**, take turns holding out each group, or fold. With five folds, fit on four, score on the fifth, then average the five scores."},
+ {t:"p",x:"With 1,000 examples in equal folds, each fit uses 800 examples and validates on 200."},
+ {t:"p",x:"When the score measures error, choose the smallest average across folds."}]});
 
 /* 2 · Compare pair, Fill "more flexible". */
 rc98("ml-learning-3",2,{p:[
- {t:"p",x:"A model that misses the real pattern can give high error on both training and validation sets. This is **underfitting**, often due to **high bias**."},
+ {t:"p",x:"A model that is too rigid to capture the pattern has **high bias**. It can **underfit**, giving high error on both training and validation data."},
  {t:"p",x:"If the model is too rigid, try a [[more flexible]] model or more informative inputs."},
- {t:"p",x:"A flexible model can capture patterns a rigid model misses. It can also chase noise. **High variance** means its predictions change a lot when the training sample changes."},
- {t:"p",x:"Check validation error across candidates. It can rise again when added flexibility mainly fits noise."}]});
+ {t:"p",x:"Flexible models can chase noise. **High variance** means predictions change a lot with the training sample. **Regularization** limits how freely a model can fit."},
+ {t:"p",x:"A **polynomial** combines powers of the input. Allowing a higher power, or degree, keeps all simpler fits available. The best training error can fall or stay flat."},
+ {t:"p",x:"Validation error can rise when added flexibility mainly fits noise."}]});
 
 /* 3 · Process chain, Guess. */
 rc98("ml-learning-3",3,{p:[
- {t:"p",x:"**Data leakage** occurs when the fitting process sees information meant to be held out. Scaling features, or input measurements, can leak data if the scaling uses a learned mean."},
+ {t:"p",x:"**Data leakage** occurs when the fitting process sees information meant to be held out. Preprocessing prepares inputs before training. One example is centering a feature, or input measurement, using a learned mean."},
  {t:"take",x:"Learn the mean from the training rows alone. To center a feature, subtract that mean from both training and validation values."},
  {t:"p",x:"Keep duplicates together when splitting. Reserve a final test set for evaluation after all model choices are fixed."}],
- g:{at:1,q:"Which rows should determine the mean used to scale a feature during validation?",o:[
+ g:{at:1,q:"Which rows should determine the mean used to center a feature?",o:[
   ["Training rows only",1,"The mean is part of the fitted transformation. Validation rows must stay out of that fit."],
   ["Validation rows only",0,"This would tune the transformation to the held-out examples."],
   ["Training and validation rows",0,"The held-out values would influence the model through the shared mean."]]}});
@@ -104,7 +106,7 @@ rc98("ml-learning-3",3,{p:[
 rc98("ml-learning-4",0,{p:[
  {t:"p",x:"**Accuracy** is the share of all predictions that are correct. Suppose 1% of parts are defective, and a model marks every part as good."},
  {t:"take",x:"The model is 99% accurate and catches zero defects."},
- {t:"p",x:"When one class is rare, check how well the model finds that class. Accuracy mostly reflects what it does on the common class."}],
+ {t:"p",x:"Both caught defects and unflagged good parts count as correct. When defects are rare, accuracy mostly reflects what happens to good parts."}],
  g:{at:1,q:"What accuracy does the always-good model report?",o:[
   ["1%",0,"That's the share of defects. Every one of those predictions is wrong."],
   ["99%",1,"The model correctly calls every good part good, and good parts make up 99% of the batch."],
@@ -120,9 +122,9 @@ rc98("ml-learning-4",1,{p:[
 
 /* 2 · Plain text, Guess (recall can only rise or stay flat at fixed scores). */
 rc98("ml-learning-4",2,{p:[
- {t:"p",x:"The **alarm threshold** is a cutoff. At fixed model scores, flag any part whose score meets or exceeds it."},
- {t:"take",x:"Lowering the threshold can raise recall or leave it unchanged. Any defect already flagged stays flagged."},
- {t:"p",x:"Precision falls when the added parts contain a lower share of defects than the parts already flagged. This often happens as the threshold goes down."}],
+ {t:"p",x:"The **alarm threshold** is a cutoff. As you lower it, keep the same scores and flag every part whose score meets or exceeds the cutoff."},
+ {t:"take",x:"Recall rises in this case. In general any defect already flagged stays flagged, so recall rises or stays the same."},
+ {t:"p",x:"Compare the defect share among added flags with the original flagged set. A lower share pulls precision down. A higher share pulls it up."}],
  g:{at:1,q:"If the newly flagged parts include real defects, what happens to recall?",o:[
   ["It rises",1,"More defects are now flagged, and the total number of defects is fixed."],
   ["It falls",0,"The total number of defects stays fixed, and the lower cutoff cannot remove a flagged defect."],
@@ -130,11 +132,11 @@ rc98("ml-learning-4",2,{p:[
 
 /* 3 · Worked example, no interaction. At 2000 parts, 1% gives 20 defective and 1980 good; 0.90·20 = 18 true alarms, 0.05·1980 = 99 false alarms, 18/117 = 15.38%. */
 rc98("ml-learning-4",3,{p:[
- {t:"p",x:"Suppose 20 of 2,000 parts are defective (1%). Recall is 90%, and the false-alarm rate is 5% of the 1,980 good parts."},
+ {t:"p",x:"Suppose 20 of 2,000 parts are defective (1%). Recall is 90%, and the **false-alarm rate** is 5%. That rate is the share of good parts flagged. Here there are 1,980 good parts."},
  {t:"step",f:"0.90 × 20",v:"18",u:"true alarms"},
  {t:"step",f:"0.05 × 1,980",v:"99",u:"false alarms"},
  {t:"step",f:"18 / (18 + 99)",v:"15.38",u:"% precision",fin:1},
- {t:"p",x:"With so many good parts, even a low false-alarm rate can swamp the real alarms."}]});
+ {t:"p",x:"With so many good parts, even a low false-alarm rate can produce more false alarms than real ones."}]});
 
 /* ---------- ml-nn-1 · Neurons and activations ---------- */
 /* 0 · Legend → formulas, Fill "adds". */
@@ -142,24 +144,23 @@ rc98("ml-nn-1",0,{p:[
  {t:"p",x:"A **neuron** takes inputs, multiplies each by its weight and sums the products."},
  {t:"p",x:"It then [[adds]] a bias, a learned offset."},
  {t:"vars",vars:[["x","list of inputs"],["w","list of weights"],["b","bias"],["z","weighted sum plus bias"]]},
- {t:"eq",eq:"z = w·x + b",cap:"The dot means sum the products of matching entries."},
+ {t:"eq",eq:"z = w·x + b",cap:"Each weight matches one input. The dot means sum the products."},
  [{t:"p",x:"An **activation** $f$ then transforms $z$ into the neuron output $a$."},
-  {t:"eq",eq:"a = f(z)"}]]});
+  {t:"eq",eq:"a = f(z)",cap:"Apply the neuron’s chosen activation."}]]});
 
 /* 1 · Terms, no interaction. ReLU(0) = 0; sigmoid limits 0 and 1; tanh limits −1 and 1; softplus is positive and grows without bound. */
 rc98("ml-nn-1",1,{p:[
- [{t:"eq",lab:"ReLU",eq:"max(0, z)"},
-  {t:"p",x:"Keep a positive input $z$ as it is. Send negative inputs and zero to zero."}],
- [{t:"eq",lab:"Sigmoid",eq:"1 / (1 + exp(−z))"},
-  {t:"p",x:"The exponential function $exp$ gives a sigmoid output strictly between 0 and 1, useful for modeling a yes/no probability."}],
- {t:"p",x:"**Tanh** gives values strictly between −1 and 1. An **identity** activation outputs $z$ itself. **Softplus** is a smooth version of ReLU with positive, unbounded output."}]});
+ {t:"eq",lab:"Rectified linear unit (ReLU)",eq:"max(0, z)",cap:"Keep positive $z$. Send other inputs to zero."},
+ {t:"p",x:"A **sigmoid** outputs values between 0 and 1, useful for yes/no probabilities. Here $exp$ is the exponential function."},
+ {t:"eq",lab:"Sigmoid",eq:"1 / (1 + exp(−z))",cap:"Real input $z$."},
+ {t:"p",x:"**Tanh** outputs values between −1 and 1. The **linear** activation here passes $z$ through. **Softplus** is a smooth ReLU-like curve that can exceed 1."}]});
 
 /* 2 · Terms, Guess. With identity activations, w₂(w₁x + b₁) + b₂ = (w₂w₁)x + (w₂b₁ + b₂). */
 rc98("ml-nn-1",2,{p:[
- {t:"p",x:"A **layer** groups neurons with the same inputs. Stack layers by feeding outputs forward. A **decision boundary** separates classes."},
+ {t:"p",x:"A **layer** groups neurons that receive the same inputs. Feed its outputs to the next layer. A **decision boundary** separates the regions predicted as different classes."},
  {t:"take",x:"Without nonlinear activations, stacked weighted sums and biases act like a single weighted sum plus bias. This is an **affine** map."},
- {t:"p",x:"Nonlinear activations let stacked layers learn a bent boundary."}],
- g:{at:1,q:"Without activations, what shape can a stack's yes/no boundary have for two inputs?",o:[
+ {t:"p",x:"A **nonlinear** activation can change slope with its input. This lets stacked layers learn a bent boundary."}],
+ g:{at:1,q:"A stack with two inputs uses no activations. What boundary can one cutoff on its output score produce?",o:[
   ["A single straight line",1,"The stacked layers still compute one weighted sum plus an offset. A cutoff on that score gives a straight boundary when both classes occur."],
   ["A bent line",0,"A bend needs the network's score to change its rule across different inputs. Stacking weighted sums and biases keeps one rule everywhere."]]}});
 
@@ -172,29 +173,31 @@ rc98("ml-nn-1",3,{p:[
 /* ---------- ml-nn-2 · Backpropagation and learning rate ---------- */
 /* 0 · Legend → formula → process, no interaction. */
 rc98("ml-nn-2",0,{p:[
- {t:"p",x:"Training changes weights to reduce **loss**, a measure of prediction error."},
+ {t:"p",x:"Training changes weights to reduce **loss**, a measure of prediction error. A **gradient** collects the slopes of the loss for all the weights."},
  {t:"vars",vars:[["w","one weight"],["L","loss"],["∂L/∂w","slope of loss as this weight changes"],["η","positive learning rate"]]},
  {t:"eq",eq:"w ← w − η·∂L/∂w",cap:"Compute all slopes at the current weights, then update."},
- {t:"p",x:"**Backpropagation** computes these slopes from the output layer backward. The **chain rule** multiplies slopes along each path and adds contributions where paths meet."}]});
+ {t:"p",x:"**Backpropagation** works backward from the output. The **chain rule** multiplies slopes along each path and sums the products where paths meet."}]});
 
-/* 1 · Rule in words, Fill "overshoot". */
+/* 1 · Rule in words → formula, Fill "overshoot". For L = a·w², slope = 2a·w, so w′ = (1 − 2aη)w. */
 rc98("ml-nn-2",1,{p:[
- {t:"p",x:"For a fixed gradient, the learning rate scales the size of the step. An **epoch** is one pass through the training data."},
- {t:"p",x:"A very small learning rate gives slow progress. A large one can [[overshoot]] a minimum."},
- {t:"p",x:"A step can pass the lowest point and land higher up on the other side. Repeated overshoots can make the loss swing or grow from the first epoch."}]});
+ {t:"p",x:"For a fixed gradient, the learning rate scales the step size. An **epoch** is one pass through the training data."},
+ {t:"p",x:"A small rate takes short steps. A large one can [[overshoot]] a minimum."},
+ {t:"p",x:"A step can pass the lowest point and land farther away. Repeated overshoots can lead to oscillation or rising loss."},
+ {t:"p",x:"For a bowl-shaped loss $L = a·w^2$, the positive coefficient $a$ sets how steep it is. Its slope is $2a·w$."},
+ {t:"eq",lab:"Step factor",eq:"1 − 2aη",cap:"Fixed $η$ and $a$. The factor multiplies $w$. Its size above 1 makes the distance grow."}]});
 
-/* 2 · Rule in words → formula, no interaction. Sigmoid slope a(1 − a) = 0.25 − (a − 0.5)² ≤ 0.25; 0.25¹⁰ = 9.537×10⁻⁷. */
+/* 2 · Rule in words → formula, no interaction. Sigmoid slope a(1 − a) = 0.25 − (a − 0.5)² ≤ 0.25; 0.25¹⁰ = 9.537×10⁻⁷. The derivative of max(0,z) is 1 for positive z and 0 for negative z. */
 rc98("ml-nn-2",2,{p:[
- {t:"p",x:"A sigmoid's slope peaks at 0.25. Backpropagation multiplies the slopes of activations along a path."},
- {t:"eq",lab:"Ten sigmoid slope factors",eq:"0.25^{10} ≈ 9.537 × 10^{−7}",cap:"Upper bound on activation slopes alone. Weights also affect the full gradient."},
+ {t:"p",x:"An activation turns a neuron’s weighted sum plus bias into its output. The **sigmoid** has outputs between 0 and 1 and a maximum slope of 0.25."},
+ {t:"eq",lab:"Ten sigmoid slope factors",eq:"0.25^{10} ≈ 9.537 × 10^{−7}",cap:"Slope factors multiplied along one path. Weights and other paths also affect the gradient."},
  {t:"p",x:"A **vanishing gradient** is a training signal that becomes tiny by the time it reaches earlier weights."},
- {t:"p",x:"ReLU has slope 1 for positive inputs, so it passes the gradient through there. For negative inputs its slope is zero."}]});
+ {t:"p",x:"A **ReLU** passes positive inputs through with slope 1. It maps negative inputs to zero with slope 0."}]});
 
 /* 3 · Plain text, Guess. */
 rc98("ml-nn-2",3,{p:[
  {t:"p",x:"A **mini-batch** is a small sample of training examples. Use its average loss to estimate the gradient for one update."},
  {t:"take",x:"A mini-batch update usually takes less work because it processes fewer examples."},
- {t:"p",x:"Different batches give different estimates. The added noise can sometimes help training move out of a flat region."}],
+ {t:"p",x:"Different batches give different estimates. These fluctuations can sometimes help training move out of a flat region."}],
  g:{at:1,q:"How does the work per update typically compare with using the full dataset?",o:[
   ["Less work",1,"Each update needs predictions and gradients for fewer examples."],
   ["The same work",0,"The model size stays fixed, but the number of examples processed per update drops."],
@@ -203,14 +206,15 @@ rc98("ml-nn-2",3,{p:[
 /* ---------- ml-nn-3 · Convolutions and parameter sharing ---------- */
 /* 0 · Legend → formula, Fill "at every position". For a square k-by-k filter, each of C_in channels has k·k weights, plus one bias per filter. */
 rc98("ml-nn-3",0,{p:[
- {t:"p",x:"A **convolutional layer** slides a small grid of weights, called a **filter** or **kernel**, over the image. At each spot it computes a weighted sum plus a bias."},
+ {t:"p",x:"A **convolutional layer** slides a grid of weights, called a **filter** or **kernel**, over an image. Each spot gives a weighted sum plus a bias."},
  {t:"p",x:"The same weights and bias are reused [[at every position]]."},
  {t:"vars",vars:[["k","width and height of the square filter"],["C_{in}","number of input channels, such as color components"]]},
- {t:"eq",lab:"Parameters per filter",eq:"k^2·C_{in} + 1",cap:"Each filter covers all input channels and has one bias."}]});
+ {t:"eq",lab:"Parameters per filter",eq:"k^2·C_{in} + 1",cap:"One bias per filter, each spanning all input channels."},
+ {t:"p",x:"Each filter gives one output channel. Multiply by the filter count for the layer total."}]});
 
 /* 1 · Worked example → legend → formula, Guess. From starts 0,s,…,js with js ≤ N + 2p − k there are floor((N + 2p − k)/s) + 1 positions. floor(63/2) + 1 = 32. */
 rc98("ml-nn-3",1,{p:[
- {t:"p",x:"After padding adds a border, a filter has room for 31.5 strides past its first position. Each stride is one full move."},
+ {t:"p",x:"After **padding** adds a border, a filter has room for 31.5 strides past its first position. A **stride** is the distance moved each time."},
  {t:"take",x:"Taking the floor rounds down to 31 full moves. Including the starting position gives a width of 32 pixels."},
  {t:"vars",lab:"Example values",vars:[["N","input width, 64 pixels"],["k","kernel width, 3 pixels"],["p","padding per side, 1 pixel"],["s","stride, 2 pixels per move"]]},
  {t:"eq",lab:"Output width",eq:"floor((N + 2p − k)/s) + 1",cap:"Adjacent kernel pixels and at least one valid start."}],
@@ -227,43 +231,43 @@ rc98("ml-nn-3",2,{p:[
 
 /* 3 · Rule in words → value rows, Fill "expands". 3 + 2 = 5; 5 + 2 = 7; with C channels throughout, 3·9C² = 27C² vs. 49C² weights. */
 rc98("ml-nn-3",3,{p:[
- {t:"p",x:"The **receptive field** is the input patch that can affect one output. With stride one and adjacent kernel pixels, each added 3 × 3 layer [[expands]] it."},
- {t:"p",x:"Each layer adds two pixels per dimension. Two layers see a 5 × 5 patch. Three see a 7 × 7 patch."},
- {t:"p",x:"Let $C$ be the channel count, the same throughout. Count weights and leave out biases."},
+ {t:"p",x:"The **receptive field** is the input patch that can affect one output. With one-pixel strides and adjacent kernel pixels, each added 3 × 3 layer [[expands]] it."},
+ {t:"p",x:"Each extra layer adds two pixels to the width and height. The field grows from 3 × 3 to 5 × 5 to 7 × 7."},
+ {t:"p",x:"Keep the channel count $C$ fixed. Count weights only."},
  [{t:"vt",l:"Three 3 × 3 layers",v:"27C^2",u:""},
   {t:"vt",l:"One 7 × 7 layer",v:"49C^2",u:""}],
- {t:"p",x:"At the same field size, the stack uses fewer weights and gives more chances to apply nonlinear activations."}]});
+ {t:"p",x:"At the same field size, the stack uses fewer weights and can apply more activations."}]});
 
 /* ---------- ml-nn-4 · Deploying models on hardware ---------- */
 /* 0 · Legend → formula → value rows, no interaction. One byte is 8 bits; 32/8 = 4, 16/8 = 2, 8/8 = 1 and two packed 4-bit values take one byte. */
 rc98("ml-nn-4",0,{p:[
- {t:"p",x:"**Edge deployment** runs a model on a local device, such as a microcontroller. Memory limits the size of the model, and available compute limits how fast it runs."},
+ {t:"p",x:"**Edge deployment** runs a model on a local device, such as a microcontroller. Memory limits which models fit. The device’s processing power limits how fast they run."},
  {t:"vars",vars:[["M","memory for stored parameters in bytes"],["P","number of stored parameters"],["B","bytes per parameter"]]},
  {t:"eq",eq:"M = P·B",cap:"Uniform storage format. Excludes metadata and working memory."},
- {t:"p",x:"A byte holds eight bits. Float32 uses four bytes per value, float16 uses two and int8 uses one. Packed int4 stores two values per byte."}]});
+ {t:"p",x:"A byte holds eight bits. Float32 and float16 can store fractions and use four and two bytes per value. Int8 stores one integer per byte. Packed int4 stores two per byte."}]});
 
 /* 1 · Formula → value rows, Guess. Same 5×10⁶ values: 5×10⁶·4 = 20 MB and 5×10⁶·1 = 5 MB; 20/5 = 4. */
 rc98("ml-nn-4",1,{p:[
  {t:"p",x:"**Quantization** maps values onto a smaller set of representable levels. Consider a model with five million parameters, stored as 20 MB of float32 values."},
- {t:"take",x:"The int8 weights take 5 MB, one quarter of the float32 size. One MB is one million bytes here."},
- {t:"p",x:"Inference, or running the trained model, can be faster with hardware and software that support low-precision operations. Calibration chooses value ranges from representative data. Check accuracy after conversion."}],
+ {t:"take",x:"Storing every weight in int8 takes 5 MB, a quarter of the float32 weight storage. One MB is one million bytes."},
+ {t:"p",x:"Inference, or running the trained model, can be faster with hardware and software that support low-precision operations. Calibration uses typical examples to choose the ranges that the quantized numbers cover. Check accuracy after conversion."}],
  g:{at:1,q:"How much space would the same five million parameters take in int8?",o:[
   ["5 MB",1,"Each parameter takes one byte, giving five million bytes."],
   ["10 MB",0,"That would use two bytes per parameter, as in float16."],
   ["20 MB",0,"That is the float32 size. Int8 uses one byte per parameter instead of four."]]}});
 
-/* 2 · Rule in words → formula, Fill "at every output location". Standard convolution MAC count = (H_outW_out)(k²C_in C_out); each weight is used H_outW_out times. */
+/* 2 · Rule in words → formula, Fill "repeatedly". Standard convolution MAC count = (H_outW_out)(k²C_in C_out); each weight is used H_outW_out times. */
 rc98("ml-nn-4",2,{p:[
  {t:"p",x:"A **multiply-accumulate** (MAC) adds the product of an input and a weight to a running sum."},
- {t:"p",x:"Store each filter once. A convolution applies it [[at every output location]]."},
+ {t:"p",x:"Each filter is stored once. To produce the output grid, its stored weights are used [[repeatedly]]."},
  {t:"vars",vars:[["S","output height times width"],["k","width of the square kernel"],["C_{in}","input channel count"],["C_{out}","output channel count"]]},
- {t:"eq",lab:"Multiply-accumulates",eq:"S·k^2·C_{in}·C_{out}",cap:"One filter per output channel, spanning all inputs. Excludes bias adds."}]});
+ {t:"eq",lab:"Multiply-accumulates",eq:"S·k^2·C_{in}·C_{out}",cap:"One image and one filter per output channel. Count every weight use. Bias additions are separate."}]});
 
 /* 3 · Compare pair, Guess. */
 rc98("ml-nn-4",3,{p:[
  {t:"p",x:"You need a trained model to fit on a microcontroller with a fixed memory budget."},
- {t:"take",x:"**Pruning** removes weights, often those with small magnitudes. Storage or compute can fall if the implementation skips the removed weights."},
- {t:"p",x:"In **distillation**, a smaller student model learns to mimic a larger teacher. Both approaches can trade away some accuracy for a smaller or faster model."}],
+ {t:"take",x:"**Pruning** removes connections, often those with weights closest to zero. Storage or work falls if the format or hardware can skip them."},
+ {t:"p",x:"In **distillation**, a smaller student model learns to mimic a larger teacher. Measure the new model’s accuracy and check its size and speed on the device."}],
  g:{at:1,q:"Which change can cut stored weights while keeping the remaining weights in the same format?",o:[
   ["Remove low-impact connections",1,"Pruning can shrink storage if the file omits the removed connections."],
   ["Send inputs in larger batches",0,"Batches change the number of inputs handled together, while the same weights still have to be stored."],
@@ -303,10 +307,10 @@ rc98("ml-overfitting-validation-1",3,{p:[
   ["14",1,"The gap grows from 12 − 10 = 2 to 18 − 2 = 16."]]}});
 
 /* ---------- ml-overfitting-validation-2 · Compare errors fairly ---------- */
-/* 0 · Rule in words → formula, Fill "same". */
+/* 0 · Rule in words → formula, Fill "same". A percent is the rate multiplied by 100. */
 rc98("ml-overfitting-validation-2",0,{p:[
- {t:"p",x:"For a fair comparison of two models, use the [[same]] evaluation examples and the same metric, or scoring rule."},
- {t:"p",x:"With different examples or scoring rules, a score difference can reflect the change in evaluation."},
+ {t:"p",x:"For a fair comparison, give both models the [[same]] evaluation."},
+ {t:"p",x:"Use identical examples and the same metric, or scoring rule. A change in either can change the scores."},
  {t:"vars",vars:[["E","number of incorrect predictions"],["N","number of predictions evaluated"]]},
  {t:"eq",lab:"Classification error rate",eq:"E / N",cap:"At least one example with a known class."},
  {t:"p",x:"Multiply the rate by 100 to write it as a percent. Subtract two percentages to get the difference in **percentage points**."}]});
@@ -315,7 +319,7 @@ rc98("ml-overfitting-validation-2",0,{p:[
 rc98("ml-overfitting-validation-2",1,{p:[
  {t:"p",x:"To **pool** errors across groups, put their counts together before dividing. Imagine one combined list in which each example appears once."},
  {t:"vars",vars:[["E_{all}","sum of the error counts"],["N_{all}","sum of the example counts"]]},
- {t:"eq",lab:"Pooled error rate",eq:"E_{all} / N_{all}",cap:"Groups do not overlap and use the same scoring rule."}]});
+ {t:"eq",lab:"Pooled error rate",eq:"E_{all} / N_{all}",cap:"Groups are disjoint, use one scoring rule and have at least one example in total."}]});
 
 /* 2 · Rule in words → worked steps, Guess. Sequential split: 0.20·1000 = 200; 0.25·800 = 200; 800 − 200 = 600. */
 rc98("ml-overfitting-validation-2",2,{p:[
@@ -387,7 +391,7 @@ rc98("ml-overfitting-validation-4",1,{p:[
 
 /* 2 · Process chain, Guess. */
 rc98("ml-overfitting-validation-4",2,{p:[
- {t:"p",x:"**Nested cross-validation** uses an outer split to reserve test data. Within the outer training data, inner training and validation splits compare settings, or **hyperparameters**."},
+ {t:"p",x:"**Cross-validation** rotates which group of examples is held out. In **nested cross-validation**, each outer split reserves test data. Inner splits within the rest compare training settings called **hyperparameters**."},
  {t:"take",x:"Once a setting wins, refit it on the entire outer training partition. Keep the outer test examples out of tuning and fitting."},
  {t:"p",x:"Score the refitted model on the outer test data, then repeat with a different outer split. The scores evaluate the whole training-and-selection procedure."}],
  g:{at:1,q:"Which data should you refit on after the inner splits pick a setting?",o:[
@@ -401,7 +405,7 @@ rc98("ml-overfitting-validation-4",3,{p:[
  {t:"step",f:"1 − 0.05",v:"0.95",u:"chance one fails"},
  {t:"step",f:"0.95^{10}",v:"≈ 0.5987",u:"chance all fail"},
  {t:"step",f:"1 − 0.95^{10}",v:"≈ 40.13",u:"% chance of a pass",fin:1},
- {t:"p",x:"Real candidates often share data or model structure, so their results can be correlated. The calculation assumes independence."}]});
+ {t:"p",x:"Real candidates often share data or model structure. Their results can move together, so the independent calculation may give the wrong chance."}]});
 
 /* 4 · Plain text, Fill "untouched". */
 rc98("ml-overfitting-validation-4",4,{p:[
