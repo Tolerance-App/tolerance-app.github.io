@@ -21,6 +21,22 @@ why. The UI judge's taste review (tools/ui_judge.py, then Claude in-session) che
   warmth (a path of short lessons, a clear next step, streak/XP, friendly feedback), but keep our own look (no
   copying its art, mascot or green) and keep the calm rule (no guilt or pressure mechanics). Open question: Home B's
   straight spine vs the current zig-zag path, which is closer to Duolingo.
+- 2026-12-04 (from Duolingo screenshots, notes.md):
+  - **The little border around objects matters**: cards get a thin outline, and buttons and nodes get a darker
+    bottom edge (the same "face on a ledge" idea as the app icon). Keep it in the redesign.
+  - **One thing per screen** for moments like "goal done": a title, one card, one button.
+  - **Less motion and haptics than Duolingo.** It's worth referencing, but we don't need all of it.
+  - **Never a fake wait**: no spinning timer in a corner that delays the close ✕. If the screen can be closed, the ✕
+    is there from the start.
+  - **Home must not be busy**: no floating badges, banners or pop-up bubbles over content, and few bottom tabs.
+    Using the whole screen is fine if it's used efficiently.
+  - **Path direction stays bottom-up**: scroll up to reach the next topic, finished ones sit below, and each
+    topic/unit gets its own theme.
+  - **Friends**: probably earns a bottom tab. The current "Share Tolerance with friends" row (25 px tall) must be
+    redesigned: nobody can tap it.
+- 2026-12-04 **IMPORTANT idea: a world per topic.** Each topic lives in its own environment (machine shop, wind
+  tunnel, circuit bench…) shown as the path's background while you're in that topic, with the path nodes sitting
+  on places in the scene, like a game map. Plan: `design/ideas/topic-worlds.md`.
 
 ## Tokens (from the approved mockups)
 - Background `#0B0E13`; surfaces `#11151D`, `#121820`; hairlines `#1A1F29`, `#1E2430`, `#2A3344`.

@@ -7,3 +7,9 @@ __pycache__/
 codex/shots/
 tools/ui_judge_out/
 tools/playtest_out/
+
+# Reference screenshots of other apps stay local: the repo is public and they show other people's names
+design/taste/like/*.png
+design/taste/like/*.jpg
+design/taste/dislike/*.png
+design/taste/dislike/*.jpg
