@@ -122,6 +122,9 @@ support bot, biometrics, payments on the web.
 - [ ] **Self-host fonts** (item 42): Inter + JetBrains Mono (`index.html`) and STIX Two Text (`v98.js`) load from
       Google's servers, which sends every visitor's IP to Google (Munich ruling) and fails offline/in the wrapper.
       Bundle the woff2 files. Do this together with Phase 5 in case the redesign changes fonts.
+- [ ] **Bundle math.js and KaTeX** (audit 2026-12-04): both load from cdnjs at runtime (`index.html:1579` math.js,
+      `v60.js` KaTeX, SRI list in `v137.js`). Fails offline and in the wrapper, and Apple dislikes downloaded code
+      (guideline 2.5.2). Copy the exact pinned versions into the repo and point the loaders at local files.
 - [ ] **Zoom lock / accessibility** (round-2 §2): the viewport has `maximum-scale=1, user-scalable=no`, which blocks
       pinch zoom for everyone. Inputs at 14–15 px exist (would zoom on iOS if unlocked). Fix: all inputs ≥ 16 px,
       then drop the lock; verify no screen jumps on focus on a real iPhone.
@@ -285,6 +288,26 @@ keep it to one, and say it in a way that's true in every region.
       (explain offline lessons, haptics, notifications, so it passes "minimum functionality" 4.2), account deletion
       (done in b136).
 - [ ] TestFlight to Seth, then to testers.
+
+**From the code audit (2026-12-04)** — things that break or get rejected inside the wrapper. The audit found the
+web app healthy (`check.py all` 344 lessons / 0 issues, no console errors, rules tight); the layer mess is a
+maintenance cost, not a review risk, so cleanup waits until after launch and the progress-safety test.
+- [ ] **Native Google sign-in.** `v66.js` uses `signInWithPopup` / `signInWithRedirect`; Google blocks OAuth in
+      embedded web views. Use a native sign-in plugin (Google + Apple) and pass the credential to Firebase, keeping
+      `linkWith…` so an anonymous uid upgrades in place (progress rule 3).
+- [ ] **A wrapper flag** (e.g. `APP.native`, set by Capacitor) that hides web-only UI in the app:
+      Home Screen guide (~50 "Home Screen" strings), "opens in Safari/Chrome" text, claude.ai host code
+      (`index.html:3963`, `:4110`), and the `version.json` reload (harmless when bundled, but dead).
+- [ ] **No "beta" in the store build** (guideline 2.2): "Welcome to the beta", "Beta feedback", the tester-type
+      sheet, "Beta · bNN" in What's new (`index.html:2424–2522`). Keep feedback, renamed ("Report a problem").
+- [ ] **Remove the price survey** (`index.html:4019`, v22) from the app; it clashes with the real paywall.
+- [ ] **Strip admin unlocks** from the store build (guideline 2.3.1 hidden features): `#fixes` / "Test recent fixes"
+      (`v48.js`, `v49.js`) and any other hash or tap shortcut. Admin tools stay on the website build only.
+- [ ] **Copy step for the bundle:** only app files go into the Capacitor `www/` (index.html, v*.js, phys/, fbsdk.js,
+      fbnet.js, boot*.js, icons, manifest, legal pages, bundled fonts/libs). Never `stats.html`, `flags.html`,
+      `check.html`, `codex/`, `content-export/`, `design/`, `tools/`, `docs/`, `firestore-rules.txt`.
+- [ ] Startup check on a real older iPhone: boot is ~1 s on a fast CPU, 3.6 s at 4× CPU throttle with one 1.9 s
+      main-thread freeze during `build()`. If it feels slow, the launch screen covers it; optimise only if needed.
 
 ## Phase 8 — Haptics
 
