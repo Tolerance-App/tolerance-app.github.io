@@ -336,3 +336,38 @@ rc98("ml-overfitting-validation-2",3,{p:[
  {t:"step",f:"N_{all} = 20 + 180",v:"200",u:"examples"},
  {t:"step",f:"20 / 200",v:"10",u:"% error",fin:1}]});
 
+/* ---------- ml-overfitting-validation-3 · Leakage and grouped data ---------- */
+/* 0 · Terms, no interaction. */
+rc98("ml-overfitting-validation-3",0,{p:[
+ {t:"p",x:"**Data leakage** occurs when model development sees information it should not have at prediction time or when it is meant to be held out for evaluation."},
+ {t:"p",x:"Suppose the model predicts failure before inspection. A repair code assigned afterward is unavailable at that point and may reveal the outcome."},
+ {t:"take",x:"Check when every input becomes available. A leaked clue can make evaluation look better than deployment."}]});
+
+/* 1 · Compare pair, Guess. */
+rc98("ml-overfitting-validation-3",1,{p:[
+ {t:"p",x:"Readings from one machine, person or part can share the same patterns. A model may recognize a familiar machine from its sensor readings."},
+ {t:"take",x:"To test predictions on new machines, hold out entire machines. Keep every reading from each machine on the same side of the split."},
+ {t:"p",x:"Splitting individual readings can put nearly identical records from a single machine in both sets."}],
+ g:{at:1,q:"The model will be used on unseen motors. What should you hold out to test it?",o:[
+  ["Whole motors",1,"Every reading from a held-out motor stays outside training, matching the intended use."],
+  ["Random readings",0,"A motor could appear in both sets, so the test can reward recognition of a familiar motor."],
+  ["Every tenth reading",0,"Spacing out held-out readings still leaves other readings from the same motor in training."]]}});
+
+/* 2 · Process chain, Fill "without refitting". */
+rc98("ml-overfitting-validation-3",2,{p:[
+ {t:"p",x:"**Preprocessing** prepares inputs before training. For example, centering a measurement subtracts a learned mean."},
+ {t:"chain",items:["Split by machine","Fit preprocessing on training","Train on transformed data"],hl:1},
+ {t:"p",x:"Apply the learned transformation to held-out data [[without refitting]]."},
+ {t:"p",x:"Use the training mean for both sets. A mean learned from held-out data would let those data influence the pipeline being evaluated."}]});
+
+/* 3 · Worked example, Guess. 10·20 = 200 total; 2·20 = 40 test; (10 − 2)·20 = 160 for development. */
+rc98("ml-overfitting-validation-3",3,{p:[
+ {t:"p",x:"There are ten machines with twenty readings each. Reserve two complete machines for testing."},
+ [{t:"step",f:"2 × 20",v:"40",u:"test readings"},
+  {t:"step",f:"(10 − 2) × 20",v:"160",u:"development readings",fin:1}],
+ {t:"p",x:"A random holdout of forty readings has the same size. It can still include only familiar machines and miss the deployment scenario."}],
+ g:{at:1,q:"How many readings go into the test set?",o:[
+  ["20",0,"That is the count for one machine. The test set holds two complete machines."],
+  ["40",1,"The test set gets twenty readings from each of its two machines."],
+  ["160",0,"That is the count from the eight machines left for development."]]}});
+
