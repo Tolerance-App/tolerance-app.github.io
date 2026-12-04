@@ -84,3 +84,31 @@ rc98("calc2-integration-3",3,{p:[
  {"t":"p","x":"The Pythagorean identity turns the expression under the root into a [[perfect square]]."},
  {"t":"eq","eq":"1 − sin^2(θ) = cos^2(θ)"},
  {"t":"take","x":"Choose the substitution and angle range, then replace $x$ and $dx$ before integrating."}]});
+
+/* ---------- calc2-integration-4 · Partial fractions ---------- */
+/* 0 · Terms, no interaction */
+rc98("calc2-integration-4",0,{p:[
+ {"t":"p","x":"A rational expression is a polynomial divided by another polynomial."},
+ {"t":"p","x":"Partial fractions rewrite its fractional part as a sum with simpler denominators. Each term is then easier to integrate."}]});
+
+/* 1 · Rule in words → formula, Fill "lower" */
+rc98("calc2-integration-4",1,{p:[
+ {"t":"p","x":"The degree is the highest power with a nonzero coefficient."},
+ {"t":"p","x":"If the numerator degree is at least the denominator degree, use polynomial division first."},
+ {"t":"take","x":"The fraction left over is **proper**. The numerator degree is [[lower]] than the denominator degree, so there's no more polynomial quotient to extract."}]});
+
+/* 2 · Terms, Guess. A multiplicity of 2 gives k=1,2 for (x−c)^k */
+rc98("calc2-integration-4",2,{p:[
+ {"t":"p","x":"Factor the denominator. A factor's multiplicity is the number of times it occurs."},
+ {"t":"eq","eq":"A/(x−c) + B/(x−c)^2","cap":"c is the root, A and B are constants"},
+ {"t":"p","x":"Over a quadratic that cannot factor into real linear factors, use a numerator of the form $Cx+D$ with constants $C$ and $D$."}],
+ g:{at:1,q:"If $x−c$ occurs twice, which denominator powers belong in the expansion?",o:[
+  ["Only the square",0,"A numerator over just the square cannot give both independent coefficients."],
+  ["Both powers",1,"Include an independent constant numerator over each power through the multiplicity."]]}});
+
+/* 3 · Worked example, no interaction. A(x+1)+Bx=1 ⇒ A=1 at x=0, B=−1 at x=−1 */
+rc98("calc2-integration-4",3,{p:[
+ {"t":"p","x":"Split $1/[x(x+1)]$ into $A/x$ and $B/(x+1)$ on its domain. Multiply through by the original denominator."},
+ {"t":"eq","eq":"1 = A(x+1) + Bx","cap":"This identity holds as a polynomial"},
+ {"t":"p","x":"Matching the constant gives $A=1$. Matching the coefficient of $x$ gives $A+B=0$."},
+ {"t":"step","f":"B = −A","v":"−1","u":"","fin":1}]});
