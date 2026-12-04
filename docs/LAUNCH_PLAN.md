@@ -1,0 +1,280 @@
+# Tolerance — App Store launch plan (2026-12-04)
+
+The working plan for getting from the b139 web app to a paid App Store app. Claude follows it phase by phase; each
+phase ends with a check and Seth's go-ahead before the next one ships. Grep this file by phase name before starting
+work on any of it. Update the **Status** lines as phases finish.
+
+Inputs: Seth's request of 2026-12-04 and `vibe-coded-app-round-2.md` (Downloads; round 1 was triaged in b135–b137,
+see REFERENCE → "Launch safety").
+
+---
+
+## Decisions made (2026-12-04)
+
+| Topic | Decision |
+|---|---|
+| Free tier | Onboarding asks for up to 3 courses. The one marked **main focus** is free in full; the others get their first unit free, then Premium. Field calculator is always free. (See Phase 6 for why "main focus" and not "pick your free one".) |
+| Price | **$4.99/month.** Yearly: Seth proposed $49.99 (saves ~$10 = 17%). Recommendation: **$34.99/year** (42% off, "$2.92/mo"), see Phase 6. Seth decides. |
+| Trial | 7-day free trial on the yearly plan. |
+| Testers | Current beta testers get **1 year of Premium free**. |
+| Return to Home | Away **15 min** or more → open Home, with an obvious "Pick up where you left off" card. Under 15 min → resume the lesson. |
+| Home redesign | **Mockups first.** Research award-winning apps, show 2–3 Home layouts, Seth picks, then build. |
+| Device testing | Our own ~40-device matrix (Playwright), not a plugin. The "mobile agent testers" plugin wasn't found; the GitHub plugin failed to connect (auth error). |
+| Apple account | Not enrolled yet. Seth will enroll. Everything native waits on this. |
+
+## Open — to discuss with Seth
+
+- **The website after launch.** Seth wants the site shut down with a "We've moved to the app" screen, but keep a
+  backend. That works: the backend is Firebase (it stays), and the admin pages (`stats.html`, `flags.html`) can stay
+  hosted. Only `index.html` turns into a move screen (with a progress-move link). Needs a sit-down: when, what the
+  move screen says, and how long `#import=` stays live. Hosting change → nothing ships without Seth's go.
+- **Yearly price** ($49.99 vs $34.99).
+- **Splash vs. design rule:** REFERENCE says first run is "plain text only, no logo or tagline splash". The native
+  launch screen (icon on dark, shown <1 s while the app loads) is a different thing and is required by iOS. Plan:
+  add the launch screen, keep first run plain text. Confirm with Seth when Phase 7 starts.
+
+---
+
+## Phase 0 — Safer workflow (do first; everything else uses it)
+
+**Why:** today every push to `main` reaches testers in 1–2 minutes, and the only check is what Claude ran locally.
+Fine for a beta; not for paying users.
+
+**The new flow**
+1. Claude works on a branch `bNNN` (never directly on `main`).
+2. GitHub Actions runs on every push: `tools/check.py all`, the device matrix (Phase 1), a progress-safety test
+   (below), and a size/CSP sanity check. Red = nothing moves.
+3. Green branches deploy to a **staging site** on a separate origin (so a broken build can never touch real
+   progress: localStorage and anonymous accounts are per origin).
+4. Seth tests on his phone from the staging URL (later: TestFlight). Claude sends the URL + a short "what to try"
+   list + screenshots.
+5. Seth says "ship" → Claude merges to `main`, tags `bNNN`, bumps version.json. Testers get it.
+6. Rollback = `git revert` of the merge (one command, live in 2 min). Every release is a tag, so "go back to b141"
+   is always possible.
+
+**Pieces to build**
+- [ ] `.github/workflows/check.yml`: headless Chrome + Python, runs the checks above on every branch push and PR.
+- [ ] Staging host: a second GitHub org (e.g. `tolerance-staging`, free) whose Pages site gets a copy of the branch.
+      **Not** a subfolder of `tolerance-app.github.io` (same origin = shares real progress). Seth creates the org
+      (2 min); Claude writes the deploy action.
+- [ ] Staging Firebase project (`tolerance-staging`, Spark, free) so test writes never land in real stats (`ev/`) or
+      flags. `fbnet.js` picks the config by hostname. Seth creates the project in the console; Claude wires it.
+- [ ] Progress-safety test (`tools/progress_test.py`): loads saved `tol3` snapshots from old builds (b100, b120,
+      b139, a fresh one, a corrupt one) into the new build and asserts `done`, `xp`, `best`, `days`, `blind`,
+      `doneAt`, `miss` never shrink. This turns Seth's top rule into a test that runs on every push.
+- [ ] Remote kill switch: a Firestore doc `cfg/app` (admin-write, public-read) with feature flags
+      (`paywall`, `notif`, `haptics`, `newHome`). Big features ship dark and get turned on without a deploy, and
+      turned off in seconds if they break.
+- [ ] Update CLAUDE.md "Hosting" and the `new-build` skill to the branch → staging → ship flow. Seth's
+      "commit means push" rule becomes "ship means merge to main".
+
+**Done when:** a throwaway branch goes red on a deliberately broken lesson, green after the fix, shows up on
+staging, and a merge reaches the live site. **Status:** not started.
+
+## Phase 1 — 40-device test matrix
+
+- [ ] `tools/devices.py` (Playwright, Chromium **and WebKit** = Safari's engine), driven by `tools/check.py matrix`.
+- [ ] ~40 profiles: iPhone SE (320/375 wide), 13 mini, 15/16, 16 Pro Max, Plus; Pixel 5/7/8 Pro; Galaxy S9+/S23/
+      A-series/Fold (folded 280 px); iPad mini/Air/Pro portrait + landscape; each at DPR 2–3.
+- [ ] Crossed with text scale 85 / 100 / 115 / 135 / 150 % (root font-size), dark/light, reduced motion, and a
+      slow-3G profile on a subset.
+- [ ] Per run: every main screen (onboarding, Home, Learn path, a lesson card of each type, each question type,
+      Field calc, Lab, Practice, Settings, paywall when it exists), plus a demo sample. Reports overflow, clipped
+      text, horizontal scroll, tap targets < 44 px, overlapping fixed elements, console errors, and a contact sheet
+      of screenshots for Claude to look at.
+- [ ] Runs in CI on a reduced set (8 profiles) per push; full 40 before every "ship".
+
+**Done when:** full run report is empty or every item is triaged. **Status:** not started.
+
+## Phase 2 — Quick fixes (small, high-annoyance)
+
+- [ ] **Return-to-Home at 15 min.** Today: `v44.js` (`RS44_MS = 1 h`) and `index.html` `RS_MAX_H = 12`. New layer sets
+      15 min for the "away" check, keeps the saved spot (doesn't clear it) and shows a **Resume card at the top of
+      Home**: course name + lesson title + "question 4 of 8", one tap back in. The card goes away when the lesson is
+      finished or dismissed; the saved spot still expires at 12 h.
+- [ ] **Why "Beam calculations and design checks"?** Seth doesn't know the lesson and keeps landing on it as "Today's
+      lesson". Find out what picks today's lesson (course order? a stale resume? a course Seth isn't in?). Fix the
+      cause, and always show the **course name** next to today's lesson so it's never a mystery.
+- [ ] Check with `tools/check.py` + a phone test on staging.
+
+## Phase 3 — Security, round 2 (the parts that apply)
+
+Round 1 is done (b135–b137). Triage of round 2 against Tolerance:
+
+**Doesn't apply:** email/OTP endpoints, SMS, signup links (anonymous + Google sign-in), Supabase, Netlify, an AI
+support bot, biometrics, payments on the web.
+
+**Applies — to do**
+- [ ] **Quota exhaustion (the real "bot attack" risk).** Spark can't bill, but it *can* run out: 50k reads / 20k
+      writes per day. A script making anonymous accounts and spamming `ev/` or `fb/` writes would take the app down
+      for everyone until midnight Pacific. Fixes: tighten rules so each `ev/` write is small and typed; per-user
+      daily caps where rules can express them (counter doc); check Firebase's anonymous-signup per-IP limit is on;
+      a usage alert I check (Firebase console → Usage) and a daily read in `stats.html`.
+- [ ] **App Check** (App Attest on iOS) once the wrapper exists, then enforce it on Firestore. Lock the browser API
+      key to allowed origins at the same time (REFERENCE notes these were waiting for the wrapper).
+- [ ] **Secrets sweep in CI:** fail the build if anything that looks like a private key/token is committed (the
+      Firebase web config is public by design; RevenueCat's *public* SDK key is fine; any secret key is not).
+- [ ] **Self-host fonts** (item 42): Inter + JetBrains Mono (`index.html`) and STIX Two Text (`v98.js`) load from
+      Google's servers, which sends every visitor's IP to Google (Munich ruling) and fails offline/in the wrapper.
+      Bundle the woff2 files. Do this together with Phase 5 in case the redesign changes fonts.
+- [ ] **Zoom lock / accessibility** (round-2 §2): the viewport has `maximum-scale=1, user-scalable=no`, which blocks
+      pinch zoom for everyone. Inputs at 14–15 px exist (would zoom on iOS if unlocked). Fix: all inputs ≥ 16 px,
+      then drop the lock; verify no screen jumps on focus on a real iPhone.
+- [ ] **Accessibility basics** (items 36–37): 0 `alt=` attributes today (figures are SVG; give them `role="img"` +
+      `aria-label`), keyboard order, contrast check of the palette, VoiceOver pass on one full lesson. Accessibility
+      statement page only after that pass, stating WCAG 2.2 AA as the target and listing known gaps.
+- [ ] **Bad-network resilience** (round-2 §3.2): no fetch has a timeout today (0 `AbortController`). Add timeouts +
+      readable "connection problem, retry" states for the Firestore/version checks; image/figure placeholders;
+      a global "something broke, tap to reload" screen instead of a blank page; deep links (later: notification taps)
+      check the lesson still exists. Purchase reconnect handling lands in Phase 6.
+- [ ] **Honeypot:** optional, last. A fake admin path in rules that alerts if hit. Detection only.
+
+**Done when:** rules diff reviewed with Seth (rules are published by hand — **ask before any rules change**),
+matrix green, offline + slow-3G checks pass. **Status:** not started.
+
+## Phase 4 — Design research and mockups (needs Seth)
+
+**Goal:** clean and polished, still clearly for engineers; lose the AI tells. Keep the identity (dark, blue
+`#3B8BFF` + orange, monospace numbers); refresh, don't replace (design rule).
+
+1. **Research** (Claude): study current award-level apps and write down *what they do*, not just "looks nice":
+   - Apple Design Award 2026 winners — Tide Guide (data/charts, Visuals), Moonlitt (Interaction), grug (Delight).
+   - Data-dense but calm: Flighty, Things 3, Linear, Apple Fitness/Health.
+   - Learning: Brilliant (closest competitor, technical subjects), Duolingo (loops, not looks).
+   - Output: a short teardown — type scale, spacing rhythm, how few colors they use, motion, how they show numbers.
+2. **Audit** (Claude): screenshot every main screen at 390 px and list the vibe-coded tells (glow/gradient cards,
+   emoji as icons, everything in identical rounded boxes, too many pills/badges, weak type hierarchy, inconsistent
+   radii/spacing, generic Inter-everywhere).
+3. **Design tokens:** one type scale, 4/8 spacing grid, 2–3 radii, one elevation style, a restrained color set,
+   engineering motifs used sparingly (hairline rules, tick marks, tolerance-callout style labels, monospace data).
+4. **Mockups:** 2–3 Home layouts (dashboard with Resume/Continue card, streak, review due, Field calc, courses —
+   vs. a cleaner path) + one lesson card + the paywall, as real screenshots at 390 px. Seth picks.
+5. Only then Phase 5.
+
+**How Seth can help:** browse **Mobbin** (mobbin.com — real screenshots of thousands of apps) or the App Store and
+send 3–5 screens you love and 2 you hate, with one line why. Screenshots from your phone are perfect. Also say
+which apps you open every day and enjoy using.
+
+## Phase 5 — Apply the redesign
+
+- [ ] Tokens layer first (CSS variables), then screen by screen: Home → Learn path → lesson cards → questions →
+      Field calc → Lab → Settings. One build per screen group, each through staging.
+- [ ] Native-feel tests from round 2 (each pass/fail in the matrix or on a phone): swipe-back follows the thumb,
+      tapping the active tab scrolls to top, sheets settle at a half detent, inputs don't zoom, buttons react on
+      touch-down (`:active` state before any network call).
+- [ ] Ships behind the `newHome` flag; Seth flips it for himself first.
+- [ ] Visual work always gets real screenshots before "done" (CLAUDE.md).
+
+## Phase 6 — Paywall (needs the wrapper + Apple account)
+
+**Rules:** must be in place the day the App Store build goes live. Never hides or deletes progress: a locked lesson
+still shows its stars/done state; anything finished stays reviewable.
+
+**Model**
+- Onboarding: "Pick up to 3 courses" → "Which one is your **main focus**?" The main-focus course is free in full.
+  Asking for a main focus is normal personalization (it also sets the Learn order), so it doesn't feel like
+  "choose your freebie". Other picks: first unit free, then the paywall.
+- Changing the main-focus course: allowed once every 30 days (stops hopping through all courses for free).
+- Field calculator, placement and the Lab demos inside free lessons: always free.
+- Where the paywall appears: (1) a soft, skippable offer right after the first lesson in onboarding (high-intent
+  moment; most conversions happen in onboarding); (2) a hard stop when opening unit 2 of a non-main course;
+  (3) Settings → Premium. Never mid-lesson.
+- Research note (RevenueCat 2026): hard paywalls convert ~5× better by day 35, but 1-year retention is about equal
+  (27% vs 28%) and freemium keeps converting for weeks. Seth's free-course model is a sound middle; measure it.
+
+**Price** — education medians (Adapty 2026): $12.99/month, $38.42/year. Seth's $4.99/month is well under the
+median, which suits students. A yearly plan normally runs ~40–60% off monthly; $49.99 is only 17% off and
+above the yearly median, so few would choose it. **Recommend $34.99/year** with the 7-day trial on yearly.
+Seth's "compare it to everyday things" idea works as one line of paywall copy ("about one coffee a month") —
+keep it to one, and say it in a way that's true in every region.
+
+**Build**
+- [ ] RevenueCat (free under $2.5k/month revenue) + its Capacitor plugin: products, the `premium` entitlement,
+      receipt checking (Firebase Spark has no server, RevenueCat is the server).
+- [ ] App Store Small Business Program (15% fee instead of 30%) — Seth applies.
+- [ ] `prem()` gate checks the entitlement, cached for offline. Purchase flow: no double charge on retry, and on
+      reconnect after paying it asks RevenueCat instead of guessing (round-2 §3.2).
+- [ ] Paywall screen meets Apple's rules: price and period, auto-renew terms, **Restore Purchases**, Terms + Privacy
+      links. Update `terms.html`/`privacy.html` (purchase data, RevenueCat) → lawyer review.
+- [ ] Testers' free year: a tester list in Firestore (`cfg/beta`, admin-write) by uid; testers keep their uid by
+      signing in with Google/Apple on the web before the move. Granted as a RevenueCat promotional entitlement.
+- [ ] Known limit, accepted: lessons ship inside the app, so the gate is client-side; a determined person could
+      bypass it. Normal for this kind of app.
+
+## Phase 7 — iOS wrapper (Capacitor) — starts when Apple enrollment is approved
+
+- [ ] Capacitor iOS project bundling the web files (no remote URL; Apple prefers bundled, and releases go through
+      TestFlight review = built-in staging).
+- [ ] **New origin = new device** (progress rule 3): first launch offers "Played before? Sign in or paste your move
+      link" using Google sign-in (same uid) or `#import=`.
+- [ ] **Sign in with Apple** — required by Apple when an app offers Google sign-in (guideline 4.8).
+- [ ] App Check (Phase 3), splash screen, haptics (Phase 8), local notifications (Phase 9), paywall (Phase 6).
+- [ ] Launch screen: dark background + the b95 icon (keep the icon), hides as soon as the app is ready (cap 2 s).
+- [ ] App Store pieces: privacy nutrition labels matching `privacy.html`, age rating, screenshots, review notes
+      (explain offline lessons, haptics, notifications, so it passes "minimum functionality" 4.2), account deletion
+      (done in b136).
+- [ ] TestFlight to Seth, then to testers.
+
+## Phase 8 — Haptics
+
+Taptic Engine via `@capacitor/haptics` (iPhone Safari has no web vibration API, so real haptics need the wrapper).
+Calm and precise, like good tools: detents and clicks, not buzzing.
+
+| Moment | Feel |
+|---|---|
+| Correct answer | one crisp light tap (a detent clicking in) |
+| Wrong answer | soft double tap, never an error buzz |
+| Demo slider passing a grid line / snapping to a value | selection ticks, like a ratchet or a caliper wheel |
+| Calculator key | very light tap |
+| Lesson finished | success pattern |
+| Streak day done | one medium tap |
+| Continue blocked after wrong answer (today `navigator.vibrate`) | soft tap |
+
+- [ ] Settings toggle (on by default), respects iOS "System Haptics" off.
+- [ ] **Testing with Seth:** a "Haptics lab" sheet (admin only, Settings) in the TestFlight build: each pattern with a
+      Try button and 👍/👎 + note, sent to `fb/`. Seth rates them on his phone; Claude tunes from the ratings.
+
+## Phase 9 — Notifications
+
+Local notifications (`@capacitor/local-notifications`), scheduled on the phone: no server needed (Spark has none).
+
+- [ ] Ask permission after the first finished lesson, with a short pre-screen ("Want a daily reminder?"), never on
+      first launch.
+- [ ] One reminder a day at the time the user usually practices (learned from their history, default 7 pm),
+      skipped if they already practiced. Quiet hours. Content is calm and specific: the streak count, the next lesson
+      by name, mistakes due for review.
+- [ ] **Back-off:** reminders ignored 3 days → every other day; ignored 7 days → one last message ("These reminders
+      don't seem to help, so we'll pause them. Turn them back on anytime in Settings.") and stop.
+- [ ] **Legal note:** the idea (stop and say so when reminders are ignored) isn't protectable; Duolingo's exact
+      wording, the owl and its guilt-trip voice are theirs. Write our own words in our own calm voice and it's fine.
+      (Not legal advice; mention it in the lawyer review.)
+- [ ] Notification taps open the named lesson, after checking it still exists.
+- [ ] Settings: on/off, time, which kinds.
+
+## Phase 10 — Launch
+
+- [ ] Full 40-device matrix green; progress-safety test green; Seth's phone pass on TestFlight.
+- [ ] Testers' free year granted; move screen ready on the website (per the website decision).
+- [ ] Privacy/terms lawyer review done; App Store review submitted with notes.
+- [ ] Day-one watch: error reports (`fb/` auto errors), Firebase usage, RevenueCat dashboard.
+
+---
+
+## Order and what's blocked on what
+
+1. Phase 0 (workflow) → 2. Phase 1 (matrix) → 3. Phase 2 (quick fixes) → 4. Phase 3 (security, web parts) →
+5. Phase 4 (research + mockups; Seth picks) → 6. Phase 5 (redesign) → 7. Phases 7, 6, 8, 9 once Apple approves →
+8. Phase 10.
+
+**Seth's to-do list**
+- Enroll in the Apple Developer Program ($99/yr).
+- Create the `tolerance-staging` GitHub org and the `tolerance-staging` Firebase project (Claude gives exact steps).
+- Send 3–5 loved / 2 hated app screens (Mobbin or your phone).
+- Decide the yearly price and the website plan.
+- Later: RevenueCat account, App Store Connect products, Small Business Program, lawyer review.
+
+## Not doing (from the round-2 doc)
+
+RTK and UI UX Pro Max plugins (RTK's savings unproven at the session level; UI UX Pro Max optional during Phase 4
+only if it helps), Manus, Motion.dev/BKlit/Kokonut (React libraries; Tolerance isn't React), email-code signup
+(no email signup), IP bans as a defense.

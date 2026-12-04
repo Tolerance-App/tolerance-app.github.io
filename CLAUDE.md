@@ -11,6 +11,8 @@ mechanical and aerospace student). Testers mostly on phones. Working name **Tole
 - `docs/LEARNING_DESIGN.md`: card layout and learning design. Required before any lesson-card or content work.
 - `docs/PHYSICS.md`: physics courses (algebra and calculus tracks, `phys/` module, syllabus, demo list, workflow).
   Physics is a module edited in place (`phys/*.js`), not stacked layers.
+- `docs/LAUNCH_PLAN.md`: App Store launch plan (workflow, device matrix, security round 2, redesign, paywall,
+  wrapper, haptics, notifications, splash). Read the phase you're working on first; update its Status line.
 - `codex/README.md`: Codex writes staged content in `codex/` on local `codex-*` branches; ship with `tools/ship_codex.py`
   ("ship codex <codes>").
 - Skills in `.claude/skills/`: `new-build`, `lesson-cards`, `demo-visual`, `fix`. Agents in `.claude/agents/`.
