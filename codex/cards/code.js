@@ -340,3 +340,38 @@ rc98("code-c-3",3,{p:[
  {t:"p",x:"**Hexadecimal** is base sixteen. Hex writes bits [[in groups]] of four, using a single digit for each group."},
  {t:"code",l:["0x0F         // 0000 1111","0xF0         // 1111 0000","0xF0 | 0x0F  // 1111 1111, or 0xFF"]},
  {t:"take",x:"The 0x prefix marks a hex literal. Bitwise OR combines the patterns position by position."}]});
+
+/* ---------- code-c-4 · Fixed-point math ---------- */
+/* 0 · Definition → compare pair, no interaction. A raw integer r with f fraction bits represents r/2ᶠ. */
+rc98("code-c-4",0,{p:[
+ {t:"p",x:"Many small microcontrollers lack a floating-point unit, the hardware that runs float arithmetic directly. Software float operations can be slow there."},
+ {t:"p",x:"**Fixed-point** stores a number as an integer and uses a fixed scale to interpret it."},
+ {t:"take",x:"Keep track of the scale when you calculate. Identical stored integers can mean different values in different formats."}]});
+
+/* 1 · Legend → formula → worked value, Fill "finer". 2¹⁵ = 32768; 0.5·32768 = 16384; steps are 2⁻¹⁵ ≈ 3.052×10⁻⁵ and 2⁻⁸ = 0.00390625. */
+rc98("code-c-4",1,{p:[
+ {t:"p",x:"Signed Q15 here uses a 16-bit integer with 15 fraction bits. To encode a value that lands exactly on a step, multiply by the scale."},
+ {t:"eq",eq:"r = x × 2^{15}",vars:[["r","stored integer"],["x","represented value"]]},
+ {t:"vt",l:"Value 0.5 → stored integer",v:"16,384"},
+ {t:"p",x:"More fraction bits give [[finer]] spacing. **Resolution** is the smallest step between representable values."},
+ [{t:"vt",l:"Q15 step",v:"2^{−15} ≈ 0.00003052"},
+  {t:"vt",l:"Q8.8 step · 8 fraction bits",v:"2^{−8} ≈ 0.003906"}]]});
+
+/* 2 · Rule in words → worked step + Guess. Raw 16384² = 268435456 at scale 2³⁰; divide by 32768 to get 8192 at scale 2¹⁵, representing 0.25. */
+rc98("code-c-4",2,{p:[
+ {t:"p",x:"Multiplying two Q15 stored integers in a 32-bit intermediate multiplies their scales too. The product has 30 fraction bits."},
+ {t:"p",x:"For a nonnegative product, shift right by 15 bits to bring the scale back to Q15."},
+ {t:"step",f:"268,435,456 / 32,768",v:"8,192",u:"",fin:1},
+ {t:"p",x:"This is the stored result of 0.5 × 0.5. Check the result fits. For negative products, choose a signed rescaling operation with the rounding you need."}],
+ g:{at:1,q:"Which shift restores the scale for a nonnegative Q15 product?",o:[
+  ["Right by 15 bits",1,"Dividing the stored product by the original scale removes the extra scale factor."],
+  ["Left by 15 bits",0,"A left shift multiplies by the scale again, making the stored value larger."]]}});
+
+/* 3 · Compare pair + Guess. Signed Q15 limits are −32768/32768 = −1 and 32767/32768 ≈ 0.9999695; Q8.8 max 32767/256 ≈ 127.996. */
+rc98("code-c-4",3,{p:[
+ {t:"p",x:"Q15 represents values from −1 to just below +1. With the same word size, changing the scale changes the range."},
+ {t:"p",x:"With fewer fraction bits the format covers a wider range. For example, signed 16-bit Q8.8 reaches almost +128."},
+ {t:"take",x:"Scale your inputs to the range of the chosen format, or choose a format with room for the values you need."}],
+ g:{at:1,q:"For the same signed 16-bit word, what happens to the range if you use fewer fraction bits?",o:[
+  ["It gets wider",1,"Each stored integer stands for a bigger value per count, so the same stored limits reach farther."],
+  ["It gets narrower",0,"Fewer fraction bits make the steps coarser. The same number of steps then spans a wider range."]]}});
