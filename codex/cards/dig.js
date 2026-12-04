@@ -281,3 +281,54 @@ rc98("adc-driving",6,{p:[
  {t:"p",x:"“Is the driver settling in the acquisition window?” asks whether the sampled input reaches its target [[before]] conversion starts."},
  {t:"p",x:"“Put a C0G on the input” addresses distortion from changing input capacitance."},
  {t:"take",x:"“The reference is drooping during the bit trials” points to a separate check at the reference pin while the ADC converts."}]});
+
+/* ---------- logic-fpga-flow · From code to bitstream ---------- */
+/* 0 · Plain text, no interaction. */
+rc98("logic-fpga-flow",0,{p:[
+ {t:"p",x:"An **FPGA**, or field-programmable gate array, is a chip with logic and connections you can configure after manufacture."},
+ {t:"p",x:"You describe the circuit in text. A series of tools turns that description into a configuration for the chip."}]});
+
+/* 1 · Terms, Fill "between". */
+rc98("logic-fpga-flow",1,{p:[
+ {t:"p",x:"A **register** stores bits and updates them on a clock edge, the instant the clock changes state."},
+ {t:"p",x:"**Register-transfer level** code (RTL) describes those registers and the logic [[between]] them. Verilog and VHDL are common languages for writing it."},
+ {t:"take",x:"The code describes circuits that can run at the same time. The tools build hardware to match that description."}]});
+
+/* 2 · Terms → value row, Guess (16 storage bits for a four-input, one-output LUT). There are 2^4 = 16 input patterns, each with one output bit. */
+rc98("logic-fpga-flow",2,{p:[
+ {t:"p",x:"**Synthesis** turns RTL into a **netlist**, a list of logic cells and their connections. A flip-flop stores one bit on a clock edge."},
+ {t:"p",x:"A **lookup table** (LUT) implements logic by storing the output for each pattern of inputs."},
+ {t:"vt",l:"Four binary inputs, one output",v:"16",u:"stored bits"},
+ {t:"take",x:"Each input can be zero or one, so there are sixteen input patterns and one stored bit for each."}],
+ g:{at:2,q:"How many bits does that four-input, one-output LUT store?",o:[
+  ["4 bits",0,"The table stores a result for each combination of the inputs. Four is the number of inputs."],
+  ["8 bits",0,"Eight covers all patterns of three inputs. The fourth input doubles the possibilities again."],
+  ["16 bits",1,"Each input doubles the number of combinations. Four binary inputs give sixteen combinations."]]}});
+
+/* 3 · Process chain, Fill "depends on". */
+rc98("logic-fpga-flow",3,{p:[
+ {t:"p",x:"**Placement** picks physical locations on the FPGA for the cells in the netlist."},
+ {t:"p",x:"**Routing** picks which wires connect them."},
+ {t:"p",x:"A path's estimated delay [[depends on]] the placed cells and the wires the router chose."},
+ {t:"take",x:"With those choices fixed, the tools can estimate how long a signal takes to reach its destination."}]});
+
+/* 4 · Process chain, no interaction. */
+rc98("logic-fpga-flow",4,{p:[
+ {t:"p",x:"**Timing analysis** checks whether signals arrive in time to be captured and stay stable long enough around each clock edge."},
+ {t:"p",x:"When the design meets all its timing constraints, it has **closed timing**."},
+ {t:"take",x:"A **bitstream** is the file that configures the FPGA. Generate and load it for use once the timing checks pass."}]});
+
+/* 5 · Process chain, Guess (simulation can exercise a broken reset case before synthesis). */
+rc98("logic-fpga-flow",5,{p:[
+ {t:"p",x:"A functional **simulation** runs the RTL in software. A testbench drives example inputs and checks what the circuit does."},
+ {t:"p",x:"Test a reset in simulation first. You can see whether the design returns to its starting state before spending time on a full build."},
+ {t:"chain",items:["Write RTL","Simulate","Synthesize","Place and route","Check timing","Generate bitstream"],hl:1}],
+ g:{at:1,q:"Which observation can functional simulation give you before synthesis?",o:[
+  ["The circuit keeps an old value after reset",1,"A testbench can trigger a reset and compare the resulting value with the expected starting state."],
+  ["A routed wire exceeds its delay budget",0,"That result needs a placed and routed design. Functional simulation exercises what the RTL does."]]}});
+
+/* 6 · Workplace terms, no interaction. */
+rc98("logic-fpga-flow",6,{p:[
+ {t:"p",x:"“It passes in sim but we haven't closed timing.” The simulated cases behaved as expected. The physical design still misses a timing requirement."},
+ {t:"p",x:"“Synthesis inferred a latch.” The tool added storage that holds a value when disabled, often because the RTL leaves an output unspecified in some cases."},
+ {t:"p",x:"“Flash the new bitstream” means load the new configuration, often through the board's configuration memory."}]});
