@@ -221,9 +221,9 @@ Phase 0 flow once that exists. If Phase 5 changes card styling, conversion conte
 layout-independent).
 
 **Done when:** recount shows 0 cards without `rc` (or numm exceptions noted), `tools/check.py cards all` clean,
-CARD_CONVERSION.md updated. **Status:** started 2026-12-04. numm check done in b140 (no exceptions needed). calc2 running in Codex cloud (sent 10:01 as a
-follow-up in the verified "Set up tolerance-app.github.io" chat, GPT-6.2 Sol High; that's how the mech run worked).
-The environment draft (install script + start skill) is waiting on Seth: "Finish review" / "Save and publish".
+CARD_CONVERSION.md updated. **Status:** started 2026-12-04. numm check done in b140 (no exceptions needed). Codex environment published 10:22 (fresh chats now get
+the checker). calc2 converted 10:01–10:11 (9 min, clean, `codex-cards-calc2` 206c7ae); review running. code, dig, ml
+started 10:23 in parallel, one fresh chat each (environment tolerance-app.github.io, GPT-6.2 Sol High).
 
 ## Phase 6 — Paywall (needs the wrapper + Apple account)
 
