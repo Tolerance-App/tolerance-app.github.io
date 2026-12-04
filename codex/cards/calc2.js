@@ -193,3 +193,31 @@ rc98("calc2-improper-numerical-3",3,{p:[
  {"t":"p","x":"With dimensionless $f(x)=x^2$ on $[0,2]$, two subintervals give $h=1$ and samples $0,1,4$."},
  {"t":"step","f":"(0 + 4·1 + 4)/3","v":"8/3","u":"","fin":1},
  {"t":"p","x":"Trapezoids integrate straight lines exactly. Simpson integrates quadratics exactly and also cubics, because the cubic term about the midpoint integrates to zero on a symmetric pair."}]});
+
+/* ---------- calc2-improper-numerical-4 · Quadrature error and refinement ---------- */
+/* 0 · Plain text, no interaction */
+rc98("calc2-improper-numerical-4",0,{p:[
+ {"t":"p","x":"Refinement means taking samples closer together. Two estimates that agree can still share a bias."},
+ {"t":"p","x":"Check how the estimated error changes with spacing before relying on the extra digits."}]});
+
+/* 1 · Terms, no interaction. Twice/four times differentiable with bounded second/fourth derivative gives O(h²)/O(h⁴) on a fixed interval */
+rc98("calc2-improper-numerical-4",1,{p:[
+ {"t":"p","x":"The **global error** is the difference between the integral estimate and the exact integral across the whole interval."},
+ {"t":"p","x":"With enough smoothness and equal spacing $h$, the composite trapezoid rule is second order and composite Simpson is fourth order."},
+ {"t":"eq","eq":"E ∝ h^2  or  E ∝ h^4","cap":"Leading error for sufficiently fine grids, if its coefficient is nonzero"}]});
+
+/* 2 · Scaling table, Guess. (1/2)²=1/4 and (1/2)⁴=1/16; 0.0160/16=0.00100 */
+rc98("calc2-improper-numerical-4",2,{p:[
+ {"t":"p","x":"Work where the leading power dominates the error. Keep the interval fixed and halve the spacing."},
+ {"t":"eq","eq":"(1/2)^2 = 1/4","cap":"Trapezoid error ratio"},
+ {"t":"eq","eq":"(1/2)^4 = 1/16","cap":"Simpson error ratio"},
+ {"t":"p","x":"A Simpson leading-error estimate of $0.0160$ drops to about $0.00100$."}],
+ g:{at:1,q:"Which rule's leading error shrinks by the larger factor?",o:[
+  ["Trapezoid",0,"Its second power gives a factor of four, smaller than Simpson's sixteen."],
+  ["Simpson",1,"Its fourth power gives a factor of sixteen when spacing is halved."]]}});
+
+/* 3 · Plain text, Fill "leading-error regime" */
+rc98("calc2-improper-numerical-4",3,{p:[
+ {"t":"p","x":"In the [[leading-error regime]], finer grids follow the predicted rate because the lowest nonzero error power dominates."},
+ {"t":"p","x":"The rules integrate simple polynomial terms exactly, canceling lower-order errors. A singularity or limited smoothness can spoil the rate."},
+ {"t":"take","x":"Differences between grids help estimate error once the rate holds. They do not measure exact error in general."}]});
