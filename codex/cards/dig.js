@@ -91,3 +91,49 @@ rc98("adc-quantization",5,{p:[
  {t:"p",x:"“We're **quantization-limited**” means the converter's rounding errors [[dominate]] the noise."},
  {t:"p",x:"A quieter amplifier brings little improvement when the ADC's steps already set the noise floor, the background noise level."},
  {t:"take",x:"“About two bits missing” corresponds to about 12 dB of SNR under the ideal full-scale sine rule."}]});
+
+/* ---------- adc-sampling · Aliasing and Nyquist ---------- */
+/* 0 · Plain text, no interaction. */
+rc98("adc-sampling",0,{p:[
+ {t:"p",x:"Sampling takes snapshots of a signal at regular times."},
+ {t:"p",x:"A wave can slip through extra cycles between snapshots and look like a slower wave in the recorded data."}]});
+
+/* 1 · Rule in words → formula, Fill "below". There are f_s/f samples per cycle; f < f_s/2 gives more than two. */
+rc98("adc-sampling",1,{p:[
+ {t:"p",x:"To recover a signal from uniform samples, its highest frequency must be [[below]] the **Nyquist frequency**."},
+ {t:"eq",lab:"Nyquist frequency",eq:"f_N = f_s / 2",cap:"samples evenly spaced in time",vars:[["f_N","Nyquist frequency"],["f_s","samples per second"]]},
+ {t:"take",x:"That means more than two samples per cycle of the fastest component. Right at the limit, some phases can be missed."}]});
+
+/* 2 · Legend → formula, no interaction. k rounds f/f_s to the nearest integer, leaving a distance at most f_s/2. */
+rc98("adc-sampling",2,{p:[
+ {t:"p",x:"A tone above Nyquist **folds back** to an apparent lower frequency called an **alias**."},
+ {t:"vars",vars:[["f","input tone frequency"],["f_s","sample rate"],["k","nearest whole number to f/f_s"],["f_a","frequency seen in the samples"]]},
+ {t:"eq",lab:"Alias frequency",eq:"f_a = |f − k f_s|",cap:"uniform samples of a real tone"},
+ {t:"take",x:"The absolute difference falls between zero and the Nyquist frequency, including the endpoints."}]});
+
+/* 3 · Worked comparison, Guess (both cosines start at a peak). f_N = 10/2 = 5 kHz; |7−10| = 3 kHz; 7/10 = 1−3/10 and cos(2πn−θ) = cos θ. */
+rc98("adc-sampling",3,{p:[
+ {t:"p",x:"Take a 7 kHz cosine sampled at 10 kHz. The first sample is at a positive peak."},
+ {t:"step",f:"f_a = |7 − 10|",v:"3",u:"kHz",fin:1},
+ {t:"p",x:"The matching 3 kHz cosine also starts at a positive peak. Between samples it turns through the smaller angle in the opposite direction around a cycle."},
+ {t:"take",x:"The cosine has the same value at opposite angles, so the two sampled sequences match."}],
+ g:{at:2,q:"Where in its cycle does the matching 3 kHz cosine start?",o:[
+  ["At a positive peak",1,"Its first sample has to match the positive peak of the fast tone, and the later samples match too."],
+  ["At a zero crossing",0,"A zero crossing would give zero for the first sample. The fast tone starts at a positive peak."],
+  ["At a negative peak",0,"That would flip the sign of the first sample, so the sequences would differ immediately."]]}});
+
+/* 4 · Process chain, Guess (filter before sampling). */
+rc98("adc-sampling",4,{p:[
+ {t:"p",x:"A high-frequency tone can land inside the band you want to measure. An **anti-alias filter** is a low-pass filter that attenuates high frequencies."},
+ {t:"p",x:"Place it in the analog path **before** sampling. A digital filter would see a real in-band tone and its alias as the same frequency."},
+ {t:"chain",items:["Sensor","Amplifier","Anti-alias filter","Sample and hold","Quantizer","Digital filter"],hl:2},
+ {t:"p",x:"In this chain the amplifier scales the signal, the sample-and-hold freezes the voltage, and the quantizer assigns a code."}],
+ g:{at:1,q:"Where can that filter remove the original fast tone?",o:[
+  ["Before the ADC samples",1,"The unwanted tone is still at its original high frequency, where the low-pass filter can attenuate it."],
+  ["After the ADC samples",0,"The unwanted tone may already have the same frequency as wanted signal. Filtering there would affect both."]]}});
+
+/* 5 · Workplace terms, Fill "above". f_s = 10B gives f_N = 5B for a signal band from DC to B. */
+rc98("adc-sampling",5,{p:[
+ {t:"p",x:"“That **spur** is folding back” means an extra tone in the data may have come from [[above]] Nyquist."},
+ {t:"p",x:"The filter's **corner** is the frequency where its response starts rolling off into stronger attenuation."},
+ {t:"take",x:"Sampling at ten times the signal bandwidth puts Nyquist five times above the top of a band that starts at zero. That leaves room for the filter to roll off."}]});
