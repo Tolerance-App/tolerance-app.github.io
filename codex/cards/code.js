@@ -63,3 +63,34 @@ rc98("code-python-2",3,{p:[
  g:{at:1,q:"When should you print to see only the final total?",o:[
   ["After the loop",1,"Then every load has been added, and the print runs once."],
   ["Inside the loop",0,"That prints a running total each time a load is added."]]}});
+
+/* ---------- code-python-3 · Functions, references and copies ---------- */
+/* 0 · Definition → code, no interaction. Stress example uses force in N and nonzero area in m², producing Pa. */
+rc98("code-python-3",0,{p:[
+ {t:"p",x:"A **function** is a named set of instructions you can call again. Its parameters are the names that receive inputs."},
+ {t:"code",l:["def stress(F, A):","    return F / A"]},
+ {t:"p",x:"Here F is force in newtons and A is nonzero area in square metres. The returned stress is in pascals."},
+ {t:"take",x:"Names created inside a call are **local** to it. A return statement sends a result back to the caller."}]});
+
+/* 1 · Compare pair + Guess. Starting from [], append(1) gives [1]; local xs = [] still leaves the caller's [1]. */
+rc98("code-python-3",1,{p:[
+ {t:"p",x:"A Python function parameter initially refers to the same object the caller passed in."},
+ {t:"p",x:"**Rebinding** points a name at a different object. The caller's name keeps pointing at the original list."},
+ {t:"code",lab:"Two operations on a list parameter",l:["xs.append(1)  # change the original","xs = []       # rebind the local name"]},
+ {t:"take",x:"Changing an object in place is called **mutation**. Every reference to that object sees the change."}],
+ g:{at:1,q:"If the function assigns an empty list to xs, what happens to the caller's original list?",o:[
+  ["It stays as it was",1,"Assignment rebinds the local parameter. The caller still refers to the original list."],
+  ["It becomes empty",0,"That would require changing the original list in place. Assignment points xs at a different list."]]}});
+
+/* 2 · Process chain, Fill "shares". Starting with [], appending x once per call adds one element to the default each time. */
+rc98("code-python-3",2,{p:[
+ {t:"code",l:["def add(x, xs=[]):","    xs.append(x)","    return xs"]},
+ {t:"p",x:"Python evaluates a default when it defines the function. Every call that omits xs [[shares]] that list."},
+ {t:"code",lab:"Create the list during the call",l:["def add(x, xs=None):","    if xs is None:","        xs = []","    xs.append(x)","    return xs"]},
+ {t:"take",x:"Use None to mark a missing list. The empty list is now created afresh on each call that needs one."}]});
+
+/* 3 · Compare pair, no interaction. Starting a = [1, 2], appending 3 through a.copy() leaves a at [1, 2]. */
+rc98("code-python-3",3,{p:[
+ {t:"p",x:"Assigning b = a gives the same list another name. To change the contents of a flat list independently, copy it first."},
+ {t:"code",l:["a = [1, 2]","b = a.copy()  # or list(a)","b.append(3)","print(a)     # [1, 2]"]},
+ {t:"p",x:"Both copy methods make a new outer list. Objects nested inside it are still shared."}]});
