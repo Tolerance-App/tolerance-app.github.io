@@ -168,3 +168,35 @@ rc98("ml-nn-1",3,{p:[
  {t:"p",x:"In a **dense layer**, each output neuron has a weight for every input. Let $n$ count inputs and $m$ count outputs."},
  {t:"p",x:"Add one bias [[per output]]."},
  {t:"eq",lab:"Total parameters",eq:"n·m + m",cap:"Full connections and one bias for each output neuron."}]});
+
+/* ---------- ml-nn-2 · Backpropagation and learning rate ---------- */
+/* 0 · Legend → formula → process, no interaction. */
+rc98("ml-nn-2",0,{p:[
+ {t:"p",x:"Training changes weights to reduce **loss**, a measure of prediction error."},
+ {t:"vars",vars:[["w","one weight"],["L","loss"],["∂L/∂w","slope of loss as this weight changes"],["η","positive learning rate"]]},
+ {t:"eq",eq:"w ← w − η·∂L/∂w",cap:"Compute all slopes at the current weights, then update."},
+ {t:"p",x:"**Backpropagation** computes these slopes from the output layer backward. The **chain rule** multiplies slopes along each path and adds contributions where paths meet."}]});
+
+/* 1 · Rule in words, Fill "overshoot". */
+rc98("ml-nn-2",1,{p:[
+ {t:"p",x:"For a fixed gradient, the learning rate scales the size of the step. An **epoch** is one pass through the training data."},
+ {t:"p",x:"A very small learning rate gives slow progress. A large one can [[overshoot]] a minimum."},
+ {t:"p",x:"A step can pass the lowest point and land higher up on the other side. Repeated overshoots can make the loss swing or grow from the first epoch."}]});
+
+/* 2 · Rule in words → formula, no interaction. Sigmoid slope a(1 − a) = 0.25 − (a − 0.5)² ≤ 0.25; 0.25¹⁰ = 9.537×10⁻⁷. */
+rc98("ml-nn-2",2,{p:[
+ {t:"p",x:"A sigmoid's slope peaks at 0.25. Backpropagation multiplies the slopes of activations along a path."},
+ {t:"eq",lab:"Ten sigmoid slope factors",eq:"0.25^{10} ≈ 9.537 × 10^{−7}",cap:"Upper bound on activation slopes alone. Weights also affect the full gradient."},
+ {t:"p",x:"A **vanishing gradient** is a training signal that becomes tiny by the time it reaches earlier weights."},
+ {t:"p",x:"ReLU has slope 1 for positive inputs, so it passes the gradient through there. For negative inputs its slope is zero."}]});
+
+/* 3 · Plain text, Guess. */
+rc98("ml-nn-2",3,{p:[
+ {t:"p",x:"A **mini-batch** is a small sample of training examples. Use its average loss to estimate the gradient for one update."},
+ {t:"take",x:"A mini-batch update usually takes less work because it processes fewer examples."},
+ {t:"p",x:"Different batches give different estimates. The added noise can sometimes help training move out of a flat region."}],
+ g:{at:1,q:"How does the work per update typically compare with using the full dataset?",o:[
+  ["Less work",1,"Each update needs predictions and gradients for fewer examples."],
+  ["The same work",0,"The model size stays fixed, but the number of examples processed per update drops."],
+  ["More work",0,"The estimate uses fewer examples. You may take more updates, but each one uses less data."]]}});
+
