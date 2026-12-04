@@ -54,7 +54,8 @@ Fine for a beta; not for paying users.
 **Pieces to build**
 - [x] `.github/workflows/check.yml`: headless Chrome + Python, runs the checks above on every branch push and PR.
       (b142 branch: sanity, layer load, progress test, `check.py all`, `cards all`, 8-profile matrix; full 40 via
-      "Run workflow" with *full* ticked. Not yet seen running on GitHub: first push of the branch is its first run.)
+      "Run workflow" with *full* ticked. Verified on GitHub 2026-12-04: everything green incl. WebKit matrix, except
+      one real find: `calc1-implicit-2` card 2 equation scrolls sideways by 2 px with Linux fonts (fine on Windows).)
 - [~] Staging host: a second GitHub org (e.g. `tolerance-staging`, free) whose Pages site gets a copy of the branch.
       **Not** a subfolder of `tolerance-app.github.io` (same origin = shares real progress). Seth creates the org
       (2 min); Claude writes the deploy action. **Action written** (`.github/workflows/staging.yml`, dormant until
