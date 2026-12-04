@@ -375,3 +375,56 @@ rc98("logic-timing",5,{p:[
  {t:"p",x:"“Worst setup slack is minus 200 ps” means the most late path misses its deadline by 0.200 ns."},
  {t:"p",x:"The **critical path** is the path limiting clock speed. Pipelining [[splits]] its logic across clock cycles by inserting a register."},
  {t:"take",x:"Each stage can have a shorter logic delay. A same-edge hold violation calls for a separate check."}]});
+
+/* ---------- logic-cdc · Crossing clock domains ---------- */
+/* 0 · Plain text, no interaction. */
+rc98("logic-cdc",0,{p:[
+ {t:"p",x:"A **clock domain** is a group of circuits that update on the same clock."},
+ {t:"p",x:"With unrelated clocks, data can change just when the receiving circuit tries to capture it. Passing data between them takes extra circuitry."}]});
+
+/* 1 · Terms, Fill "longer". 0 and 1 denote the two valid logic levels. */
+rc98("logic-cdc",1,{p:[
+ {t:"p",x:"A **flip-flop** stores one bit at a clock edge. Its input needs to be steady just before the edge (setup) and just after it (hold)."},
+ {t:"p",x:"If the input changes in that window, the output can take [[longer]] than usual to reach a valid logic level."},
+ {t:"take",x:"That's **metastability**. The output can linger between the voltages for zero and one."}]});
+
+/* 2 · Plain text, Guess (extra settling time gives an exponential improvement in MTBF). For fixed toggle/clock rates, failure probability ∝ exp(−t/τ) and MTBF ∝ exp(t/τ). */
+rc98("logic-cdc",2,{p:[
+ {t:"p",x:"An input from an unrelated clock can hit the receiving flip-flop's setup or hold window. The design can give the output time to resolve."},
+ {t:"p",x:"For each equal increment of settling time, the chance it's still unresolved falls by about the same **factor**. That's exponential decay."},
+ {t:"take",x:"With the same clocks, input activity and hardware, the average time between failures grows exponentially as settling time increases."}],
+ g:{at:1,q:"Give it equal increments of extra settling time. How does the remaining failure probability fall?",o:[
+  ["By about the same factor each time",1,"The unresolved fraction decays exponentially, so equal time increments multiply it by the same fraction."],
+  ["By about the same amount each time",0,"That would be a straight-line decrease. With more time, the same fraction comes off a smaller remaining probability."]]}});
+
+/* 3 · Process chain, Fill "receiving". Two stages give roughly one receiving period between active edges, less propagation and setup overhead. */
+rc98("logic-cdc",3,{p:[
+ {t:"p",x:"A **synchronizer** can transfer a single bit that stays valid long enough to be sampled. Use two flip-flops in a row on the [[receiving]] clock."},
+ {t:"chain",items:["Crossing bit","First flip-flop","Second flip-flop"],hl:2},
+ {t:"p",x:"The first can go metastable. It gets nearly one receiving clock period to settle before the second samples it, reducing the chance of a failure."}]});
+
+/* 4 · Worked comparison, Guess (independent synchronizers can produce a mixed word). 011 XOR 100 = 111, so all 3 bits change; 000 takes the old high bit and the new low bits. */
+rc98("logic-cdc",4,{p:[
+ {t:"p",x:"A **bus** is several bits treated as one word. Try crossing a binary counter that steps from $011$ to $100$, using a separate synchronizer for each bit."},
+ {t:"p",x:"All three bits change. If the low bits update before the high bit, the receiver can briefly see $000$."},
+ {t:"take",x:"The bits can arrive on different cycles, so the receiver can see a word the sender never sent."}],
+ g:{at:1,q:"Which value can appear even though it wasn't sent in that step?",o:[
+  ["000",1,"It combines the old high bit with the two new low bits. Separate synchronizers can capture the changes on different cycles."],
+  ["011",0,"That's the old value, so it was sent. Borrowing some bits from the new value can create a third word."],
+  ["100",0,"That's the new value, so it was sent. A mixture is possible while only some of the bits have updated."]]}});
+
+/* 5 · Compare cases, Guess (one bit changes in adjacent Gray counts). Gray encoding g = b XOR (b >> 1): binary 011 → Gray 010 and binary 100 → Gray 110; their XOR is 100. */
+rc98("logic-cdc",5,{p:[
+ {t:"p",x:"For an incrementing counter, **Gray code** assigns different bit patterns to the same counts. It helps the receiver avoid mixed bits on adjacent counts."},
+ {t:"p",x:"Exactly one bit changes per adjacent Gray count. Meet the crossing's timing limits so changes from successive increments stay separated."},
+ [{t:"p",x:"A **handshake** holds a word steady until the receiver acknowledges it. Use an **asynchronous FIFO** for a stream."},
+  {t:"p",x:"A FIFO is a queue that reads the oldest data first. An asynchronous FIFO has separate read and write clocks and can cross its count positions in Gray code."}]],
+ g:{at:1,q:"How many bits change per step between adjacent Gray counts?",o:[
+  ["Exactly one",1,"One changing bit gives the receiver only the old or new word for that step."],
+  ["Two or more",0,"With multiple changing bits, the receiver could see a mix. Gray code avoids that on each adjacent step."]]}});
+
+/* 6 · Workplace terms, Fill "as a group". */
+rc98("logic-cdc",6,{p:[
+ {t:"p",x:"“Don't double-flop a bus” means transfer the bits [[as a group]] so the receiver captures a word the sender actually sent."},
+ {t:"p",x:"A **clock-domain crossing** (CDC) checker flags unsafe transfers. Check reset too: it can force a known state immediately, then release on the receiving clock."},
+ {t:"take",x:"Releasing reset on that clock helps the registers resume together."}]});
