@@ -584,3 +584,31 @@ rc98("calc2-parametric-polar-2",2,{p:[
 rc98("calc2-parametric-polar-2",3,{p:[
  {"t":"p","x":"**Net displacement** compares the final position with the initial position. An out-and-back trip has zero net displacement."},
  {"t":"p","x":"Arc length adds the [[magnitudes]] of local changes along the parameter interval. A reversal still contributes distance."}]});
+
+/* ---------- calc2-parametric-polar-3 · Polar coordinates and area ---------- */
+/* 0 · Legend → formula, no interaction */
+rc98("calc2-parametric-polar-3",0,{p:[
+ {"t":"p","x":"Polar coordinates use a radial coordinate $r$ and an angle $θ$ in radians measured from the positive horizontal axis."},
+ {"t":"eq","eq":"x = r cos(θ)"},
+ {"t":"eq","eq":"y = r sin(θ)"},
+ {"t":"p","x":"Here $x$ and $y$ are dimensionless Cartesian coordinates. For $r≥0$, $r$ is the distance from the origin."}]});
+
+/* 1 · Plain text with existing figure, Fill "once" */
+rc98("calc2-parametric-polar-3",1,{p:[
+ {"t":"p","x":"The wedge shows the area swept from the origin out to the curve through a small angle."},
+ {"t":"p","x":"Integrate over a sweep that covers the interior [[once]]. Check where the boundary meets itself or other curves before choosing limits."}]});
+
+/* 2 · Worked example, no interaction. ∫₀^{π/2}(2²/2)dθ=2(π/2)=π≈3.142 */
+rc98("calc2-parametric-polar-3",2,{p:[
+ {"t":"p","x":"Take a quarter turn from $0$ to $π/2$ and a constant outer radius $2$."},
+ {"t":"step","f":"r^2/2","v":"2","u":""},
+ {"t":"step","f":"2 · (π/2)","v":"π","u":"","fin":1}]});
+
+/* 3 · Terms, Guess. A_sector=(θ/2π)(πr²)=r²θ/2; doubling r multiplies r² by 4 */
+rc98("calc2-parametric-polar-3",3,{p:[
+ {"t":"p","x":"Keep the angle fixed and change only the radius of a circular sector."},
+ {"t":"take","x":"The arc grows with radius too, so the area grows with radius squared."},
+ {"t":"p","x":"A sector occupies the same fraction of a disk as its angle occupies of a full turn. This gives the area element used in the wedge."}],
+ g:{at:1,q:"What happens to the sector area if the radius doubles?",o:[
+  ["It doubles",0,"That treats the radius as the only growing length. The sector also gets wider along its arc."],
+  ["It quadruples",1,"A fixed-angle sector scales with the square of the radius."]]}});
