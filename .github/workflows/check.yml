@@ -1,0 +1,48 @@
+# Launch plan Phase 0: every push and pull request is checked before anything can ship.
+# Red = nothing moves. Runs on GitHub's free runners (public repo), not on Seth's PC or Claude.
+name: check
+on:
+  push:
+    branches-ignore: ["codex-*"]   # Codex staging branches are checked when shipped (tools/ship_codex.py)
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Run the full 40-profile device matrix (before a ship)"
+        type: boolean
+        default: false
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright (Chromium + WebKit)
+        run: |
+          pip install playwright==1.65.2
+          python -m playwright install --with-deps chromium webkit
+      - name: Static checks (secrets, wiring, version.json, sizes, CSP)
+        run: python tools/sanity.py
+      - name: Layer loads
+        run: python tools/check.py eval "FB.ver"
+      - name: Progress safety (old saves never shrink)
+        run: python tools/progress_test.py
+      - name: Every lesson and question
+        run: python tools/check.py all
+      - name: Reveal cards
+        run: python tools/check.py cards all
+      - name: Device matrix (8 profiles; full 40 on manual runs)
+        run: python tools/devices.py ${{ inputs.full && '--full' || '' }}
+      - name: Keep the matrix report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: device-matrix
+          path: tools/out/matrix/
+          retention-days: 14

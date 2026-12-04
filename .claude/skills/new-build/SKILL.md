@@ -26,6 +26,11 @@ description: Checklist for shipping a new Tolerance build (vNN.js layer, script 
    - `python tools/check.py lessons <touched ids>`, or `course <Name>` for content changes.
    - `python tools/check.py demos <ids>` for any demo touched.
    - `python tools/check.py eval "FB.ver"` → "bNN" (proves the layer loads without throwing).
+   - `python tools/sanity.py` (version.json matches FB.ver, script files exist, no secrets, CSP).
+   - `python tools/progress_test.py` whenever the build touches saving, sync, `st` fields, boot or resume (~2 min).
+   - `python tools/devices.py` for any visible change (8 profiles, ~2 min; `--full` before a ship). Read
+     `tools/out/matrix/report.txt` (failures only) and open screenshots only for a failure.
+   - GitHub Actions (`.github/workflows/check.yml`) runs all of these on every push; a red run means don't ship.
 10. `python tools/codemap.py` and `python tools/check.py export` (refreshes `content-export/`), then add a short feature note to `docs/REFERENCE.md` under "Design decisions" if
     the behavior is something a future session must not undo. Update the script order line in REFERENCE.md.
 11. Bump "Current latest" in `CLAUDE.md`.
