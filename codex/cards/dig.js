@@ -47,3 +47,47 @@ rc98("adc-what",5,{p:[
  {t:"p",x:"“What's the LSB?” asks how much voltage one code step represents. LSB stands for **least significant bit**."},
  {t:"p",x:"“We're railed at full scale” means readings are stuck [[at the top]] of the range."},
  {t:"take",x:"For a 12-bit ADC that's code 4095. Check for an input near full scale or beyond it."}]});
+
+/* ---------- adc-quantization · Quantization noise ---------- */
+/* 0 · Plain text, no interaction. */
+rc98("adc-quantization",0,{p:[
+ {t:"p",x:"An ADC measures a smooth voltage using a scale with fixed steps, like a ruler with marked divisions."},
+ {t:"p",x:"Rounding leaves a small error. More bits put the steps closer together and reduce that error."}]});
+
+/* 1 · Rule in words → formula, Guess (nearest code at most half a step away). At the midpoint, the distance is Δ/2. */
+rc98("adc-quantization",1,{p:[
+ {t:"p",x:"An ideal converter rounds to the nearest voltage level it can report. The difference from the true voltage is **quantization error**."},
+ {t:"eq",lab:"Maximum rounding error",eq:"|e| ≤ Δ/2",cap:"ideal rounding, input within the usable range",vars:[["e","rounding error"],["Δ","one voltage step (1 LSB)"]]},
+ {t:"p",x:"The largest error occurs halfway between adjacent levels."}],
+ g:{at:1,q:"Between adjacent levels, how far away can the nearest one be?",o:[
+  ["Half a step",1,"The midpoint is half a step from either level. Everywhere else, one of them is closer."],
+  ["A whole step",0,"A whole step separates the levels. Rounding picks the closer one, which is at most half that far."]]}});
+
+/* 2 · Legend → formula, Fill "smaller". Uniform error variance is Δ²/12, so 1/√12 = 0.2887. */
+rc98("adc-quantization",2,{p:[
+ {t:"p",x:"When the input visits many code levels and the error is spread evenly across a step, it acts like noise."},
+ {t:"p",x:"Its **root mean square** (RMS) size is [[smaller]] than the maximum error. RMS takes the square root of the average squared error."},
+ {t:"eq",lab:"RMS quantization noise",eq:"σ_q = Δ / √{12}",cap:"uniform error across one step",vars:[["σ_q","RMS error"],["Δ","voltage step (one LSB)"]]},
+ {t:"vt",l:"As a fraction of one step",v:"σ_q ≈ 0.289 Δ",u:""}]});
+
+/* 3 · Formula → value row, no interaction. Full-scale sine RMS is span/(2√2); error RMS = span/(2^N√12). Thus SNR = 20N log10(2) + 10 log10(3/2); 6.0206 × 12 + 1.7609 = 74.01 dB. */
+rc98("adc-quantization",3,{p:[
+ {t:"p",x:"A **full-scale sine wave** fills the ADC's input range. Its signal-to-noise ratio, $SNR$, compares RMS signal and noise in decibels (dB)."},
+ {t:"eq",lab:"Ideal signal-to-noise ratio",eq:"SNR ≈ 6.02 N + 1.76",cap:"result in dB for a full-scale sine with uniform quantization error and no other noise",vars:[["N","ADC resolution in bits"]]},
+ {t:"vt",l:"Ideal 12-bit ADC",v:"≈ 74.0",u:"dB"}]});
+
+/* 4 · Scaling, Guess (halves RMS noise). 2^−(N+1)/2^−N = 1/2; 20 log10(1/2) = −6.021 dB. */
+rc98("adc-quantization",4,{p:[
+ {t:"p",x:"Keep the reference and input sine unchanged. Adding a bit doubles the number of levels over the same voltage range."},
+ [{t:"pc",l:"RMS noise voltage",c:"one extra bit",v:"× ½"},
+  {t:"rel",x:"The step halves, so the RMS noise voltage falls by $6.02$ dB."}],
+ {t:"take",x:"With the same signal and only quantization noise, the SNR rises by that amount."}],
+ g:{at:1,q:"With one extra bit, what happens to the RMS quantization noise voltage?",o:[
+  ["It halves",1,"Twice as many levels halve the voltage step. RMS noise is a fixed fraction of that step in this model."],
+  ["It stays the same",0,"The input range stays the same, but the voltage step gets smaller and takes the RMS noise down with it."]]}});
+
+/* 5 · Workplace terms, Fill "dominate". 2 × 20 log10(2) = 12.04 dB for two bits in the ideal model. */
+rc98("adc-quantization",5,{p:[
+ {t:"p",x:"“We're **quantization-limited**” means the converter's rounding errors [[dominate]] the noise."},
+ {t:"p",x:"A quieter amplifier brings little improvement when the ADC's steps already set the noise floor, the background noise level."},
+ {t:"take",x:"“About two bits missing” corresponds to about 12 dB of SNR under the ideal full-scale sine rule."}]});
