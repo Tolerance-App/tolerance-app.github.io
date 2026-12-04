@@ -403,3 +403,28 @@ rc98("calc2-series-3",3,{p:[
  g:{at:1,q:"How does this series converge?",o:[
   ["Absolutely",0,"Taking magnitudes gives the diverging harmonic series."],
   ["Conditionally",1,"The signed sum converges by alternation, while the magnitude sum diverges."]]}});
+
+/* ---------- calc2-series-4 · Ratio and root tests ---------- */
+/* 0 · Plain text, no interaction */
+rc98("calc2-series-4",0,{p:[
+ {"t":"p","x":"Ratios and roots expose growth or decay hidden in a series term."},
+ {"t":"p","x":"They are especially helpful when terms involve products of many factors or powers that grow with the term index."}]});
+
+/* 1 · Legend → formula, no interaction. 2^(n+1)/2^n=2; (n+1)!/n!=n+1; at n=9 ratio 2/10=0.2 */
+rc98("calc2-series-4",1,{p:[
+ {"t":"p","x":"Let $a_n$ be term $n$. The ratio test compares successive magnitudes when denominators are eventually nonzero. The root test takes the positive root of each magnitude."},
+ {"t":"p","x":"Take the limit of $"},
+ {"t":"p","x":"For $a_n=2^n/n!$, where $n!$ multiplies the positive integers through $n$, the ratio reduces to $2/(n+1)$. At $n=9$ it is $0.2$."}]});
+
+/* 2 · Compare pair, Fill "absolute convergence" */
+rc98("calc2-series-4",2,{p:[
+ {"t":"p","x":"Call the limit $L$. When it is below one, the terms are eventually bounded by a decaying geometric sequence. Above one, the terms fail to tend to zero."},
+ {"t":"take","x":"Below one proves [[absolute convergence]]. Above one proves divergence."}]});
+
+/* 3 · Terms, Guess. Ratios n/(n+1) and (n/(n+1))² both tend to 1; p=1 diverges and p=2 converges */
+rc98("calc2-series-4",3,{p:[
+ {"t":"p","x":"At the boundary, the ratio or root limit is exactly $1$."},
+ {"t":"take","x":"The test is inconclusive at one. Both $1/n$ and $1/n^2$ give ratio limit one, but their series have different outcomes."}],
+ g:{at:1,q:"What does that limit tell you about convergence?",o:[
+  ["It leaves both outcomes open",1,"Algebraic tails can share this limit and have different sums."],
+  ["It proves convergence",0,"Ratios just below one can approach one too quickly to guarantee a finite sum."]]}});
