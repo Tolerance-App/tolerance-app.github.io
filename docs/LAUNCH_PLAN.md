@@ -224,6 +224,11 @@ layout-independent).
 CARD_CONVERSION.md updated. **Status:** started 2026-12-04. numm check done in b140 (no exceptions needed). Codex environment published 10:22 (fresh chats now get
 the checker). calc2 converted 10:01–10:11 (9 min, clean, `codex-cards-calc2` 206c7ae); review running. code, dig, ml
 started 10:23 in parallel, one fresh chat each (environment tolerance-app.github.io, GPT-6.2 Sol High).
+10:30 all four hit the Codex **5-hour limit** (resets 2:59 PM; weekly still 80% left, 0 credits) before pushing;
+drafts wait in each chat's cloud workspace (dig furthest: 58 cards checker-clean). **Lesson:** one 5-hour window is
+about one course + a review + ~25 min of other chats on High (Codex fans out to subagents). Run 2 chats at a time,
+finish-and-push before starting more. Resume order after reset: dig + calc2 review, then code + ml ("Continue from
+where you left off, push when clean"). Claude never clicks Reset usage / Upgrade / Add credits (billing).
 
 ## Phase 6 — Paywall (needs the wrapper + Apple account)
 
