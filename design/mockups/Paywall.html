@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paywall</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0E13}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+a{color:#A3ACB9}a:hover{color:#E9EDF3}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#0B0E13;color:#E9EDF3;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+
+<header style="height:56px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 4px 0 20px">
+<span class="mono" style="font-size:12px;color:#A3ACB9;letter-spacing:0.06em">TOLERANCE PREMIUM</span>
+<button style="width:44px;height:44px;display:flex;align-items:center;justify-content:center" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A3ACB9" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</header>
+
+<div style="flex:1;min-height:0;padding:8px 20px 0;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1 style="margin:0;font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-0.02em">Every course, every unit</h1>
+<p style="margin:0;font-size:15px;line-height:1.5;color:#A3ACB9">Mechanical stays free in full as your main focus. Premium opens the rest past Unit 1.</p>
+</div>
+
+<ul style="list-style:none;margin:0;padding:0;border-top:1px solid #1E2430">
+<li style="min-height:48px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #1E2430;font-size:15px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B8BFF" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Every course, every level up to Specialist</li>
+<li style="min-height:48px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #1E2430;font-size:15px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B8BFF" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Every lab demo and practice set</li>
+<li style="min-height:48px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #1E2430;font-size:15px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B8BFF" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Cancel any time, and your progress stays</li>
+</ul>
+
+<div style="display:flex;flex-direction:column;gap:10px" role="radiogroup" aria-label="Choose a plan">
+<button role="radio" aria-checked="{{yearSel}}" onClick="{{pickYear}}" style="{{yearStyle}}">
+<span style="{{yearDot}}"><span style="{{yearDotIn}}"></span></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:3px;text-align:left">
+<span style="display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600">Yearly <span style="font-size:11px;font-weight:600;color:#FF8A3D;border:1px solid #6B3A1A;border-radius:4px;padding:1px 5px">Save 25%</span></span>
+<span style="font-size:13px;color:#A3ACB9">7-day free trial, then $44.99/yr</span>
+</span>
+<span class="mono" style="font-size:15px;font-weight:600">$3.75<span style="font-size:12px;color:#A3ACB9;font-weight:400">/mo</span></span>
+</button>
+<button role="radio" aria-checked="{{monthSel}}" onClick="{{pickMonth}}" style="{{monthStyle}}">
+<span style="{{monthDot}}"><span style="{{monthDotIn}}"></span></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:3px;text-align:left">
+<span style="font-size:16px;font-weight:600">Monthly</span>
+<span style="font-size:13px;color:#A3ACB9">Billed monthly, no trial</span>
+</span>
+<span class="mono" style="font-size:15px;font-weight:600">$4.99<span style="font-size:12px;color:#A3ACB9;font-weight:400">/mo</span></span>
+</button>
+</div>
+</div>
+
+<footer style="flex:none;padding:16px 20px 28px;display:flex;flex-direction:column;gap:12px;border-top:1px solid #1A1F29">
+<button style="height:54px;border-radius:12px;background:#3B8BFF;color:#0B0E13;font-size:17px;font-weight:600">{{cta}}</button>
+<p style="margin:0;font-size:12px;line-height:1.5;color:#A3ACB9;text-align:center">{{fine}}</p>
+<div style="display:flex;justify-content:center;gap:4px;font-size:13px">
+<a href="#" style="min-height:44px;display:flex;align-items:center;padding:0 10px">Restore purchases</a>
+<a href="#" style="min-height:44px;display:flex;align-items:center;padding:0 10px">Terms</a>
+<a href="#" style="min-height:44px;display:flex;align-items:center;padding:0 10px">Privacy</a>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const y = (this.state && this.state.plan) !== 'month';
+const card = (on) => 'min-height:72px;width:100%;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:' + (on ? '#111826' : '#0F131A') + ';border:' + (on ? '1.5px solid #3B8BFF' : '1px solid #232A37');
+const dot = (on) => 'width:20px;height:20px;flex:none;border-radius:10px;border:2px solid ' + (on ? '#3B8BFF' : '#4A5568') + ';display:flex;align-items:center;justify-content:center;box-sizing:border-box';
+const dotIn = (on) => 'width:10px;height:10px;border-radius:5px;background:' + (on ? '#3B8BFF' : 'transparent');
+return {
+yearSel: y ? 'true' : 'false', monthSel: y ? 'false' : 'true',
+yearStyle: card(y), monthStyle: card(!y),
+yearDot: dot(y), monthDot: dot(!y), yearDotIn: dotIn(y), monthDotIn: dotIn(!y),
+pickYear: () => this.setState({ plan: 'year' }),
+pickMonth: () => this.setState({ plan: 'month' }),
+cta: y ? 'Start 7-day free trial' : 'Subscribe for $4.99/mo',
+fine: y ? 'Free for 7 days, then $44.99 a year. Cancel in Settings at least a day before the trial ends and you won’t be charged.' : '$4.99 a month until you cancel. Cancel any time in Settings.'
+};
+}
+}
+</script>
+</body>
+</html>

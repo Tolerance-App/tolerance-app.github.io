@@ -37,6 +37,11 @@ Load order: index.html layers (v4…b31), then v32.js → v33.js → v34.js → 
 - `trayDraw` ×3: v57.js, v71.js, v97.js
 - `list89` ×3: v91.js, v94.js, v96.js
 
+## Dev tools (tools/, not loaded by the app)
+
+- `tools/check.py` + `lesson-run.js`, `demo-check.js`, `card-check.js`: headless lesson/demo/card checks on the mock server
+- `tools/ui_judge.py` + `ui-judge.js`: UI judge (tap targets, contrast, off-token values, tells, UIClip score, taste in design/taste/)
+
 ## Per layer
 
 Legend: **wraps/reassigns** · *defines* · CONSTANTS

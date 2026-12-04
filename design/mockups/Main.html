@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home A — Today dashboard</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0E13}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+a{color:#3B8BFF}a:hover{color:#6AA6FF}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#0B0E13;color:#E9EDF3;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+
+<header style="height:56px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 12px;border-bottom:1px solid #1A1F29">
+<button style="height:44px;display:flex;align-items:center;gap:8px;padding:0 8px;border-radius:8px" aria-label="Switch course, current Mechanical">
+<span style="width:28px;height:28px;border-radius:8px;background:#1B2230;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF8A3D" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span>
+<span style="font-size:17px;font-weight:600;letter-spacing:-0.01em">Mechanical</span>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A94A3" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<div style="display:flex;align-items:center;gap:2px">
+<div style="height:44px;display:flex;align-items:center;gap:5px;padding:0 8px" aria-label="Streak 6 days"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF8A3D" stroke-width="1.8" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1.2-3.6 2.4-4.6.3 1.6 1.1 2.6 2.1 2.6 0-3 .5-5.5.5-8z"></path></svg><span class="mono" style="font-size:15px;font-weight:600">6</span></div>
+<div style="height:44px;display:flex;align-items:center;gap:5px;padding:0 8px" aria-label="1240 XP"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B8BFF" stroke-width="1.8" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg><span class="mono" style="font-size:15px;font-weight:600">1 240</span></div>
+<button style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A3ACB9" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button>
+</div>
+</header>
+
+<div style="flex:none;display:flex;align-items:center;gap:12px;padding:10px 16px;background:#111620;border-bottom:1px solid #1A1F29">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:12px;color:#A3ACB9">Pick up where you left off</span><span class="mono" style="font-size:12px;color:#A3ACB9">3/8</span></div>
+<div style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Bolt torque and preload</div>
+<div style="height:3px;background:#222937;border-radius:2px"><div style="width:37.5%;height:3px;background:#3B8BFF;border-radius:2px"></div></div>
+</div>
+<button style="height:44px;padding:0 16px;border-radius:8px;border:1px solid #2A3344;font-size:15px;font-weight:600;color:#E9EDF3">Resume</button>
+</div>
+
+<main style="flex:1;min-height:0;overflow:hidden;padding:20px 16px 0;display:flex;flex-direction:column;gap:20px">
+
+<section style="display:flex;flex-direction:column;gap:12px" aria-labelledby="todayH">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 id="todayH" style="margin:0;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#A3ACB9">Today</h2><span class="mono" style="font-size:12px;color:#8A94A3">Unit 1 · 4 of 7</span></div>
+<article style="border:1px solid #1E2430;border-radius:14px;background:#11151D;overflow:hidden">
+<div style="height:112px;border-bottom:1px solid #1E2430;background:#0E1219;position:relative">
+<svg width="356" height="112" viewBox="0 0 356 112" fill="none" role="img" aria-label="Bolt clamping two plates, preload arrows pulling the bolt apart">
+<g stroke="#222A38" stroke-width="1"><path d="M0 28h356M0 56h356M0 84h356M44 0v112M88 0v112M132 0v112M176 0v112M220 0v112M264 0v112M308 0v112"></path></g>
+<rect x="110" y="38" width="136" height="16" fill="#1A2130" stroke="#5A6577"></rect>
+<rect x="110" y="58" width="136" height="16" fill="#1A2130" stroke="#5A6577"></rect>
+<rect x="170" y="22" width="16" height="68" fill="#0E1219" stroke="#3B8BFF" stroke-width="1.5"></rect>
+<rect x="156" y="14" width="44" height="10" fill="#0E1219" stroke="#3B8BFF" stroke-width="1.5"></rect>
+<rect x="158" y="88" width="40" height="10" fill="#0E1219" stroke="#3B8BFF" stroke-width="1.5"></rect>
+<path d="M178 12V2M174 6l4-4 4 4M178 100v10M174 106l4 4 4-4" stroke="#FF8A3D" stroke-width="1.5"></path>
+<path d="M260 38v36M256 38h8M256 74h8" stroke="#8A94A3"></path>
+<text x="270" y="60" fill="#A3ACB9" font-family="JetBrains Mono, monospace" font-size="11">grip</text>
+<text x="190" y="10" fill="#FF8A3D" font-family="JetBrains Mono, monospace" font-size="11">F_i</text>
+</svg>
+</div>
+<div style="padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:8px;align-items:center;font-size:12px;color:#A3ACB9"><span>Machine elements</span><span style="width:3px;height:3px;border-radius:2px;background:#5A6577"></span><span>Level 2 · Applied</span></div>
+<h3 style="margin:0;font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-0.015em">Bolt torque and preload</h3>
+<p style="margin:0;font-size:15px;line-height:1.45;color:#A3ACB9">Tightening a bolt stretches it like a stiff spring. That tension clamps the joint.</p>
+<div style="display:flex;align-items:center;gap:12px;margin-top:4px">
+<button style="flex:1;height:48px;border-radius:10px;background:#3B8BFF;color:#0B0E13;font-size:16px;font-weight:600">Start lesson</button>
+<span class="mono" style="font-size:12px;color:#8A94A3;white-space:nowrap">≈6 min · 8 Qs</span>
+</div>
+</div>
+</article>
+</section>
+
+<section style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #1E2430;border-bottom:1px solid #1E2430" aria-label="Your stats">
+<div style="padding:12px 0;display:flex;flex-direction:column;gap:2px"><span class="mono" style="font-size:20px;font-weight:600">6<span style="font-size:12px;color:#8A94A3;font-weight:400"> d</span></span><span style="font-size:12px;color:#A3ACB9">Streak</span></div>
+<div style="padding:12px 0 12px 14px;border-left:1px solid #1E2430;display:flex;flex-direction:column;gap:2px"><span class="mono" style="font-size:20px;font-weight:600">85<span style="font-size:12px;color:#8A94A3;font-weight:400">/100</span></span><span style="font-size:12px;color:#A3ACB9">Today's XP</span></div>
+<button style="padding:12px 0 12px 14px;border-left:1px solid #1E2430;display:flex;flex-direction:column;gap:2px;text-align:left" aria-label="5 mistakes due for review"><span class="mono" style="font-size:20px;font-weight:600;color:#FF8A3D">5</span><span style="font-size:12px;color:#A3ACB9">Review due ›</span></button>
+</section>
+
+<section style="display:flex;flex-direction:column" aria-labelledby="crsH">
+<h2 id="crsH" style="margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#A3ACB9">Your courses</h2>
+<button style="min-height:52px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #1A1F29;text-align:left">
+<span style="flex:1;font-size:15px;font-weight:500">Mechanical <span style="font-size:11px;color:#FF8A3D;margin-left:4px;letter-spacing:0.04em">MAIN</span></span>
+<svg width="84" height="8" viewBox="0 0 84 8" aria-hidden="true"><path d="M0 4h84" stroke="#222937" stroke-width="3"></path><path d="M0 4h36" stroke="#3B8BFF" stroke-width="3"></path><path d="M12 0v8M24 0v8M36 0v8M48 0v8M60 0v8M72 0v8" stroke="#0B0E13" stroke-width="2"></path></svg>
+<span class="mono" style="width:36px;text-align:right;font-size:13px;color:#A3ACB9">3/7</span>
+</button>
+<button style="min-height:52px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #1A1F29;text-align:left">
+<span style="flex:1;font-size:15px;font-weight:500">Aerospace</span>
+<svg width="84" height="8" viewBox="0 0 84 8" aria-hidden="true"><path d="M0 4h84" stroke="#222937" stroke-width="3"></path><path d="M0 4h9" stroke="#3B8BFF" stroke-width="3"></path></svg>
+<span class="mono" style="width:36px;text-align:right;font-size:13px;color:#A3ACB9">1/9</span>
+</button>
+</section>
+</main>
+
+<nav style="flex:none;height:72px;border-top:1px solid #1A1F29;background:#0B0E13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 8px 10px" aria-label="Main">
+<button style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#3B8BFF" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span style="font-size:11px;font-weight:600">Home</span></button>
+<button style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8A94A3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="12" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><path d="M8.3 7.2l7.4 3.6M15.7 13.2l-7.4 3.6"></path></svg><span style="font-size:11px;font-weight:500">Path</span></button>
+<button style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8A94A3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8 7h8M8 12h2M12 12h0M14 12h2M8 16h2M14 16h2"></path></svg><span style="font-size:11px;font-weight:500">Field calc</span></button>
+<button style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8A94A3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.3 1.3 0 0 0 1.2 2h12.6a1.3 1.3 0 0 0 1.2-2L14 9V3"></path><path d="M7 15h10"></path></svg><span style="font-size:11px;font-weight:500">Lab</span></button>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
