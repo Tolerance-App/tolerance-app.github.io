@@ -428,3 +428,29 @@ rc98("calc2-series-4",3,{p:[
  g:{at:1,q:"What does that limit tell you about convergence?",o:[
   ["It leaves both outcomes open",1,"Algebraic tails can share this limit and have different sums."],
   ["It proves convergence",0,"Ratios just below one can approach one too quickly to guarantee a finite sum."]]}});
+
+/* ---------- calc2-power-series-1 · Radius and endpoint convergence ---------- */
+/* 0 · Terms, no interaction */
+rc98("calc2-power-series-1",0,{p:[
+ {"t":"p","x":"A power series expands in powers of the distance from a fixed **center**."},
+ {"t":"p","x":"The **radius of convergence** is the distance from that center to the edge of the open range where the series converges absolutely."}]});
+
+/* 1 · Legend → formula, no interaction. In the geometric example q=(x−2)/3; |q|<1 iff |x−2|<3, so R=3 */
+rc98("calc2-power-series-1",1,{p:[
+ {"t":"p","x":"Let $c$ be the center, $x$ the input and $a_n$ the coefficient of power $n$, starting at $n=0$."},
+ {"t":"eq","eq":"∑ a_n(x−c)^n","cap":"Absolute convergence strictly inside radius R"},
+ {"t":"p","x":"For the geometric power series with ratio $(x−2)/3$, the ratio has magnitude below one exactly when $x$ is within $3$ of $2$. The radius is $3$."}]});
+
+/* 2 · Process chain, Fill "separately" */
+rc98("calc2-power-series-1",2,{p:[
+ {"t":"p","x":"For a positive finite radius $R$, substitute each edge input into the original series."},
+ {"t":"eq","eq":"x = c − R,  x = c + R"},
+ {"t":"take","x":"Test the resulting series [[separately]]. Include each endpoint only if its own series converges."}]});
+
+/* 3 · Terms, Guess. At x=3, (x/3)^n=1; at x=−3, terms are (−1)^n; neither tends to 0 */
+rc98("calc2-power-series-1",3,{p:[
+ {"t":"p","x":"At the edge, the ratio or root limit is typically one. Take the concrete series with terms $(x/3)^n$, centered at zero with radius $3$."},
+ {"t":"take","x":"This endpoint diverges by the term test. The other edge must also be checked, even if the same test works."}],
+ g:{at:1,q:"At $x=−3$, what does the sign alternation do?",o:[
+  ["It makes the series converge",0,"Alternation cannot help when the magnitudes stay at one."],
+  ["It leaves the series divergent",1,"The terms alternate between one and negative one and never tend to zero."]]}});
