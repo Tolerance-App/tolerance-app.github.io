@@ -170,6 +170,59 @@ which apps you open every day and enjoy using.
 - [ ] Ships behind the `newHome` flag; Seth flips it for himself first.
 - [ ] Visual work always gets real screenshots before "done" (CLAUDE.md).
 
+## Phase 5b — Finish the reveal-card conversion (Codex, managed by Claude)
+
+Must be done before launch: a paid app can't have half its lessons in the old plain-text layout.
+
+**Still on the old layout (recount 2026-12-04, `LS` at b139): 531 cards in 130 lessons.**
+
+| Course | Code | Lessons left | Cards left |
+|---|---|---:|---:|
+| Calculus II | calc2 | 24 | 96 |
+| Programming | code | 16 | 65 |
+| Digital hardware | dig | 9 | 58 |
+| Shop vocab | vocab | 12 | 57 |
+| Machine learning | ml | 12 | 49 |
+| Design review | design | 9 | 42 |
+| Measurement and data | daq | 6 | 39 |
+| CAM | cam | 8 | 36 |
+| CAD | cad | 8 | 33 |
+| Computer science | cs | 10 | 28 |
+| Engineer, translated | plain | 2 | 14 |
+| Numerical methods, final exam prep (b138–b139) | numm | 14 | 14 (one card each: check whether these code-block lessons need `rc` or are fine as is) |
+
+All other courses are done. `docs/CARD_CONVERSION.md`'s table is stale for numm; recount with the `eval` line in
+that file. Format, standard and checker: `codex/tasks/cards.md`, `lesson-cards` skill, `tools/check.py cards`.
+
+**Who does what**
+- **Codex** converts (one Codex task per course), following `codex/tasks/cards.md`, then a second Codex task reviews
+  it (`codex/tasks/review.md`). Codex never touches app files or `main`.
+- **Claude manages Codex the way Seth would**, through Seth's Chrome (Claude in Chrome, extension connected
+  2026-12-04) at https://chatgpt.com/codex: starts each course task with the standard prompt
+  (`Do codex/tasks/cards.md for <code>.`), checks in on it, answers its questions from the docs, redirects it when it
+  drifts, starts a **fresh Codex task** when a thread gets long or confused (rule of thumb: one course per task;
+  new task after a course finishes, after a failed fix loop of 2–3 tries, or when it starts re-reading the same
+  files), clicks **Create PR** when the course is clean, and never merges. Then Claude ships it: "ship codex PR <n>"
+  flow from `codex/README.md`, through the Phase 0 staging flow, checks, `content-checker`, screenshots.
+- **Watching efficiency:** per task, note time taken, how many check runs it needed, and whether it re-did work;
+  check Codex's usage page once per session. If a course burns far more than the last one, tighten the prompt
+  (point at the exact lesson ids, the skill section, the checker command) before the next.
+- **Cost on Claude's side:** read Codex pages as text (`get_page_text`), not screenshots; check in every ~15–20 min
+  instead of watching continuously; batch several courses running at once (they touch different files).
+
+**Limits (Claude won't do these, Seth does):** sign in to ChatGPT or GitHub, approve new GitHub access or
+permissions, accept terms, change ChatGPT plan/billing or account settings. Claude asks before anything new beyond
+the standing flow above (e.g. giving Codex internet access, changing the Codex environment). Codex output is
+reviewed, never trusted blind: every course goes through checks and the content-checker before it ships.
+
+**Order:** big and student-relevant first: calc2 → code → dig → ml → daq → design → cad → cam → cs → vocab →
+plain → numm check. Can run in parallel with Phases 0–5 (content only, separate files), but ships through the
+Phase 0 flow once that exists. If Phase 5 changes card styling, conversion content doesn't change (rc data is
+layout-independent).
+
+**Done when:** recount shows 0 cards without `rc` (or numm exceptions noted), `tools/check.py cards all` clean,
+CARD_CONVERSION.md updated. **Status:** not started.
+
 ## Phase 6 — Paywall (needs the wrapper + Apple account)
 
 **Rules:** must be in place the day the App Store build goes live. Never hides or deletes progress: a locked lesson
@@ -270,7 +323,7 @@ Local notifications (`@capacitor/local-notifications`), scheduled on the phone: 
 ## Order and what's blocked on what
 
 1. Phase 0 (workflow) → 2. Phase 1 (matrix) → 3. Phase 2 (quick fixes) → 4. Phase 3 (security, web parts) →
-5. Phase 4 (research + mockups; Seth picks) → 6. Phase 5 (redesign) → 7. Phases 7, 6, 8, 9 once Apple approves →
+5. Phase 4 (research + mockups; Seth picks) → 6. Phase 5 (redesign); Phase 5b (Codex cards) runs alongside 1–6 → 7. Phases 7, 6, 8, 9 once Apple approves →
 8. Phase 10.
 
 **Seth's to-do list**
