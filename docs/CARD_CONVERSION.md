@@ -34,13 +34,13 @@ course code, e.g. `mech`, as `subName`); `cards course <Name>` covers them. Reco
 | Shop vocab | vocab | 12 | 57 | 0 | reserved: Codex | |
 | Engineer, translated | plain | 2 | 14 | 0 | reserved: Codex | |
 | Calculus I | calc1 | 25 | 108 | 108 | done (Codex) | b111 |
-| Calculus II | calc2 | 24 | 96 | 0 | reserved: Codex | |
+| Calculus II | calc2 | 24 | 96 | 96 | done (Codex) | b141 |
 | Calculus III | calc3 | 24 | 96 | 96 | done (Codex) | b118 |
 | Differential equations | diffeq | 24 | 96 | 96 | done (Codex) | b118 |
 | Linear algebra | linalg | 24 | 96 | 96 | done (Codex) | b118 |
 | Numerical methods | numm | 19 | 114 | 114 | done (Codex; fin lessons by Claude) | b108, b118, b138–b140 |
 | Physics 1 (algebra) | phys1a | 1 | 6 | 6 | done | phys module |
-| **Total** | | **344** | **1,494** | **977** | | |
+| **Total** | | **344** | **1,494** | **1,073** | | |
 
 Rows marked **reserved: Codex** are converted by Codex (`codex/README.md`); Claude chats skip them. Claude ships
 them when Seth says "ship codex cards <code>".
