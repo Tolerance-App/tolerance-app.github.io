@@ -272,3 +272,29 @@ rc98("calc2-applications-2",3,{p:[
  {"t":"p","x":"Rotating $0≤y≤x$ for $0≤x≤1$ about the horizontal axis gives disks of radius $x$ with no hole."},
  {"t":"eq","eq":"A(x) = πx^2","cap":"Cross-sectional area for dimensionless coordinates"},
  {"t":"step","f":"[πx^3/3]_{0}^{1}","v":"π/3","u":"","fin":1}]});
+
+/* ---------- calc2-applications-3 · Arc length and surface area ---------- */
+/* 0 · Plain text, no interaction */
+rc98("calc2-applications-3",0,{p:[
+ {"t":"p","x":"Arc length is distance measured along a curve."},
+ {"t":"p","x":"A surface made by rotating that curve has a similar accumulation. Each short segment sweeps a narrow band."}]});
+
+/* 1 · Plain text with existing figure, no interaction. f′=3 so √(1+9)=√10; interval width 2 gives 2√10≈6.325 */
+rc98("calc2-applications-3",1,{p:[
+ {"t":"p","x":"On a smooth dimensionless graph $y=f(x)$, the slope $f′(x)$ measures vertical change per unit of horizontal change."},
+ {"t":"p","x":"Integrate the stretch factor shown in the figure with respect to $x$. For this straight line on $[0,2]$, it is constant, so multiply by the interval width."}]});
+
+/* 2 · Legend → formula, Guess */
+rc98("calc2-applications-3",2,{p:[
+ {"t":"p","x":"Let $ds$ be a short arc-length element and $r$ its distance to the rotation axis."},
+ {"t":"eq","eq":"dA = 2πr ds","cap":"dA is the surface area element"},
+ {"t":"p","x":"Integrate along the generating curve, with $r≥0$. A single sweep gives surface area when the bands do not overlap."}],
+ g:{at:1,q:"Which length multiplies $ds$ to give the swept surface element?",o:[
+  ["The radius",0,"A radius reaches from the axis to the curve, but the band goes around the axis."],
+  ["The circumference",1,"A narrow band extends around a circle of radius r."]]}});
+
+/* 3 · Rule in words → formula, Fill "hypotenuse". dy=f′dx; ds²=dx²+(f′dx)² */
+rc98("calc2-applications-3",3,{p:[
+ {"t":"p","x":"The local segment is the [[hypotenuse]] of the right triangle formed by the horizontal and vertical changes."},
+ {"t":"eq","eq":"ds^2 = dx^2 + dy^2","cap":"For a smooth graph, dy is slope times dx"},
+ {"t":"take","x":"For increasing $x$, take the positive square root and sum along the interval."}]});
