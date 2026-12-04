@@ -166,3 +166,30 @@ rc98("calc2-improper-numerical-2",2,{p:[
 rc98("calc2-improper-numerical-2",3,{p:[
  {"t":"p","x":"For the same $1/x$ example, the left integral is $ln(ε)$ and the right integral is $−ln(ε)$."},
  {"t":"p","x":"Neither side has a finite limit. The ordinary improper integral therefore diverges."}]});
+
+/* ---------- calc2-improper-numerical-3 · Trapezoid and Simpson quadrature ---------- */
+/* 0 · Terms, no interaction */
+rc98("calc2-improper-numerical-3",0,{p:[
+ {"t":"p","x":"**Quadrature** uses weighted function samples to approximate a definite integral."},
+ {"t":"p","x":"It can estimate accumulation when a usable antiderivative is unavailable."}]});
+
+/* 1 · Legend → formula, Fill "half weight". Each strip contributes h(f_left+f_right)/2; internal samples enter twice at h/2 */
+rc98("calc2-improper-numerical-3",1,{p:[
+ {"t":"p","x":"For equally spaced samples, let $h$ be the spacing and $f_i$ the value at sample $i$. Connect adjacent values by a straight line."},
+ {"t":"eq","eq":"h(f_i + f_{i+1})/2","cap":"Signed area under one straight segment"},
+ {"t":"p","x":"Each endpoint gets [[half weight]] after factoring out $h$. Each interior sample belongs to two segments and gets full weight."}]});
+
+/* 2 · Formula → value rows, Guess. ∫ of quadratic interpolant across a pair gives (h/3)(f₀+4f₁+f₂); neighboring pairs share endpoints */
+rc98("calc2-improper-numerical-3",2,{p:[
+ {"t":"p","x":"Simpson's rule fits a quadratic across each pair of equal-width subintervals. An even number of subintervals is required."},
+ {"t":"eq","eq":"(h/3)(f_0 + 4f_1 + f_2)","cap":"Weights for one pair"},
+ {"t":"p","x":"Interior weights alternate $4,2$ from left to right. The two outside endpoints each get weight $1$."}],
+ g:{at:2,q:"What weight does an endpoint shared by neighboring pairs get after taking out $h/3$?",o:[
+  ["Four",0,"Four is for the sample at the middle of a pair."],
+  ["Two",1,"The shared sample is an endpoint of both pairs, so its two unit weights add."]]}});
+
+/* 3 · Worked example, no interaction. ∫₀²x²dx=8/3≈2.667; Simpson gives (1/3)(0+4·1+4); cubic term odd about each pair's center */
+rc98("calc2-improper-numerical-3",3,{p:[
+ {"t":"p","x":"With dimensionless $f(x)=x^2$ on $[0,2]$, two subintervals give $h=1$ and samples $0,1,4$."},
+ {"t":"step","f":"(0 + 4·1 + 4)/3","v":"8/3","u":"","fin":1},
+ {"t":"p","x":"Trapezoids integrate straight lines exactly. Simpson integrates quadratics exactly and also cubics, because the cubic term about the midpoint integrates to zero on a symmetric pair."}]});
