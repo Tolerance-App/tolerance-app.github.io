@@ -612,3 +612,29 @@ rc98("calc2-parametric-polar-3",3,{p:[
  g:{at:1,q:"What happens to the sector area if the radius doubles?",o:[
   ["It doubles",0,"That treats the radius as the only growing length. The sector also gets wider along its arc."],
   ["It quadruples",1,"A fixed-angle sector scales with the square of the radius."]]}});
+
+/* ---------- calc2-parametric-polar-4 · Polar tangents and conic geometry ---------- */
+/* 0 · Plain text, no interaction */
+rc98("calc2-parametric-polar-4",0,{p:[
+ {"t":"p","x":"A polar curve specifies a radius at each angle. A Cartesian tangent slope relates changes in vertical and horizontal position."},
+ {"t":"p","x":"Convert the point into Cartesian coordinates before taking their rates."}]});
+
+/* 1 · Plain text with existing figure, no interaction */
+rc98("calc2-parametric-polar-4",1,{p:[
+ {"t":"p","x":"Use $x=r cos(θ)$ and $y=r sin(θ)$, with radius $r$ depending on the radian angle $θ$."},
+ {"t":"p","x":"Differentiate both products with respect to $θ$. The slope is their derivative ratio $y′/x′$ where $x′≠0$."}]});
+
+/* 2 · Legend → formula, no interaction. cos(0)=1, so 6/(1+0.5)=4 */
+rc98("calc2-parametric-polar-4",2,{p:[
+ {"t":"p","x":"A **conic** can be defined using a fixed point called the focus and a fixed line called the directrix. The **eccentricity** $e$ sets the ratio of the distances to them."},
+ {"t":"eq","eq":"r = p/(1 + e cos(θ))","cap":"Focus at the origin, positive denominator"},
+ {"t":"p","x":"Here $p>0$ is the dimensionless **semi-latus rectum**, the radius perpendicular to the polar axis. It equals eccentricity times the focus-to-directrix distance shown in the figure."},
+ {"t":"step","f":"6/(1 + 0.5 cos(0))","v":"4","u":"","fin":1}]});
+
+/* 3 · Terms, Guess */
+rc98("calc2-parametric-polar-4",3,{p:[
+ {"t":"p","x":"For a circle centered at the origin, the radius is constant while the angle changes."},
+ {"t":"take","x":"The angle changes direction as well as the possible radius. Differentiate both Cartesian coordinates to capture the full motion."}],
+ g:{at:1,q:"Does zero radial derivative force the Cartesian slope to be zero wherever it is defined?",o:[
+  ["Yes",0,"The point still moves because the direction changes, even at constant radius."],
+  ["No",1,"The derivatives of sine and cosine can contribute even when the radial derivative vanishes."]]}});
