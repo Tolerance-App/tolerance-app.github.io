@@ -404,3 +404,33 @@ rc98("code-functions-1",3,{p:[
  {t:"p",x:"Follow the call in order. The argument is 3. The parameter v takes that value."},
  {t:"code",l:["result = double(3)  # returns 6","print(result)      # displays 6"]},
  {t:"take",x:"Python computes the return value before finishing the assignment. The next line then prints the stored result."}]});
+
+/* ---------- code-functions-2 · Composition and named arguments ---------- */
+/* 0 · Process chain + Guess. An inner call supplies its result as the outer argument. */
+rc98("code-functions-2",0,{p:[
+ {t:"p",x:"**Composition** combines functions by passing the return value of one as an argument to another."},
+ {t:"code",l:["outer(inner(value))"]},
+ {t:"chain",items:["call inner","pass its result","call outer"],hl:1},
+ {t:"take",x:"The order can change the result. The two calls need not do the same work."}],
+ g:{at:2,q:"Which call needs to run first here?",o:[
+  ["inner",1,"Its result supplies the argument for outer."],
+  ["outer",0,"Although its name is written first, outer still needs its argument from inner."]]}});
+
+/* 1 · Definition → code, no interaction. Explicit gain 4 multiplies v = 3 to give 12. */
+rc98("code-functions-2",1,{p:[
+ {t:"p",x:"A **keyword argument** supplies a value by naming the parameter it goes with."},
+ {t:"code",l:["def scale(v, gain=2):","    return gain * v","scale(3, gain=4)  # 12"]},
+ {t:"take",x:"Here v is the input and gain is its multiplier. The name makes it clear what the second argument controls."}]});
+
+/* 2 · Rule in words → comparison, Fill "left out". adjust(3,gain=4) uses offset 1, so 4·(3+1) = 16; ordinary defaults give 2·(3+1) = 8. */
+rc98("code-functions-2",2,{p:[
+ {t:"p",x:"A default value supplies a parameter that's [[left out]] of the call."},
+ {t:"code",l:["def adjust(v, offset=1, gain=2):","    return gain * (v + offset)","adjust(3)          # 8","adjust(3, gain=4)  # 16"]},
+ {t:"take",x:"Offset adds to the input before scaling. In the second call offset keeps its default and gain uses the supplied value."}]});
+
+/* 3 · Worked example, no interaction. Inner scale uses gain 2, so 2·3 = 6; outer gain 4 gives 4·6 = 24. */
+rc98("code-functions-2",3,{p:[
+ {t:"code",l:["scale(scale(3), gain=4)"]},
+ {t:"step",f:"Inner: 2 × 3",v:"6",u:""},
+ {t:"step",f:"Outer: 4 × 6",v:"24",u:"",fin:1},
+ {t:"take",x:"Apply the inner call's default gain first. Then use its returned value as the outer input with the explicit gain."}]});
