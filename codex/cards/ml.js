@@ -200,3 +200,36 @@ rc98("ml-nn-2",3,{p:[
   ["The same work",0,"The model size stays fixed, but the number of examples processed per update drops."],
   ["More work",0,"The estimate uses fewer examples. You may take more updates, but each one uses less data."]]}});
 
+/* ---------- ml-nn-3 · Convolutions and parameter sharing ---------- */
+/* 0 · Legend → formula, Fill "at every position". For a square k-by-k filter, each of C_in channels has k·k weights, plus one bias per filter. */
+rc98("ml-nn-3",0,{p:[
+ {t:"p",x:"A **convolutional layer** slides a small grid of weights, called a **filter** or **kernel**, over the image. At each spot it computes a weighted sum plus a bias."},
+ {t:"p",x:"The same weights and bias are reused [[at every position]]."},
+ {t:"vars",vars:[["k","width and height of the square filter"],["C_{in}","number of input channels, such as color components"]]},
+ {t:"eq",lab:"Parameters per filter",eq:"k^2·C_{in} + 1",cap:"Each filter covers all input channels and has one bias."}]});
+
+/* 1 · Legend → formula, no interaction. From starts 0,s,…,js with js ≤ N + 2p − k, there are floor((N + 2p − k)/s) + 1 positions; floor(63/2) + 1 = 32. */
+rc98("ml-nn-3",1,{p:[
+ {t:"vars",vars:[["N","input width in pixels"],["k","kernel width in pixels"],["p","padding added on each side"],["s","stride, the distance in pixels between starts"]]},
+ {t:"p",x:"Padding extends the border. The kernel uses adjacent pixels and must fit entirely at each position. $floor$ rounds down to a whole number."},
+ {t:"eq",lab:"Output width",eq:"floor((N + 2p − k)/s) + 1",cap:"Symmetric padding, adjacent kernel pixels and at least one valid start."},
+ {t:"p",x:"For a 64-pixel input, kernel width 3, padding 1 and stride 2, round 31.5 down to 31, then add one. The output width is 32."}]});
+
+/* 2 · Compare pair, Guess. A shared filter uses k²C_in + 1 parameters versus S(k²C_in + 1) for S separate filters of that shape at S positions. */
+rc98("ml-nn-3",2,{p:[
+ {t:"p",x:"A local edge can look the same near the middle or the border of an image. Suppose a filter has learned to respond to that edge."},
+ {t:"take",x:"Sharing the filter lets the same learned edge detector respond wherever the pattern appears in a full input patch."},
+ {t:"p",x:"A dense layer connects every input to every output with separate weights. A convolution uses a local patch and shares its weights across positions, which can cut parameters sharply."}],
+ g:{at:1,q:"Keeping the size of the filter fixed, where can it detect the same edge?",o:[
+  ["Only at the original position",0,"The same filter is applied at other positions too, so the learned pattern can be found there."],
+  ["At every valid position",1,"Applying the same weighted sum at each position checks for the same pattern each time."]]}});
+
+/* 3 · Rule in words → value rows, Fill "expands". 3 + 2 = 5; 5 + 2 = 7; with C channels throughout, 3·9C² = 27C² vs. 49C² weights. */
+rc98("ml-nn-3",3,{p:[
+ {t:"p",x:"The **receptive field** is the input patch that can affect one output. With stride one and adjacent kernel pixels, each added 3 × 3 layer [[expands]] it."},
+ {t:"p",x:"Each layer adds two pixels per dimension. Two layers see a 5 × 5 patch. Three see a 7 × 7 patch."},
+ {t:"p",x:"Let $C$ be the channel count, the same throughout. Count weights and leave out biases."},
+ [{t:"vt",l:"Three 3 × 3 kernels in sequence",v:"27C^2",u:""},
+  {t:"vt",l:"One 7 × 7 kernel layer",v:"49C^2",u:""}],
+ {t:"p",x:"At the same field size, the stack uses fewer weights and gives more chances to apply nonlinear activations."}]});
+
