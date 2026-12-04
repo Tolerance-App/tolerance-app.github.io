@@ -265,6 +265,10 @@ keep it to one, and say it in a way that's true in every region.
 
 ## Phase 7 — iOS wrapper (Capacitor) — starts when Apple enrollment is approved
 
+- [ ] **Store assets: follow `docs/APP_STORE_ASSETS.md`** (icon 1024 no-alpha, iPhone-only v1, screenshot sizes
+      and order, no prices or "Save 25%" in any image, preview video in v1.1).
+- [ ] **Mac build path:** Xcode needs macOS and Seth is on Windows. Recommended: GitHub Actions macOS runner builds
+      and uploads to TestFlight (App Store Connect API key in GitHub Secrets, made by Seth). See APP_STORE_ASSETS.md.
 - [ ] Capacitor iOS project bundling the web files (no remote URL; Apple prefers bundled, and releases go through
       TestFlight review = built-in staging).
 - [ ] **New origin = new device** (progress rule 3): first launch offers "Played before? Sign in or paste your move
