@@ -193,3 +193,52 @@ rc98("cond-bridge",6,{p:[
  {t:"p",x:"“Let's go **ratiometric**.” Use the bridge excitation as the ADC's reference. The ADC measures a ratio, so a shared change in excitation cancels."},
  {t:"p",x:"A **load cell** measures force using strain gauges. “2 mV per volt” means each volt of excitation gives 2 mV of output at rated load."},
  {t:"vt",l:"At rated load · 5 V excitation",v:"10.0",u:"mV"}]});
+
+/* ---------- cond-grounding · Ground loops and hum ---------- */
+/* 0 · Plain text, no interaction. */
+rc98("cond-grounding",0,{p:[
+ {t:"p",x:"An instrument's **ground** is the point it uses as its zero-voltage reference. Two instruments can use different ground points."},
+ {t:"p",x:"The voltage between those points is a **ground potential difference**. It can show up in sensor readings as a repeating disturbance called hum."}]});
+
+/* 1 · Rule in words → formula → value row, Fill "grows". 50.0 mΩ = 0.0500 Ω; 2.00 A × 0.0500 Ω = 0.100 V = 100 mV. */
+rc98("cond-grounding",1,{p:[
+ {t:"p",x:"A ground wire has some resistance. The voltage drop along it [[grows]] with the current it carries, even over a short run."},
+ {t:"vars",vars:[["V","voltage drop along the wire"],["I","current through it"],["R","wire resistance"]]},
+ {t:"eq",eq:"V = I R",cap:"fixed wire resistance"},
+ {t:"vt",l:"2.00 A through a 50.0 mΩ return path",v:"100",u:"mV"}]});
+
+/* 2 · Process chain + Guess (a second return path closes the loop). 50 Hz and 60 Hz are nominal mains frequencies. */
+rc98("cond-grounding",2,{p:[
+ {t:"p",x:"A sensor box and recorder already share a path through building ground. Their local ground voltages differ."},
+ {t:"p",x:"A cable joining the two grounds completes a **ground loop**. The ground difference can then drive current in the cable return."},
+ {t:"p",x:"The drop along that return can add to the measured signal. When driven by mains power, it often shows up as 50 or 60 Hz hum."}],
+ g:{at:1,q:"Connect the two grounds through the cable return. What happens in that return path?",o:[
+  ["Ground-loop current can flow",1,"The cable closes a second path. The ground difference can drive current around the loop."],
+  ["Only the intended signal can flow",0,"The cable joins points at different voltages. That difference can drive extra current through the return."]]}});
+
+/* 3 · Terms + Guess (an equal shift cancels in the voltage difference). (V₊ + a) − (V₋ + a) = V₊ − V₋. */
+rc98("cond-grounding",3,{p:[
+ {t:"p",x:"A **differential input** subtracts the voltage on one signal wire from the voltage on the other."},
+ {t:"p",x:"An equal shift on both wires is **common-mode voltage**. It cancels in ideal subtraction. Real inputs reject most of it within their allowed input range."},
+ {t:"p",x:"An **isolated** input passes the measurement across an electrical barrier, interrupting the conductive path through the signal input."}],
+ g:{at:1,q:"Both signal wires rise by the same amount. In an ideal differential input, what happens to the reading?",o:[
+  ["It stays the same",1,"Subtracting the same added voltage on both wires cancels it."],
+  ["It rises",0,"The input subtracts the wire voltages. A rise on both wires leaves their difference unchanged."]]}});
+
+/* 4 · Plain text, Fill "more evenly". */
+rc98("cond-grounding",4,{p:[
+ {t:"p",x:"A **twisted pair** swaps the positions of the two signal wires along the cable. That makes outside interference couple [[more evenly]] into them."},
+ {t:"p",x:"With similar pickup on the two wires, the differential input can reject most of it."},
+ {t:"p",x:"A **shield** is foil or braid around the pair. On a low-frequency sensor cable, bonding the shield at one end can avoid a loop through the shield."}]});
+
+/* 5 · Compare pair, no interaction. A shared shift appears in V_signal − V_local but cancels in (V₊ + a) − (V₋ + a). */
+rc98("cond-grounding",5,{p:[
+ {t:"p",x:"A **single-ended input** measures one signal wire against the recorder's local ground."},
+ {t:"p",x:"If the sensor's ground shifts relative to the recorder, that shift looks like part of the signal on a single-ended input."},
+ {t:"take",x:"Use a differential input when the noise is shared by both signal wires. An isolated input can break the conductive loop at the recorder."}]});
+
+/* 6 · Terms in context, no interaction. 60 Hz is one nominal mains frequency and a clue, not proof of a loop. */
+rc98("cond-grounding",6,{p:[
+ {t:"p",x:"“That 60 Hz could be a ground loop.” A matching frequency is a clue. Check the wiring for two paths between the grounds."},
+ {t:"p",x:"“Go differential on that channel.” Read between the signal wires to reject interference they share."},
+ {t:"p",x:"“Where's the shield terminated?” Check where the shield bonds to the chassis. The equipment's protective earth stays connected."}]});
