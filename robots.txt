@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /check.html
+Disallow: /flags.html
+Disallow: /stats.html
+Disallow: /tools/
+Disallow: /codex/
+Disallow: /content-export/
+
+Sitemap: https://tolerance-app.github.io/sitemap.xml

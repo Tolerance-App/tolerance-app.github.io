@@ -430,3 +430,12 @@ Seth's top rule: **a new build must never reset anyone's progress.**
 - Friends board has never been confirmed working on real devices.
 - Still unexplained: "Poke doesn't work after you answer and come back", and which lab the "recreate the
   shafts in torsion demo" request refers to.
+
+## Search and AI discoverability (2026-12-04)
+- `about.html`: static text page saying what Tolerance is and covers (the app renders with JS, so crawlers see little).
+  Keep its course list and counts roughly in step with the app. Styled with `legal.css`.
+- `llms.txt` (AI-readable summary), `robots.txt` (allows all; hides check/flags/stats/tools/codex), `sitemap.xml`.
+- `index.html` head: longer `<title>`, meta description, canonical, Open Graph/Twitter tags (link previews use
+  `icon-512.png`), schema.org `WebApplication` JSON-LD. Home Screen name still comes from `apple-mobile-web-app-title`.
+- llms.txt doesn't make models "remember" the app; mentions elsewhere on the web (Reddit, blogs, launches) matter most.
+- To do (Seth): verify the site in Google Search Console and submit `sitemap.xml`.
