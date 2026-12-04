@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Topic world: cavern sketch</title>
+<!-- Environment-only sketch for the topic-worlds idea (design/ideas/topic-worlds.md). Procedural canvas, 390x844.
+     ?t=mech | aero | elec picks the topic. A clear channel down the middle (lesson content goes there, nothing in it
+     to interfere); the walls are bumpy, cloud-like terraces lined with little people doing the topic. -->
+<style>html,body{margin:0;background:#06080B}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const W = 390, H = 844, DPR = 2;
+const cv = document.getElementById('c'); cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+const g = cv.getContext('2d'); g.scale(DPR, DPR);
+const T = new URLSearchParams(location.search).get('t') || 'mech';
+
+// seeded random so a theme always draws the same picture
+let seed = { mech: 7, aero: 21, elec: 42 }[T] || 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const R = (a, b) => a + rnd() * (b - a);
+
+// Themes: hue family, wall style, props the people use
+const TH = {
+  mech: { name: 'Mechanical · copper strata', floor: '#0B0907', layers: ['#A65F30', '#7E4522', '#573019', '#351E12', '#1E130D'],
+          rim: '#F2A86A', ink: '#2A160C', glow: '#FF8A3D', style: 'strata', props: ['gear', 'wrench', 'lathe', 'beam'] },
+  aero: { name: 'Aerospace · sky clouds', floor: '#070B12', layers: ['#4B78B8', '#355C96', '#25426F', '#182C4B', '#0F1B2F'],
+          rim: '#BBD6FF', ink: '#0E1D36', glow: '#7FB2FF', style: 'cloud', props: ['plane', 'rocket', 'sock', 'kite'] },
+  elec: { name: 'Electrical · circuit terraces', floor: '#07090A', layers: ['#32906A', '#246E51', '#194E3B', '#113428', '#0B2019'],
+          rim: '#9CF0C6', ink: '#0A2219', glow: '#5CF2A8', style: 'terrace', props: ['chip', 'bulb', 'scope', 'coil'] },
+}[T];
+
+// --- wall edges: x offset from the screen edge as a function of y -------------------------------
+function edgeFn(base, amp, style) {
+  const waves = [...Array(4)].map((_, i) => ({ f: R(0.004, 0.02) * (i + 1), p: R(0, 6.28), a: amp / (i + 1.3) }));
+  const bumps = style === 'cloud' ? [...Array(26)].map(() => ({ y: R(-40, H + 40), r: R(18, 46) })) : [];
+  return y => {
+    let x = base;
+    for (const w of waves) x += Math.sin(y * w.f + w.p) * w.a;
+    if (style === 'cloud') { let m = 0; for (const b of bumps) { const d = Math.abs(y - b.y); if (d < b.r) m = Math.max(m, Math.sqrt(b.r * b.r - d * d) * 0.55) } x += m - 10 }
+    if (style === 'terrace') x = Math.round(x / 9) * 9 + (Math.floor(y / 70) % 2) * 6;  // stepped, board-like
+    if (style === 'strata') x += Math.sin(y * 0.09) * 2.2;                                // rough rock
+    return x;
+  };
+}
+
+// --- floor: the channel, dark, faint depth ---------------------------------------------------------
+g.fillStyle = TH.floor; g.fillRect(0, 0, W, H);
+const fl = g.createRadialGradient(W / 2, H * 0.45, 20, W / 2, H * 0.45, H * 0.7);
+fl.addColorStop(0, 'rgba(255,255,255,0.025)'); fl.addColorStop(1, 'rgba(0,0,0,0.35)');
+g.fillStyle = fl; g.fillRect(0, 0, W, H);
+
+// layers from the deepest (closest to the channel, darkest) out to the nearest (brightest, at the screen edge)
+const N = TH.layers.length;
+const sides = [-1, 1];
+const edges = {};
+for (const s of sides) edges[s] = [...Array(N)].map((_, i) => edgeFn(18 + (N - 1 - i) * 22, 10 + i * 2, TH.style));
+
+function wallPath(s, f) {  // closed shape from the screen edge to the curve f
+  g.beginPath();
+  const X = y => (s < 0 ? f(y) : W - f(y));
+  g.moveTo(s < 0 ? 0 : W, -10);
+  for (let y = -10; y <= H + 10; y += 3) g.lineTo(X(y), y);
+  g.lineTo(s < 0 ? 0 : W, H + 10); g.closePath();
+}
+
+function drawLayer(i) {
+  for (const s of sides) {
+    const f = edges[s][i];  // i=0 deepest (widest), last = nearest (narrow, at the screen edge)
+    const col = TH.layers[N - 1 - i];
+    // drop shadow toward the channel (gives depth between terraces)
+    g.save(); g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 14; g.shadowOffsetX = -s * 6;
+    wallPath(s, f); g.fillStyle = col; g.fill(); g.restore();
+    // the "little border": a lit rim on the inner edge and a darker ledge just below it
+    g.save(); wallPath(s, f); g.clip();
+    g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 7; g.beginPath();
+    for (let y = -10; y <= H + 10; y += 3) { const x = s < 0 ? f(y) - 4 : W - f(y) + 4; y === -10 ? g.moveTo(x, y) : g.lineTo(x, y) } g.stroke();
+    g.restore();
+    g.beginPath(); for (let y = -10; y <= H + 10; y += 3) { const x = s < 0 ? f(y) : W - f(y); y === -10 ? g.moveTo(x, y) : g.lineTo(x, y) }
+    g.strokeStyle = i === N - 1 ? TH.rim : shade(col, 0.35); g.globalAlpha = 0.55 + i * 0.1; g.lineWidth = 1.4; g.stroke(); g.globalAlpha = 1;
+    texture(s, f, i, col);
+  }
+}
+
+// subtle surface texture per style
+function texture(s, f, i, col) {
+  g.save(); wallPath(s, f); g.clip();
+  const n = 60 + i * 20;
+  for (let k = 0; k < n; k++) {
+    const y = R(0, H), x0 = s < 0 ? R(0, f(y)) : W - R(0, f(y));
+    if (TH.style === 'strata') { g.strokeStyle = shade(col, R(-0.25, 0.2)); g.globalAlpha = 0.5; g.lineWidth = R(0.6, 1.6);
+      g.beginPath(); g.moveTo(x0 - 20, y); g.quadraticCurveTo(x0, y + R(-3, 3), x0 + 20, y + R(-2, 2)); g.stroke() }
+    if (TH.style === 'cloud') { g.fillStyle = shade(col, R(0.05, 0.3)); g.globalAlpha = 0.18; g.beginPath(); g.arc(x0, y, R(6, 18), 0, 7); g.fill() }
+    if (TH.style === 'terrace') { g.strokeStyle = shade(col, 0.3); g.globalAlpha = 0.35; g.lineWidth = 1; g.beginPath();
+      const L = R(10, 30); g.moveTo(x0, y); g.lineTo(x0 + L * -s, y); g.lineTo(x0 + L * -s, y + R(-14, 14)); g.stroke();
+      g.globalAlpha = 0.6; g.fillStyle = shade(col, 0.45); g.beginPath(); g.arc(x0, y, 1.3, 0, 7); g.fill() }
+  }
+  g.globalAlpha = 1; g.restore();
+}
+
+// --- little people doing the topic -----------------------------------------------------------------
+function person(x, y, sc, face, col, pose) {
+  g.save(); g.translate(x, y); g.scale(face * sc, sc);
+  g.fillStyle = col; g.strokeStyle = col; g.lineCap = 'round'; g.lineWidth = 2.4;
+  g.beginPath(); g.arc(0, -15, 3.2, 0, 7); g.fill();                 // head
+  g.beginPath(); g.moveTo(0, -11); g.lineTo(0, -3); g.stroke();       // body
+  g.beginPath(); g.moveTo(0, -3); g.lineTo(-2.5, 4); g.moveTo(0, -3); g.lineTo(2.5, 4); g.stroke();  // legs
+  const a = pose; // arm reaching forward
+  g.beginPath(); g.moveTo(0, -9); g.lineTo(5 * Math.cos(a), -9 + 5 * Math.sin(a)); g.stroke();
+  g.restore();
+}
+
+function prop(kind, x, y, sc, face, col, hl) {
+  g.save(); g.translate(x, y); g.scale(face * sc, sc); g.fillStyle = col; g.strokeStyle = col; g.lineWidth = 1.8; g.lineCap = 'round'; g.lineJoin = 'round';
+  if (kind === 'gear') { const r = 6, t = 8; g.beginPath(); for (let k = 0; k < t * 2; k++) { const an = k / (t * 2) * 6.283, rr = k % 2 ? r : r + 2.4; g.lineTo(rr * Math.cos(an), -8 + rr * Math.sin(an)) } g.closePath(); g.fill();
+    g.fillStyle = hl; g.beginPath(); g.arc(0, -8, 2, 0, 7); g.fill() }
+  if (kind === 'wrench') { g.beginPath(); g.moveTo(-2, -2); g.lineTo(7, -11); g.stroke(); g.beginPath(); g.arc(8, -12, 2.6, 0, 7); g.fill() }
+  if (kind === 'lathe') { g.fillRect(-1, -6, 16, 4); g.fillRect(0, -2, 3, 5); g.fillRect(12, -2, 3, 5); g.fillStyle = hl; g.fillRect(5, -9, 5, 3) }
+  if (kind === 'beam') { g.fillRect(-2, -12, 18, 2.5); g.fillRect(-2, -12, 2.5, 12); g.fillRect(13.5, -12, 2.5, 12); g.strokeStyle = hl; g.beginPath(); g.moveTo(7, -9.5); g.lineTo(7, -4); g.stroke() }
+  if (kind === 'plane') { g.beginPath(); g.moveTo(0, -12); g.lineTo(16, -14); g.lineTo(18, -12); g.lineTo(0, -10); g.closePath(); g.fill(); g.beginPath(); g.moveTo(7, -13); g.lineTo(11, -19); g.lineTo(12, -13); g.fill(); g.beginPath(); g.moveTo(7, -11); g.lineTo(11, -6); g.lineTo(12, -11); g.fill() }
+  if (kind === 'rocket') { g.beginPath(); g.moveTo(6, -22); g.lineTo(9, -15); g.lineTo(9, -4); g.lineTo(3, -4); g.lineTo(3, -15); g.closePath(); g.fill(); g.fillStyle = hl; g.beginPath(); g.moveTo(4, -3); g.lineTo(6, 2); g.lineTo(8, -3); g.fill() }
+  if (kind === 'sock') { g.beginPath(); g.moveTo(4, 4); g.lineTo(4, -16); g.stroke(); g.fillStyle = hl; g.beginPath(); g.moveTo(4, -16); g.lineTo(14, -14); g.lineTo(14, -11); g.lineTo(4, -12); g.fill() }
+  if (kind === 'kite') { g.beginPath(); g.moveTo(12, -24); g.lineTo(16, -19); g.lineTo(12, -13); g.lineTo(8, -19); g.closePath(); g.fill(); g.lineWidth = 0.8; g.beginPath(); g.moveTo(4, -9); g.lineTo(12, -13); g.stroke() }
+  if (kind === 'chip') { g.fillRect(2, -12, 10, 8); g.lineWidth = 1; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(4 + k * 3, -12); g.lineTo(4 + k * 3, -14); g.moveTo(4 + k * 3, -4); g.lineTo(4 + k * 3, -2); g.stroke() } g.fillStyle = hl; g.fillRect(5, -9, 3, 2) }
+  if (kind === 'bulb') { g.fillStyle = hl; g.globalAlpha = 0.25; g.beginPath(); g.arc(8, -15, 8, 0, 7); g.fill(); g.globalAlpha = 1; g.beginPath(); g.arc(8, -15, 3.5, 0, 7); g.fill(); g.fillStyle = col; g.fillRect(6.5, -12, 3, 3) }
+  if (kind === 'scope') { g.fillRect(2, -14, 14, 10); g.strokeStyle = hl; g.lineWidth = 1; g.beginPath(); for (let k = 0; k <= 10; k++) g.lineTo(4 + k, -9 + Math.sin(k * 1.2) * 2.5); g.stroke() }
+  if (kind === 'coil') { g.lineWidth = 1.4; g.beginPath(); for (let k = 0; k <= 24; k++) g.lineTo(3 + k * 0.5, -9 + Math.sin(k * 0.9) * 3.5); g.stroke() }
+  g.restore();
+}
+
+function populate(i) {  // people stand along the top of each terrace's inner edge, facing the channel
+  const col = shade(TH.layers[N - 1 - i], -0.55);
+  for (const s of sides) {
+    const f = edges[s][i];
+    const step = [0, 0, 120, 92, 74][i] || 0; if (!step) continue;   // nobody on the deepest, darkest layers
+    for (let y = R(20, step); y < H; y += step * R(0.75, 1.25)) {
+      const sc = 0.75 + i * 0.12;
+      const x = s < 0 ? f(y) - R(10, 18) : W - f(y) + R(10, 18);
+      const fc = s < 0 ? 1 : -1;
+      person(x, y, sc, fc, col, R(-0.9, 0.3));
+      const pk = TH.props[Math.floor(rnd() * TH.props.length)];
+      prop(pk, x + fc * 4 * sc, y, sc, fc, col, TH.glow);
+      if (rnd() < 0.35) person(x - fc * 9 * sc, y + 2, sc * 0.9, fc, col, R(-1.5, -0.6));  // a buddy watching
+    }
+  }
+}
+
+function shade(hex, k) {  // k>0 lighter, k<0 darker
+  const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => k > 0 ? v + (255 - v) * k : v * (1 + k));
+  return '#' + c.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+}
+
+for (let i = 0; i < N; i++) { drawLayer(i); populate(i) }
+
+// soft haze at the top so the walls fade into the next topic above
+const hz = g.createLinearGradient(0, 0, 0, 160); hz.addColorStop(0, TH.floor); hz.addColorStop(1, 'rgba(0,0,0,0)');
+g.fillStyle = hz; g.fillRect(0, 0, W, 160);
+document.title = TH.name;
+</script>
+</body>
+</html>
