@@ -303,3 +303,36 @@ rc98("ml-overfitting-validation-1",3,{p:[
   ["8",0,"That is how far training error falls. Validation error also changed."],
   ["14",1,"The gap grows from 12 − 10 = 2 to 18 − 2 = 16."]]}});
 
+/* ---------- ml-overfitting-validation-2 · Compare errors fairly ---------- */
+/* 0 · Rule in words → formula, Fill "same". */
+rc98("ml-overfitting-validation-2",0,{p:[
+ {t:"p",x:"For a fair comparison of two models, use the [[same]] evaluation examples and the same metric, or scoring rule."},
+ {t:"p",x:"Scoring both models on one held-out set with one rule avoids confounding model quality with example difficulty."},
+ {t:"eq",lab:"Classification error rate",eq:"E / N",cap:"At least one example with a known class.",vars:[["E","number of incorrect predictions"],["N","number of predictions evaluated"]]},
+ {t:"p",x:"Multiply the rate by 100 to write it as a percent. Subtract two percentages to get the difference in **percentage points**."}]});
+
+/* 1 · Legend → formula, no interaction. In disjoint groups, both error and example counts add; pooling weights each group E/N by its share of examples. */
+rc98("ml-overfitting-validation-2",1,{p:[
+ {t:"p",x:"To **pool** errors across groups, put their counts together before dividing. Imagine one combined list in which each example appears once."},
+ {t:"vars",vars:[["E_{all}","sum of the error counts"],["N_{all}","sum of the example counts"]]},
+ {t:"eq",lab:"Pooled error rate",eq:"E_{all} / N_{all}",cap:"Groups do not overlap and use the same scoring rule."}]});
+
+/* 2 · Rule in words → worked steps, Guess. Sequential split: 0.20·1000 = 200; 0.25·800 = 200; 800 − 200 = 600. */
+rc98("ml-overfitting-validation-2",2,{p:[
+ {t:"p",x:"Pooled error gives every example equal influence, so the larger group contributes more. An average of group rates gives every group equal influence."},
+ {t:"p",x:"If you split off test data first, a validation percentage of the remainder refers to a smaller pool. Suppose you start with 1,000 examples and reserve 20% for testing."},
+ {t:"take",x:"Apply the validation fraction to the 800 remaining examples."},
+ [{t:"step",f:"0.25 × 800",v:"200",u:"validation examples"},
+  {t:"step",f:"800 − 200",v:"600",u:"training examples",fin:1}]],
+ g:{at:2,q:"You put 25% of the remaining examples in validation. Which count do you take 25% of?",o:[
+  ["1,000 examples",0,"That includes the test examples, already removed from the pool."],
+  ["800 examples",1,"The test split took 20% of 1,000, leaving 800."],
+  ["200 examples",0,"That is the number set aside for testing. Validation is sampled from the remainder."]]}});
+
+/* 3 · Worked example, no interaction. E_all = 2 + 18 = 20, N_all = 20 + 180 = 200, pooled error = 20/200 = 0.100 = 10%. */
+rc98("ml-overfitting-validation-2",3,{p:[
+ {t:"p",x:"One group has 2 errors in 20 examples. Another has 18 errors in 180 separate examples."},
+ {t:"step",f:"E_{all} = 2 + 18",v:"20",u:"errors"},
+ {t:"step",f:"N_{all} = 20 + 180",v:"200",u:"examples"},
+ {t:"step",f:"20 / 200",v:"10",u:"% error",fin:1}]});
+
