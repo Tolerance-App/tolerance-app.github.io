@@ -242,3 +242,47 @@ rc98("cond-grounding",6,{p:[
  {t:"p",x:"“That 60 Hz could be a ground loop.” A matching frequency is a clue. Check the wiring for two paths between the grounds."},
  {t:"p",x:"“Go differential on that channel.” Read between the signal wires to reject interference they share."},
  {t:"p",x:"“Where's the shield terminated?” Check where the shield bonds to the chassis. The equipment's protective earth stays connected."}]});
+
+/* ---------- cond-4-20 · The 4–20 mA loop ---------- */
+/* 0 · Plain text, no interaction. 4 mA and 20 mA are the conventional endpoints. */
+rc98("cond-4-20",0,{p:[
+ {t:"p",x:"An industrial **transmitter** converts a sensor reading into a signal for a remote recorder."},
+ {t:"p",x:"In a **4–20 mA loop**, the transmitter signals by controlling the current through the circuit. That works over long cables in a factory."}]});
+
+/* 1 · Rule in words → formula → value row, Fill "in proportion". Span = 20 − 4 = 16 mA. (12 − 4)/16 = 50.0%; (16 − 4)/16 × 1.00 MPa = 0.750 MPa = 7.50 bar. */
+rc98("cond-4-20",1,{p:[
+ {t:"p",x:"4 mA marks the bottom of the range and 20 mA the top. As the reading rises, the current above 4 mA grows [[in proportion]] to the fraction of the range used."},
+ {t:"eq",eq:"F = (I − 4) / 16",cap:"linear transmitter; current I in mA, fraction F from 0 to 1"},
+ [{t:"vt",l:"12 mA · fraction of range",v:"50.0",u:"%"},
+  {t:"vt",l:"16 mA · pressure range 0–1.00 MPa",v:"0.750",u:"MPa"}]]});
+
+/* 2 · Rule in words + Guess (too little voltage prevents full-scale current). Demo at 20 mA: 24.0 − 0.0200 × (50 + 250) = 18.0 V left. */
+rc98("cond-4-20",2,{p:[
+ {t:"p",x:"A **series loop** has one current path. The same current flows through the transmitter, wires and receiver. Extra wire resistance uses more supply voltage."},
+ {t:"p",x:"The transmitter can only regulate current while it has enough voltage left across it. Below that minimum, the current can fall short of the intended value."},
+ {t:"take",x:"Check the voltage left at the top of the current range, where the voltage drop in the wires is largest."}],
+ g:{at:1,q:"A longer cable leaves the transmitter below its minimum operating voltage at full scale. What happens to the current there?",o:[
+  ["It can fall short",1,"The transmitter needs enough voltage after the wires and receiver take their share."],
+  ["It still reaches full scale",0,"Current is the same throughout the loop, but the transmitter needs voltage to hold it at the intended value."]]}});
+
+/* 3 · Compare pair + Guess (open wire → 0 mA). Open circuit has no path for current; 4 mA is the specified low endpoint. */
+rc98("cond-4-20",3,{p:[
+ {t:"p",x:"The transmitter reports the bottom of its range at 4 mA. Engineers call this a **live zero**."},
+ {t:"pc",l:"Broken wire",c:"An open circuit interrupts the only current path",v:"0 mA",warn:1},
+ {t:"p",x:"That separation lets the receiver tell an empty tank from a loss of loop current. A dead supply can also give 0 mA."}],
+ g:{at:1,q:"The tank stays full but one loop wire breaks. What does the receiver read?",o:[
+  ["0 mA",1,"A broken wire opens the circuit. Current has no complete path."],
+  ["4 mA",0,"That would be a valid bottom-of-range reading from a powered transmitter on a closed loop."]]}});
+
+/* 4 · Legend → formula → worked steps, no interaction. 0.00400 A × 250 Ω = 1.00 V; 0.0200 A × 250 Ω = 5.00 V. */
+rc98("cond-4-20",4,{p:[
+ {t:"p",x:"The receiver can read the loop current as a voltage across a precision resistor called a **shunt**."},
+ {t:"vars",vars:[["I","loop current through the shunt"],["R","shunt resistance"],["V","voltage the receiver reads"]]},
+ {t:"eq",eq:"V = I R",cap:"250 Ω shunt, negligible current into the voltage input"},
+ {t:"step",f:"0.00400 A × 250 Ω",v:"1.00",u:"V"},
+ {t:"step",f:"0.0200 A × 250 Ω",v:"5.00",u:"V",fin:1}]});
+
+/* 5 · Terms in context, Fill "from the loop". Two-wire means one pair for power and signal; 3.6 mA is the NAMUR NE 43 low-fault threshold when configured. */
+rc98("cond-4-20",5,{p:[
+ {t:"p",x:"“It's a two-wire, loop-powered transmitter.” It draws power [[from the loop]]. The same pair carries the supply current and the reading."},
+ {t:"p",x:"“We're reading 3.6 mA.” A transmitter configured to signal faults at 3.6 mA or lower is reporting a fault. Check how it's configured."}]});
