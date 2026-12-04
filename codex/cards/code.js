@@ -246,3 +246,38 @@ rc98("code-matlab-4",3,{p:[
  {t:"pc",l:"Well-conditioned",c:"little amplification",v:"cond(A) ≈ 1"},
  {t:"pc",l:"Ill-conditioned",c:"large changes in the answer",v:"cond(A) ≫ 1",warn:1},
  {t:"take",x:"A condition number around $10^{16}$ in double precision is a warning that roundoff alone can swamp the answer."}]});
+
+/* ---------- code-c-1 · Types and integer math ---------- */
+/* 0 · Terms → value rows, Fill "twice as many". uint8_t max 2⁸−1 = 255; int16_t limits −2¹⁵ … 2¹⁵−1; int32_t max 2³¹−1 ≈ 2.147×10⁹; 2¹² = 4096. */
+rc98("code-c-1",0,{p:[
+ {t:"p",x:"Each extra bit gives [[twice as many]] possible patterns. A 12-bit analog-to-digital converter (ADC) can produce 4,096 distinct codes."},
+ {t:"p",x:"When a platform provides the exact-width types in <stdint.h>, the number in the name gives the bit count."},
+ [{t:"vt",l:"Unsigned · uint8_t",v:"0 … 255"},
+  {t:"vt",l:"Signed · int16_t",v:"−32,768 … 32,767"},
+  {t:"vt",l:"Signed · int32_t",v:"≈ ±2.147 billion"}],
+ {t:"take",x:"Unsigned types start at zero. Signed types reserve patterns for negative values."}]});
+
+/* 1 · Compare pair + Guess. 7 = 2·3 + 1; −7 = 2·(−3) − 1; C99+ integer division truncates toward zero. */
+rc98("code-c-1",1,{p:[
+ {t:"p",x:"With integer operands, C returns an integer quotient. For example, 7 divided by 2 gives 3 with remainder 1."},
+ {t:"code",l:["-7 / 2  // -3","-7 % 2  // -1"]},
+ {t:"take",x:"Integer division truncates toward zero. The remainder from % keeps the dividend's sign if it is nonzero."}],
+ g:{at:1,q:"In modern C, where does −7 / 2 land?",o:[
+  ["−3",1,"Truncation removes the fraction, moving toward zero."],
+  ["−4",0,"That's flooring. C integer division moves toward zero."]]}});
+
+/* 2 · Worked example, no interaction. 250+10 = 260; convert to uint8_t modulo 2⁸: 260−256 = 4. */
+rc98("code-c-1",2,{p:[
+ {t:"p",x:"**Overflow** means a result lies outside the range of the type doing the arithmetic. Unsigned arithmetic wraps around."},
+ {t:"code",l:["#include <stdint.h>","uint8_t x = 250;","x += 10;  // x becomes 4"]},
+ {t:"p",x:"Here C adds in int, giving 260. Storing back in the 8-bit unsigned type keeps the remainder after division by 256."},
+ {t:"take",x:"Overflow in signed arithmetic has **undefined behavior**. C places no requirements on what the program does then."}]});
+
+/* 3 · Compare pair + Guess. (float)7/2 and 7/2.0 give 7÷2 = 3.5; (float)(7/2) first truncates to 3, then converts to 3.0. */
+rc98("code-c-1",3,{p:[
+ {t:"p",x:"A **cast** converts a value to another type. A decimal literal such as 2.0 has type double, a floating-point type."},
+ {t:"code",l:["7 / 2.0         // 3.5 as double","(float)7 / 2    // 3.5 as float","(float)(7 / 2)  // 3.0 as float"]},
+ {t:"take",x:"Convert an operand before dividing if you want to keep the fraction."}],
+ g:{at:1,q:"Which cast lets the division keep its fraction?",o:[
+  ["Cast before dividing",1,"An operand becomes floating point, so C uses floating-point division."],
+  ["Cast after dividing",0,"The integer quotient has already lost its fraction before the cast runs."]]}});
