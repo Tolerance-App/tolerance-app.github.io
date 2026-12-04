@@ -375,3 +375,32 @@ rc98("code-c-4",3,{p:[
  g:{at:1,q:"For the same signed 16-bit word, what happens to the range if you use fewer fraction bits?",o:[
   ["It gets wider",1,"Each stored integer stands for a bigger value per count, so the same stored limits reach farther."],
   ["It gets narrower",0,"Fewer fraction bits make the steps coarser. The same number of steps then spans a wider range."]]}});
+
+/* ---------- code-functions-1 · Arguments and returned values ---------- */
+/* 0 · Terms → code, no interaction. def example names one parameter v; double multiplies its argument by 2. */
+rc98("code-functions-1",0,{p:[
+ {t:"p",x:"A **function** packages instructions you can call by name. A **parameter** is an input name in its definition."},
+ {t:"code",l:["def double(v):","    return 2 * v"]},
+ {t:"p",x:"Here v is a parameter. An **argument** is the actual value supplied when you call the function."}]});
+
+/* 1 · Compare pair + Guess. A call that reaches its end without return yields None, regardless of what it printed. */
+rc98("code-functions-1",1,{p:[
+ {t:"p",x:"A **caller** is the code that made the call. A return statement ends the call and sends a value back to that code."},
+ {t:"code",l:["def show(v):","    print(v)"]},
+ {t:"p",x:"If a Python function reaches the end without a return statement, its returned value is None, Python's value for no result."},
+ {t:"take",x:"Printing displays text. Returning gives the caller a result it can use."}],
+ g:{at:2,q:"What does a call to show return to the caller?",o:[
+  ["The original argument",0,"The argument is printed, but the function never returns it."],
+  ["None",1,"Python returns None automatically when the call reaches the end without a return statement."]]}});
+
+/* 2 · Process chain, Fill "feeds". Using the value returned by one call as another call's input composes the computations. */
+rc98("code-functions-1",2,{p:[
+ {t:"p",x:"A returned value [[feeds]] the next calculation directly."},
+ {t:"chain",items:["call a function","store its result","use the result"],hl:1},
+ {t:"take",x:"The caller can save it, combine it with other values, or use it in a test."}]});
+
+/* 3 · Worked example, no interaction. double(3) = 2 × 3 = 6, then print shows 6. */
+rc98("code-functions-1",3,{p:[
+ {t:"p",x:"Follow the call in order. The argument is 3. The parameter v takes that value."},
+ {t:"code",l:["result = double(3)  # returns 6","print(result)      # displays 6"]},
+ {t:"take",x:"Python computes the return value before finishing the assignment. The next line then prints the stored result."}]});
