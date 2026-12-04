@@ -99,3 +99,39 @@ rc98("ml-learning-3",3,{p:[
   ["Validation rows only",0,"This would tune the transformation to the held-out examples."],
   ["Training and validation rows",0,"The held-out values would influence the model through the shared mean."]]}});
 
+/* ---------- ml-learning-4 · Metrics for rare events ---------- */
+/* 0 · Definition → compare pair, Guess. Accuracy = 100% − 1% = 99%; caught = 0 by the always-good rule. */
+rc98("ml-learning-4",0,{p:[
+ {t:"p",x:"**Accuracy** is the share of all predictions that are correct. Suppose 1% of parts are defective, and a model marks every part as good."},
+ {t:"take",x:"The model is 99% accurate and catches zero defects."},
+ {t:"p",x:"When one class is rare, check how well the model finds that class. Accuracy mostly reflects what it does on the common class."}],
+ g:{at:1,q:"What accuracy does the always-good model report?",o:[
+  ["1%",0,"That's the share of defects. Every one of those predictions is wrong."],
+  ["99%",1,"The model correctly calls every good part good, and good parts make up 99% of the batch."],
+  ["100%",0,"The model gives every part the same answer. That answer is wrong on the defective parts."]]}});
+
+/* 1 · Legend → formulas, Fill "among the flagged parts". */
+rc98("ml-learning-4",1,{p:[
+ {t:"vars",vars:[["TP","true positives, defects flagged"],["FP","false positives, good parts flagged"],["FN","false negatives, defects missed"]]},
+ {t:"p",x:"**Precision** asks what share are defective [[among the flagged parts]]."},
+ {t:"eq",lab:"Precision",eq:"TP / (TP + FP)",cap:"At least one part is flagged."},
+ {t:"p",x:"**Recall** asks what share of all defective parts were flagged. Focus on recall when missing a defect is especially costly."},
+ {t:"eq",lab:"Recall",eq:"TP / (TP + FN)",cap:"At least one part is defective."}]});
+
+/* 2 · Plain text, Guess (recall can only rise or stay flat at fixed scores). */
+rc98("ml-learning-4",2,{p:[
+ {t:"p",x:"The **alarm threshold** is a cutoff. At fixed model scores, flag any part whose score meets or exceeds it."},
+ {t:"take",x:"Lowering the threshold can raise recall or leave it unchanged. Any defect already flagged stays flagged."},
+ {t:"p",x:"Precision falls when the added parts contain a lower share of defects than the parts already flagged. This often happens as the threshold goes down."}],
+ g:{at:1,q:"If the newly flagged parts include real defects, what happens to recall?",o:[
+  ["It rises",1,"More defects are now flagged, and the total number of defects is fixed."],
+  ["It falls",0,"The total number of defects stays fixed, and the lower cutoff cannot remove a flagged defect."],
+  ["It stays the same",0,"Catching additional defects increases the share of real defects caught."]]}});
+
+/* 3 · Worked example, no interaction. At 2000 parts, 1% gives 20 defective and 1980 good; 0.90·20 = 18 true alarms, 0.05·1980 = 99 false alarms, 18/117 = 15.38%. */
+rc98("ml-learning-4",3,{p:[
+ {t:"p",x:"Suppose 20 of 2,000 parts are defective (1%). Recall is 90%, and the false-alarm rate is 5% of the 1,980 good parts."},
+ {t:"step",f:"0.90 × 20",v:"18",u:"true alarms"},
+ {t:"step",f:"0.05 × 1,980",v:"99",u:"false alarms"},
+ {t:"step",f:"18 / (18 + 99)",v:"15.38",u:"% precision",fin:1},
+ {t:"p",x:"With so many good parts, even a low false-alarm rate can swamp the real alarms."}]});
