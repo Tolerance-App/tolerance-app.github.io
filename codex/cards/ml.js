@@ -68,3 +68,34 @@ rc98("ml-learning-2",3,{p:[
  {t:"step",f:"2(0.600 − 3)",v:"−4.80",u:""},
  {t:"step",f:"0.600 + 0.480",v:"1.080",u:"",fin:1}]});
 
+/* ---------- ml-learning-3 · Overfitting and validation ---------- */
+/* 0 · Definition → compare pair, no interaction. */
+rc98("ml-learning-3",0,{p:[
+ {t:"p",x:"**Generalization** means predicting well on new examples from the intended use setting."},
+ {t:"p",x:"A model can learn accidental features of its training examples, such as random noise in the measurements."},
+ {t:"take",x:"Low error on training examples and high error on comparable new examples suggest **overfitting**."}]});
+
+/* 1 · Rule in words → process chain, Fill "lowest". Five equal folds give 1000/5 = 200 validation examples and 1000 − 200 = 800 training examples per fit. */
+rc98("ml-learning-3",1,{p:[
+ {t:"p",x:"Fit model parameters on the training data. Set aside **validation data** to estimate how candidates do on unseen examples."},
+ {t:"p",x:"When comparing the same error measure, favor the candidate with the [[lowest]] validation error."},
+ {t:"p",x:"In **five-fold cross-validation**, split data into five groups. Fit on four and validate on the fifth, rotating the held-out group and averaging the scores."},
+ {t:"p",x:"With 1,000 examples in equal folds, each fit uses 800 examples and validates on 200."}]});
+
+/* 2 · Compare pair, Fill "more flexible". */
+rc98("ml-learning-3",2,{p:[
+ {t:"p",x:"A model that misses the real pattern can give high error on both training and validation sets. This is **underfitting**, often due to **high bias**."},
+ {t:"p",x:"If the model is too rigid, try a [[more flexible]] model or more informative inputs."},
+ {t:"p",x:"A flexible model can capture patterns a rigid model misses. It can also chase noise. **High variance** means its predictions change a lot when the training sample changes."},
+ {t:"p",x:"Check validation error across candidates. It can rise again when added flexibility mainly fits noise."}]});
+
+/* 3 · Process chain, Guess. */
+rc98("ml-learning-3",3,{p:[
+ {t:"p",x:"**Data leakage** occurs when the fitting process sees information meant to be held out. Scaling features, or input measurements, can leak data if the scaling uses a learned mean."},
+ {t:"take",x:"Learn the scaling mean from the training rows alone. Apply that same scaling to validation rows."},
+ {t:"p",x:"Keep duplicates together when splitting. Reserve a final test set for evaluation after all model choices are fixed."}],
+ g:{at:1,q:"Which rows should determine the mean used to scale a feature during validation?",o:[
+  ["Training rows only",1,"The mean is part of the fitted transformation. Validation rows must stay out of that fit."],
+  ["Validation rows only",0,"This would tune the transformation to the held-out examples."],
+  ["Training and validation rows",0,"The held-out values would influence the model through the shared mean."]]}});
+
