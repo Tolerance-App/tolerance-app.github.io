@@ -57,3 +57,30 @@ rc98("calc2-integration-2",3,{p:[
  g:{at:1,q:"What does that sine term contribute across these bounds?",o:[
   ["A positive amount",0,"The numerator is zero at each bound, so their difference is zero."],
   ["Zero",1,"Both bounds give zero for the sine term."]]}});
+
+/* ---------- calc2-integration-3 · Trigonometric substitution ---------- */
+/* 0 · Plain text, no interaction */
+rc98("calc2-integration-3",0,{p:[
+ {"t":"p","x":"A root of a sum or difference of squares can be awkward to integrate."},
+ {"t":"p","x":"Substitute a trigonometric expression for $x$. The identity you need depends on the sign and order of the squares."}]});
+
+/* 1 · Legend → formula, no interaction. x=5sin(π/6)=5/2=2.5; a²−a²sin²θ=a²cos²θ */
+rc98("calc2-integration-3",1,{p:[
+ {"t":"p","x":"For $√{a^2 − x^2}$, let $a$ be a fixed positive number and choose an angle $θ$ in radians."},
+ {"t":"eq","eq":"x = a sin(θ)","cap":"x and a are dimensionless, "},
+ {"t":"p","x":"For example, with $a=5$ and $θ=π/6$, the sine is $1/2$ and $x=2.5$."}]});
+
+/* 2 · Terms, Guess. √(a²cos²θ)=a|cosθ| for a>0 */
+rc98("calc2-integration-3",2,{p:[
+ {"t":"p","x":"The square root has to be nonnegative. Suppose you choose an angle with negative cosine."},
+ {"t":"p","x":"The result is $a"},
+ {"t":"p","x":"Replace the differential $dx$ with $a cos(θ) dθ$. With bounds on $x$, convert them to angles too."}],
+ g:{at:1,q:"How does $√{a^2 cos^2(θ)}$ compare with $a cos(θ)$ there?",o:[
+  ["They are equal",0,"The root is positive here, while the cosine expression is negative."],
+  ["They have opposite signs",1,"The root takes the magnitude of the negative cosine expression."]]}});
+
+/* 3 · Process chain, Fill "perfect square". sin²θ+cos²θ=1, hence 1−sin²θ=cos²θ */
+rc98("calc2-integration-3",3,{p:[
+ {"t":"p","x":"The Pythagorean identity turns the expression under the root into a [[perfect square]]."},
+ {"t":"eq","eq":"1 − sin^2(θ) = cos^2(θ)"},
+ {"t":"take","x":"Choose the substitution and angle range, then replace $x$ and $dx$ before integrating."}]});
