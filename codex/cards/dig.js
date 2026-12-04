@@ -182,3 +182,51 @@ rc98("adc-architectures",5,{p:[
  {t:"p",x:"“Use a SAR if you're **muxing** channels.” A multiplexer selects which sensor feeds the ADC. A SAR can start fresh once the new input settles."},
  {t:"p",x:"“Mind the **filter settling**.” After a channel switch, a sigma-delta filter can still include readings from the previous channel."},
  {t:"p",x:"“Flash is overkill.” Its speed can be worth the hardware at rates measured in billions of samples per second."}]});
+
+/* ---------- adc-enob · ENOB and real resolution ---------- */
+/* 0 · Plain text, no interaction. */
+rc98("adc-enob",0,{p:[
+ {t:"p",x:"The number of bits on an ADC's box tells you how many codes it can report."},
+ {t:"p",x:"Real measurements also contain random variation and unwanted changes to the waveform. Those can limit the precision you get."}]});
+
+/* 1 · Terms, Fill "combined". SINAD uses the signal power divided by the sum of noise and distortion powers, expressed in dB. */
+rc98("adc-enob",1,{p:[
+ {t:"p",x:"**Noise** is unwanted variation. **Distortion** changes the shape of the signal, for example by adding tones at multiples of its frequency."},
+ {t:"p",x:"**SINAD**, expressed in decibels (dB), compares signal power with the [[combined]] power of noise and distortion."},
+ {t:"take",x:"Both random noise and distortion count against SINAD. SNR, the signal-to-noise ratio, counts noise alone."}]});
+
+/* 2 · Legend → formula → value row, no interaction. Invert SINAD ≈ 6.0206N + 1.7609 dB; (74 − 1.76)/6.02 = 12.00 bits. */
+rc98("adc-enob",2,{p:[
+ {t:"p",x:"The **effective number of bits** (ENOB) is the resolution an ideal ADC would need to match the measured SINAD."},
+ {t:"eq",lab:"Effective number of bits",eq:"ENOB = (S − 1.76)/6.02",cap:"full-scale sine test",vars:[["S","measured SINAD in dB"]]},
+ {t:"vt",l:"SINAD of 74 dB",v:"12.0",u:"bits"}]});
+
+/* 3 · Definition → compare pair, Guess (one larger spur worsens SFDR at fixed total unwanted power). SFDR uses signal/spur power; a larger divisor lowers the ratio. */
+rc98("adc-enob",3,{p:[
+ {t:"p",x:"A **spur** is an unwanted tone. Imagine the same input signal and the same total unwanted power, but some of that power shifts into one larger spur."},
+ {t:"p",x:"**Spurious-free dynamic range** (SFDR) measures the gap in dB between the signal and the largest spur. The larger spur shrinks that gap."},
+ {t:"take",x:"SINAD tracks the combined unwanted power. SFDR matters when a single false tone could be mistaken for a real signal."}],
+ g:{at:1,q:"What happens to the gap between the signal and the largest spur?",o:[
+  ["It shrinks",1,"The signal stays fixed while the largest unwanted tone grows, bringing the two levels closer."],
+  ["It stays the same",0,"The total unwanted power stays fixed, but the strongest spur now carries more of it."]]}});
+
+/* 4 · Compare pair, Fill "lower". Usual Gaussian-noise convention: peak-to-peak ≈ 6.6σ, so log2(6.6) = 2.722 bits. */
+rc98("adc-enob",4,{p:[
+ {t:"p",x:"For slow ADCs, **effective resolution** compares the input range to RMS noise. RMS is a measure of typical noise size."},
+ {t:"p",x:"**Noise-free resolution** compares the range to peak-to-peak noise, the spread between the low and high noise limits used in the test. It is [[lower]]."},
+ [{t:"pc",l:"Peak-to-peak noise",c:"common Gaussian convention",v:"≈ 6.6 × RMS"},
+  {t:"pc",l:"Noise-free resolution",c:"under that convention",v:"≈ 2.72 bits fewer"}]]});
+
+/* 5 · Scaling, Guess (RMS noise halves). Four independent samples give σ/√4 = σ/2; log2(2) = 1 bit. */
+rc98("adc-enob",5,{p:[
+ {t:"p",x:"**Oversampling** takes readings faster than the signal bandwidth requires. Average nearby samples while the signal level is effectively steady."},
+ {t:"p",x:"Averaging four independent readings halves the RMS noise, equivalent to one bit of resolution at the same full-scale range."},
+ {t:"take",x:"Random errors partly cancel. Repeatable distortion stays in the average."}],
+ g:{at:1,q:"Average four readings with independent random noise. How does the RMS noise change?",o:[
+  ["It halves",1,"Independent noise powers add, so the RMS of the average falls by the square root of the sample count."],
+  ["It drops to one quarter",0,"That is the change in noise power. RMS noise amplitude falls by the square root of that factor."]]}});
+
+/* 6 · Workplace terms, no interaction. 16 bits and about 13 ENOB are illustrative nominal and measured resolutions. */
+rc98("adc-enob",6,{p:[
+ {t:"p",x:"“It's a 16-bit part but we get about 13.” The output word has 16 bits. Noise and distortion give it the SINAD of an ideal ADC with about 13 bits."},
+ {t:"p",x:"Ask for the ENOB at your input frequency. For a slow measurement, check whether the datasheet quotes effective or noise-free bits."}]});
