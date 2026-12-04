@@ -230,3 +230,54 @@ rc98("adc-enob",5,{p:[
 rc98("adc-enob",6,{p:[
  {t:"p",x:"“It's a 16-bit part but we get about 13.” The output word has 16 bits. Noise and distortion give it the SINAD of an ideal ADC with about 13 bits."},
  {t:"p",x:"Ask for the ENOB at your input frequency. For a slow measurement, check whether the datasheet quotes effective or noise-free bits."}]});
+
+/* ---------- adc-driving · Driving a SAR input ---------- */
+/* 0 · Plain text, no interaction. */
+rc98("adc-driving",0,{p:[
+ {t:"p",x:"A successive approximation (SAR) ADC holds a sampled voltage while it works out the code one bit at a time."},
+ {t:"p",x:"Its **driver** is the circuit that feeds it. The sample only represents the intended voltage if the driver lets the input settle in time."}]});
+
+/* 1 · Plain text, Fill "briefly". */
+rc98("adc-driving",1,{p:[
+ {t:"p",x:"A switch connects the input to a **sampling capacitor**, which stores the sample voltage."},
+ {t:"p",x:"When the switch closes, current [[briefly]] flows as the capacitor moves toward the input voltage."},
+ {t:"take",x:"This short surge, called **charge kickback**, can disturb the voltage right at the ADC pin."}]});
+
+/* 2 · Process chain, Guess (the nearby capacitor supplies the initial charge). */
+rc98("adc-driving",2,{p:[
+ {t:"p",x:"Put a small **RC network**, a series resistor and a capacitor to ground, at the ADC input pin."},
+ {t:"p",x:"The local capacitor supplies much of the initial charge. The driver amplifier then refills it through the resistor."},
+ {t:"chain",items:["Switch closes","Local capacitor supplies charge","Driver refills it"],hl:1},
+ {t:"p",x:"The voltage must settle before **acquisition** ends and the ADC disconnects its sampling capacitor."}],
+ g:{at:1,q:"In that circuit, what acts as the local charge reservoir right at the pin?",o:[
+  ["The capacitor",1,"It stores charge at the input pin and can supply it when the sampling switch closes."],
+  ["The series resistor",0,"The resistor limits the current between the amp and pin. The capacitor stores the charge."]]}});
+
+/* 3 · Legend → formula → value rows, no interaction. Full-scale step error e^(−t/τ) ≤ 1/2^(N+1); (12+1)ln 2 = 9.011; (16+1)ln 2 = 11.78. */
+rc98("adc-driving",3,{p:[
+ {t:"p",x:"During acquisition, let the input settle within half an LSB, or half a code step."},
+ {t:"vars",vars:[["t","acquisition time"],["τ","input time constant, the settling time scale"],["N","ADC bits"],["ln","natural logarithm"]]},
+ {t:"eq",lab:"Minimum settling time",eq:"t/τ ≥ (N + 1) ln 2",cap:"full-scale step, single-time-constant settling"},
+ [{t:"vt",l:"12-bit ADC",v:"t ≥ 9.01 τ",u:""},
+  {t:"vt",l:"16-bit ADC",v:"t ≥ 11.8 τ",u:""}]]});
+
+/* 4 · Compare pair, Guess (the filter response shifts with input voltage). Filter corner f_c = 1/(2πRC) for an ideal single-pole RC. */
+rc98("adc-driving",4,{p:[
+ {t:"p",x:"C0G and X7R are types of ceramic capacitors. An X7R's capacitance, how much charge it stores per volt, can change with the voltage across it."},
+ {t:"p",x:"That changes the filter's **corner frequency**, where it begins to roll off. The filter then shapes different parts of a wave differently and adds distortion."},
+ {t:"take",x:"With C0G, capacitance stays much steadier as voltage changes, keeping the filter response more constant."}],
+ g:{at:1,q:"If the X7R capacitance changes as the input swings, what happens to the RC filter's corner?",o:[
+  ["It can shift with voltage",1,"Both the resistor and capacitor set the corner, so changing capacitance moves it."],
+  ["It stays fixed",0,"A fixed resistor alone doesn't fix the corner. The capacitance matters too."]]}});
+
+/* 5 · Process chain, no interaction. */
+rc98("adc-driving",5,{p:[
+ {t:"p",x:"The **reference** sets the voltage scale used during the bit trials. Each trial can draw a short burst of charge from the reference pin."},
+ {t:"p",x:"If the pin voltage briefly falls, or **droops**, the trial levels shift and codes can be wrong, including near the top of the range."},
+ {t:"take",x:"A local capacitor supplies charge at the pin. A suitable reference buffer can help keep the voltage steady. Follow the ADC's drive requirements."}]});
+
+/* 6 · Workplace terms, Fill "before". */
+rc98("adc-driving",6,{p:[
+ {t:"p",x:"“Is the driver settling in the acquisition window?” asks whether the sampled input reaches its target [[before]] conversion starts."},
+ {t:"p",x:"“Put a C0G on the input” addresses distortion from changing input capacitance."},
+ {t:"take",x:"“The reference is drooping during the bit trials” points to a separate check at the reference pin while the ADC converts."}]});
