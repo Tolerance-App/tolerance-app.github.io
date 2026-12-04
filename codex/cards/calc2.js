@@ -532,3 +532,30 @@ rc98("calc2-power-series-4",2,{p:[
 rc98("calc2-power-series-4",3,{p:[
  {"t":"p","x":"Within the radius, power series and their termwise derivatives converge uniformly on smaller closed intervals. There, convergence controls the infinite operations."},
  {"t":"take","x":"For a ratio near the center, keep expanding until you find the **leading nonzero power** after cancellation."}]});
+
+/* ---------- calc2-parametric-polar-1 · Parametric derivatives ---------- */
+/* 0 · Terms, no interaction */
+rc98("calc2-parametric-polar-1",0,{p:[
+ {"t":"p","x":"A **parameter** is an input used to trace a path. A single value of $t$ gives the point with coordinates $x(t)$ and $y(t)$."},
+ {"t":"p","x":"As $t$ changes, both coordinates may change. Their derivatives with respect to $t$ describe the horizontal and vertical rates."}]});
+
+/* 1 · Legend → formula, no interaction. 6/2=3 */
+rc98("calc2-parametric-polar-1",1,{p:[
+ {"t":"p","x":"Use primes for derivatives with respect to $t$. The slope $dy/dx$ compares the change in height with the change in horizontal position."},
+ {"t":"eq","eq":"dy/dx = y′/x′","cap":"Differentiable coordinates, where x′ ≠ 0"},
+ {"t":"p","x":"If the vertical rate is $6$ and the horizontal rate is $2$, the slope is $3$."}]});
+
+/* 2 · Rule in words → formula, Fill "divide again" */
+rc98("calc2-parametric-polar-1",2,{p:[
+ {"t":"p","x":"Treat the slope $m=dy/dx$ as a function of $t$. Its derivative $m′$ measures slope change per unit of $t$."},
+ {"t":"p","x":"To get slope change per unit of $x$, [[divide again]] by the horizontal rate."},
+ {"t":"eq","eq":"d^2y/dx^2 = m′/x′","cap":"Where the required derivatives exist and x′ ≠ 0"}]});
+
+/* 3 · Worked example, Guess. dy/dt=3t², dx/dt=2t; at t=2, 12/4=3 */
+rc98("calc2-parametric-polar-1",3,{p:[
+ {"t":"p","x":"For dimensionless $x(t)=t^2$ and $y(t)=t^3$, the coordinate rates are $2t$ and $3t^2$."},
+ {"t":"p","x":"Use the chain rule to divide the vertical rate by the horizontal rate."},
+ {"t":"step","f":"dy/dx at t = 2","v":"12/4 = 3","u":"","fin":1}],
+ g:{at:1,q:"Which kind of rate does $3t^2$ describe before conversion?",o:[
+  ["Vertical change per unit of x",0,"Differentiating with respect to t gives a parameter rate. The x-rate still needs division by 2t."],
+  ["Vertical change per unit of t",1,"The chain rule converts from t to x using the horizontal rate."]]}});
