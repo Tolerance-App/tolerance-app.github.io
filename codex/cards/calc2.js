@@ -377,3 +377,29 @@ rc98("calc2-series-2",3,{p:[
  g:{at:1,q:"What can you conclude from that comparison alone?",o:[
   ["The proposed series converges",0,"The benchmark is smaller. It does not bound the growth of the proposed sum from above."],
   ["The result is inconclusive",1,"A convergent lower bound leaves room for either outcome."]]}});
+
+/* ---------- calc2-series-3 · Alternating and absolute convergence ---------- */
+/* 0 · Plain text, no interaction */
+rc98("calc2-series-3",0,{p:[
+ {"t":"p","x":"An alternating series has terms that switch sign at every step."},
+ {"t":"p","x":"A pair of opposite terms partially cancels. The signed sum can converge even if the same magnitudes, added positively, diverge."}]});
+
+/* 1 · Formula → value rows, Fill "upper bound". Omitted magnitude after 20 harmonic terms is 1/(20+1)=0.047619… */
+rc98("calc2-series-3",1,{p:[
+ {"t":"p","x":"If the magnitudes eventually decrease to zero, the alternating series converges. If they decrease from the first omitted term onward, that term's magnitude gives an [[upper bound]] on the error."},
+ {"t":"p","x":"Here **truncation error** is the difference between the infinite sum and the partial sum you kept."},
+ {"t":"step","f":"1/(20 + 1)","v":"0.04762","u":"","fin":1},
+ {"t":"rel","x":"Alternating harmonic series after 20 terms"}]});
+
+/* 2 · Terms, no interaction */
+rc98("calc2-series-3",2,{p:[
+ {"t":"p","x":"**Absolute convergence** means the sum of magnitudes converges. It guarantees convergence of the signed sum too."},
+ {"t":"p","x":"**Conditional convergence** means the signed sum converges while the sum of magnitudes diverges."}]});
+
+/* 3 · Terms, Guess. The magnitudes form ∑1/n, divergent; signs alternate and 1/n decreases to zero */
+rc98("calc2-series-3",3,{p:[
+ {"t":"p","x":"The alternating harmonic series starts $1−1/2+1/3−…$. The magnitudes decrease to zero."},
+ {"t":"take","x":"The convergence is conditional. Shrinking alternating steps control the signed total even though the positive magnitudes have an infinite sum."}],
+ g:{at:1,q:"How does this series converge?",o:[
+  ["Absolutely",0,"Taking magnitudes gives the diverging harmonic series."],
+  ["Conditionally",1,"The signed sum converges by alternation, while the magnitude sum diverges."]]}});
