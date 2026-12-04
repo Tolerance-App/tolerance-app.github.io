@@ -311,3 +311,32 @@ rc98("code-c-2",3,{p:[
  {t:"code",l:["void inc(int *n) {","    (*n)++;","}"]},
  {t:"code",l:["int x = 5;","inc(&x);  // x becomes 6"]},
  {t:"take",x:"A copied pointer still points to the same object. The function can update that object by dereferencing it."}]});
+
+/* ---------- code-c-3 · Bitwise operations and registers ---------- */
+/* 0 · Terms → worked value, Fill "one at a time". With zero-based bit positions, shifting 1 by 5 gives 2⁵ = 32. */
+rc98("code-c-3",0,{p:[
+ {t:"p",x:"A hardware **register** is a storage location that controls or reports part of a device. Its individual bits can have different jobs."},
+ {t:"p",x:"A **mask** marks the bits you want to work with. With a mask, you can select bits [[one at a time]] even inside a larger word."},
+ {t:"code",l:["1u << 5  // 32"]},
+ {t:"take",x:"Bit positions count from zero at the right. Shift an unsigned 1 left by the selected position to make a one-bit mask."}]});
+
+/* 1 · Rule in words → code, no interaction. A mask with 1 only at n sets or tests that bit; its complement has 0 only at n. */
+rc98("code-c-3",1,{p:[
+ {t:"p",x:"For an ordinary read/write register and an unsigned mask wide enough for it, pick an index n within the mask's width."},
+ {t:"code",l:["unsigned mask = 1u << n;","reg |= mask;    // OR sets","reg &= ~mask;   // AND clears","reg ^= mask;    // XOR toggles","if (reg & mask) { /* bit set */ }"]},
+ {t:"take",x:"Toggle means flip. The ~ operator flips all bits of the mask so AND clears just the selected position."}]});
+
+/* 2 · Compare pair + Guess. For 0x05 and bit 1, 0x05 OR 0x02 = 0x07; assignment of 0x02 overwrites 0x05. */
+rc98("code-c-3",2,{p:[
+ {t:"p",x:"Suppose a register already holds settings for several parts of a peripheral, a device built into the microcontroller."},
+ {t:"p",x:"Plain assignment replaces the entire value. OR assignment keeps existing ones and adds the one from the mask."},
+ {t:"code",l:["reg = mask;   // replace all bits","reg |= mask;  // keep other bits"]}],
+ g:{at:1,q:"What does reg = mask do to the other bits if mask has only one bit set?",o:[
+  ["Clears them",1,"The other positions are zero in the value assigned to the register."],
+  ["Leaves them as they were",0,"Plain assignment uses only the new mask value. OR assignment combines it with the old contents."]]}});
+
+/* 3 · Compare pair, Fill "in groups". 0x0F = 0000 1111 (15); 0xF0 = 1111 0000 (240); OR gives 0xFF = 255. */
+rc98("code-c-3",3,{p:[
+ {t:"p",x:"**Hexadecimal** is base sixteen. Hex writes bits [[in groups]] of four, using a single digit for each group."},
+ {t:"code",l:["0x0F         // 0000 1111","0xF0         // 1111 0000","0xF0 | 0x0F  // 1111 1111, or 0xFF"]},
+ {t:"take",x:"The 0x prefix marks a hex literal. Bitwise OR combines the patterns position by position."}]});
