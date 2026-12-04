@@ -351,3 +351,29 @@ rc98("calc2-series-1",3,{p:[
  g:{at:1,q:"If the terms go to zero, is convergence guaranteed?",o:[
   ["Yes",0,"Small individual contributions can still build an unbounded total."],
   ["No",1,"The harmonic series is a counterexample. Its terms go to zero but the partial sums keep growing."]]}});
+
+/* ---------- calc2-series-2 · Comparison, p-series, and integral tests ---------- */
+/* 0 · Plain text, no interaction */
+rc98("calc2-series-2",0,{p:[
+ {"t":"p","x":"To test a series with nonnegative terms, compare it with a familiar benchmark."},
+ {"t":"p","x":"Use a term-by-term inequality that holds throughout the tail. Finitely many starting terms do not affect convergence."}]});
+
+/* 1 · Legend → formula, no interaction. ∫₁^∞x^(−p) converges only for p>1; p≤0 fails the term test */
+rc98("calc2-series-2",1,{p:[
+ {"t":"p","x":"A **p-series** uses a fixed dimensionless exponent $p$, with the index $n$ running over positive integers."},
+ {"t":"eq","eq":"∑ 1/n^p","cap":"Converges exactly when p > 1"},
+ {"t":"p","x":"For positive $p$, the matching decreasing curve has finite area out to infinity only above this threshold. For $p≤0$, the terms fail to tend to zero."}]});
+
+/* 2 · Rule in words → formula, Fill "above". [−1/x]₁₀^∞=1/10=0.1 */
+rc98("calc2-series-2",2,{p:[
+ {"t":"p","x":"For the **integral test**, fit a positive, continuous, decreasing function $f$ through the tail terms at integer inputs."},
+ {"t":"p","x":"The series and its matching improper integral converge or diverge together. The area beginning at $N$ bounds the sum after $N$ from [[above]]."},
+ {"t":"p","x":"For $f(x)=1/x^2$ and $N=10$, the tail bound is $1/10=0.1$."}]});
+
+/* 3 · Terms, Guess */
+rc98("calc2-series-2",3,{p:[
+ {"t":"p","x":"A proposed series has nonnegative terms. Each term in its tail is at least as large as the corresponding term of a convergent benchmark."},
+ {"t":"take","x":"A convergent **upper** benchmark proves convergence. A divergent **lower** benchmark proves divergence."}],
+ g:{at:1,q:"What can you conclude from that comparison alone?",o:[
+  ["The proposed series converges",0,"The benchmark is smaller. It does not bound the growth of the proposed sum from above."],
+  ["The result is inconclusive",1,"A convergent lower bound leaves room for either outcome."]]}});
