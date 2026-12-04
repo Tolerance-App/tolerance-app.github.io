@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Topic world: corridor sketch</title>
+<!-- Third sketch for topic worlds (design/ideas/topic-worlds.md), Seth 2026-12-04: walls of interlocking blocks on
+     both sides (narrow margins), lessons down the middle, one-point perspective toward the screen centre so every
+     block side, room and fan housing recedes the same way. Calm: few details, nodes stay the brightest thing.
+     ?t=aero | mech. 390x844. -->
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const W = 390, H = 844, DPR = 2;
+const cv = document.getElementById('c'); cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+const g = cv.getContext('2d'); g.scale(DPR, DPR);
+const T = new URLSearchParams(location.search).get('t') || 'aero';
+const VP = [W / 2, H / 2];          // vanishing point
+const D = 0.13;                     // how deep a block is (fraction of the way to the vanishing point)
+
+const P = {
+  aero: { floor: '#090E17', glow: 'rgba(90,140,220,0.10)', face: '#2B4C7C', side: '#1A3157', top: '#3B6399', bot: '#132544',
+          room: '#0F1B30', roomSide: '#16263F', metal: '#9FB2CC', metalD: '#5D708D', lamp: '#FFD27A', plant: '#2E8F6A', shirt: '#FF8A3D' },
+  mech: { floor: '#110C09', glow: 'rgba(220,140,80,0.09)', face: '#7C4A2C', side: '#55311D', top: '#9A6039', bot: '#3F2516',
+          room: '#22150E', roomSide: '#2D1C12', metal: '#C3CCD6', metalD: '#7A8593', lamp: '#FFD27A', plant: '#6E8F3A', shirt: '#3B8BFF' },
+}[T];
+
+let seed = T === 'aero' ? 11 : 29;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const R = (a, b) => a + rnd() * (b - a);
+const pr = (x, y, d) => [x + (VP[0] - x) * d, y + (VP[1] - y) * d];   // point pushed back by depth d
+function poly(pts, fill) { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fillStyle = fill; g.fill() }
+function tint(hex, k) { const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => k > 0 ? v + (255 - v) * k : v * (1 + k));
+  return '#' + c.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('') }
+
+// ---------- floor: dark channel with a faint far light at the vanishing point ----------
+g.fillStyle = P.floor; g.fillRect(0, 0, W, H);
+const gl = g.createRadialGradient(VP[0], VP[1], 4, VP[0], VP[1], 300); gl.addColorStop(0, P.glow); gl.addColorStop(1, 'rgba(0,0,0,0)');
+g.fillStyle = gl; g.fillRect(0, 0, W, H);
+
+// ---------- walls: a never-ending column of interlocking blocks per side ----------
+// side s=-1 left, +1 right. Each block: front face [x0,x1]x[y0,y1] at depth 0; we see its inner side (toward the
+// channel) and its top (if below the vanishing point) or bottom (if above), all pushed back by D.
+const blocks = [];
+for (const s of [-1, 1]) {
+  let y = -60;
+  while (y < H + 60) {
+    const big = rnd() < 0.7, h = big ? R(70, 128) : R(16, 22);           // big blocks with thin slabs between them
+    const inner = big ? R(50, 74) : R(70, 84);                            // how far the block reaches in from the edge
+    const k = R(-0.06, 0.06);
+    blocks.push({ s, y0: y, y1: y + h, inner, big, k, feat: null });
+    y += h - (big ? 0 : 2);
+  }
+}
+// a few details only (calm): one cutaway room per side, a fan housing, windows, a person, a plant
+const pick = (s, ymin, ymax) => blocks.find(b => b.s === s && b.big && b.y0 > ymin && b.y1 < ymax && b.y1 - b.y0 > 95 && !b.feat);
+const f1 = pick(-1, 470, 760); if (f1) f1.feat = 'room';
+const f2 = pick(1, 100, 380); if (f2) f2.feat = 'room';
+const f3 = pick(1, 520, 800); if (f3) f3.feat = 'fan';
+blocks.filter(b => b.s === -1 && b.big && !b.feat && b.y0 > 80 && b.y1 < 420).slice(0, 1).forEach(b => b.feat = 'windows');
+blocks.filter(b => !b.big && b.y0 > 300 && b.y0 < 560).slice(0, 2).forEach((b, i) => b.feat = i ? 'person' : 'plant');
+
+const X = (b, x) => (b.s < 0 ? x : W - x);   // mirror for the right wall
+// draw blocks far from the vanishing point first, so nearer ones (vertically) sit on top
+blocks.sort((a, b) => Math.abs((b.y0 + b.y1) / 2 - VP[1]) - Math.abs((a.y0 + a.y1) / 2 - VP[1]));
+
+function drawBlock(b) {
+  const xo = X(b, -10), xi = X(b, b.inner), { y0, y1 } = b;
+  const A = [xi, y0], B = [xi, y1], A2 = pr(xi, y0, D), B2 = pr(xi, y1, D);
+  // inner side face, shaded darker as it recedes
+  const sg = g.createLinearGradient(xi, 0, A2[0], 0); sg.addColorStop(0, tint(P.side, b.k)); sg.addColorStop(1, tint(P.side, -0.35 + b.k));
+  poly([A, B, B2, A2], sg);
+  // top or bottom face
+  if (y0 > VP[1]) poly([[xo, y0], A, A2, pr(xo, y0, D)], tint(P.top, b.k));
+  if (y1 < VP[1]) poly([[xo, y1], B, B2, pr(xo, y1, D)], tint(P.bot, b.k));
+  // front face + the thin light edge along its inner side (the "little border")
+  poly([[xo, y0], A, B, [xo, y1]], tint(P.face, b.k));
+  g.fillStyle = 'rgba(255,255,255,0.10)'; g.fillRect(Math.min(xi, xi - b.s * 2.5), y0, 2.5, y1 - y0);
+  g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(Math.min(xo, xi), y1 - 3, Math.abs(xi - xo), 3);   // ledge line under each block
+  if (b.feat && b.feat !== 'person' && b.feat !== 'plant') FEAT[b.feat](b, xo, xi);
+}
+
+// a recessed box cut into the front face, drawn in the same perspective
+function recess(x0, y0, x1, y1, d) {
+  const a = [x0, y0], b = [x1, y0], c = [x1, y1], e = [x0, y1], a2 = pr(...a, d), b2 = pr(...b, d), c2 = pr(...c, d), e2 = pr(...e, d);
+  poly([a, b, b2, a2], tint(P.roomSide, -0.2)); poly([e, c, c2, e2], tint(P.roomSide, 0.15));
+  poly([a, e, e2, a2], P.roomSide); poly([b, c, c2, b2], P.roomSide);
+  poly([a2, b2, c2, e2], P.room);
+  return [a2, b2, c2, e2];
+}
+// a fan seen face-on (its plane is parallel to the screen, so it is a true circle), with a housing receding in depth
+function fan(cx, cy, r, d0, flat) {  // flat: mounted flush on a wall, no housing sticking out
+  const back = pr(cx, cy, flat ? 0.006 : 0.03), rb = r * (1 - 0.03);  // housing depth relative to where the fan sits
+  g.fillStyle = P.metalD; g.beginPath(); g.arc(back[0], back[1], rb + 3, 0, 7); g.fill();          // housing depth
+  const n = 24; g.beginPath(); for (let i = 0; i <= n; i++) { const t = i / n * 6.283; g.lineTo(cx + (r + 3) * Math.cos(t), cy + (r + 3) * Math.sin(t)) }
+  for (let i = n; i >= 0; i--) { const t = i / n * 6.283; g.lineTo(back[0] + (rb + 3) * Math.cos(t), back[1] + (rb + 3) * Math.sin(t)) } g.fillStyle = P.metalD; g.fill();
+  g.fillStyle = P.metal; g.beginPath(); g.arc(cx, cy, r + 3, 0, 7); g.fill();                           // rim
+  g.fillStyle = P.room; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+  g.fillStyle = P.metalD; for (let k = 0; k < 4; k++) { g.save(); g.translate(cx, cy); g.rotate(k * Math.PI / 2 + 0.35);
+    g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(r * 0.55, -r * 0.42, r * 0.92, -r * 0.12); g.quadraticCurveTo(r * 0.6, r * 0.12, 0, 0); g.fill(); g.restore() }
+  g.fillStyle = P.metal; g.beginPath(); g.arc(cx, cy, r * 0.17, 0, 7); g.fill();
+}
+function gear(cx, cy, r, col) { g.fillStyle = col; g.beginPath(); const t = 9; for (let k = 0; k < t * 2; k++) { const a = k / (t * 2) * 6.283, q = k % 2 ? r : r * 1.2; g.lineTo(cx + q * Math.cos(a), cy + q * Math.sin(a)) } g.closePath(); g.fill(); g.fillStyle = P.room; g.beginPath(); g.arc(cx, cy, r * 0.38, 0, 7); g.fill() }
+function person(x, y, s) { g.save(); g.translate(x, y); g.scale(s, s);
+  g.fillStyle = '#1B2230'; g.fillRect(-3, -6, 2.4, 6); g.fillRect(0.6, -6, 2.4, 6);
+  g.fillStyle = P.shirt; g.beginPath(); g.roundRect(-4, -14, 8, 9, 3); g.fill();
+  g.fillStyle = '#F1C7A0'; g.beginPath(); g.arc(0, -17.5, 3.2, 0, 7); g.fill(); g.restore() }
+
+const FEAT = {
+  room(b, xo, xi) {   // cutaway room: fan (aero) or gear (mech) on its back wall, lit from inside
+    const L = Math.min(xo, xi) + 10, Rr = Math.max(xo, xi) - 10, y0 = b.y0 + 14, y1 = b.y1 - 12;
+    const [a2, b2, c2] = recess(L, y0, Rr, y1, 0.07);
+    const cx = (a2[0] + b2[0]) / 2, cy = (a2[1] + c2[1]) / 2, r = Math.min(b2[0] - a2[0], c2[1] - a2[1]) * 0.32;
+    g.save(); g.beginPath(); g.rect(a2[0], a2[1], b2[0] - a2[0], c2[1] - a2[1]); g.clip();       // stays on the back wall
+    g.fillStyle = 'rgba(255,210,122,0.07)'; g.fillRect(a2[0], a2[1], b2[0] - a2[0], c2[1] - a2[1]);
+    if (T === 'aero') fan(cx, cy, r, 0.07, true); else gear(cx, cy, r, P.metal);
+    g.restore();
+  },
+  fan(b, xo, xi) { const cx = (xo + xi) / 2 + (b.s < 0 ? 4 : -4), cy = (b.y0 + b.y1) / 2; if (T === 'aero') fan(cx, cy, 15, 0); else { gear(cx, cy, 14, P.metalD); gear(cx + (b.s < 0 ? 15 : -15), cy + 16, 8, P.metal) } },
+  windows(b, xo, xi) { const L = Math.min(xo, xi) + 12, w = 14, h = 18;
+    [[0, 0], [22, 0], [0, 30]].forEach(([dx, dy], i) => { const x = L + dx, y = b.y0 + 18 + dy; if (x + w > Math.max(xo, xi) - 6 || y + h > b.y1 - 8) return;
+      recess(x, y, x + w, y + h, 0.015); if (i !== 1) { g.fillStyle = 'rgba(255,210,122,0.5)'; const p = pr(x, y, 0.015), q = pr(x + w, y + h, 0.015); g.fillRect(p[0], p[1], q[0] - p[0], q[1] - p[1]) } });
+  },
+  person(b, xo, xi) { if (b.y0 > VP[1]) person(xi - b.s * 12, b.y0 + 1, 1) },
+  plant(b, xo, xi) { if (b.y0 > VP[1]) { const x = xi - b.s * 16, y = b.y0 + 1; g.fillStyle = P.plant; g.beginPath(); g.moveTo(x - 6, y); g.lineTo(x, y - 16); g.lineTo(x + 6, y); g.fill(); g.beginPath(); g.moveTo(x - 5, y - 6); g.lineTo(x, y - 20); g.lineTo(x + 5, y - 6); g.fill() } },
+};
+
+for (const b of blocks) drawBlock(b);
+for (const b of blocks) if (b.feat === 'person' || b.feat === 'plant') FEAT[b.feat](b, X(b, -10), X(b, b.inner));  // on top of the walls
+
+// soft fade at top and bottom so the corridor feels endless
+[[0, 120, 1], [H, H - 90, 1]].forEach(([a, bb]) => { const f = g.createLinearGradient(0, a, 0, bb); f.addColorStop(0, 'rgba(0,0,0,0.55)'); f.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = f; g.fillRect(0, Math.min(a, bb), W, Math.abs(a - bb)) });
+
+// ---------- the lesson path (UI layer: flat, brightest thing on screen) ----------
+const nodes = [[195, 110, 'lock'], [222, 230, 'lock'], [195, 350, 'lock'], [168, 470, 'cur'], [195, 590, 'done'], [222, 710, 'done'], [195, 830, 'done']];
+for (let i = 0; i < nodes.length - 1; i++) { const [x, y] = nodes[i], [x2, y2] = nodes[i + 1];
+  g.strokeStyle = i >= 3 ? '#3B8BFF' : '#2A3344'; g.lineWidth = 4; g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2); g.stroke() }
+for (const [x, y, st] of nodes) {
+  const face = st === 'done' ? '#3B8BFF' : st === 'cur' ? '#FF8A3D' : '#3A4456', ledge = st === 'done' ? '#2563C4' : st === 'cur' ? '#C4621F' : '#232A37';
+  if (st === 'cur') { g.strokeStyle = 'rgba(255,138,61,0.35)'; g.lineWidth = 5; g.beginPath(); g.arc(x, y, 37, 0, 7); g.stroke() }
+  g.fillStyle = ledge; g.beginPath(); g.arc(x, y + 5, 28, 0, 7); g.fill();
+  g.fillStyle = face; g.beginPath(); g.arc(x, y, 28, 0, 7); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, 27, 3.6, 5.8); g.stroke();
+  g.strokeStyle = st === 'lock' ? '#8A94A3' : '#0B0E13'; g.fillStyle = g.strokeStyle; g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round';
+  if (st === 'done') { g.beginPath(); g.moveTo(x - 9, y); g.lineTo(x - 3, y + 6); g.lineTo(x + 9, y - 6); g.stroke() }
+  if (st === 'cur') { g.beginPath(); g.moveTo(x - 6, y - 9); g.lineTo(x + 9, y); g.lineTo(x - 6, y + 9); g.closePath(); g.fill() }
+  if (st === 'lock') { g.lineWidth = 2.4; g.beginPath(); g.arc(x, y - 4, 5, Math.PI, 0); g.stroke(); g.beginPath(); g.roundRect(x - 8, y - 4, 16, 12, 3); g.fill() }
+}
+document.title = T;
+</script>
+</body>
+</html>
