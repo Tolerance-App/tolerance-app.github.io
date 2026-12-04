@@ -281,3 +281,33 @@ rc98("code-c-1",3,{p:[
  g:{at:1,q:"Which cast lets the division keep its fraction?",o:[
   ["Cast before dividing",1,"An operand becomes floating point, so C uses floating-point division."],
   ["Cast after dividing",0,"The integer quotient has already lost its fraction before the cast runs."]]}});
+
+/* ---------- code-c-2 · Pointers and arrays ---------- */
+/* 0 · Terms → code, Fill "through". x starts at 5 and becomes 9 because p points to x. */
+rc98("code-c-2",0,{p:[
+ {t:"p",x:"A **pointer** holds a memory address, the location of an object. Use & to take an object's address."},
+ {t:"p",x:"Read or write [[through]] the pointer with *. That operation is called dereferencing."},
+ {t:"code",l:["int x = 5;","int *p = &x;","*p = 9;  // writes 9 into x"]}]});
+
+/* 1 · Rule in words → worked value, no interaction. Four 8-bit bytes per int32_t, so 1000 + 3·4 = 1012. */
+rc98("code-c-2",1,{p:[
+ {t:"p",x:"In an expression such as a + i, the array name a becomes a pointer to its first element. The index i counts elements from that start."},
+ {t:"code",l:["a[i]       // element at index i","*(a + i)   // the same element"]},
+ {t:"vt",l:"Element at index 3 · base 1000",v:"1012"},
+ {t:"p",x:"For an int32_t array on a machine with 8-bit bytes, each entry takes four bytes. Index three advances twelve bytes."}]});
+
+/* 2 · Rule in words + Guess. With 10 elements and zero-based indexing, the last valid index is 10−1 = 9. */
+rc98("code-c-2",2,{p:[
+ {t:"p",x:"**Bounds** are the valid positions in an array. C does not automatically check that an index stays within them."},
+ {t:"p",x:"A ten-element array has indices zero through nine. Reading or writing beyond those bounds is undefined behavior."},
+ {t:"code",lab:"Loop with an exclusive upper bound",l:["for (int i = 0; i < 10; ++i) {","    a[i] = 0;","}"]}],
+ g:{at:1,q:"For a ten-element array, what is the last valid index?",o:[
+  ["9",1,"Counting starts at zero, so the last position is one less than the length."],
+  ["10",0,"That is the length. Index ten lies beyond the last element."]]}});
+
+/* 3 · Compare pair, no interaction. Passing 5 by value leaves x = 5; incrementing through &x yields 5+1 = 6. */
+rc98("code-c-2",3,{p:[
+ {t:"p",x:"C passes a copy of each argument's value. Incrementing a plain int parameter changes only the copy."},
+ {t:"code",l:["void inc(int *n) {","    (*n)++;","}"]},
+ {t:"code",l:["int x = 5;","inc(&x);  // x becomes 6"]},
+ {t:"take",x:"A copied pointer still points to the same object. The function can update that object by dereferencing it."}]});
