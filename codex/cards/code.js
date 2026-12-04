@@ -216,3 +216,33 @@ rc98("code-matlab-3",3,{p:[
  {t:"p",x:"For numeric arrays, sum adds, mean averages and max finds the largest value. cumsum gives a running total."},
  {t:"code",l:["cumsum([1 2 3 4])  % [1 3 6 10]"]},
  {t:"take",x:"On a matrix these functions can operate along a chosen dimension, for example down the rows of each column."}]});
+
+/* ---------- code-matlab-4 · Solving systems and fitting ---------- */
+/* 0 · Legend → code, no interaction. Diagonal system gives x(1) = 6/2 = 3 and x(2) = 8/4 = 2. */
+rc98("code-matlab-4",0,{p:[
+ {t:"p",x:"To solve a linear system $Ax = b$, use backslash. A contains the equation coefficients, b the given right sides and x the unknowns."},
+ {t:"code",l:["A = [2 0; 0 4];","b = [6; 8];","x = A \\ b  % [3; 2]"]},
+ {t:"take",x:"For a square, nonsingular A, backslash solves directly, usually with less work and roundoff than forming the inverse first."}]});
+
+/* 1 · Terms → example + Guess. A fit for two unknowns returns two coefficients, whether there are 2 equations or 50. */
+rc98("code-matlab-4",1,{p:[
+ {t:"p",x:"A **tall** matrix has more equations than unknowns. The equations can disagree, so you may have to settle for a best fit."},
+ {t:"p",x:"Backslash returns the **least-squares** fit. It chooses coefficients to minimize the sum of the squared residuals, the gaps between predictions and data."},
+ {t:"code",l:["x = A \\ y;  % one entry per column of A"]}],
+ g:{at:1,q:"If the equations disagree, which solution does backslash look for?",o:[
+  ["The smallest sum of squared gaps",1,"That is the least-squares criterion."],
+  ["The smallest single gap",0,"Fitting just one equation can leave the others far off. Least squares counts all the gaps."]]}});
+
+/* 2 · Legend → code, Fill "one per coefficient". A degree-1 line has two coefficients, with polyfit ordering slope before intercept. */
+rc98("code-matlab-4",2,{p:[
+ {t:"p",x:"For a line $y ≈ mt + c$, t is the input, m is slope and c is the intercept, the predicted value at zero."},
+ {t:"p",x:"Build A from two columns, [[one per coefficient]]. The t column multiplies m and the ones column multiplies c."},
+ {t:"code",l:["t = t(:);  y = y(:);","A = [t, ones(size(t))];","x = A \\ y;            % [m; c]","p = polyfit(t, y, 1);  % [m c]"]},
+ {t:"take",x:"polyfit with degree one fits a line. It returns the highest power first, so the slope comes before the intercept."}]});
+
+/* 3 · Compare pair, no interaction. In double precision the spacing at 1 is 2⁻⁵² ≈ 2.22×10⁻¹⁶; 10¹⁶ × 2⁻⁵² ≈ 2.22. */
+rc98("code-matlab-4",3,{p:[
+ {t:"p",x:"Use cond(A) to check sensitivity. The **condition number** describes how much a solve can amplify small relative changes in its inputs."},
+ {t:"pc",l:"Well-conditioned",c:"little amplification",v:"cond(A) ≈ 1"},
+ {t:"pc",l:"Ill-conditioned",c:"large changes in the answer",v:"cond(A) ≫ 1",warn:1},
+ {t:"take",x:"A condition number around $10^{16}$ in double precision is a warning that roundoff alone can swamp the answer."}]});
