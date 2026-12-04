@@ -48,16 +48,16 @@ rc98("ml-learning-2",1,{p:[
  {t:"p",x:"With the learning rate fixed, flatter parts of the loss give [[smaller]] steps."},
  {t:"p",x:"Near a smooth minimum, the slope approaches zero. A flat patch away from a minimum, called a plateau, can slow training too."}]});
 
-/* 2 · Rule in words → formula, Guess. For L = (w − a)², e′ = (w − 2η(w − a)) − a = (1 − 2η)e; factor at η = 1.2 is −1.4. */
+/* 2 · Rule in words → formula, Guess. For L = (w − a)², e′ = (w − 2η(w − a)) − a = (1 − 2η)e; at η = 1.2 the factor is −1.4. */
 rc98("ml-learning-2",2,{p:[
- {t:"p",x:"A small learning rate often makes progress slow. On a bowl-shaped loss, a larger rate can step past the bottom."},
+ {t:"p",x:"A small learning rate often makes progress slow. Start away from the bottom of a bowl-shaped loss and use a large, fixed rate."},
  {t:"take",x:"Overshoots can get bigger on each step. Moving farther from the minimum on repeated steps is called **diverging**."},
  {t:"p",x:"For a squared-distance loss, let $e$ be the signed distance from the minimum before a step and $e_{new}$ the distance after it."},
  {t:"eq",eq:"e_{new} = (1 − 2η)e",cap:"Squared distance, with coefficient one."},
- {t:"p",x:"A negative factor flips sides. If its size is below one, the distance shrinks. If above one, it grows. A factor of zero reaches the minimum in one step."}],
- g:{at:1,q:"What can happen as you keep increasing the learning rate on the same bowl?",o:[
-  ["Overshoots get smaller",0,"Each update uses a larger multiple of the slope. A large enough rate makes each overshoot bigger."],
-  ["Overshoots get bigger",1,"An update can cross the minimum and leave the weight farther away than before."]]}});
+ {t:"p",x:"A negative factor flips sides. A size below one shrinks the distance, above one grows it and exactly one keeps it fixed."}],
+ g:{at:1,q:"One step crosses the bottom and ends farther away. At the same rate, what happens to the next overshoots on this quadratic bowl?",o:[
+  ["Overshoots get smaller",0,"The rate and bowl set the same factor for every step. Shrinking would require that factor to have size below one."],
+  ["Overshoots get bigger",1,"The first step increased the distance. The same growth factor applies to the next step."]]}});
 
 /* 3 · Worked example, no interaction. d(w − 3)²/dw = 2(w − 3); g₀ = −6; w₁ = 0.600; g₁ = −4.8; w₂ = 1.080. */
 rc98("ml-learning-2",3,{p:[
@@ -92,7 +92,7 @@ rc98("ml-learning-3",2,{p:[
 /* 3 · Process chain, Guess. */
 rc98("ml-learning-3",3,{p:[
  {t:"p",x:"**Data leakage** occurs when the fitting process sees information meant to be held out. Scaling features, or input measurements, can leak data if the scaling uses a learned mean."},
- {t:"take",x:"Learn the scaling mean from the training rows alone. Apply that same scaling to validation rows."},
+ {t:"take",x:"Learn the mean from the training rows alone. To center a feature, subtract that mean from both training and validation values."},
  {t:"p",x:"Keep duplicates together when splitting. Reserve a final test set for evaluation after all model choices are fixed."}],
  g:{at:1,q:"Which rows should determine the mean used to scale a feature during validation?",o:[
   ["Training rows only",1,"The mean is part of the fitted transformation. Validation rows must stay out of that fit."],
@@ -110,10 +110,10 @@ rc98("ml-learning-4",0,{p:[
   ["99%",1,"The model correctly calls every good part good, and good parts make up 99% of the batch."],
   ["100%",0,"The model gives every part the same answer. That answer is wrong on the defective parts."]]}});
 
-/* 1 · Legend → formulas, Fill "among the flagged parts". */
+/* 1 · Legend → formulas, Fill "among flagged parts". */
 rc98("ml-learning-4",1,{p:[
  {t:"vars",vars:[["TP","true positives, defects flagged"],["FP","false positives, good parts flagged"],["FN","false negatives, defects missed"]]},
- {t:"p",x:"**Precision** asks what share are defective [[among the flagged parts]]."},
+ {t:"p",x:"**Precision** measures how common defects are [[among flagged parts]]."},
  {t:"eq",lab:"Precision",eq:"TP / (TP + FP)",cap:"At least one part is flagged."},
  {t:"p",x:"**Recall** asks what share of all defective parts were flagged. Focus on recall when missing a defect is especially costly."},
  {t:"eq",lab:"Recall",eq:"TP / (TP + FN)",cap:"At least one part is defective."}]});
@@ -156,9 +156,9 @@ rc98("ml-nn-1",1,{p:[
 
 /* 2 · Terms, Guess. With identity activations, w₂(w₁x + b₁) + b₂ = (w₂w₁)x + (w₂b₁ + b₂). */
 rc98("ml-nn-1",2,{p:[
- {t:"p",x:"A **layer** groups neurons that take the same inputs. To stack layers, feed the outputs of one into the next."},
+ {t:"p",x:"A **layer** groups neurons with the same inputs. Stack layers by feeding outputs forward. A **decision boundary** separates classes."},
  {t:"take",x:"Without nonlinear activations, stacked weighted sums and biases act like a single weighted sum plus bias. This is an **affine** map."},
- {t:"p",x:"A **decision boundary** separates inputs assigned to different classes. Nonlinear activations let the network learn a bent boundary."}],
+ {t:"p",x:"Nonlinear activations let stacked layers learn a bent boundary."}],
  g:{at:1,q:"Without activations, what shape can a stack's yes/no boundary have for two inputs?",o:[
   ["A single straight line",1,"The stacked layers still compute one weighted sum plus an offset. A cutoff on that score gives a straight boundary when both classes occur."],
   ["A bent line",0,"A bend needs the network's score to change its rule across different inputs. Stacking weighted sums and biases keeps one rule everywhere."]]}});
@@ -208,29 +208,30 @@ rc98("ml-nn-3",0,{p:[
  {t:"vars",vars:[["k","width and height of the square filter"],["C_{in}","number of input channels, such as color components"]]},
  {t:"eq",lab:"Parameters per filter",eq:"k^2·C_{in} + 1",cap:"Each filter covers all input channels and has one bias."}]});
 
-/* 1 · Legend → formula, no interaction. From starts 0,s,…,js with js ≤ N + 2p − k, there are floor((N + 2p − k)/s) + 1 positions; floor(63/2) + 1 = 32. */
+/* 1 · Worked example → legend → formula, Guess. From starts 0,s,…,js with js ≤ N + 2p − k there are floor((N + 2p − k)/s) + 1 positions. floor(63/2) + 1 = 32. */
 rc98("ml-nn-3",1,{p:[
- {t:"vars",vars:[["N","input width in pixels"],["k","kernel width in pixels"],["p","padding added on each side"],["s","stride, the distance in pixels between starts"]]},
- {t:"p",x:"Padding extends the border. The kernel uses adjacent pixels and must fit entirely at each position. $floor$ rounds down to a whole number."},
- {t:"eq",lab:"Output width",eq:"floor((N + 2p − k)/s) + 1",cap:"Symmetric padding, adjacent kernel pixels and at least one valid start."},
- {t:"p",x:"For a 64-pixel input, kernel width 3, padding 1 and stride 2, round 31.5 down to 31, then add one. The output width is 32."}]});
+ {t:"p",x:"After padding adds a border, a filter has room for 31.5 strides past its first position. Each stride is one full move."},
+ {t:"take",x:"Taking the floor rounds down to 31 full moves. Including the starting position gives a width of 32 pixels."},
+ {t:"vars",lab:"Example values",vars:[["N","input width, 64 pixels"],["k","kernel width, 3 pixels"],["p","padding per side, 1 pixel"],["s","stride, 2 pixels per move"]]},
+ {t:"eq",lab:"Output width",eq:"floor((N + 2p − k)/s) + 1",cap:"Adjacent kernel pixels and at least one valid start."}],
+ g:{at:1,q:"Counting the starting position, how many output positions fit?",o:[
+  ["31 pixels",0,"This rounds down the number of stride moves but leaves out the starting position."],
+  ["32 pixels",1,"Floor gives 31 full moves. With the starting position there are 32 locations."],
+  ["33 pixels",0,"This rounds up and counts a position where the kernel cannot fit."]]}});
 
-/* 2 · Compare pair, Guess. A shared filter uses k²C_in + 1 parameters versus S(k²C_in + 1) for S separate filters of that shape at S positions. */
+/* 2 · Plain text, no interaction. A shared filter uses k²C_in + 1 parameters versus S(k²C_in + 1) for S separate filters of that shape at S positions. */
 rc98("ml-nn-3",2,{p:[
  {t:"p",x:"A local edge can look the same near the middle or the border of an image. Suppose a filter has learned to respond to that edge."},
  {t:"take",x:"Sharing the filter lets the same learned edge detector respond wherever the pattern appears in a full input patch."},
- {t:"p",x:"A dense layer connects every input to every output with separate weights. A convolution uses a local patch and shares its weights across positions, which can cut parameters sharply."}],
- g:{at:1,q:"Keeping the size of the filter fixed, where can it detect the same edge?",o:[
-  ["Only at the original position",0,"The same filter is applied at other positions too, so the learned pattern can be found there."],
-  ["At every valid position",1,"Applying the same weighted sum at each position checks for the same pattern each time."]]}});
+ {t:"p",x:"A dense layer connects every input to every output with separate weights. A convolution uses a local patch and shares its weights across positions, which can cut parameters sharply."}]});
 
 /* 3 · Rule in words → value rows, Fill "expands". 3 + 2 = 5; 5 + 2 = 7; with C channels throughout, 3·9C² = 27C² vs. 49C² weights. */
 rc98("ml-nn-3",3,{p:[
  {t:"p",x:"The **receptive field** is the input patch that can affect one output. With stride one and adjacent kernel pixels, each added 3 × 3 layer [[expands]] it."},
  {t:"p",x:"Each layer adds two pixels per dimension. Two layers see a 5 × 5 patch. Three see a 7 × 7 patch."},
  {t:"p",x:"Let $C$ be the channel count, the same throughout. Count weights and leave out biases."},
- [{t:"vt",l:"Three 3 × 3 kernels in sequence",v:"27C^2",u:""},
-  {t:"vt",l:"One 7 × 7 kernel layer",v:"49C^2",u:""}],
+ [{t:"vt",l:"Three 3 × 3 layers",v:"27C^2",u:""},
+  {t:"vt",l:"One 7 × 7 layer",v:"49C^2",u:""}],
  {t:"p",x:"At the same field size, the stack uses fewer weights and gives more chances to apply nonlinear activations."}]});
 
 /* ---------- ml-nn-4 · Deploying models on hardware ---------- */
@@ -244,26 +245,24 @@ rc98("ml-nn-4",0,{p:[
 /* 1 · Formula → value rows, Guess. Same 5×10⁶ values: 5×10⁶·4 = 20 MB and 5×10⁶·1 = 5 MB; 20/5 = 4. */
 rc98("ml-nn-4",1,{p:[
  {t:"p",x:"**Quantization** maps values onto a smaller set of representable levels. Consider a model with five million parameters, stored as 20 MB of float32 values."},
- {t:"take",x:"If one unchanged file still holds the float32 model, the two sets of weights use 25 MB in total after saving an int8 copy."},
- {t:"p",x:"The int8 weights alone take 5 MB, one quarter of the float32 size. Here one MB is one million bytes."},
+ {t:"take",x:"The int8 weights take 5 MB, one quarter of the float32 size. One MB is one million bytes here."},
  {t:"p",x:"Inference, or running the trained model, can be faster with hardware and software that support low-precision operations. Calibration chooses value ranges from representative data. Check accuracy after conversion."}],
- g:{at:1,q:"You keep both formats. How much weight storage do the float32 and int8 copies take together?",o:[
-  ["5 MB",0,"That counts the int8 copy alone. The original still takes 20 MB."],
-  ["20 MB",0,"That counts the original only. The int8 copy adds 5 MB."],
-  ["25 MB",1,"Add 20 MB for the original to 5 MB for the int8 weights."]]}});
+ g:{at:1,q:"How much space would the same five million parameters take in int8?",o:[
+  ["5 MB",1,"Each parameter takes one byte, giving five million bytes."],
+  ["10 MB",0,"That would use two bytes per parameter, as in float16."],
+  ["20 MB",0,"That is the float32 size. Int8 uses one byte per parameter instead of four."]]}});
 
-/* 2 · Rule in words → formula, Fill "at every output location". For dense groups-one convection, MAC count = (H_outW_out)(k²C_in C_out); each weight is used H_outW_out times. */
+/* 2 · Rule in words → formula, Fill "at every output location". Standard convolution MAC count = (H_outW_out)(k²C_in C_out); each weight is used H_outW_out times. */
 rc98("ml-nn-4",2,{p:[
- {t:"p",x:"A **multiply-accumulate** (MAC) multiplies one input by one weight and adds the product to the running sum."},
- {t:"p",x:"A convolution applies each filter [[at every output location]]."},
- {t:"vars",vars:[["S","output height times output width"],["k","width of the square kernel"],["C_{in}","input channels per filter"],["C_{out}","number of filters, one per output channel"]]},
- {t:"eq",lab:"Multiply-accumulates",eq:"S·k^2·C_{in}·C_{out}",cap:"Standard convolution covering all input channels. Counts the filter products and sums, excluding bias."},
- {t:"p",x:"The memory counts each weight once. The compute counts its repeated use across the output grid."}]});
+ {t:"p",x:"A **multiply-accumulate** (MAC) adds the product of an input and a weight to a running sum."},
+ {t:"p",x:"Store each filter once. A convolution applies it [[at every output location]]."},
+ {t:"vars",vars:[["S","output height times width"],["k","width of the square kernel"],["C_{in}","input channel count"],["C_{out}","output channel count"]]},
+ {t:"eq",lab:"Multiply-accumulates",eq:"S·k^2·C_{in}·C_{out}",cap:"One filter per output channel, spanning all inputs. Excludes bias adds."}]});
 
 /* 3 · Compare pair, Guess. */
 rc98("ml-nn-4",3,{p:[
- {t:"p",x:"If weight storage exceeds the memory budget, reduce the number of stored weights or train a smaller model."},
- {t:"take",x:"**Pruning** removes weights, often those with small magnitudes. Storage or compute falls if the implementation skips the removed weights."},
+ {t:"p",x:"You need a trained model to fit on a microcontroller with a fixed memory budget."},
+ {t:"take",x:"**Pruning** removes weights, often those with small magnitudes. Storage or compute can fall if the implementation skips the removed weights."},
  {t:"p",x:"In **distillation**, a smaller student model learns to mimic a larger teacher. Both approaches can trade away some accuracy for a smaller or faster model."}],
  g:{at:1,q:"Which change can cut stored weights while keeping the remaining weights in the same format?",o:[
   ["Remove low-impact connections",1,"Pruning can shrink storage if the file omits the removed connections."],
@@ -307,8 +306,9 @@ rc98("ml-overfitting-validation-1",3,{p:[
 /* 0 · Rule in words → formula, Fill "same". */
 rc98("ml-overfitting-validation-2",0,{p:[
  {t:"p",x:"For a fair comparison of two models, use the [[same]] evaluation examples and the same metric, or scoring rule."},
- {t:"p",x:"Scoring both models on one held-out set with one rule avoids confounding model quality with example difficulty."},
- {t:"eq",lab:"Classification error rate",eq:"E / N",cap:"At least one example with a known class.",vars:[["E","number of incorrect predictions"],["N","number of predictions evaluated"]]},
+ {t:"p",x:"With different examples or scoring rules, a score difference can reflect the change in evaluation."},
+ {t:"vars",vars:[["E","number of incorrect predictions"],["N","number of predictions evaluated"]]},
+ {t:"eq",lab:"Classification error rate",eq:"E / N",cap:"At least one example with a known class."},
  {t:"p",x:"Multiply the rate by 100 to write it as a percent. Subtract two percentages to get the difference in **percentage points**."}]});
 
 /* 1 · Legend → formula, no interaction. In disjoint groups, both error and example counts add; pooling weights each group E/N by its share of examples. */
@@ -319,8 +319,8 @@ rc98("ml-overfitting-validation-2",1,{p:[
 
 /* 2 · Rule in words → worked steps, Guess. Sequential split: 0.20·1000 = 200; 0.25·800 = 200; 800 − 200 = 600. */
 rc98("ml-overfitting-validation-2",2,{p:[
- {t:"p",x:"Pooled error gives every example equal influence, so the larger group contributes more. An average of group rates gives every group equal influence."},
- {t:"p",x:"If you split off test data first, a validation percentage of the remainder refers to a smaller pool. Suppose you start with 1,000 examples and reserve 20% for testing."},
+ {t:"p",x:"Pooling gives each example equal influence. Averaging group rates gives each group equal influence."},
+ {t:"p",x:"You start with 1,000 examples. Reserve 20% for testing before splitting off any validation examples."},
  {t:"take",x:"Apply the validation fraction to the 800 remaining examples."},
  [{t:"step",f:"0.25 × 800",v:"200",u:"validation examples"},
   {t:"step",f:"800 − 200",v:"600",u:"training examples",fin:1}]],
@@ -387,7 +387,7 @@ rc98("ml-overfitting-validation-4",1,{p:[
 
 /* 2 · Process chain, Guess. */
 rc98("ml-overfitting-validation-4",2,{p:[
- {t:"p",x:"**Nested cross-validation** uses an outer split to reserve test data. Inside the outer training data, inner splits compare settings, or **hyperparameters**."},
+ {t:"p",x:"**Nested cross-validation** uses an outer split to reserve test data. Within the outer training data, inner training and validation splits compare settings, or **hyperparameters**."},
  {t:"take",x:"Once a setting wins, refit it on the entire outer training partition. Keep the outer test examples out of tuning and fitting."},
  {t:"p",x:"Score the refitted model on the outer test data, then repeat with a different outer split. The scores evaluate the whole training-and-selection procedure."}],
  g:{at:1,q:"Which data should you refit on after the inner splits pick a setting?",o:[
