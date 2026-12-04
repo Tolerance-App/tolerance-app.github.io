@@ -324,3 +324,30 @@ rc98("calc2-applications-4",3,{p:[
  g:{at:1,q:"Where is their center of mass relative to the reference point?",o:[
   ["To the left",0,"The left moment is negative, but its magnitude is smaller."],
   ["To the right",1,"The heavier piece makes the positive moment larger than the negative one."]]}});
+
+/* ---------- calc2-series-1 · Sequences, series, and geometric sums ---------- */
+/* 0 · Plain text, no interaction */
+rc98("calc2-series-1",0,{p:[
+ {"t":"p","x":"An infinite list has two different behaviors to check: what the individual terms do and what their running totals do."},
+ {"t":"p","x":"A term approaching zero means later additions are small. It says little on its own about how many small additions accumulate."}]});
+
+/* 1 · Terms, Fill "limit" */
+rc98("calc2-series-1",1,{p:[
+ {"t":"p","x":"A **sequence** is an ordered list. The $n$th **partial sum** adds the first $n$ terms."},
+ {"t":"p","x":"A **series** adds the terms of a sequence. Its value, when it converges, is the [[limit]] of the partial sums."}]});
+
+/* 2 · Legend → formula, no interaction. S−rS=a; 3/(1−1/2)=6; 2/(1−1/4)=8/3 */
+rc98("calc2-series-1",2,{p:[
+ {"t":"p","x":"A geometric series starts with $a$ and multiplies each term by the same **common ratio** $r$ to get the next."},
+ {"t":"eq","eq":"S = a/(1−r)","cap":"Sum S for "},
+ {"t":"p","x":"Multiplying the sum by $r$ shifts it by one term. Subtracting cancels all but $a$."},
+ {"t":"p","x":"For $3+1.5+0.75+…$, the ratio is $1/2$ and the total is $6$. For a series with $a=2$ and $r=1/4$, the total is $8/3$."}]});
+
+/* 3 · Terms, Guess. For n=2^(k−1)+1,…,2^k, each term ≥2^(−k); the block sum ≥1/2 */
+rc98("calc2-series-1",3,{p:[
+ {"t":"p","x":"If the partial sums converge, the difference between consecutive partial sums must tend to zero. That difference is the next term."},
+ {"t":"take","x":"The term test can rule out convergence. Terms going to zero are necessary for convergence, with more work needed to establish it."},
+ {"t":"p","x":"In the **harmonic series** $∑ 1/n$, group the terms through each successive power of two. Every group after the first contributes at least $1/2$."}],
+ g:{at:1,q:"If the terms go to zero, is convergence guaranteed?",o:[
+  ["Yes",0,"Small individual contributions can still build an unbounded total."],
+  ["No",1,"The harmonic series is a counterexample. Its terms go to zero but the partial sums keep growing."]]}});
