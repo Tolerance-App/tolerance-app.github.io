@@ -227,8 +227,10 @@ started 10:23 in parallel, one fresh chat each (environment tolerance-app.github
 10:30 all four hit the Codex **5-hour limit** (resets 2:59 PM; weekly still 80% left, 0 credits) before pushing;
 drafts wait in each chat's cloud workspace (dig furthest: 58 cards checker-clean). **Lesson:** one 5-hour window is
 about one course + a review + ~25 min of other chats on High (Codex fans out to subagents). Run 2 chats at a time,
-finish-and-push before starting more. Resume order after reset: dig + calc2 review, then code + ml ("Continue from
-where you left off, push when clean"). Claude never clicks Reset usage / Upgrade / Add credits (billing).
+finish-and-push before starting more. Claude never clicks Reset usage / Upgrade / Add credits (billing).
+Resumed 15:02 with "work without subagents" added: calc2 shipped b141 (12 question fixes), dig shipped b142 (42 question
+fixes). code converted (b425530), review running; ml finishing. Follow-up after 5b: demo bugs both reviews found
+(calc2: c2trig, c2geo, c2alt, c2polar, c2conic; dig: ADC demo shows 4,096 codes as 4,100, CDC stage count).
 
 ## Phase 6 — Paywall (needs the wrapper + Apple account)
 
