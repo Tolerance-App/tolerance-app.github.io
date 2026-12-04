@@ -434,3 +434,32 @@ rc98("code-functions-2",3,{p:[
  {t:"step",f:"Inner: 2 × 3",v:"6",u:""},
  {t:"step",f:"Outer: 4 × 6",v:"24",u:"",fin:1},
  {t:"take",x:"Apply the inner call's default gain first. Then use its returned value as the outer input with the explicit gain."}]});
+
+/* ---------- code-functions-3 · Mutation and shared objects ---------- */
+/* 0 · Terms, Fill "same". A copied reference still identifies the same object. */
+rc98("code-functions-3",0,{p:[
+ {t:"p",x:"A **reference** points to an object. A Python function parameter receives a reference to the [[same]] object the caller supplied."},
+ {t:"p",x:"**Mutation** changes the object in place. Every name that refers to it sees the change."},
+ {t:"take",x:"**Rebinding** changes which object the local name refers to. The caller's name keeps its own binding."}]});
+
+/* 1 · Worked example, no interaction. [1, 2] gains 5 to become [1, 2, 5]; rebinding local a to [5] leaves that list intact. */
+rc98("code-functions-3",1,{p:[
+ {t:"p",x:"Trace two different operations on the parameter a. Append changes the shared list. Assignment then makes a refer to a new list."},
+ {t:"code",l:["def change(a):","    a.append(5)","    a = [5]"]},
+ {t:"code",l:["values = [1, 2]","change(values)","print(values)  # [1, 2, 5]"]}]});
+
+/* 2 · Worked example + Guess. The first call appends one item; the second reuses the list and raises its length from 1 to 2. */
+rc98("code-functions-3",2,{p:[
+ {t:"code",l:["def collect(v, bag=[]):","    bag.append(v)","    return len(bag)"]},
+ {t:"p",x:"Python evaluates defaults when it defines a function. If both calls omit bag, they share that original default list."},
+ {t:"code",l:["collect(4)  # 1","collect(7)  # 2"]}],
+ g:{at:1,q:"Two calls omit bag. How many default lists do they use?",o:[
+  ["One shared list",1,"The empty list is created once when Python defines the function."],
+  ["Two separate lists",0,"That would take list creation during each call. The default is evaluated at definition."]]}});
+
+/* 3 · Compare pair, no interaction. Starting inner = [1], append(9) through the copied outer list makes len(inner) = 2. */
+rc98("code-functions-3",3,{p:[
+ {t:"p",x:"Use None as the default to mark an omitted list. Create the list inside the call so each omission gets fresh storage."},
+ {t:"code",l:["def collect(v, bag=None):","    if bag is None:","        bag = []","    bag.append(v)","    return bag"]},
+ {t:"p",x:"A list's .copy() is **shallow**. It creates a new outer list and keeps references to the same inner objects."},
+ {t:"code",l:["inner = [1]","original = [inner]","other = original.copy()","other[0].append(9)  # inner is [1, 9]"]}]});
