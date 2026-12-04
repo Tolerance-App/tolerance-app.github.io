@@ -1,14 +1,14 @@
 /* ===== Reveal cards for Programming · staged against b140 =====
    1. All 65 cards of the 16 Programming lessons (code-python-1…4, code-matlab-1…4, code-c-1…4,
       code-functions-1…4) as reveal cards (rc98, format in v98.js; code block in v138.js).
-      Guess and Fill placements are indexed by lesson and card in code.md. */
+      Guess on 19 cards, Fill on 19, 27 with neither. Placements are indexed by lesson and card in code.md. */
 
 /* ---------- code-python-1 · Values, types and arithmetic ---------- */
 /* 0 · Terms → code, no interaction. 250.0 is an example float literal. */
 rc98("code-python-1",0,{p:[
  {t:"p",x:"A **variable** is a name bound to an object. Python gets the type from the object the name refers to."},
  {t:"code",l:["F = 250.0","type(F)   # float"]},
- {t:"p",x:"An int is a whole number. A float represents a number with floating-point precision."},
+ {t:"p",x:"An int is a whole number. A float can represent fractions, sometimes approximately."},
  {t:"p",x:"A str holds text. A bool holds True or False."}]});
 
 /* 1 · Rule in words → code, Fill "keeps". 7 ÷ 2 = 3.5; 2³ + 3² = 8 + 9 = 17. */
@@ -46,7 +46,7 @@ rc98("code-python-2",0,{p:[
 rc98("code-python-2",1,{p:[
  {t:"p",x:"A for loop visits items in order. The indented lines run once for each item."},
  {t:"code",l:["for load in loads:","    print(load)"]},
- {t:"p",x:"To run a loop a set number of times, range(n) supplies n indices in order, starting at zero."},
+ {t:"p",x:"To run a loop a set number of times, range(n) supplies n indices starting at zero, for a nonnegative integer n."},
  {t:"code",l:["for i in range(3):","    print(i)  # 0, 1, then 2"]}]});
 
 /* 2 · Rule in words → code, Fill "stops before". range(1,5) ends at 4; indices 0 and 1 give [120, 340]. */
@@ -76,7 +76,7 @@ rc98("code-python-3",0,{p:[
 rc98("code-python-3",1,{p:[
  {t:"p",x:"A Python function parameter initially refers to the same object the caller passed in."},
  {t:"p",x:"**Rebinding** points a name at a different object. The caller's name keeps pointing at the original list."},
- {t:"code",lab:"Two operations on a list parameter",l:["xs.append(1)  # change the original","xs = []       # rebind the local name"]},
+ {t:"code",lab:"Two operations on a list parameter",l:["xs.append(1)  # change the original","xs = []       # rebind xs"]},
  {t:"take",x:"Changing an object in place is called **mutation**. Every reference to that object sees the change."}],
  g:{at:1,q:"If the function assigns an empty list to xs, what happens to the caller's original list?",o:[
   ["It stays as it was",1,"Assignment rebinds the local parameter. The caller still refers to the original list."],
@@ -114,7 +114,7 @@ rc98("code-python-4",1,{p:[
 rc98("code-python-4",2,{p:[
  {t:"p",x:"Python's interpreter runs instructions. A Python loop pays that overhead on each element. A NumPy call has a fixed setup cost and typically less overhead per element."},
  {t:"p",x:"For a very short array, setup can dominate. For a large array, cheaper work on each element can repay that setup cost."},
- {t:"take",x:"For simple operations on large numeric arrays, speedups of 10–100× are possible. Time your own operation to find out."}],
+ {t:"take",x:"For simple operations on large numeric arrays, speedups of 10 to 100 times are possible. Time your own operation to find out."}],
  g:{at:1,q:"Which case is more likely to repay NumPy's fixed setup cost?",o:[
   ["A very short array",0,"There are too few elements for the per-element savings to add up."],
   ["A large array",1,"The per-element savings have more chances to add up."]]}});
@@ -166,7 +166,7 @@ rc98("code-matlab-2",0,{p:[
 rc98("code-matlab-2",1,{p:[
  {t:"p",x:"The * operator uses matrix multiplication. The inner dimensions are the left array's column count and the right array's row count."},
  {t:"code",l:["x = [1 2 3];","y = [2 4 6];"]},
- {t:"p",x:"Matrix multiplication requires matching inner dimensions. Here the left array has three columns and the right has one row."},
+ {t:"p",x:"For two nonscalar arrays, the inner dimensions must match. Here the left array has three columns and the right has one row."},
  {t:"code",l:["x * y   % dimension error","x .* y  % [2 8 18]"]}],
  g:{at:2,q:"What happens with x * y for the two row vectors shown?",o:[
   ["It gives a row",0,"Pairwise multiplication gives a row. Use the dotted operator for it."],
@@ -222,13 +222,13 @@ rc98("code-matlab-3",3,{p:[
 rc98("code-matlab-4",0,{p:[
  {t:"p",x:"To solve a linear system $Ax = b$, use backslash. A contains the equation coefficients, b the given right sides and x the unknowns."},
  {t:"code",l:["A = [2 0; 0 4];","b = [6; 8];","x = A \\ b  % [3; 2]"]},
- {t:"take",x:"For a square, nonsingular A, backslash solves directly, usually with less work and roundoff than forming the inverse first."}]});
+ {t:"take",x:"For a square system with a unique solution, backslash usually takes less work and incurs less roundoff than forming the inverse first."}]});
 
 /* 1 · Terms → example + Guess. A fit for two unknowns returns two coefficients, whether there are 2 equations or 50. */
 rc98("code-matlab-4",1,{p:[
  {t:"p",x:"A **tall** matrix has more equations than unknowns. The equations can disagree, so you may have to settle for a best fit."},
  {t:"p",x:"Backslash returns the **least-squares** fit. It chooses coefficients to minimize the sum of the squared residuals, the gaps between predictions and data."},
- {t:"code",l:["x = A \\ y;  % one entry per column of A"]}],
+ {t:"code",l:["x = A \\ y;  % one entry per column"]}],
  g:{at:1,q:"If the equations disagree, which solution does backslash look for?",o:[
   ["The smallest sum of squared gaps",1,"That is the least-squares criterion."],
   ["The smallest single gap",0,"Fitting just one equation can leave the others far off. Least squares counts all the gaps."]]}});
@@ -238,7 +238,7 @@ rc98("code-matlab-4",2,{p:[
  {t:"p",x:"For a line $y ≈ mt + c$, t is the input, m is slope and c is the intercept, the predicted value at zero."},
  {t:"p",x:"Build A from two columns, [[one per coefficient]]. The t column multiplies m and the ones column multiplies c."},
  {t:"code",l:["t = t(:);  y = y(:);","A = [t, ones(size(t))];","x = A \\ y;            % [m; c]","p = polyfit(t, y, 1);  % [m c]"]},
- {t:"take",x:"polyfit with degree one fits a line. It returns the highest power first, so the slope comes before the intercept."}]});
+ {t:"take",x:"With paired measurements and at least two distinct t values, degree one fits a line. polyfit lists the slope before the intercept."}]});
 
 /* 3 · Compare pair, no interaction. In double precision the spacing at 1 is 2⁻⁵² ≈ 2.22×10⁻¹⁶; 10¹⁶ × 2⁻⁵² ≈ 2.22. */
 rc98("code-matlab-4",3,{p:[
@@ -248,14 +248,12 @@ rc98("code-matlab-4",3,{p:[
  {t:"take",x:"A condition number around $10^{16}$ in double precision is a warning that roundoff alone can swamp the answer."}]});
 
 /* ---------- code-c-1 · Types and integer math ---------- */
-/* 0 · Terms → value rows, Fill "twice as many". uint8_t max 2⁸−1 = 255; int16_t limits −2¹⁵ … 2¹⁵−1; int32_t max 2³¹−1 ≈ 2.147×10⁹; 2¹² = 4096. */
+/* 0 · Terms → code, Fill "twice as many". With n bits, unsigned max is 2ⁿ−1 and signed max is 2ⁿ⁻¹−1; 2⁸−1 = 255; int16_t limits −2¹⁵ … 2¹⁵−1; 2³¹−1 ≈ 2.147×10⁹; 2¹² = 4096. */
 rc98("code-c-1",0,{p:[
  {t:"p",x:"Each extra bit gives [[twice as many]] possible patterns. A 12-bit analog-to-digital converter (ADC) can produce 4,096 distinct codes."},
  {t:"p",x:"When a platform provides the exact-width types in <stdint.h>, the number in the name gives the bit count."},
- [{t:"vt",l:"Unsigned · uint8_t",v:"0 … 255"},
-  {t:"vt",l:"Signed · int16_t",v:"−32,768 … 32,767"},
-  {t:"vt",l:"Signed · int32_t",v:"≈ ±2.147 billion"}],
- {t:"take",x:"Unsigned types start at zero. Signed types reserve patterns for negative values."}]});
+ {t:"code",lab:"Exact-width C types",l:["uint8_t    0 to 255","int16_t   -32,768 to 32,767","int32_t    about ±2.147 billion"]},
+ {t:"take",x:"With n bits, uint types top out at $2^n − 1$. Signed int types of that width top out at $2^{n−1} − 1$."}]});
 
 /* 1 · Compare pair + Guess. 7 = 2·3 + 1; −7 = 2·(−3) − 1; C99+ integer division truncates toward zero. */
 rc98("code-c-1",1,{p:[
@@ -292,15 +290,15 @@ rc98("code-c-2",0,{p:[
 /* 1 · Rule in words → worked value, no interaction. Four 8-bit bytes per int32_t, so 1000 + 3·4 = 1012. */
 rc98("code-c-2",1,{p:[
  {t:"p",x:"In an expression such as a + i, the array name a becomes a pointer to its first element. The index i counts elements from that start."},
- {t:"code",l:["a[i]       // element at index i","*(a + i)   // the same element"]},
- {t:"vt",l:"Element at index 3 · base 1000",v:"1012"},
- {t:"p",x:"For an int32_t array on a machine with 8-bit bytes, each entry takes four bytes. Index three advances twelve bytes."}]});
+ {t:"code",lab:"32-bit array",l:["// a is an int32_t array","a[i]       // element at index i","*(a + i)   // the same element"]},
+ {t:"p",x:"Entries in this 32-bit array take four bytes on a machine with 8-bit bytes. Start at address 1000 and advance three elements."},
+ {t:"step",f:"1000 + 3 × 4",v:"1012",u:"",fin:1}]});
 
 /* 2 · Rule in words + Guess. With 10 elements and zero-based indexing, the last valid index is 10−1 = 9. */
 rc98("code-c-2",2,{p:[
  {t:"p",x:"**Bounds** are the valid positions in an array. C does not automatically check that an index stays within them."},
  {t:"p",x:"A ten-element array has indices zero through nine. Reading or writing beyond those bounds is undefined behavior."},
- {t:"code",lab:"Loop with an exclusive upper bound",l:["for (int i = 0; i < 10; ++i) {","    a[i] = 0;","}"]}],
+ {t:"code",lab:"Loop with an exclusive upper bound",l:["for (int i = 0; i < 10; ++i)","    a[i] = 0;"]}],
  g:{at:1,q:"For a ten-element array, what is the last valid index?",o:[
   ["9",1,"Counting starts at zero, so the last position is one less than the length."],
   ["10",0,"That is the length. Index ten lies beyond the last element."]]}});
@@ -308,7 +306,7 @@ rc98("code-c-2",2,{p:[
 /* 3 · Compare pair, no interaction. Passing 5 by value leaves x = 5; incrementing through &x yields 5+1 = 6. */
 rc98("code-c-2",3,{p:[
  {t:"p",x:"C passes a copy of each argument's value. Incrementing a plain int parameter changes only the copy."},
- {t:"code",l:["void inc(int *n) {","    (*n)++;","}"]},
+ {t:"code",l:["void inc(int *n) { (*n)++; }"]},
  {t:"code",l:["int x = 5;","inc(&x);  // x becomes 6"]},
  {t:"take",x:"A copied pointer still points to the same object. The function can update that object by dereferencing it."}]});
 
@@ -324,7 +322,7 @@ rc98("code-c-3",0,{p:[
 rc98("code-c-3",1,{p:[
  {t:"p",x:"For an ordinary read/write register and an unsigned mask wide enough for it, pick an index n within the mask's width."},
  {t:"code",l:["unsigned mask = 1u << n;","reg |= mask;    // OR sets","reg &= ~mask;   // AND clears","reg ^= mask;    // XOR toggles","if (reg & mask) { /* bit set */ }"]},
- {t:"take",x:"Toggle means flip. The ~ operator flips all bits of the mask so AND clears just the selected position."}]});
+ {t:"take",x:"Toggle means flip. AND keeps a one only where both inputs have a one. Flipping all bits of the mask with ~ makes AND clear just the selected bit."}]});
 
 /* 2 · Compare pair + Guess. For 0x05 and bit 1, 0x05 OR 0x02 = 0x07; assignment of 0x02 overwrites 0x05. */
 rc98("code-c-3",2,{p:[
@@ -353,16 +351,17 @@ rc98("code-c-4",1,{p:[
  {t:"p",x:"Signed Q15 here uses a 16-bit integer with 15 fraction bits. To encode a value that lands exactly on a step, multiply by the scale."},
  {t:"eq",eq:"r = x × 2^{15}",vars:[["r","stored integer"],["x","represented value"]]},
  {t:"vt",l:"Value 0.5 → stored integer",v:"16,384"},
- {t:"p",x:"More fraction bits give [[finer]] spacing. **Resolution** is the smallest step between representable values."},
+ {t:"p",x:"More fraction bits give [[finer]] spacing. **Resolution** is the smallest step between values. Q8.8 uses eight fraction bits."},
  [{t:"vt",l:"Q15 step",v:"2^{−15} ≈ 0.00003052"},
-  {t:"vt",l:"Q8.8 step · 8 fraction bits",v:"2^{−8} ≈ 0.003906"}]]});
+  {t:"vt",l:"Q8.8 step",v:"2^{−8} ≈ 0.003906"}]]});
 
 /* 2 · Rule in words → worked step + Guess. Raw 16384² = 268435456 at scale 2³⁰; divide by 32768 to get 8192 at scale 2¹⁵, representing 0.25. */
 rc98("code-c-4",2,{p:[
  {t:"p",x:"Multiplying two Q15 stored integers in a 32-bit intermediate multiplies their scales too. The product has 30 fraction bits."},
  {t:"p",x:"For a nonnegative product, shift right by 15 bits to bring the scale back to Q15."},
+ {t:"p",x:"To square 0.5, square its stored value of 16,384, then rescale:"},
  {t:"step",f:"268,435,456 / 32,768",v:"8,192",u:"",fin:1},
- {t:"p",x:"This is the stored result of 0.5 × 0.5. Check the result fits. For negative products, choose a signed rescaling operation with the rounding you need."}],
+ {t:"p",x:"Check that the result fits. For negative products, use a signed rescaling operation with the rounding you need."}],
  g:{at:1,q:"Which shift restores the scale for a nonnegative Q15 product?",o:[
   ["Right by 15 bits",1,"Dividing the stored product by the original scale removes the extra scale factor."],
   ["Left by 15 bits",0,"A left shift multiplies by the scale again, making the stored value larger."]]}});
@@ -396,7 +395,7 @@ rc98("code-functions-1",1,{p:[
 /* 2 · Process chain, Fill "feeds". Using the value returned by one call as another call's input composes the computations. */
 rc98("code-functions-1",2,{p:[
  {t:"p",x:"A returned value [[feeds]] the next calculation directly."},
- {t:"chain",items:["call a function","store its result","use the result"],hl:1},
+ {t:"chain",items:["call","store result","use result"],hl:1},
  {t:"take",x:"The caller can save it, combine it with other values, or use it in a test."}]});
 
 /* 3 · Worked example, no interaction. double(3) = 2 × 3 = 6, then print shows 6. */
@@ -410,7 +409,7 @@ rc98("code-functions-1",3,{p:[
 rc98("code-functions-2",0,{p:[
  {t:"p",x:"**Composition** combines functions by passing the return value of one as an argument to another."},
  {t:"code",l:["outer(inner(value))"]},
- {t:"chain",items:["call inner","pass its result","call outer"],hl:1},
+ {t:"chain",items:["inner","result","outer"],hl:1},
  {t:"take",x:"The order can change the result. The two calls need not do the same work."}],
  g:{at:2,q:"Which call needs to run first here?",o:[
   ["inner",1,"Its result supplies the argument for outer."],
@@ -462,7 +461,7 @@ rc98("code-functions-3",3,{p:[
  {t:"p",x:"Use None as the default to mark an omitted list. Create the list inside the call so each omission gets fresh storage."},
  {t:"code",l:["def collect(v, bag=None):","    if bag is None:","        bag = []","    bag.append(v)","    return bag"]},
  {t:"p",x:"A list's .copy() is **shallow**. It creates a new outer list and keeps references to the same inner objects."},
- {t:"code",l:["inner = [1]","original = [inner]","other = original.copy()","other[0].append(9)  # inner is [1, 9]"]}]});
+ {t:"code",l:["inner = [1]","original = [inner]","other = original.copy()","other[0].append(9)","print(inner)  # [1, 9]"]}]});
 
 /* ---------- code-functions-4 · Closures and binding time ---------- */
 /* 0 · Terms → code, no interaction. The offset 1 is an example enclosing integer; add(v) returns v+1 if offset is unchanged. */
@@ -475,7 +474,8 @@ rc98("code-functions-4",0,{p:[
 rc98("code-functions-4",1,{p:[
  {t:"p",x:"Functions made inside the same loop can all refer to the loop variable in the same enclosing scope."},
  {t:"code",l:["for i in range(3):","    funcs.append(lambda: i)"]},
- {t:"take",x:"Each function reads the shared i [[when called]]. This is **late binding**. A loop that finishes first leaves i at its final value."}]});
+ {t:"p",x:"Each function reads the shared i [[when called]]. This is **late binding**."},
+ {t:"take",x:"Call after the loop finishes and each function reads i at its final value."}]});
 
 /* 2 · Compare pair + Guess. The initial i is 0; after i is rebound to 2, the captured default remains 0. */
 rc98("code-functions-4",2,{p:[
@@ -489,14 +489,14 @@ rc98("code-functions-4",2,{p:[
 /* 3 · Worked example, no interaction. range(3) gives 0,1,2, final i is 2; late returns [2,2,2] sum to 6, defaults sum 0+1+2 = 3. */
 rc98("code-functions-4",3,{p:[
  {t:"code",l:["def make():","    late, saved = [], []","    for i in range(3):","        late.append(lambda: i)","        saved.append(lambda i=i: i)","    return late, saved"]},
- {t:"vt",l:"Read the final loop value",v:"2 + 2 + 2 = 6"},
- {t:"vt",l:"Use each saved default",v:"0 + 1 + 2 = 3"},
+ {t:"vt",l:"Late lookup",v:"2 + 2 + 2 = 6"},
+ {t:"vt",l:"Saved defaults",v:"0 + 1 + 2 = 3"},
  {t:"take",x:"Run the callbacks after the loop. Defaults preserve the separate integers. Late lookups all read the same final i."}]});
 
 /* 4 · Worked example + Guess. A list of length 1 gains one entry, giving len = 2 through either reference. */
 rc98("code-functions-4",4,{p:[
  {t:"p",x:"A **mutable** object, such as a list, can change in place. Here a callback saves one as its default."},
- {t:"code",l:["items = [1]","count = lambda saved=items: len(saved)"]},
+ {t:"code",l:["items = [1]","count = lambda a=items: len(a)"]},
  {t:"code",l:["items.append(2)","count()  # 2"]},
  {t:"take",x:"The default holds a reference to the list. Both names see the same append."}],
  g:{at:2,q:"You append one item before calling count. Which length does it return?",o:[
