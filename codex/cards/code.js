@@ -185,3 +185,34 @@ rc98("code-matlab-2",3,{p:[
  {t:"p",x:"Row times column gives one number. Column times row gives a matrix called the **outer product**."},
  {t:"p",x:"To tile a row instead, repmat repeats its block. The next example stacks two rows with two copies across."},
  {t:"code",l:["repmat(x, 2, 2)  % size: 2-by-6"]}]});
+
+/* ---------- code-matlab-3 · Vectorizing and logical masks ---------- */
+/* 0 · Rule in words → code, Fill "all at once". Input angles 0 and π/2 radians give sin(0) = 0 and sin(π/2) = 1. */
+rc98("code-matlab-3",0,{p:[
+ {t:"p",x:"With a vectorized function, you can process the entries [[all at once]] by passing the whole array."},
+ {t:"code",l:["x = [0 pi/2];   % angles in radians","y = sin(x)      % [0 1]"]},
+ {t:"take",x:"A built-in array operation can be shorter and often faster than writing a loop over the entries."}]});
+
+/* 1 · Worked example + Guess. For x = [3 8 1 9 6], x > 5 yields [0 1 0 1 1]; selecting those positions returns [8 9 6]. */
+rc98("code-matlab-3",1,{p:[
+ {t:"p",x:"A **logical mask** is an array of true-or-false values, one per entry. MATLAB displays logical true as 1 and false as 0."},
+ {t:"code",l:["x = [3 8 1 9 6];","mask = x > 5;  % [0 1 0 1 1]"]},
+ {t:"p",x:"Index with the mask to get the original values at the true positions."},
+ {t:"code",l:["x(mask)        % [8 9 6]","x(x < 5) = 0;  % change just 3 and 1"]}],
+ g:{at:2,q:"What does x(mask) give you?",o:[
+  ["The matching values",1,"A mask used as an index selects values from x."],
+  ["The matching indices",0,"Use find(mask) for positions. Indexing x with the mask gives the values there."]]}});
+
+/* 2 · Process chain, Fill "before". zeros(1,n) creates a row of n slots for n samples; the first n squares fill them without growth. */
+rc98("code-matlab-3",2,{p:[
+ {t:"p",x:"If you know the output size, **preallocate** the array [[before]] the loop by reserving space for every entry."},
+ {t:"code",l:["y = zeros(1, n);","for k = 1:n","    y(k) = k^2;","end"]},
+ {t:"take",x:"Here n is the number of results. Filling existing slots avoids the repeated allocation and copying that growing the array can cause."}]});
+
+/* 3 · Worked example, no interaction. sum([0 1 0 1 1]) = 3, cumsum([1 2 3 4]) = [1 3 6 10]. */
+rc98("code-matlab-3",3,{p:[
+ {t:"p",x:"Add the entries of a logical mask to count how many passed the test. Each true contributes one."},
+ {t:"code",l:["sum(mask)  % 3"]},
+ {t:"p",x:"For numeric arrays, sum adds, mean averages and max finds the largest value. cumsum gives a running total."},
+ {t:"code",l:["cumsum([1 2 3 4])  % [1 3 6 10]"]},
+ {t:"take",x:"On a matrix these functions can operate along a chosen dimension, for example down the rows of each column."}]});
