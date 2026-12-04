@@ -6,3 +6,4 @@ __pycache__/
 # Codex screenshots
 codex/shots/
 tools/ui_judge_out/
+tools/playtest_out/

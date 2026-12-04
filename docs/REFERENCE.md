@@ -403,6 +403,13 @@ Seth's top rule: **a new build must never reset anyone's progress.**
     `spin110` (cam-feeds-speeds-4: spindle torque envelope, flat to 600 rev/min then constant power, plus power and
     torque margin bars) and `shaft110` (mech-machine-2: stress-banded cross-section with a colour key running to
     max(τmax, 1.33 × allowable) and an allowable tick, τ–r line, "torque in r < d/4").
+- **Persona playtests** (2026-12-04, dev only): `tools/playtest.py` keeps one headless 390 × 844 copy of the app open
+  (mock Firebase, fresh profile, emulated portrait phone with touch) so a `playtester` agent (`.claude/agents/`) can
+  play it one action per shell call (`see`/`tap N`/`tapxy`/`type`/`slide`/`scroll`/`shot`/`log`). `tools/playtest.js`
+  numbers the visible controls. Personas, reports and how to run: `design/playtest/README.md`. Starts: `--fresh`,
+  `--home <Course> [--done N]`, `--lesson <id> [--done N]`. Gotcha: without a portrait `screen` and `is_mobile`, a
+  touch context in headless Chrome reports landscape and v45's "turn your phone upright" cover blocks every tap.
+  Seth picked this over MiroFish (which only simulates reactions to a pitch, never uses the app).
 - Run `check.html` on the live site to test the real Firebase connection.
 - Report exactly what ran: mock tests, real Firebase, or a real phone. Never say something was tested or
   deployed unless it was.

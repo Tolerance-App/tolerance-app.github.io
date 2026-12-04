@@ -41,6 +41,7 @@ Load order: index.html layers (v4…b31), then v32.js → v33.js → v34.js → 
 
 - `tools/check.py` + `lesson-run.js`, `demo-check.js`, `card-check.js`: headless lesson/demo/card checks on the mock server
 - `tools/ui_judge.py` + `ui-judge.js`: UI judge (tap targets, contrast, off-token values, tells, UIClip score, taste in design/taste/)
+- `tools/playtest.py` + `playtest.js`: persona playtest driver for the playtester agent (personas and reports in design/playtest/)
 
 ## Per layer
 
