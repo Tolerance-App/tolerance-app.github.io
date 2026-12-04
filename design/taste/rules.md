@@ -17,6 +17,10 @@ why. The UI judge's taste review (tools/ui_judge.py, then Claude in-session) che
 - 2026-12-04: feedback is **green for right, red for wrong**, with icon + word; wrong answers name the specific mistake
   and show the fix; Continue stays visually quiet after a wrong answer (lightly blocked). Mockups: `Question.html`,
   `Wrong.html`.
+- 2026-12-04: **Lean into "engineering Duolingo"; we're almost there.** Seth likes Duolingo. Take its structure and
+  warmth (a path of short lessons, a clear next step, streak/XP, friendly feedback), but keep our own look (no
+  copying its art, mascot or green) and keep the calm rule (no guilt or pressure mechanics). Open question: Home B's
+  straight spine vs the current zig-zag path, which is closer to Duolingo.
 
 ## Tokens (from the approved mockups)
 - Background `#0B0E13`; surfaces `#11151D`, `#121820`; hairlines `#1A1F29`, `#1E2430`, `#2A3344`.
