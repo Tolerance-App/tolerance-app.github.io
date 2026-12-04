@@ -140,3 +140,29 @@ rc98("calc2-improper-numerical-1",3,{p:[
  {"t":"step","f":"[−1/x]_{1}^{b}","v":"1 − 1/b","u":""},
  {"t":"step","f":"b → ∞","v":"1","u":"","fin":1},
  {"t":"take","x":"The extra contribution after $b$ is $1/b$. The remaining tail shrinks as the cutoff grows."}]});
+
+/* ---------- calc2-improper-numerical-2 · Interior singularities and principal values ---------- */
+/* 0 · Terms, no interaction */
+rc98("calc2-improper-numerical-2",0,{p:[
+ {"t":"p","x":"An interior **singularity** is a place inside the interval where the integrand becomes unbounded."},
+ {"t":"p","x":"Opposite signs on the two sides can make cancellations look like convergence. Cutoff choices matter at the singularity."}]});
+
+/* 1 · Rule in words → formula, Fill "independently". For ∫₀¹x⁻¹ᐟ²dx, [2√x]ε¹=2−2√ε→2 */
+rc98("calc2-improper-numerical-2",1,{p:[
+ {"t":"p","x":"At an interior singularity, split the integral and let each side approach the problem point [[independently]]."},
+ {"t":"take","x":"The ordinary integral exists only if both one-sided limits are finite."},
+ {"t":"p","x":"At an endpoint only one limit is needed. From $ε$ to $1$, the integral of $1/√{x}$ is $2−2√{ε}$, which tends to $2$ as the positive cutoff $ε$ goes to zero."}]});
+
+/* 2 · Terms, Guess. Symmetric terms ln ε and −ln ε cancel exactly */
+rc98("calc2-improper-numerical-2",2,{p:[
+ {"t":"p","x":"A **Cauchy principal value** at an interior singularity uses the same cutoff distance $ε$ on both sides."},
+ {"t":"p","x":"For $1/x$ on $[−1,1]$, compare pieces ending at $−ε$ and starting at $ε$."},
+ {"t":"take","x":"The principal value is zero by symmetry. It is the limit along the matched cutoffs."}],
+ g:{at:2,q:"What happens to their sum as $ε$ shrinks?",o:[
+  ["It stays zero",1,"At each cutoff the two signed contributions have equal magnitudes."],
+  ["It grows without bound",0,"Each magnitude grows, but the signs are opposite and the cutoffs match."]]}});
+
+/* 3 · Compare pair, no interaction. [ln|x|]_{−1}^{−ε}=ln ε →−∞; [ln x]_{ε}^{1}=−ln ε →+∞ */
+rc98("calc2-improper-numerical-2",3,{p:[
+ {"t":"p","x":"For the same $1/x$ example, the left integral is $ln(ε)$ and the right integral is $−ln(ε)$."},
+ {"t":"p","x":"Neither side has a finite limit. The ordinary improper integral therefore diverges."}]});
