@@ -14,13 +14,13 @@ see REFERENCE → "Launch safety").
 | Topic | Decision |
 |---|---|
 | Free tier | Onboarding asks for up to 3 courses. The one marked **main focus** is free in full; the others get their first unit free, then Premium. Field calculator is always free. (See Phase 6 for why "main focus" and not "pick your free one".) |
-| Price | **$4.99/month.** Yearly: Seth proposed $49.99 (saves ~$10 = 17%). Recommendation: **$34.99/year** (42% off, "$2.92/mo"), see Phase 6. Seth decides. |
+| Price | **$4.99/month, $44.99/year** (decided 2026-12-04). Yearly = $3.75/mo, saves $14.89 (25%) vs 12 × $4.99. The paywall shows a small "Save 25%" tag beside the yearly option, not a big banner. |
 | Trial | 7-day free trial on the yearly plan. |
 | Testers | Current beta testers get **1 year of Premium free**. |
 | Return to Home | Away **15 min** or more → open Home, with an obvious "Pick up where you left off" card. Under 15 min → resume the lesson. |
 | Home redesign | **Mockups first.** Research award-winning apps, show 2–3 Home layouts, Seth picks, then build. |
 | Device testing | Our own ~40-device matrix (Playwright), not a plugin. The "mobile agent testers" plugin wasn't found; the GitHub plugin failed to connect (auth error). |
-| Apple account | Not enrolled yet. Seth will enroll. Everything native waits on this. |
+| Apple account | Not enrolled yet: money is tight, Seth expects to enroll in 1–2 weeks (around 2026-12-11 to 12-18). Phases 0–5 don't need it; do those first. Everything native waits on it. |
 
 ## Open — to discuss with Seth
 
@@ -28,7 +28,6 @@ see REFERENCE → "Launch safety").
   backend. That works: the backend is Firebase (it stays), and the admin pages (`stats.html`, `flags.html`) can stay
   hosted. Only `index.html` turns into a move screen (with a progress-move link). Needs a sit-down: when, what the
   move screen says, and how long `#import=` stays live. Hosting change → nothing ships without Seth's go.
-- **Yearly price** ($49.99 vs $34.99).
 - **Splash vs. design rule:** REFERENCE says first run is "plain text only, no logo or tagline splash". The native
   launch screen (icon on dark, shown <1 s while the app loads) is a different thing and is required by iOS. Plan:
   add the launch screen, keep first run plain text. Confirm with Seth when Phase 7 starts.
@@ -83,6 +82,12 @@ staging, and a merge reaches the live site. **Status:** not started.
       text, horizontal scroll, tap targets < 44 px, overlapping fixed elements, console errors, and a contact sheet
       of screenshots for Claude to look at.
 - [ ] Runs in CI on a reduced set (8 profiles) per push; full 40 before every "ship".
+- [ ] **Keep it cheap on Claude usage.** The browsers run on Seth's PC (or GitHub Actions, free for public repos),
+      not inside Claude, so running 40 devices costs Claude almost nothing. What costs tokens is Claude *reading*
+      the results, so: the report is text only and lists **failures only**, grouped ("text clipped on 6 devices at
+      150%" is one line, not six); screenshots are saved to disk and Claude opens only the ones for a failure, at
+      1×; the full contact sheet is for Seth to look at, not Claude. Use the `test-runner` agent so the raw output
+      never enters the main chat.
 
 **Done when:** full run report is empty or every item is triaged. **Status:** not started.
 
@@ -182,9 +187,11 @@ still shows its stars/done state; anything finished stays reviewable.
 - Research note (RevenueCat 2026): hard paywalls convert ~5× better by day 35, but 1-year retention is about equal
   (27% vs 28%) and freemium keeps converting for weeks. Seth's free-course model is a sound middle; measure it.
 
-**Price** — education medians (Adapty 2026): $12.99/month, $38.42/year. Seth's $4.99/month is well under the
-median, which suits students. A yearly plan normally runs ~40–60% off monthly; $49.99 is only 17% off and
-above the yearly median, so few would choose it. **Recommend $34.99/year** with the 7-day trial on yearly.
+**Price (decided)** — **$4.99/month, $44.99/year** ($3.75/mo, save 25%), 7-day trial on yearly. Education medians
+(Adapty 2026): $12.99/month, $38.42/year. Seth chose $44.99 over the suggested $34.99 for margin. The yearly
+option carries a small "Save 25%" tag (or "$3.75/mo") on its side; monthly is listed plainly. App Store prices are
+set in App Store Connect; Apple converts them per region, so the copy shows the store's localized price, never a
+hard-coded "$".
 Seth's "compare it to everyday things" idea works as one line of paywall copy ("about one coffee a month") —
 keep it to one, and say it in a way that's true in every region.
 
@@ -267,10 +274,10 @@ Local notifications (`@capacitor/local-notifications`), scheduled on the phone: 
 8. Phase 10.
 
 **Seth's to-do list**
-- Enroll in the Apple Developer Program ($99/yr).
+- Enroll in the Apple Developer Program ($99/yr) when money allows (aim: 1–2 weeks). Nothing before Phase 7 waits on it.
 - Create the `tolerance-staging` GitHub org and the `tolerance-staging` Firebase project (Claude gives exact steps).
 - Send 3–5 loved / 2 hated app screens (Mobbin or your phone).
-- Decide the yearly price and the website plan.
+- Decide the website plan.
 - Later: RevenueCat account, App Store Connect products, Small Business Program, lawyer review.
 
 ## Not doing (from the round-2 doc)
