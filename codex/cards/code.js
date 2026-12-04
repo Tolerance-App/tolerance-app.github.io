@@ -463,3 +463,42 @@ rc98("code-functions-3",3,{p:[
  {t:"code",l:["def collect(v, bag=None):","    if bag is None:","        bag = []","    bag.append(v)","    return bag"]},
  {t:"p",x:"A list's .copy() is **shallow**. It creates a new outer list and keeps references to the same inner objects."},
  {t:"code",l:["inner = [1]","original = [inner]","other = original.copy()","other[0].append(9)  # inner is [1, 9]"]}]});
+
+/* ---------- code-functions-4 · Closures and binding time ---------- */
+/* 0 · Terms → code, no interaction. The offset 1 is an example enclosing integer; add(v) returns v+1 if offset is unchanged. */
+rc98("code-functions-4",0,{p:[
+ {t:"p",x:"A **closure** is a function that can read names from the function scope where it was defined, even after that outer call returned."},
+ {t:"code",l:["def make_adder():","    offset = 1","    return lambda v: v + offset"]},
+ {t:"take",x:"A lambda makes a small function from one expression. The returned function can still read offset when you call it later."}]});
+
+/* 1 · Rule in words, Fill "when called". Three iterations bind the shared i in order 0, 1, 2. */
+rc98("code-functions-4",1,{p:[
+ {t:"p",x:"Functions made inside the same loop can all refer to the loop variable in the same enclosing scope."},
+ {t:"code",l:["for i in range(3):","    funcs.append(lambda: i)"]},
+ {t:"take",x:"Each function reads the shared i [[when called]]. This is **late binding**. A loop that finishes first leaves i at its final value."}]});
+
+/* 2 · Compare pair + Guess. The initial i is 0; after i is rebound to 2, the captured default remains 0. */
+rc98("code-functions-4",2,{p:[
+ {t:"p",x:"A **callback** is a function saved to be called later. A default can preserve a loop iteration's integer for that callback."},
+ {t:"code",l:["i = 0","saved = lambda i=i: i","i = 2","saved()  # 0"]},
+ {t:"take",x:"The right-hand i is read when Python creates the function. The parameter i then uses that saved integer as its default."}],
+ g:{at:1,q:"When does the right-hand i in lambda i=i: i supply the default?",o:[
+  ["At creation",1,"The default expression is evaluated as the function is created."],
+  ["At the later call",0,"The function body runs then. Its default value was already set."]]}});
+
+/* 3 · Worked example, no interaction. range(3) gives 0,1,2, final i is 2; late returns [2,2,2] sum to 6, defaults sum 0+1+2 = 3. */
+rc98("code-functions-4",3,{p:[
+ {t:"code",l:["def make():","    late, saved = [], []","    for i in range(3):","        late.append(lambda: i)","        saved.append(lambda i=i: i)","    return late, saved"]},
+ {t:"vt",l:"Read the final loop value",v:"2 + 2 + 2 = 6"},
+ {t:"vt",l:"Use each saved default",v:"0 + 1 + 2 = 3"},
+ {t:"take",x:"Run the callbacks after the loop. Defaults preserve the separate integers. Late lookups all read the same final i."}]});
+
+/* 4 · Worked example + Guess. A list of length 1 gains one entry, giving len = 2 through either reference. */
+rc98("code-functions-4",4,{p:[
+ {t:"p",x:"A **mutable** object, such as a list, can change in place. Here a callback saves one as its default."},
+ {t:"code",l:["items = [1]","count = lambda saved=items: len(saved)"]},
+ {t:"code",l:["items.append(2)","count()  # 2"]},
+ {t:"take",x:"The default holds a reference to the list. Both names see the same append."}],
+ g:{at:2,q:"You append one item before calling count. Which length does it return?",o:[
+  ["1",0,"That would require saving a separate copy of the list as it was before the append."],
+  ["2",1,"The saved reference still points to the original list, which now has the new item."]]}});
