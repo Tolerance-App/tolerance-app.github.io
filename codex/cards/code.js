@@ -125,3 +125,32 @@ rc98("code-python-4",3,{p:[
  {t:"p",x:"An axis of length one can stretch to match the other array. NumPy treats a missing leading axis as length one. This is **broadcasting**."},
  {t:"code",l:["row = np.array([1, 2, 3])  # (3,)","col = row.reshape(3, 1)    # (3, 1)","(row + col).shape          # (3, 3)"]},
  {t:"take",x:"Check .shape if an operation gives a larger array than you expected."}]});
+
+/* ---------- code-matlab-1 · Arrays and indexing ---------- */
+/* 0 · Definition → worked values, no interaction. Scalar 1×1, row 1×n; 0.5k for k = 0…4 gives 5 entries in a 1×5 row. */
+rc98("code-matlab-1",0,{p:[
+ {t:"p",x:"A numeric array in MATLAB can be a **matrix**, a grid of rows and columns. A single number is a 1×1 array. A row vector has one row."},
+ {t:"p",x:"Use the colon form start:step:stop to generate a row. Start at the first value and take equal steps up to the stop value."},
+ {t:"code",l:["x = 0:0.5:2;   % [0 0.5 1 1.5 2]","size(x)        % [1 5]"]},
+ {t:"take",x:"Size lists the number of rows first and the number of columns second."}]});
+
+/* 1 · Rule in words → code, Fill "starts at". For x = [0 0.5 1 1.5 2], positions 1, 5, and 2:3 give 0, 2, and [0.5 1]. */
+rc98("code-matlab-1",1,{p:[
+ {t:"p",x:"A vector index selects an entry by position. MATLAB indexing [[starts at]] one."},
+ {t:"code",l:["x(1)    % 0","x(end)  % 2","x(2:3)  % [0.5 1]"]},
+ {t:"take",x:"Inside an index expression, end refers to the last position. Integer ranges such as 2:3 include both endpoints."}]});
+
+/* 2 · Compare pair + Guess. 0:0.5:2 still assigns 0.5k for k = 0…4, with display determined by the semicolon. */
+rc98("code-matlab-1",2,{p:[
+ {t:"p",x:"When a line assigns a value, MATLAB can also print the result to the Command Window."},
+ {t:"code",lab:"Same assignment",l:["x = 0:0.5:2    % displays x","x = 0:0.5:2;   % suppresses display"]},
+ {t:"take",x:"End a line with a semicolon to keep the assignment and suppress output. This keeps loops from flooding the console."}],
+ g:{at:1,q:"You add a semicolon after an assignment. Which part changes?",o:[
+  ["What gets displayed",1,"MATLAB still makes the assignment and suppresses its automatic display."],
+  ["What gets stored",0,"Both lines assign the same value. The semicolon only suppresses display."]]}});
+
+/* 3 · Worked example, Fill "evenly spaced". Six points have 6−1 = 5 gaps, (10−0)/5 = 2, so the third point is 0 + 2·2 = 4. */
+rc98("code-matlab-1",3,{p:[
+ {t:"p",x:"Use linspace(a, b, n) when you know how many plot samples you need. It returns n [[evenly spaced]] points."},
+ {t:"p",x:"For n greater than one, a and b are the first and last points. Divide their difference by the number of gaps."},
+ {t:"code",l:["x = linspace(0, 10, 6);","% [0 2 4 6 8 10]","x(3)  % 4"]}]});
