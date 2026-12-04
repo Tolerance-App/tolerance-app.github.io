@@ -507,3 +507,28 @@ rc98("calc2-power-series-3",3,{p:[
  {"t":"p","x":"Fix an input $x$ and consider the Taylor polynomials of increasing degree."},
  {"t":"chain","items":["Form the polynomial","Bound the remainder","Take the degree limit"]},
  {"t":"take","x":"The infinite Taylor series equals the function at $x$ precisely when the remainder tends to zero there."}]});
+
+/* ---------- calc2-power-series-4 · Series operations and local limits ---------- */
+/* 0 · Plain text, no interaction */
+rc98("calc2-power-series-4",0,{p:[
+ {"t":"p","x":"A power series can replace a function with powers that are easier to differentiate, integrate, or compare near the center."},
+ {"t":"p","x":"Watch where the series converges before treating the sum like a polynomial."}]});
+
+/* 1 · Terms, Fill "again" */
+rc98("calc2-power-series-4",1,{p:[
+ {"t":"p","x":"**Termwise** differentiation or integration means applying the operation to each power separately."},
+ {"t":"p","x":"Strictly inside the convergence radius this works and preserves the radius. The endpoints must be checked [[again]]."}]});
+
+/* 2 · Rule in words → formula, Guess. exp(x)−1−x=x²/2+terms of degree ≥3; dividing by x² leaves 1/2 in the limit */
+rc98("calc2-power-series-4",2,{p:[
+ {"t":"p","x":"Near zero, the exponential series starts with constant, linear, and quadratic terms. Consider the numerator $exp(x)−1−x$."},
+ {"t":"eq","eq":"exp(x)−1−x ≈ x^2/2","cap":"Leading term near zero"},
+ {"t":"p","x":"Divide by $x^2$ for $x≠0$. The higher powers vanish after division as $x$ tends to zero, leaving $1/2$."}],
+ g:{at:1,q:"Which degree is the first to survive the cancellation?",o:[
+  ["Linear",0,"Subtracting x removes the entire linear term."],
+  ["Quadratic",1,"Subtracting one and x leaves the quadratic term as the lowest surviving power."]]}});
+
+/* 3 · Plain text, no interaction */
+rc98("calc2-power-series-4",3,{p:[
+ {"t":"p","x":"Within the radius, power series and their termwise derivatives converge uniformly on smaller closed intervals. There, convergence controls the infinite operations."},
+ {"t":"take","x":"For a ratio near the center, keep expanding until you find the **leading nonzero power** after cancellation."}]});
