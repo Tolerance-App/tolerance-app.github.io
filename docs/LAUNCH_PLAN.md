@@ -229,7 +229,7 @@ drafts wait in each chat's cloud workspace (dig furthest: 58 cards checker-clean
 about one course + a review + ~25 min of other chats on High (Codex fans out to subagents). Run 2 chats at a time,
 finish-and-push before starting more. Claude never clicks Reset usage / Upgrade / Add credits (billing).
 Resumed 15:02 with "work without subagents" added: calc2 shipped b141 (12 question fixes), dig shipped b142 (42 question
-fixes). code shipped b143 (16 question fixes). ml shipped b144 (38 question fixes; Claude fixed one overflowing card). daq converted (a28c343), review running; design started 16:20. Follow-up after 5b: demo bugs both reviews found
+fixes). code shipped b143 (16 question fixes). ml shipped b144 (38 question fixes; Claude fixed one overflowing card). daq converted (a28c343). ~16:25 hit the 5-hour limit again (resets 8:02 PM) with the daq review and design just started; resume both then. Pace: one window ≈ 3 converts + 3 reviews + shipping, without subagents. Follow-up after 5b: demo bugs both reviews found
 (calc2: c2trig, c2geo, c2alt, c2polar, c2conic; dig: ADC demo shows 4,096 codes as 4,100, CDC stage count).
 
 ## Phase 6 — Paywall (needs the wrapper + Apple account)
