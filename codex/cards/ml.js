@@ -371,3 +371,40 @@ rc98("ml-overfitting-validation-3",3,{p:[
   ["40",1,"The test set gets twenty readings from each of its two machines."],
   ["160",0,"That is the count from the eight machines left for development."]]}});
 
+/* ---------- ml-overfitting-validation-4 · Selection bias and nested evaluation ---------- */
+/* 0 · Plain text, no interaction. */
+rc98("ml-overfitting-validation-4",0,{p:[
+ {t:"p",x:"A validation score reflects both a model's performance and chance variation in the examples held out."},
+ {t:"p",x:"Try many settings and the winner may be the candidate that happened to suit that validation set."},
+ {t:"take",x:"This **selection bias** can make the winning score too optimistic, even if every candidate trained only on training examples."}]});
+
+/* 1 · Legend → formula, Fill "none passes". For independent candidates, no-pass probability is the product of m factors (1 − p); its complement is 1 − (1 − p)^m. */
+rc98("ml-overfitting-validation-4",1,{p:[
+ {t:"p",x:"A simple probability model considers ineffective candidates that can pass a validation threshold by chance."},
+ {t:"vars",vars:[["p","chance that one ineffective candidate passes"],["m","number of candidates"]]},
+ {t:"p",x:"To find the chance that at least one passes, subtract the chance that [[none passes]] from certainty."},
+ {t:"eq",lab:"At least one chance pass",eq:"1 − (1 − p)^m",cap:"Same pass probability per candidate and independent results."}]});
+
+/* 2 · Process chain, Guess. */
+rc98("ml-overfitting-validation-4",2,{p:[
+ {t:"p",x:"**Nested cross-validation** uses an outer split to reserve test data. Inside the outer training data, inner splits compare settings, or **hyperparameters**."},
+ {t:"take",x:"Once a setting wins, refit it on the entire outer training partition. Keep the outer test examples out of tuning and fitting."},
+ {t:"p",x:"Score the refitted model on the outer test data, then repeat with a different outer split. The scores evaluate the whole training-and-selection procedure."}],
+ g:{at:1,q:"Which data should you refit on after the inner splits pick a setting?",o:[
+  ["Outer training data only",1,"All of these examples are available for development in this outer split."],
+  ["Outer test data only",0,"That would train on the examples reserved for outer evaluation."],
+  ["Outer training and test data",0,"Combining them would make the evaluation reuse examples that helped fit the model."]]}});
+
+/* 3 · Worked example, no interaction. 1 − 0.05 = 0.95; 0.95¹⁰ = 0.5987369392; 1 − 0.95¹⁰ = 0.4012630608 = 40.13%. */
+rc98("ml-overfitting-validation-4",3,{p:[
+ {t:"p",x:"Suppose ten ineffective candidates have independent results and each has a 5% chance of passing the threshold."},
+ {t:"step",f:"1 − 0.05",v:"0.95",u:"chance one fails"},
+ {t:"step",f:"0.95^{10}",v:"≈ 0.5987",u:"chance all fail"},
+ {t:"step",f:"1 − 0.95^{10}",v:"≈ 40.13",u:"% chance of a pass",fin:1},
+ {t:"p",x:"Real candidates often share data or model structure, so their results can be correlated. The calculation assumes independence."}]});
+
+/* 4 · Plain text, Fill "untouched". */
+rc98("ml-overfitting-validation-4",4,{p:[
+ {t:"p",x:"Once you use outer test scores to make further tuning choices, those scores have become part of model development."},
+ {t:"p",x:"If development keeps adapting to reported results, preserve an [[untouched]] final test set."},
+ {t:"p",x:"Keep its data and scores out of every decision. Evaluate on it after the full procedure is fixed."}]});
