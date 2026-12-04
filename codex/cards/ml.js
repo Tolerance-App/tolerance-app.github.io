@@ -270,3 +270,36 @@ rc98("ml-nn-4",3,{p:[
   ["Send inputs in larger batches",0,"Batches change the number of inputs handled together, while the same weights still have to be stored."],
   ["Use a higher learning rate",0,"Larger training steps change the parameter values. They leave the number stored unchanged."]]}});
 
+/* ---------- ml-overfitting-validation-1 · Training and unseen examples ---------- */
+/* 0 · Terms, no interaction. */
+rc98("ml-overfitting-validation-1",0,{p:[
+ {t:"p",x:"**Generalization** means performing well on new examples from the setting where the model will be used."},
+ {t:"p",x:"A close fit to familiar examples shows what the model learned about those examples."},
+ {t:"take",x:"Use fresh examples from the intended setting to find out whether that learned relationship transfers."}]});
+
+/* 1 · Process chain, Guess. */
+rc98("ml-overfitting-validation-1",1,{p:[
+ {t:"p",x:"Split the data first. Fit candidate models' **parameters**, the adjustable numbers inside each model, on the training set."},
+ {t:"take",x:"Use the **validation set** to compare candidates and choose settings such as model complexity."},
+ {t:"p",x:"After the choice is fixed, use the **test set** for final evaluation. Each set has a distinct job."}],
+ g:{at:1,q:"Which dataset should decide between two model complexities?",o:[
+  ["Training set",0,"Training scores favor models that fit the examples they have already seen, including their noise."],
+  ["Validation set",1,"This set contains examples outside the fitting process and is reserved for model choices."],
+  ["Test set",0,"Using it to decide makes its score part of the selection process instead of a final evaluation."]]}});
+
+/* 2 · Terms, Fill "less reliable". */
+rc98("ml-overfitting-validation-1",2,{p:[
+ {t:"p",x:"**Overfitting** means learning accidental details specific to the training examples, such as noise in their measurements."},
+ {t:"p",x:"That closer training fit can make predictions on new examples [[less reliable]]."},
+ {t:"p",x:"Watch for training error falling while validation error rises. On held-out examples with the same metric, the added detail can make the model worse."}]});
+
+/* 3 · Compare pair, Guess. Initial validation–training gap = 12 − 10 = 2; later gap = 18 − 2 = 16; the gap grows by 16 − 2 = 14. */
+rc98("ml-overfitting-validation-1",3,{p:[
+ {t:"p",x:"On the same splits and error measure, training error changes from 10 to 2 while validation error goes from 12 to 18. The gap is validation error minus training error."},
+ {t:"take",x:"The gap grows by 14. It starts at 2 and ends at 16."},
+ {t:"p",x:"The later model fits the training data better. Its worse score on unseen validation data is evidence that the extra fit did not improve generalization."}],
+ g:{at:1,q:"How much does that error gap grow?",o:[
+  ["6",0,"That is the validation error increase alone. The falling training error also widens the gap."],
+  ["8",0,"That is how far training error falls. Validation error also changed."],
+  ["14",1,"The gap grows from 12 − 10 = 2 to 18 − 2 = 16."]]}});
+
