@@ -154,3 +154,34 @@ rc98("code-matlab-1",3,{p:[
  {t:"p",x:"Use linspace(a, b, n) when you know how many plot samples you need. It returns n [[evenly spaced]] points."},
  {t:"p",x:"For n greater than one, a and b are the first and last points. Divide their difference by the number of gaps."},
  {t:"code",l:["x = linspace(0, 10, 6);","% [0 2 4 6 8 10]","x(3)  % 4"]}]});
+
+/* ---------- code-matlab-2 · Element-wise operators ---------- */
+/* 0 · Terms → code, Fill "position by position". [2 4 6]./[1 2 3] = [2/1 4/2 6/3] = [2 2 2]. */
+rc98("code-matlab-2",0,{p:[
+ {t:"p",x:"An **element-wise** operation works [[position by position]] on equal-size arrays."},
+ {t:"code",l:["a = [2 4 6];","b = [1 2 3];","a ./ b  % [2 2 2]"]},
+ {t:"take",x:"Use the dot in .*, ./ and the dotted power operator for element-wise math. The undotted versions follow different rules."}]});
+
+/* 1 · Compare pair + Guess. (1×3)(1×3) has mismatched inner sizes; [1·2, 2·4, 3·6] = [2, 8, 18]. */
+rc98("code-matlab-2",1,{p:[
+ {t:"p",x:"The * operator uses matrix multiplication. The inner dimensions are the left array's column count and the right array's row count."},
+ {t:"code",l:["x = [1 2 3];","y = [2 4 6];"]},
+ {t:"p",x:"Matrix multiplication requires matching inner dimensions. Here the left array has three columns and the right has one row."},
+ {t:"code",l:["x * y   % dimension error","x .* y  % [2 8 18]"]}],
+ g:{at:2,q:"What happens with x * y for the two row vectors shown?",o:[
+  ["It gives a row",0,"Pairwise multiplication gives a row. Use the dotted operator for it."],
+  ["It gives an error",1,"Matrix multiplication needs the column count on the left to match the row count on the right."]]}});
+
+/* 2 · Rule in words → code, no interaction. [1² 2² 3²] = [1 4 9]; x is 1×3, so x*x is undefined. */
+rc98("code-matlab-2",2,{p:[
+ {t:"p",x:"For a row vector, squaring the individual entries and raising the array to a matrix power are different operations."},
+ {t:"code",l:["x = [1 2 3];","x^2   % error: x is not square","x.^2  % [1 4 9]"]},
+ {t:"take",x:"Put the dot before the caret to square each entry. A matrix square multiplies a square matrix by itself."}]});
+
+/* 3 · Definition → worked comparison, no interaction. x*x' = 1²+2²+3² = 14; x'*x is 3×3 (9 entries), x.*x is 1×3, repmat gives 2×6 (12). */
+rc98("code-matlab-2",3,{p:[
+ {t:"p",x:"For a real row vector x, the apostrophe transposes it into a column. A transpose swaps rows and columns."},
+ {t:"code",l:["x = [1 2 3];","x * x'  % 1 + 4 + 9 = 14","x' * x  % size: 3-by-3"]},
+ {t:"p",x:"Row times column gives one number. Column times row gives a matrix called the **outer product**."},
+ {t:"p",x:"To tile a row instead, repmat repeats its block. The next example stacks two rows with two copies across."},
+ {t:"code",l:["repmat(x, 2, 2)  % size: 2-by-6"]}]});
