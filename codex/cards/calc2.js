@@ -481,3 +481,29 @@ rc98("calc2-power-series-2",3,{p:[
  g:{at:1,q:"Differentiating the quadratic term twice multiplies its coefficient by what kind of factor here?",o:[
   ["A factor smaller than one",0,"Differentiation brings the exponent down as a multiplier and then differentiates the linear term."],
   ["A factor larger than one",1,"The first derivative brings down a factor of two, and the second leaves that multiplier in place."]]}});
+
+/* ---------- calc2-power-series-3 · Taylor remainder and validity ---------- */
+/* 0 · Terms, no interaction */
+rc98("calc2-power-series-3",0,{p:[
+ {"t":"p","x":"A Taylor polynomial has a **remainder**: the original function value minus the polynomial value at the point you evaluate."},
+ {"t":"p","x":"An error bound gives a ceiling on the magnitude of that remainder."}]});
+
+/* 1 · Legend → formula, Fill "whole interval". Degree two sin polynomial is x; |sin‴|=|cos|≤1 so at x=.1, .1³/3!=1/6000≈0.0001667 */
+rc98("calc2-power-series-3",1,{p:[
+ {"t":"p","x":"For degree $n$, bound the magnitude of derivative number $n+1$ by $M$ over the [[whole interval]] from center $c$ to input $x$."},
+ {"t":"eq","eq":"error ≤ M d^{n+1}/(n+1)!","cap":"Lagrange bound, d is the distance from c to x"},
+ {"t":"p","x":"For the degree-two sine polynomial $x$, the third derivative has magnitude at most $1$. At $x=0.1$ the bound is $0.1^3/6≈0.0001667$."}]});
+
+/* 2 · Terms, Guess */
+rc98("calc2-power-series-3",2,{p:[
+ {"t":"p","x":"Imagine matching every derivative at a center as you increase the degree. The error at a fixed input away from the center is a separate quantity."},
+ {"t":"take","x":"Matching derivatives locally by itself gives no guarantee of equality with the infinite series."}],
+ g:{at:1,q:"Does matching every derivative at the center guarantee the infinite series gives the function at that input?",o:[
+  ["Yes",0,"Derivative matching at one point does not control errors farther away."],
+  ["No",1,"Even a function with all derivatives can have a remainder that fails to vanish there."]]}});
+
+/* 3 · Process chain, no interaction */
+rc98("calc2-power-series-3",3,{p:[
+ {"t":"p","x":"Fix an input $x$ and consider the Taylor polynomials of increasing degree."},
+ {"t":"chain","items":["Form the polynomial","Bound the remainder","Take the degree limit"]},
+ {"t":"take","x":"The infinite Taylor series equals the function at $x$ precisely when the remainder tends to zero there."}]});
