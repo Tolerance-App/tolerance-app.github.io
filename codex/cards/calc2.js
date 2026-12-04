@@ -245,3 +245,30 @@ rc98("calc2-applications-1",2,{p:[
 rc98("calc2-applications-1",3,{p:[
  {"t":"p","x":"Between $y=x$ and $y=x^2$ on $[0,1]$, the strip height is $x−x^2$. Each piece counts positively toward geometric area."},
  {"t":"step","f":"[x^2/2 − x^3/3]_{0}^{1}","v":"1/6","u":"","fin":1}]});
+
+/* ---------- calc2-applications-2 · Volumes by washers and shells ---------- */
+/* 0 · Plain text, no interaction */
+rc98("calc2-applications-2",0,{p:[
+ {"t":"p","x":"A region rotated around an axis sweeps out a solid."},
+ {"t":"p","x":"You can sum slices across the axis or layers around it. Choose a direction that makes the dimensions easy to express."}]});
+
+/* 1 · Compare pair, Fill "perpendicular". Subtract disk areas πR² and πr²; shell lateral area 2πrH */
+rc98("calc2-applications-2",1,{p:[
+ {"t":"p","x":"A **washer** is a thin disk with a hole. Slice [[perpendicular]] to the rotation axis and subtract the hole's area."},
+ {"t":"eq","eq":"A = π(R^2 − r^2)","cap":"A is washer area, R and r are outer and inner radii"},
+ {"t":"p","x":"A **shell** comes from a strip parallel to the axis. Its volume is circumference times height times thickness in the thin-strip limit."},
+ {"t":"eq","eq":"V_{thin} ≈ 2πrH Δs","cap":"Shell radius r, height H, and thickness Δs"}]});
+
+/* 2 · Terms, Guess. |2−5|=3 */
+rc98("calc2-applications-2",2,{p:[
+ {"t":"p","x":"A vertical strip lies at $x=2$. Rotate it around the vertical line $x=5$."},
+ {"t":"take","x":"Measure to the actual axis. Here the radius is $"}],
+ g:{at:1,q:"From which line do you measure the shell radius?",o:[
+  ["The line $x=0$",0,"That gives distance from the vertical coordinate axis, which is not the rotation axis here."],
+  ["The line $x=5$",1,"The radius is the distance to the axis of rotation."]]}});
+
+/* 3 · Worked example, no interaction. r=0, R=x, volume π∫₀¹x²dx=π/3≈1.047 */
+rc98("calc2-applications-2",3,{p:[
+ {"t":"p","x":"Rotating $0≤y≤x$ for $0≤x≤1$ about the horizontal axis gives disks of radius $x$ with no hole."},
+ {"t":"eq","eq":"A(x) = πx^2","cap":"Cross-sectional area for dimensionless coordinates"},
+ {"t":"step","f":"[πx^3/3]_{0}^{1}","v":"π/3","u":"","fin":1}]});
