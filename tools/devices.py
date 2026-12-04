@@ -182,10 +182,14 @@ def run_profile(br, ename, port, name, w, h, dpr, mob, v, tag, screens, add, sho
         cdp = ctx.new_cdp_session(pg); cdp.send("Network.enable")
         cdp.send("Network.emulateNetworkConditions", {"offline": False, "latency": 400, "downloadThroughput": 50000, "uploadThroughput": 50000})
     t = time.time()
-    pg.goto(f"http://127.0.0.1:{port}/?b=test", wait_until="load", timeout=120000)
-    pg.wait_for_function("typeof LS!=='undefined'&&LS.length>0", timeout=120000)
+    pg.goto(f"http://127.0.0.1:{port}/?b=test", wait_until="load", timeout=300000)
+    pg.wait_for_function("typeof LS!=='undefined'&&LS.length>0&&typeof st=='object'&&!!st", timeout=300000)
     boot = time.time() - t
-    if v["slow"] and boot > 20: add("slow start (3G)", "boot", f"{boot:.0f} s to first screen", tag)
+    # tools/serve.py doesn't gzip (GitHub Pages does: ~4.0 MB raw vs ~1.4 MB sent), so this local number runs ~3x high
+    if v["slow"] and boot > 60: add("slow start (3G, uncompressed local server)", "boot", f"{boot:.0f} s to first screen", tag)
+    if v["slow"] and ename == "chromium":  # the 3G check is about first load; screens are audited at normal speed
+        cdp.send("Network.emulateNetworkConditions", {"offline": False, "latency": 0, "downloadThroughput": -1, "uploadThroughput": -1})
+        pg.reload(wait_until="load"); pg.wait_for_function("typeof LS!=='undefined'&&LS.length>0&&typeof st=='object'&&!!st", timeout=60000)
     pg.wait_for_timeout(1500)
     if v["scale"] != 100: pg.evaluate(f"()=>{{document.documentElement.style.fontSize='{v['scale']}%'}}")
     safe = re.sub(r"[^A-Za-z0-9]+", "_", tag).strip("_")

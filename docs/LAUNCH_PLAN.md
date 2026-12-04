@@ -113,7 +113,11 @@ Never paste the private key into chat.
       1×; the full contact sheet is for Seth to look at, not Claude. Use the `test-runner` agent so the raw output
       never enters the main chat.
 
-**Done when:** full run report is empty or every item is triaged. **Status:** MATRIX_STATUS
+**Done when:** full run report is empty or every item is triaged. **Status:** done on branch `launch-p0-3` (2026-12-04). Full run: 40 profiles × 20 screens (Chromium; WebKit runs in
+CI), 0 untriaged failures. 24 groups triaged in `tools/matrix_ignore.txt`: 23 tap targets under 44 px (icon buttons
+34–38 px, Poke, keypad keys at 42 px, inline term links…), all for Phase 5, and slow first web load (~1.4 MB gzipped,
+≈30 s on slow 3G; irrelevant to the bundled App Store build). Landscape phones correctly show v45's "turn upright"
+screen. No overflow, clipping, covered buttons, small inputs or page errors anywhere.
 
 ## Phase 2 — Quick fixes (small, high-annoyance)
 
