@@ -298,3 +298,29 @@ rc98("calc2-applications-3",3,{p:[
  {"t":"p","x":"The local segment is the [[hypotenuse]] of the right triangle formed by the horizontal and vertical changes."},
  {"t":"eq","eq":"ds^2 = dx^2 + dy^2","cap":"For a smooth graph, dy is slope times dx"},
  {"t":"take","x":"For increasing $x$, take the positive square root and sum along the interval."}]});
+
+/* ---------- calc2-applications-4 · Moments, centroids, and work ---------- */
+/* 0 · Terms, no interaction */
+rc98("calc2-applications-4",0,{p:[
+ {"t":"p","x":"A **centroid** is the balance point of a shape if its measure is spread uniformly."},
+ {"t":"p","x":"A **first moment** adds each small piece's measure multiplied by its signed position from a reference line."}]});
+
+/* 1 · Legend → formula, no interaction. ∫₀¹2x dx=1; ∫₀¹2x²dx=2/3; ratio 2/3 */
+rc98("calc2-applications-4",1,{p:[
+ {"t":"p","x":"For a line with density $ρ(x)$, each short piece has mass $dm=ρ(x)dx$."},
+ {"t":"eq","eq":"x̄ = ∫ x dm / ∫ dm","cap":"x̄ is the center of mass, with positive total mass"},
+ {"t":"p","x":"For $ρ(x)=2x$ on $[0,1]$, the mass is $1$ and the mass moment is $2/3$. The balance point is $x̄=2/3$."}]});
+
+/* 2 · Rule in words → formula, Fill "constant" */
+rc98("calc2-applications-4",2,{p:[
+ {"t":"p","x":"In one dimension, let $F(x)$ be the signed force in the direction of increasing position $x$."},
+ {"t":"p","x":"Force times signed displacement gives work directly when the force is [[constant]]."},
+ {"t":"eq","eq":"W = ∫ F(x) dx","cap":"Integrate from the starting position to the ending position"}]});
+
+/* 3 · Terms, Guess */
+rc98("calc2-applications-4",3,{p:[
+ {"t":"p","x":"Imagine two equal-length pieces on opposite sides of a reference point, equally far from it. The right-hand piece is heavier."},
+ {"t":"take","x":"The balance point shifts toward the heavier piece. In a work integral, stretches with larger force likewise contribute more work per unit displacement."}],
+ g:{at:1,q:"Where is their center of mass relative to the reference point?",o:[
+  ["To the left",0,"The left moment is negative, but its magnitude is smaller."],
+  ["To the right",1,"The heavier piece makes the positive moment larger than the negative one."]]}});
