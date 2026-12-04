@@ -35,3 +35,36 @@ rc98("ml-learning-1",3,{p:[
  {t:"step",f:"e = 7 − 8",v:"−1",u:""},
  {t:"step",f:"e^2 = (−1)^2",v:"1",u:"",fin:1}]});
 
+/* ---------- ml-learning-2 · Gradient descent ---------- */
+/* 0 · Legend → formula, no interaction. */
+rc98("ml-learning-2",0,{p:[
+ {t:"p",x:"**Gradient descent** adjusts a model parameter by following the local downhill direction of its loss."},
+ {t:"vars",vars:[["w","weight being adjusted"],["L","loss being minimized"],["dL/dw","slope of loss at the current weight"],["η","positive learning rate, which scales each step"]]},
+ {t:"eq",lab:"Update the weight",eq:"w ← w − η·dL/dw",cap:"One adjustable weight. The arrow means replace the old value."}]});
+
+/* 1 · Rule in words, Fill "smaller". */
+rc98("ml-learning-2",1,{p:[
+ {t:"p",x:"The gradient points uphill. Subtracting the slope sends the step in the local downhill direction."},
+ {t:"p",x:"With the learning rate fixed, flatter parts of the loss give [[smaller]] steps."},
+ {t:"p",x:"Near a smooth minimum, the slope approaches zero. A flat patch away from a minimum, called a plateau, can slow training too."}]});
+
+/* 2 · Rule in words → formula, Guess. For L = (w − a)², e′ = (w − 2η(w − a)) − a = (1 − 2η)e; factor at η = 1.2 is −1.4. */
+rc98("ml-learning-2",2,{p:[
+ {t:"p",x:"A small learning rate often makes progress slow. On a bowl-shaped loss, a larger rate can step past the bottom."},
+ {t:"take",x:"Overshoots can get bigger on each step. Moving farther from the minimum on repeated steps is called **diverging**."},
+ {t:"p",x:"For a squared-distance loss, let $e$ be the signed distance from the minimum before a step and $e_{new}$ the distance after it."},
+ {t:"eq",eq:"e_{new} = (1 − 2η)e",cap:"Squared distance, with coefficient one."},
+ {t:"p",x:"A negative factor flips sides. If its size is below one, the distance shrinks. If above one, it grows. A factor of zero reaches the minimum in one step."}],
+ g:{at:1,q:"What can happen as you keep increasing the learning rate on the same bowl?",o:[
+  ["Overshoots get smaller",0,"Each update uses a larger multiple of the slope. A large enough rate makes each overshoot bigger."],
+  ["Overshoots get bigger",1,"An update can cross the minimum and leave the weight farther away than before."]]}});
+
+/* 3 · Worked example, no interaction. d(w − 3)²/dw = 2(w − 3); g₀ = −6; w₁ = 0.600; g₁ = −4.8; w₂ = 1.080. */
+rc98("ml-learning-2",3,{p:[
+ [{t:"eq",eq:"L = (w − 3)^2",cap:"Start at w = 0 and hold η = 0.1."},
+  {t:"eq",eq:"dL/dw = 2(w − 3)"}],
+ {t:"step",f:"2(0 − 3)",v:"−6",u:""},
+ {t:"step",f:"0 − 0.1·(−6)",v:"0.600",u:""},
+ {t:"step",f:"2(0.600 − 3)",v:"−4.80",u:""},
+ {t:"step",f:"0.600 + 0.480",v:"1.080",u:"",fin:1}]});
+
