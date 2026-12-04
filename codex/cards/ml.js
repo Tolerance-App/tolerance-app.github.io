@@ -135,3 +135,36 @@ rc98("ml-learning-4",3,{p:[
  {t:"step",f:"0.05 × 1,980",v:"99",u:"false alarms"},
  {t:"step",f:"18 / (18 + 99)",v:"15.38",u:"% precision",fin:1},
  {t:"p",x:"With so many good parts, even a low false-alarm rate can swamp the real alarms."}]});
+
+/* ---------- ml-nn-1 · Neurons and activations ---------- */
+/* 0 · Legend → formulas, Fill "adds". */
+rc98("ml-nn-1",0,{p:[
+ {t:"p",x:"A **neuron** takes inputs, multiplies each by its weight and sums the products."},
+ {t:"p",x:"It then [[adds]] a bias, a learned offset."},
+ {t:"vars",vars:[["x","list of inputs"],["w","list of weights"],["b","bias"],["z","weighted sum plus bias"]]},
+ {t:"eq",eq:"z = w·x + b",cap:"The dot means sum the products of matching entries."},
+ [{t:"p",x:"An **activation** $f$ then transforms $z$ into the neuron output $a$."},
+  {t:"eq",eq:"a = f(z)"}]]});
+
+/* 1 · Terms, no interaction. ReLU(0) = 0; sigmoid limits 0 and 1; tanh limits −1 and 1; softplus is positive and grows without bound. */
+rc98("ml-nn-1",1,{p:[
+ [{t:"eq",lab:"ReLU",eq:"max(0, z)"},
+  {t:"p",x:"Keep a positive input $z$ as it is. Send negative inputs and zero to zero."}],
+ [{t:"eq",lab:"Sigmoid",eq:"1 / (1 + exp(−z))"},
+  {t:"p",x:"The exponential function $exp$ gives a sigmoid output strictly between 0 and 1, useful for modeling a yes/no probability."}],
+ {t:"p",x:"**Tanh** gives values strictly between −1 and 1. An **identity** activation outputs $z$ itself. **Softplus** is a smooth version of ReLU with positive, unbounded output."}]});
+
+/* 2 · Terms, Guess. With identity activations, w₂(w₁x + b₁) + b₂ = (w₂w₁)x + (w₂b₁ + b₂). */
+rc98("ml-nn-1",2,{p:[
+ {t:"p",x:"A **layer** groups neurons that take the same inputs. To stack layers, feed the outputs of one into the next."},
+ {t:"take",x:"Without nonlinear activations, stacked weighted sums and biases act like a single weighted sum plus bias. This is an **affine** map."},
+ {t:"p",x:"A **decision boundary** separates inputs assigned to different classes. Nonlinear activations let the network learn a bent boundary."}],
+ g:{at:1,q:"Without activations, what shape can a stack's yes/no boundary have for two inputs?",o:[
+  ["A single straight line",1,"The stacked layers still compute one weighted sum plus an offset. A cutoff on that score gives a straight boundary when both classes occur."],
+  ["A bent line",0,"A bend needs the network's score to change its rule across different inputs. Stacking weighted sums and biases keeps one rule everywhere."]]}});
+
+/* 3 · Rule in words → formula, Fill "per output". For n inputs and m outputs, weights nm plus biases m give nm + m parameters. */
+rc98("ml-nn-1",3,{p:[
+ {t:"p",x:"In a **dense layer**, each output neuron has a weight for every input. Let $n$ count inputs and $m$ count outputs."},
+ {t:"p",x:"Add one bias [[per output]]."},
+ {t:"eq",lab:"Total parameters",eq:"n·m + m",cap:"Full connections and one bias for each output neuron."}]});
