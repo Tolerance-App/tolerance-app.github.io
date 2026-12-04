@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Topic world: stacked sketch</title>
+<!-- Second sketch for topic worlds (design/ideas/topic-worlds.md), from Seth's drawing 2026-12-04: a side-on stack of
+     chunky slabs up one side (cutaway room, little buildings, an outcrop with vines), lesson circles in a column beside
+     it. Flat layered style: simple shapes, each with a darker ledge, many layers for depth. ?t=aero | mech. 390x844. -->
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const W = 390, H = 844, DPR = 2;
+const cv = document.getElementById('c'); cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+const g = cv.getContext('2d'); g.scale(DPR, DPR);
+const T = new URLSearchParams(location.search).get('t') || 'aero';
+
+const P = {
+  aero: { bg: '#0A1120', sky2: '#0F1A2E', far: '#13223A', mid: '#192C49', near: '#1F3657',
+          blocks: [['#3B70B9', '#27508A'], ['#4C84CF', '#33629F'], ['#2F5D9C', '#203F6C'], ['#5A92D8', '#3C6CA8']],
+          room: '#14233B', roomBack: '#1A2D4A', stilt: '#24467A', ground: ['#1B3A5E', '#244B76', '#2E5C8E'],
+          plant: ['#2E9A72', '#217556'], lamp: '#FFD27A', cloud: '#22385A', node: ['#2A3344', '#1A1F29'],
+          shirts: ['#FF8A3D', '#E9EDF3', '#7FD1B9', '#FFD27A'] },
+  mech: { bg: '#130D0A', sky2: '#1A120D', far: '#24170F', mid: '#2E1D13', near: '#382417',
+          blocks: [['#B5683A', '#864A27'], ['#C77D4B', '#97592F'], ['#9A5833', '#6C3C21'], ['#D08C5C', '#A1653B']],
+          room: '#26170F', roomBack: '#311F14', stilt: '#7A4526', ground: ['#3A2416', '#4A2E1C', '#5B3922'],
+          plant: ['#6E8F3A', '#526C2A'], lamp: '#FFD27A', cloud: '#2C1D14', node: ['#2A3344', '#1A1F29'],
+          shirts: ['#3B8BFF', '#E9EDF3', '#FFD27A', '#7FD1B9'] },
+}[T];
+
+// ---------- helpers ----------
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r) }
+function blob(pts, close = true) {  // smooth curve through points
+  g.beginPath(); const n = pts.length;
+  const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  let s = m(pts[n - 1], pts[0]); g.moveTo(s[0], s[1]);
+  for (let i = 0; i < n; i++) { const p = pts[i], q = m(p, pts[(i + 1) % n]); g.quadraticCurveTo(p[0], p[1], q[0], q[1]) }
+  if (close) g.closePath();
+}
+// a chunky block: darker ledge below, flat face, thin light band on top (the "little border")
+function block(cx, cy, w, h, rot, col, ledge = 7, r = 9) {
+  g.save(); g.translate(cx, cy); g.rotate(rot);
+  g.fillStyle = 'rgba(0,0,0,0.28)'; rr(-w / 2 + 4, -h / 2 + ledge + 6, w, h, r); g.fill();      // soft drop shadow
+  g.fillStyle = col[1]; rr(-w / 2, -h / 2 + ledge, w, h, r); g.fill();                          // ledge
+  g.fillStyle = col[0]; rr(-w / 2, -h / 2, w, h, r); g.fill();                                  // face
+  g.fillStyle = 'rgba(255,255,255,0.13)'; rr(-w / 2 + 4, -h / 2 + 3, w - 8, 3, 2); g.fill();     // top light
+  g.restore();
+}
+function cloud(x, y, s, col) { g.fillStyle = col; [[0, 0, 22], [20, -8, 18], [38, 2, 16], [-18, 4, 14]].forEach(([dx, dy, r]) => { g.beginPath(); g.arc(x + dx * s, y + dy * s, r * s, 0, 7); g.fill() }); rr(x - 30 * s, y, 82 * s, 16 * s, 8 * s); g.fill() }
+function person(x, y, shirt, wave = 0, s = 1) {  // rounded little figure, feet at (x,y)
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.fillStyle = '#1B2230'; rr(-4, -6, 3, 6, 1.5); g.fill(); rr(1, -6, 3, 6, 1.5); g.fill();      // legs
+  g.fillStyle = shirt; rr(-5, -15, 10, 10, 4); g.fill();                                         // body
+  g.strokeStyle = shirt; g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath();
+  g.moveTo(4, -13); g.lineTo(8, wave ? -21 : -9); g.moveTo(-4, -13); g.lineTo(-7, -8); g.stroke(); // arms
+  g.fillStyle = '#F1C7A0'; g.beginPath(); g.arc(0, -19, 4, 0, 7); g.fill();                       // head
+  g.restore();
+}
+function pine(x, y, h, col) { g.fillStyle = col[1]; g.fillRect(x - 1, y - h * 0.25, 2, h * 0.25);
+  g.fillStyle = col[0]; for (let k = 0; k < 3; k++) { const yy = y - h * 0.2 - k * h * 0.25, ww = h * (0.32 - k * 0.07); g.beginPath(); g.moveTo(x - ww, yy); g.lineTo(x, yy - h * 0.35); g.lineTo(x + ww, yy); g.closePath(); g.fill() } }
+function house(x, y, w, body, roof, lamp, deco) {  // base-left at (x,y)
+  const h = w * 0.7;
+  g.fillStyle = body[1]; rr(x, y - h + 4, w, h, 3); g.fill(); g.fillStyle = body[0]; rr(x, y - h, w, h, 3); g.fill();
+  g.fillStyle = roof; g.beginPath(); g.moveTo(x - 5, y - h + 2); g.lineTo(x + w / 2, y - h - w * 0.5); g.lineTo(x + w + 5, y - h + 2); g.closePath(); g.fill();
+  g.fillStyle = lamp; rr(x + w * 0.58, y - h * 0.62, w * 0.24, w * 0.24, 2); g.fill();
+  g.fillStyle = 'rgba(0,0,0,0.35)'; rr(x + w * 0.16, y - h * 0.55, w * 0.22, h * 0.55, 2); g.fill();
+  if (deco) deco(x + w * 0.3, y - h * 0.8);
+}
+function fan(x, y, r, col, hub) { g.fillStyle = col; for (let k = 0; k < 5; k++) { g.save(); g.translate(x, y); g.rotate(k * 1.2566 + 0.3); g.beginPath(); g.ellipse(r * 0.5, 0, r * 0.5, r * 0.17, 0, 0, 7); g.fill(); g.restore() } g.fillStyle = hub; g.beginPath(); g.arc(x, y, r * 0.18, 0, 7); g.fill() }
+function gear(x, y, r, col, hole) { g.fillStyle = col; g.beginPath(); const t = 10; for (let k = 0; k < t * 2; k++) { const a = k / (t * 2) * 6.283, rr2 = k % 2 ? r : r * 1.22; g.lineTo(x + rr2 * Math.cos(a), y + rr2 * Math.sin(a)) } g.closePath(); g.fill(); g.fillStyle = hole; g.beginPath(); g.arc(x, y, r * 0.35, 0, 7); g.fill() }
+
+// ---------- sky and far layers ----------
+const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, P.bg); sky.addColorStop(1, P.sky2);
+g.fillStyle = sky; g.fillRect(0, 0, W, H);
+cloud(300, 120, 1.0, P.cloud); cloud(250, 395, 0.8, P.cloud); cloud(350, 560, 0.9, P.cloud); cloud(40, 70, 0.7, P.cloud);
+// far stacked mesas on the right edge (another tower, far away)
+g.fillStyle = P.far; blob([[300, 844], [295, 700], [318, 660], [340, 600], [372, 585], [400, 560], [410, 844]]); g.fill();
+g.fillStyle = P.mid; blob([[-20, 844], [-10, 300], [20, 260], [40, 330], [30, 520], [60, 600], [40, 844]]); g.fill();
+
+// ---------- ground bands ----------
+P.ground.forEach((c, i) => { g.fillStyle = c; const y0 = 770 + i * 22;
+  blob([[-30, 860], [-30, y0], [60, y0 - 14 + i * 4], [140, y0 + 8], [220, y0 - 18], [300, y0 + 4], [420, y0 - 10], [420, 860]]); g.fill() });
+
+// ---------- the stack (back to front) ----------
+// outcrop on the right with vines (behind the main stack)
+g.fillStyle = P.blocks[2][1]; blob([[205, 300], [240, 262], [282, 270], [296, 318], [276, 372], [240, 404], [208, 380]]); g.fill();
+g.fillStyle = P.blocks[2][0]; blob([[205, 292], [240, 255], [280, 262], [292, 308], [272, 362], [238, 394], [208, 372]]); g.fill();
+house(244, 268, 26, [P.blocks[3][0], P.blocks[3][1]], P.blocks[1][1], P.lamp, T === 'aero'
+  ? (x, y) => { g.strokeStyle = '#E9EDF3'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x + 22, y + 4); g.lineTo(x + 22, y - 22); g.stroke(); g.fillStyle = '#FF8A3D'; g.beginPath(); g.moveTo(x + 22, y - 22); g.lineTo(x + 36, y - 19); g.lineTo(x + 36, y - 15); g.lineTo(x + 22, y - 16); g.fill() }   // wind sock
+  : (x, y) => { g.strokeStyle = '#E9EDF3'; g.lineWidth = 2; g.beginPath(); g.moveTo(x + 24, y + 4); g.lineTo(x + 24, y - 24); g.lineTo(x + 44, y - 24); g.stroke(); g.lineWidth = 1; g.beginPath(); g.moveTo(x + 40, y - 24); g.lineTo(x + 40, y - 12); g.stroke(); g.fillStyle = P.lamp; g.fillRect(x + 37, y - 12, 6, 4) });  // little crane
+g.strokeStyle = P.plant[1]; g.lineWidth = 2; g.lineCap = 'round';
+[[262, 390, 170], [280, 360, 120], [246, 400, 80]].forEach(([x, y, L]) => { g.beginPath(); g.moveTo(x, y); for (let k = 0; k <= L; k += 6) g.lineTo(x + Math.sin(k * 0.12) * 5, y + k); g.stroke();
+  g.fillStyle = P.plant[0]; for (let k = 10; k < L; k += 18) { g.beginPath(); g.ellipse(x + Math.sin(k * 0.12) * 5 + (k % 36 ? 5 : -5), y + k, 5, 2.6, k % 36 ? 0.5 : -0.5, 0, 7); g.fill() } });
+person(268, 266, P.shirts[2], 1, 0.9);
+
+// base slab and the cutaway room
+block(150, 700, 300, 26, -0.03, P.blocks[0], 9, 8);
+g.fillStyle = P.blocks[2][1]; rr(46, 540, 200, 152, 6); g.fill();                    // room ledge
+g.fillStyle = P.blocks[2][0]; rr(46, 532, 200, 152, 6); g.fill();                    // room frame
+g.fillStyle = P.roomBack; rr(58, 544, 176, 132, 4); g.fill();                         // back wall
+g.fillStyle = P.room; rr(58, 640, 176, 36, 2); g.fill();                              // floor shade
+g.fillStyle = 'rgba(255,255,255,0.05)'; for (let k = 0; k < 5; k++) { rr(70 + k * 34, 552, 22, 70, 3); g.fill() }  // wall panels
+if (T === 'aero') {  // wind tunnel: a tube with a fan, a model plane on a stand
+  g.fillStyle = '#7F93AE'; rr(74, 566, 118, 52, 18); g.fill(); g.fillStyle = '#B5C4D8'; rr(74, 562, 118, 52, 18); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.25)'; rr(84, 568, 96, 6, 3); g.fill();
+  g.fillStyle = '#5E7290'; g.beginPath(); g.ellipse(192, 588, 16, 30, 0, 0, 7); g.fill(); g.fillStyle = '#D9E3EF'; g.beginPath(); g.ellipse(190, 588, 14, 28, 0, 0, 7); g.fill();
+  fan(190, 588, 22, '#6C82A2', '#3B70B9');
+  g.strokeStyle = '#2A3B55'; g.lineWidth = 2; g.beginPath(); g.moveTo(122, 600); g.lineTo(108, 668); g.moveTo(122, 600); g.lineTo(122, 668); g.moveTo(122, 600); g.lineTo(136, 668); g.stroke();
+  g.fillStyle = '#E9EDF3'; g.beginPath(); g.moveTo(104, 590); g.lineTo(142, 586); g.lineTo(146, 590); g.lineTo(104, 594); g.fill(); g.beginPath(); g.moveTo(120, 589); g.lineTo(128, 578); g.lineTo(131, 589); g.fill();
+  g.strokeStyle = 'rgba(233,237,243,0.35)'; g.lineWidth = 1; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(84, 578 + k * 8); g.bezierCurveTo(100, 576 + k * 8, 110, 582 + k * 6, 150, 580 + k * 7); g.stroke() }  // streamlines
+} else {  // machine shop: a big gear and a press
+  gear(110, 600, 30, '#C9D2DD', P.roomBack); gear(160, 626, 16, '#9AA6B4', P.roomBack);
+  g.fillStyle = '#6E7A88'; rr(178, 560, 12, 110, 3); g.fill(); rr(170, 560, 40, 14, 4); g.fill(); g.fillStyle = '#9AA6B4'; rr(196, 574, 10, 40, 3); g.fill(); g.fillStyle = P.lamp; rr(192, 614, 18, 6, 2); g.fill();
+}
+pine(214, 670, 46, P.plant); pine(226, 672, 34, P.plant); pine(203, 674, 24, P.plant);
+person(165, 676, P.shirts[0], 0); person(84, 676, P.shirts[1], 0, 0.95);
+block(146, 528, 236, 20, -0.04, P.blocks[1], 7, 8);                                   // slab over the room
+
+// stilts and the middle cluster of tilted blocks
+g.fillStyle = P.stilt; [[70, 440], [96, 452], [144, 466], [170, 470]].forEach(([x, y]) => { rr(x, y, 8, 520 - y, 2); g.fill() });
+block(200, 452, 124, 78, -0.34, P.blocks[3]);
+block(130, 446, 126, 70, 0.03, P.blocks[2]);
+block(178, 342, 112, 108, 0.16, P.blocks[1]);
+block(96, 362, 112, 122, -0.12, P.blocks[0]);
+house(80, 318, 34, [P.blocks[3][0], P.blocks[3][1]], P.blocks[2][1], P.lamp, T === 'aero'
+  ? (x, y) => fan(x + 1, y + 4, 9, '#E9EDF3', P.blocks[0][1])
+  : (x, y) => gear(x + 1, y + 4, 6, '#E9EDF3', P.blocks[3][0]));
+person(132, 412, P.shirts[3], 0); person(190, 300, P.shirts[1], 1, 0.9);
+
+// top: two flat slabs and a flag
+block(142, 252, 174, 30, 0.02, P.blocks[0], 8, 8);
+block(136, 196, 150, 42, -0.01, P.blocks[1], 9, 9);
+g.strokeStyle = '#E9EDF3'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(80, 176); g.lineTo(80, 140); g.stroke();
+g.fillStyle = P.shirts[0]; g.beginPath(); g.moveTo(80, 140); g.lineTo(98, 145); g.lineTo(80, 151); g.fill();
+person(150, 176, P.shirts[2], 1);
+
+// near-foreground blob at the bottom left for depth
+g.fillStyle = P.near; blob([[-30, 860], [-20, 800], [40, 780], [90, 812], [110, 860]]); g.fill();
+
+// lesson circles (placeholders for where the path goes)
+[[322, 300], [334, 470], [322, 640]].forEach(([x, y]) => { g.fillStyle = P.node[1]; g.beginPath(); g.arc(x, y + 6, 28, 0, 7); g.fill(); g.fillStyle = P.node[0]; g.beginPath(); g.arc(x, y, 28, 0, 7); g.fill() });
+document.title = T;
+</script>
+</body>
+</html>
