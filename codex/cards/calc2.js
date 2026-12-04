@@ -454,3 +454,30 @@ rc98("calc2-power-series-1",3,{p:[
  g:{at:1,q:"At $x=−3$, what does the sign alternation do?",o:[
   ["It makes the series converge",0,"Alternation cannot help when the magnitudes stay at one."],
   ["It leaves the series divergent",1,"The terms alternate between one and negative one and never tend to zero."]]}});
+
+/* ---------- calc2-power-series-2 · Taylor and Maclaurin polynomials ---------- */
+/* 0 · Plain text, no interaction */
+rc98("calc2-power-series-2",0,{p:[
+ {"t":"p","x":"Near a center, you can approximate a smooth function by a polynomial."},
+ {"t":"p","x":"A **Taylor polynomial** matches the function's value and successive derivatives at that center up through its chosen order."}]});
+
+/* 1 · Legend → formula, no interaction. Differentiating (x−c)^k k times gives k!, hence a_k=f^(k)(c)/k! */
+rc98("calc2-power-series-2",1,{p:[
+ {"t":"p","x":"Let $c$ be the center and $a_k$ the coefficient on $(x−c)^k$. Write $f^{(k)}(c)$ for derivative number $k$ at $c$."},
+ {"t":"eq","eq":"a_k = f^{(k)}(c)/k!","cap":"k! multiplies the positive integers through k, with 0! = 1"},
+ {"t":"p","x":"A **Maclaurin polynomial** is the same construction centered at zero."}]});
+
+/* 2 · Worked example, Fill "approximation". exp^(k)(0)=1, 2!=2 and 3!=6; 1+.2+.04/2+.008/6=1.221333… */
+rc98("calc2-power-series-2",2,{p:[
+ {"t":"p","x":"All derivatives of $exp(x)$ are $exp(x)$, so each has value $1$ at zero."},
+ {"t":"eq","eq":"P_3 = 1 + x + x^2/2 + x^3/6","cap":"Degree-three polynomial, dimensionless x"},
+ {"t":"step","f":"P_3(0.2)","v":"≈ 1.221","u":"","fin":1},
+ {"t":"p","x":"Stopping after the cubic term is an [[approximation]] to the exponential function."}]});
+
+/* 3 · Terms, Guess. (a₂(x−c)²)″=2a₂, so a₂=f″(c)/2 */
+rc98("calc2-power-series-2",3,{p:[
+ {"t":"p","x":"The coefficients are chosen so the derivatives of the polynomial match those of the function at the center."},
+ {"t":"take","x":"Each differentiation reduces the power and brings down its old exponent. Taking the second derivative gives twice the quadratic coefficient."}],
+ g:{at:1,q:"Differentiating the quadratic term twice multiplies its coefficient by what kind of factor here?",o:[
+  ["A factor smaller than one",0,"Differentiation brings the exponent down as a multiplier and then differentiates the linear term."],
+  ["A factor larger than one",1,"The first derivative brings down a factor of two, and the second leaves that multiplier in place."]]}});
