@@ -559,3 +559,28 @@ rc98("calc2-parametric-polar-1",3,{p:[
  g:{at:1,q:"Which kind of rate does $3t^2$ describe before conversion?",o:[
   ["Vertical change per unit of x",0,"Differentiating with respect to t gives a parameter rate. The x-rate still needs division by 2t."],
   ["Vertical change per unit of t",1,"The chain rule converts from t to x using the horizontal rate."]]}});
+
+/* ---------- calc2-parametric-polar-2 · Parametric length and traversal ---------- */
+/* 0 · Plain text, no interaction */
+rc98("calc2-parametric-polar-2",0,{p:[
+ {"t":"p","x":"Parametric arc length measures all the distance traveled while the parameter runs through its interval."},
+ {"t":"p","x":"It depends on the motion along the path. Just knowing the first and last points is not enough."}]});
+
+/* 1 · Legend → formula, no interaction. 9sin²t+9cos²t=9, √9=3; 3(π−0)=3π≈9.425 */
+rc98("calc2-parametric-polar-2",1,{p:[
+ {"t":"p","x":"For smooth coordinates $x(t)$ and $y(t)$, the **norm** of their derivative vector is its length, or speed along the curve."},
+ {"t":"eq","eq":"v = √{(x′)^2 + (y′)^2}","cap":"Primes are derivatives with respect to t"},
+ {"t":"p","x":"Integrate the speed $v$ over the parameter interval. For $x=3cos(t)$ and $y=3sin(t)$ the speed is $3$, so the length from $0$ to $π$ is $3π$."}]});
+
+/* 2 · Terms, Guess */
+rc98("calc2-parametric-polar-2",2,{p:[
+ {"t":"p","x":"A path can return along a segment it has already traced. Compare going out along the segment once with going out and retracing it."},
+ {"t":"take","x":"Repeated traversals add distance every time."}],
+ g:{at:1,q:"How does adding the return affect the length?",o:[
+  ["The return subtracts distance",0,"Direction reverses, but the return still has nonnegative speed."],
+  ["The return adds distance",1,"The speed integral counts the segment again."]]}});
+
+/* 3 · Plain text, Fill "magnitudes" */
+rc98("calc2-parametric-polar-2",3,{p:[
+ {"t":"p","x":"**Net displacement** compares the final position with the initial position. An out-and-back trip has zero net displacement."},
+ {"t":"p","x":"Arc length adds the [[magnitudes]] of local changes along the parameter interval. A reversal still contributes distance."}]});
