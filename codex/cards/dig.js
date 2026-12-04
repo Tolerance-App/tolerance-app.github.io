@@ -137,3 +137,48 @@ rc98("adc-sampling",5,{p:[
  {t:"p",x:"“That **spur** is folding back” means an extra tone in the data may have come from [[above]] Nyquist."},
  {t:"p",x:"The filter's **corner** is the frequency where its response starts rolling off into stronger attenuation."},
  {t:"take",x:"Sampling at ten times the signal bandwidth puts Nyquist five times above the top of a band that starts at zero. That leaves room for the filter to roll off."}]});
+
+/* ---------- adc-architectures · SAR, sigma-delta, flash ---------- */
+/* 0 · Plain text, no interaction. */
+rc98("adc-architectures",0,{p:[
+ {t:"p",x:"Every ADC turns voltages into numbers. Its **architecture** is how the circuit does the conversion."},
+ {t:"p",x:"Designers trade off speed, resolution and the time between taking a sample and getting its result."}]});
+
+/* 1 · Process chain, Guess (reject the trial bit). One comparison halves the possible range; N trials leave one of 2^N codes. 12–18 bits and several MS/s are representative precision SAR specs. */
+rc98("adc-architectures",1,{p:[
+ {t:"p",x:"A **successive approximation register** (SAR) converter tries bits from largest to smallest. A comparator tells it whether the trial voltage is above the held input."},
+ {t:"p",x:"If the trial voltage is too high, the SAR clears that bit. Each comparison halves the remaining range. That's a **binary search**."},
+ {t:"chain",items:["Try bit","Compare","Keep or clear","Try next bit"],hl:2},
+ {t:"p",x:"Each conversion starts fresh. Common precision SARs offer 12–18 bits and rates up to a few million samples per second."}],
+ g:{at:1,q:"The trial voltage is higher than the input. What happens to that trial bit?",o:[
+  ["Clear it",1,"Keeping the bit would leave the trial voltage too high. Clearing it keeps the lower half of the range."],
+  ["Keep it",0,"Keeping it would choose the upper half even though the input is below the trial voltage."]]}});
+
+/* 2 · Process chain, Fill "across". A one-bit quantizer has two levels. 16–24 bits is representative nominal resolution for precision sigma-delta parts. */
+rc98("adc-architectures",2,{p:[
+ {t:"p",x:"A **sigma-delta** ADC, also called delta-sigma, samples much faster than the signal requires. Its internal quantizer can have just two levels."},
+ {t:"p",x:"The modulator pushes much of the rounding noise to higher frequencies. A digital filter combines readings [[across]] time to remove that noise."},
+ {t:"chain",items:["Fast coarse samples","Digital filter","Slower output"],hl:1},
+ {t:"p",x:"Precision parts often report 16–24 bits at low output rates. After an input change, the filter needs time to settle."}]});
+
+/* 3 · Legend → formula, Fill "in parallel". There are 2^N codes and one fewer interior boundary; 2^8 − 1 = 255 comparators. */
+rc98("adc-architectures",3,{p:[
+ {t:"p",x:"A **flash** converter puts a comparator at every boundary between codes. The comparisons happen [[in parallel]]."},
+ {t:"eq",lab:"Comparators for full flash",eq:"C = 2^N − 1",cap:"one comparator per interior code boundary",vars:[["C","number of comparators"],["N","resolution in bits"]]},
+ {t:"vt",l:"8-bit full-flash design",v:"255",u:"comparators"},
+ {t:"take",x:"Flash is fast because all the results arrive together. The hardware cost rises quickly with resolution, so full flash seldom goes above 8 bits."}]});
+
+/* 4 · Compare pair, Guess (pipelined stages overlap). */
+rc98("adc-architectures",4,{p:[
+ {t:"p",x:"SAR spends time on trials. Sigma-delta uses many samples per output. Full flash spends hardware on parallel comparisons."},
+ {t:"p",x:"A **pipeline** converter splits the work among stages. When the first stage frees up, it can take another sample while later stages finish the first one."},
+ {t:"take",x:"For the textbook tradeoff, flash leads on speed, then pipeline, then SAR, then low-rate precision sigma-delta. Actual devices can overlap."}],
+ g:{at:1,q:"In a staged converter, when can the first stage start another sample?",o:[
+  ["When that stage is free",1,"Different stages can work on different samples at the same time."],
+  ["When all stages are free",0,"That would make the stages wait between samples. A pipeline can overlap their work."]]}});
+
+/* 5 · Workplace terms, no interaction. One gigasample per second is 10^9 samples/s. */
+rc98("adc-architectures",5,{p:[
+ {t:"p",x:"“Use a SAR if you're **muxing** channels.” A multiplexer selects which sensor feeds the ADC. A SAR can start fresh once the new input settles."},
+ {t:"p",x:"“Mind the **filter settling**.” After a channel switch, a sigma-delta filter can still include readings from the previous channel."},
+ {t:"p",x:"“Flash is overkill.” Its speed can be worth the hardware at rates measured in billions of samples per second."}]});
