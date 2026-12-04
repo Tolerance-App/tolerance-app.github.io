@@ -112,3 +112,31 @@ rc98("calc2-integration-4",3,{p:[
  {"t":"eq","eq":"1 = A(x+1) + Bx","cap":"This identity holds as a polynomial"},
  {"t":"p","x":"Matching the constant gives $A=1$. Matching the coefficient of $x$ gives $A+B=0$."},
  {"t":"step","f":"B = −A","v":"−1","u":"","fin":1}]});
+
+/* ---------- calc2-improper-numerical-1 · Infinite integration intervals ---------- */
+/* 0 · Plain text, Fill "finite" */
+rc98("calc2-improper-numerical-1",0,{p:[
+ {"t":"p","x":"An integral measures accumulated contribution over an interval."},
+ {"t":"p","x":"The interval can extend forever and the total can still be [[finite]]. The size of each additional contribution matters."}]});
+
+/* 1 · Process chain, no interaction */
+rc98("calc2-improper-numerical-1",1,{p:[
+ {"t":"p","x":"For a function $f$ that is integrable on each finite stretch starting at $a$, first stop at a finite upper bound $b$."},
+ {"t":"chain","items":["Integrate to b","Let b grow","Take the limit"]},
+ {"t":"take","x":"An integral to infinity is **improper**. It **converges** when this limit exists as a finite number."}]});
+
+/* 2 · Rule in words → formula, Guess. For p≠1 primitive x^(1−p)/(1−p); p=1 gives ln b */
+rc98("calc2-improper-numerical-1",2,{p:[
+ {"t":"p","x":"Consider $x^{-p}$ from $x=1$ out to infinity, with $p$ fixed and $x$ dimensionless."},
+ {"t":"p","x":"At $p=1$ the integral diverges. For $p≠1$, the cutoff-dependent term is proportional to $b^{1−p}$."},
+ {"t":"eq","eq":"Converges when p > 1","cap":"Only then does the cutoff-dependent power tend to zero"}],
+ g:{at:1,q:"What happens at the borderline $p=1$?",o:[
+  ["The integral converges",0,"The integrand tends to zero, but its integral grows as ln(b)."],
+  ["The integral diverges",1,"The integral up to b is ln(b), which grows without bound."]]}});
+
+/* 3 · Worked example, no interaction. [−1/x]₁ᵇ=1−1/b → 1 */
+rc98("calc2-improper-numerical-1",3,{p:[
+ {"t":"p","x":"For $p=2$, the integrand is $1/x^2$, with antiderivative $−1/x$."},
+ {"t":"step","f":"[−1/x]_{1}^{b}","v":"1 − 1/b","u":""},
+ {"t":"step","f":"b → ∞","v":"1","u":"","fin":1},
+ {"t":"take","x":"The extra contribution after $b$ is $1/b$. The remaining tail shrinks as the cutoff grows."}]});
