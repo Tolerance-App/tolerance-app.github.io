@@ -332,3 +332,46 @@ rc98("logic-fpga-flow",6,{p:[
  {t:"p",x:"“It passes in sim but we haven't closed timing.” The simulated cases behaved as expected. The physical design still misses a timing requirement."},
  {t:"p",x:"“Synthesis inferred a latch.” The tool added storage that holds a value when disabled, often because the RTL leaves an output unspecified in some cases."},
  {t:"p",x:"“Flash the new bitstream” means load the new configuration, often through the board's configuration memory."}]});
+
+/* ---------- logic-timing · Setup, hold and slack ---------- */
+/* 0 · Plain text, no interaction. */
+rc98("logic-timing",0,{p:[
+ {t:"p",x:"A clock sets when a circuit stores its next value. A **clock edge** is when that clock changes state."},
+ {t:"p",x:"Signals take time to travel. The time between clock edges that capture new values must leave enough room for that trip."}]});
+
+/* 1 · Terms, Fill "before". */
+rc98("logic-timing",1,{p:[
+ {t:"p",x:"A **flip-flop** captures a bit at its active clock edge, usually when the clock rises."},
+ {t:"p",x:"Its input must be stable [[before]] the edge. The required interval is the **setup time**."},
+ {t:"p",x:"The input must also stay stable just after the edge. That required interval is the **hold time**."}]});
+
+/* 2 · Legend → formula, no interaction. The next edge at T must be t_s or more after arrival t_cq + t_L. */
+rc98("logic-timing",2,{p:[
+ {t:"p",x:"A launching flip-flop sends a new value. The receiving flip-flop needs it in time for the next clock edge."},
+ {t:"vars",vars:[["T","time between active clock edges"],["t_{cq}","launch edge to output change"],["t_L","delay through logic and wiring"],["t_s","setup time at the receiver"]]},
+ {t:"eq",lab:"Register-to-register setup",eq:"T ≥ t_{cq} + t_L + t_s",cap:"single shared clock, ignoring differences in its arrival time"}]});
+
+/* 3 · Formula → value row, Guess (setup slack negative for late arrival). 10−10.3 = −0.300 ns; 1/(10.3 ns) = 97.09 MHz. */
+rc98("logic-timing",3,{p:[
+ {t:"p",x:"**Setup slack** is the required arrival time minus the actual arrival time. Zero or positive meets the setup check."},
+ {t:"step",f:"10.0 ns − 10.3 ns",v:"−0.300",u:"ns"},
+ [{t:"eq",lab:"Setup-limited clock rate",eq:"f_{max} = 1/T_{min}",cap:"for paths on the same clock with timing delays held fixed",vars:[["f_{max}","highest clock frequency"],["T_{min}","shortest period setup allows"]]},
+  {t:"vt",l:"If the limiting path needs 10.3 ns",v:"97.1",u:"MHz"}]],
+ g:{at:1,q:"The clock gives 10.0 ns, but a path needs 10.3 ns including setup. What is its setup slack?",o:[
+  ["−0.300 ns",1,"The path needs more time than the clock allows, so the difference is negative."],
+  ["+0.300 ns",0,"That subtracts the available time from the needed time. Setup slack is available time minus needed time."]]}});
+
+/* 4 · Compare pair, Guess (short-path hold check is unaffected by raising period). The same-edge hold check compares minimum data delay against t_hold; period cancels. */
+rc98("logic-timing",4,{p:[
+ {t:"p",x:"The **hold** check asks whether a new value launched on this edge arrives too soon after the receiving flip-flop's capture on the same edge."},
+ {t:"p",x:"Increasing the period moves the next edge. This hold check still uses the same edge, so its margin stays the same."},
+ {t:"take",x:"Adding delay to the short data path can fix hold. Check setup again after changing the delay."}],
+ g:{at:1,q:"Slow the shared clock while keeping its paths and delays the same. What happens to this hold margin?",o:[
+  ["It stays the same",1,"Both sides use the same edge. Moving the next edge doesn't change this check."],
+  ["It grows",0,"A longer period gives setup more time. This hold check uses the capture edge that already happened."]]}});
+
+/* 5 · Workplace terms, Fill "splits". −200 ps × (1 ns / 1000 ps) = −0.200 ns. */
+rc98("logic-timing",5,{p:[
+ {t:"p",x:"“Worst setup slack is minus 200 ps” means the most late path misses its deadline by 0.200 ns."},
+ {t:"p",x:"The **critical path** is the path limiting clock speed. Pipelining [[splits]] its logic across clock cycles by inserting a register."},
+ {t:"take",x:"Each stage can have a shorter logic delay. A same-edge hold violation calls for a separate check."}]});
