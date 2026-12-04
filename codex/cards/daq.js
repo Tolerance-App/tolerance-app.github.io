@@ -96,3 +96,49 @@ rc98("data-sample-rate",6,{p:[
  {t:"p",x:"“Aggregate or per-channel?” Ask whether the advertised rate is the total or the rate each input gets."},
  {t:"p",x:"“We need simultaneous sampling on the accelerometers.” Capture those acceleration readings at the same instant so you can compare timing."},
  {t:"p",x:"“Ten times the bandwidth.” For a band starting at zero frequency, that's the rule of thumb for plotting the shape directly."}]});
+
+/* ---------- cond-amplify · Gain and range ---------- */
+/* 0 · Plain text, Fill "fit". */
+rc98("cond-amplify",0,{p:[
+ {t:"p",x:"A sensor may send only a few millivolts to an ADC built to measure several volts."},
+ {t:"p",x:"An amplifier changes the voltage to [[fit]] the converter's range. **Gain** is the factor it multiplies the signal by."},
+ {t:"p",x:"The same sensor change now moves the reading through a larger part of the input range."}]});
+
+/* 1 · Definition → worked values + Guess. 2¹² = 4,096; 3.3 V/4,096 = 0.806 mV; halving to 1.65 V gives 0.403 mV. 10/0.80566 = 12.4; 10/0.40283 = 24.8. */
+rc98("cond-amplify",1,{p:[
+ {t:"p",x:"A 12-bit ADC has 4,096 possible codes. One **LSB** (least significant bit) is one code step in the reading."},
+ {t:"p",x:"Halve the input range with the bit count fixed. Each ideal code step covers half the voltage, so the same signal spans about twice as many codes."},
+ [{t:"vt",l:"10 mV signal · 3.3 V range",v:"≈ 12",u:"codes"},
+  {t:"vt",l:"10 mV signal · 1.65 V range",v:"≈ 25",u:"codes"}]],
+ g:{at:1,q:"The signal fits both ranges. If you halve the ADC range, it uses…",o:[
+  ["about twice as many codes",1,"The number of available codes is fixed. They span half the voltage, so the same signal covers more of them."],
+  ["about half as many codes",0,"Halving the range halves the volts per step. It keeps the same number of available codes."]]}});
+
+/* 2 · Legend → formula → worked step, no interaction. 20.0 mV = 0.0200 V; 2.50/0.0200 = 125. */
+rc98("cond-amplify",2,{p:[
+ {t:"vars",vars:[["G","voltage gain"],["V_{ADC}","ADC voltage span"],["V_s","sensor voltage span"]]},
+ {t:"eq",eq:"G = V_{ADC} / V_s",lab:"Gain for an exact fit",cap:"linear gain; both ranges start at zero"},
+ {t:"p",x:"The sensor spans 0 to 20.0 mV. The ADC accepts 0 to 2.50 V."},
+ {t:"step",f:"G = 2.50 / 0.0200",v:"125",u:"",fin:1}]});
+
+/* 3 · Plain text + Guess (extra gain can flatten peaks). */
+rc98("cond-amplify",3,{p:[
+ {t:"p",x:"You set the gain so a sensor's largest expected voltage just reaches the ADC's upper limit. Then the machine briefly exceeds that expected peak."},
+ {t:"p",x:"The reading hits the limit and **clips**. Different voltages beyond the limit end up as the same reading, so the lost peak can't be recovered."},
+ {t:"take",x:"Leave **headroom**, room between the expected peak and the input limit, for brief surges called transients."}],
+ g:{at:1,q:"What happens to the recorded peak?",o:[
+  ["It flattens at the limit",1,"Once the input goes beyond the range, the reading pins at the top code."],
+  ["It tapers beyond the limit",0,"The ADC has no codes beyond the limit. It records the same top code until the signal returns."]]}});
+
+/* 4 · Rule in words → value rows, Fill "shared by both". 80 dB means 10^(80/20) = 10,000; 1.00 V/10,000 = 100 µV. */
+rc98("cond-amplify",4,{p:[
+ {t:"p",x:"An **instrumentation amplifier** boosts the voltage difference between two input wires. A shift [[shared by both]] inputs is called common-mode voltage."},
+ {t:"p",x:"The **common-mode rejection ratio** (CMRR) compares gain for the difference with gain for the shared shift."},
+ {t:"vt",l:"80 dB at the interference frequency",v:"10,000 to 1",u:""},
+ {t:"vt",l:"1.00 V common-mode · equivalent error at the input",v:"100",u:"µV"}]});
+
+/* 5 · Terms in context, no interaction. Fraction 1/10 of the codes loses log₂(10) = 3.322 bits of code span. 60 Hz is a mains frequency. */
+rc98("cond-amplify",5,{p:[
+ {t:"p",x:"“We're only using the bottom tenth of the range.” That's about 3.32 bits less code span than using the full range."},
+ {t:"p",x:"“Leave headroom. It'll clip on transients.” Allow room for short peaks when you set the gain."},
+ {t:"p",x:"“What's the CMRR at 60 Hz?” Rejection depends on frequency. Here the concern is interference at the local power-line frequency."}]});
