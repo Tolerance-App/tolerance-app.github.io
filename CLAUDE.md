@@ -73,6 +73,7 @@ accent, monospace numbers. Never lock scrolling with `body{position:fixed}` (bre
   It can't see canvas/SVG drawings, overlaps, colour or spacing, so **visual work always gets a real screenshot
   before "done"** (2× when fine detail matters, e.g. small demo labels; `1x` otherwise, ~440 vs ~1,500 tokens).
   Keep 2× for shots sent to Seth. Saving tokens must never mean missing bugs.
+- Persona playtests: "playtest <persona>" runs the `playtester` agent (`design/playtest/README.md`).
 - Exit code 1 means issues. Report exactly what ran (mock, real Firebase via `check.html`, or a real phone).
 
 ## Working with Seth

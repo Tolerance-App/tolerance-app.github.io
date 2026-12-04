@@ -39,7 +39,8 @@ for fn, ls in sorted(who.items(), key=lambda x: -len(x[1])):
     if len(ls) >= 3: out.append(f"- `{fn}` ×{len(ls)}: " + ", ".join(ls))
 out += ["", "## Dev tools (tools/, not loaded by the app)", "",
         "- `tools/check.py` + `lesson-run.js`, `demo-check.js`, `card-check.js`: headless lesson/demo/card checks on the mock server",
-        "- `tools/ui_judge.py` + `ui-judge.js`: UI judge (tap targets, contrast, off-token values, tells, UIClip score, taste in design/taste/)"]
+        "- `tools/ui_judge.py` + `ui-judge.js`: UI judge (tap targets, contrast, off-token values, tells, UIClip score, taste in design/taste/)",
+        "- `tools/playtest.py` + `playtest.js`: persona playtest driver for the playtester agent (personas and reports in design/playtest/)"]
 out += ["", "## Per layer", "", "Legend: **wraps/reassigns** · *defines* · CONSTANTS", ""]
 for name, head, wraps, defs, consts in rows:
     line = f"- **{name}**"
