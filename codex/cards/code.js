@@ -94,3 +94,34 @@ rc98("code-python-3",3,{p:[
  {t:"p",x:"Assigning b = a gives the same list another name. To change the contents of a flat list independently, copy it first."},
  {t:"code",l:["a = [1, 2]","b = a.copy()  # or list(a)","b.append(3)","print(a)     # [1, 2]"]},
  {t:"p",x:"Both copy methods make a new outer list. Objects nested inside it are still shared."}]});
+
+/* ---------- code-python-4 · Floats, NumPy and speed ---------- */
+/* 0 · Definition → code, Fill "within". Python float 0.1 + 0.2 = 0.30000000000000004; isclose returns True. */
+rc98("code-python-4",0,{p:[
+ {t:"p",x:"A float stores a base-two approximation to many decimal values."},
+ {t:"code",l:["0.1 + 0.2 == 0.3  # False"]},
+ {t:"p",x:"A tolerance sets the difference you're willing to accept. Test whether the values are [[within]] that tolerance."},
+ {t:"code",l:["from math import isclose","isclose(0.1 + 0.2, 0.3)  # True"]},
+ {t:"take",x:"Choose a relative tolerance for differences that scale with the values. Use an absolute tolerance when comparing near zero."}]});
+
+/* 1 · Rule in words → code, no interaction. Elementwise F/A: 12/3 = 4 Pa and 20/4 = 5 Pa. */
+rc98("code-python-4",1,{p:[
+ {t:"p",x:"A NumPy **array** stores entries you can operate on together. For equal-shaped arrays, division pairs entries at the same position."},
+ {t:"code",l:["import numpy as np","F = np.array([12, 20])  # N","A = np.array([3, 4])    # m²","sigma = F / A          # [4., 5.] Pa"]},
+ {t:"take",x:"Passing the arrays to one operation is called **vectorizing**. The operation's loop can run in compiled code."}]});
+
+/* 2 · Compare pair + Guess. Demo at 10⁶ elements: 10⁶·80 ns = 80 ms, 5 µs + 10⁶·1 ns = 1.005 ms; ratio ≈ 79.6. */
+rc98("code-python-4",2,{p:[
+ {t:"p",x:"Python's interpreter runs instructions. A Python loop pays that overhead on each element. A NumPy call has a fixed setup cost and typically less overhead per element."},
+ {t:"p",x:"For a very short array, setup can dominate. For a large array, cheaper work on each element can repay that setup cost."},
+ {t:"take",x:"For simple operations on large numeric arrays, speedups of 10–100× are possible. Time your own operation to find out."}],
+ g:{at:1,q:"Which case is more likely to repay NumPy's fixed setup cost?",o:[
+  ["A very short array",0,"There are too few elements for the per-element savings to add up."],
+  ["A large array",1,"The per-element savings have more chances to add up."]]}});
+
+/* 3 · Compare pair, no interaction. Align (3,) as (1,3); expand the size-one axes against (3,1) to get (3,3), or 9 entries. */
+rc98("code-python-4",3,{p:[
+ {t:"p",x:"An array's **shape** gives its size along each axis. NumPy aligns shapes from the right when adding arrays."},
+ {t:"p",x:"An axis of length one can stretch to match the other array. NumPy treats a missing leading axis as length one. This is **broadcasting**."},
+ {t:"code",l:["row = np.array([1, 2, 3])  # (3,)","col = row.reshape(3, 1)    # (3, 1)","(row + col).shape          # (3, 3)"]},
+ {t:"take",x:"Check .shape if an operation gives a larger array than you expected."}]});
