@@ -53,3 +53,15 @@ rc98("vocab3",1,{p:[
  {t:"p",x:"A **datum** is the ideal reference taken from that feature, such as a perfectly flat plane established from the base."},
  {t:"p",x:"Inspectors check other features [[relative to]] the datums called out on the drawing."},
  {t:"p",x:"For example, inspectors can set the base on a flat plate and check a hole's height from that plane."}]});
+
+/* ---------- vocab4 · Manufacturing talk ---------- */
+/* 0 · Definition → example, Fill "only in the correct orientation". */
+rc98("vocab4",0,{p:[
+ {t:"p",x:"**Poka-yoke** means mistake-proofing. A physical design feature can stop an assembly error before it happens."},
+ {t:"p",x:"A keyed plug fits [[only in the correct orientation]]."},
+ {t:"p",x:"A raised tab on the plug lines up with a matching slot. Turn the plug the wrong way and the tab blocks it."}]});
+
+/* 1 · Compare terms, no interaction. The existing MMC figure covers the hole case. */
+rc98("vocab4",1,{p:[
+ {t:"p",x:"**Maximum material condition** (MMC) is the allowed size that leaves the most material in the part."},
+ {t:"p",x:"A hole leaves the most material when it is smallest. A shaft contains the most material when it is largest."}]});
