@@ -216,3 +216,43 @@ rc98("cad-sketch-constraints-3",3,{p:[
   ["Adds a free choice of length",0,"The two existing lengths already set AC at 50 mm."],
   ["Repeats a requirement",0,"The request is 5 mm above the 50 mm already required by the segment lengths."],
   ["Conflicts with a requirement",1,"The distances must sum to 50 mm. They cannot satisfy 55 mm at the same time."]]}});
+
+/* ---------- cad-sketch-constraints-4 · Branches and near-degenerate geometry ---------- */
+/* 0 · Terms, Guess (two mirror positions). Two equal-radius circles meeting off the anchor line meet at two points. */
+rc98("cad-sketch-constraints-4",0,{p:[
+ {t:"p",x:"A point is the same fixed distance from two distinct anchors. One valid position sits above the line through the anchors."},
+ {t:"take",x:"Reflect the point below the line. Both positions satisfy the same distances."},
+ {t:"p",x:"A **fully constrained** sketch has no free motion at its solved position. It can still have separate solutions, called **branches**."}],
+ g:{at:1,q:"If only those two distances are specified, how many positions satisfy both?",o:[
+  ["Only one",0,"Distances to the anchors do not tell you which side of the line to use."],
+  ["Two",1,"Mirroring preserves both distances. Each side has one valid point."],
+  ["Infinitely many",0,"One distance alone would leave a circle of choices. The second limits the point to the circles' intersections."]]}});
+
+/* 1 · Legend → formula, no interaction. Pythagoras on either half gives h² + (b/2)² = L². */
+rc98("cad-sketch-constraints-4",1,{p:[
+ {t:"p",x:"An **isosceles triangle** has two equal sides of length $L$. Center its horizontal base of length $b$ at the origin."},
+ {t:"p",x:"The signed height $h$ locates the **apex**, the corner opposite the base."},
+ {t:"eq",eq:"h = ±√{L^2 − (b/2)^2}",cap:"Use Pythagoras on either half of a valid triangle."}]});
+
+/* 2 · Rule in words, Guess (no solution beyond the flat limit). At b = 2L, b/2 = L and h = 0; b/2 > L makes h² negative. */
+rc98("cad-sketch-constraints-4",2,{p:[
+ {t:"p",x:"At $b = 2L$, the equal sides lie flat along the base and the upper and lower solutions meet at zero height."},
+ {t:"take",x:"Beyond that limit there is no solution. The equal sides cannot reach across a base longer than their combined length."}],
+ g:{at:1,q:"Keep the side lengths fixed and push the base beyond the flat case. How many solutions remain?",o:[
+  ["None",1,"The base exceeds the sum of the other two sides."],
+  ["One",0,"The merged, flat shape exists only at the limit."],
+  ["Two",0,"The mirror pair needs each equal side to reach at least halfway across the base."]]}});
+
+/* 3 · Rule in words → formula, Fill "more sensitive". Differentiate h² = L² − b²/4 at fixed L: 2h dh/db = −b/2. */
+rc98("cad-sketch-constraints-4",3,{p:[
+ {t:"p",x:"Keep $L$ fixed and use the upper solution, where $h$ is positive. The slope $dh/db$ gives the change in height per unit of a small change in base length."},
+ {t:"p",x:"As the triangle flattens, the height gets [[more sensitive]] to a small edit to the base."},
+ {t:"eq",lab:"Slope on the upper branch",eq:"dh/db = −b/(4h)",cap:"Fixed side length L and 0 < b < 2L"},
+ {t:"p",x:"The minus sign means widening the base lowers the apex. As $h$ shrinks toward zero, the same small widening causes a larger drop in height."}]});
+
+/* 4 · Worked example, no interaction. 60/2 = 30.0 mm; √(50² − 30²) = √1600 = 40.0 mm. */
+rc98("cad-sketch-constraints-4",4,{p:[
+ {t:"giv",lab:"Isosceles triangle · horizontal base",rows:[["L","50","mm"],["b","60","mm"]]},
+ {t:"step",f:"b/2",v:"30.0",u:"mm"},
+ {t:"step",f:"h = ±√{50^2 − 30^2}",v:"±40.0",u:"mm",fin:1},
+ {t:"take",x:"Both heights fit the lengths. To keep the apex above the base through edits, add a rule that selects that side."}]});
