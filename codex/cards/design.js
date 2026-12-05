@@ -55,3 +55,51 @@ rc98("design4",1,{p:[
  {t:"p",x:"**Fatigue** is damage from [[repeated]] loading. A short test can end before a crack at the notch grows enough to break the part."},
  {t:"chain",items:["Load cycles","Crack starts","Crack grows","Part breaks"],hl:2},
  {t:"take",x:"Round the notch to lower the local stress and strain. Test for the cycles the part is expected to see in service."}]});
+
+/* ---------- review-types · PDR, CDR and friends ---------- */
+/* 0 · Definition, no interaction. */
+rc98("review-types",0,{p:[
+ {t:"p",x:"A **design review** is a meeting where other engineers examine a proposed design for problems."},
+ {t:"take",x:"The team uses what they find to decide what needs attention before work goes further."}]});
+
+/* 1 · Plain text, no interaction. */
+rc98("review-types",1,{p:[
+ {t:"p",x:"Engineers who didn't design the part bring fresh eyes. They ask what could go wrong and where the evidence is thin."},
+ {t:"p",x:"The presenter explains the choices, shows the evidence and makes room for objections."}]});
+
+/* 2 · Plain text, Fill "earlier". The time difference is illustrative and depends on what must be redone. */
+rc98("review-types",2,{p:[
+ {t:"p",x:"A wrong hole location might need only a drawing edit before anyone cuts metal."},
+ {t:"take",x:"The [[earlier]] you catch the mistake, the less work you usually have to undo."},
+ {t:"p",x:"Once parts exist, the same change can mean scrapping parts, ordering replacements and running tests again."}]});
+
+/* 3 · Process chain + Guess (PDR). */
+rc98("review-types",3,{p:[
+ {t:"p",x:"At a **system requirements review (SRR)**, the team checks what the product must do and how they'll tell if it meets those requirements."},
+ {t:"p",x:"The **preliminary design review (PDR)** checks whether the proposed approach can meet those requirements and whether the team understands the risks."},
+ {t:"p",x:"The **critical design review (CDR)** checks whether the detailed design is ready to build."},
+ {t:"chain",items:["SRR","PDR","CDR"],hl:1}],
+ g:{at:1,q:"The requirements are set and you have a proposed approach. Which review should come next?",o:[
+  ["Preliminary design review",1,"The broad design approach is ready to be challenged before the team commits to its details."],
+  ["Critical design review",0,"The critical design review needs a detailed design the team can judge for build readiness."]]}});
+
+/* 4 · Plain text, Fill "before". */
+rc98("review-types",4,{p:[
+ {t:"p",x:"At the **test readiness review (TRR)**, check the item being tested, the setup and the procedure."},
+ {t:"p",x:"Agree on what counts as a pass [[before]] collecting the results."},
+ {t:"take",x:"With the pass criteria set, the team can run the test and judge the result against them."}]});
+
+/* 5 · Plain text + Guess (task, owner and date). */
+rc98("review-types",5,{p:[
+ {t:"p",x:"The reviewers found that a cable may rub against a bracket. The team needs to follow up after the meeting."},
+ {t:"p",x:"An **action item** turns the finding into a task with an owner and a due date."},
+ {t:"take",x:"Mina will check the cable clearance and report back by Friday."}],
+ g:{at:1,q:"Which meeting note gives the team a task they can track to completion?",o:[
+  ["Cable may rub on bracket",0,"This describes the finding. It leaves the follow-up, the owner and the deadline open."],
+  ["Mina to check the cable by Friday",1,"This records what to do, who will do it and when it is due."]]}});
+
+/* 6 · Terms in context, Fill "raised". */
+rc98("review-types",6,{p:[
+ {t:"p",x:"“We got dinged at CDR.” Reviewers [[raised]] an issue the team needs to address."},
+ {t:"p",x:"“That's an action item. Who owns it?” Give that issue a named person to follow it up."},
+ {t:"p",x:"“Are we through PDR yet?” Has the approach cleared its preliminary review? A **waiver** is formal permission to depart from a requirement."}]});
