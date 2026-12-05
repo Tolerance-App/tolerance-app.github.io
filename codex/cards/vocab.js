@@ -8,16 +8,16 @@ rc98("vocab1",0,{p:[
  {t:"p",x:"A sleeve fitted into a housing can support a shaft as it turns or slides."},
  {t:"p",x:"This sleeve is a **bushing**. The shaft runs against it. When the sleeve wears, you can replace it and keep the housing."},
  {t:"p",x:"This kind of support is a **plain bearing**. Its surfaces slide against each other."}],
- g:{at:1,q:"The shaft has worn its running surface. Which part is designed to be replaced?",o:[
+ g:{at:1,q:"Wear has developed where the shaft runs. Which support part is designed to be replaced?",o:[
   ["The housing",0,"The sleeve lines the housing, so the shaft runs on the sleeve's inner surface."],
   ["The sleeve",1,"The sleeve provides the running surface and can be replaced without changing the housing."]]}});
 
 /* 1 · Rule in words → legend → formula, Fill "perpendicular". N × m = N·m. */
 rc98("vocab1",1,{p:[
- {t:"p",x:"**Torque** measures how strongly a force tends to turn something about an axis. The force acts along an imaginary straight line."},
- {t:"p",x:"The lever arm is the [[perpendicular]] distance from the pivot to that line."},
- {t:"vars",vars:[["τ","torque magnitude, in N·m"],["F","force magnitude, in N"],["d","shortest distance from pivot to force line, in m"]]},
- {t:"eq",eq:"τ = Fd",cap:"Force and lever arm in the plane of rotation"}]});
+ {t:"p",x:"**Torque** measures how strongly a force tends to turn something about an axis. Extend the force arrow in both directions to get its **line of action**."},
+ {t:"p",x:"The **lever arm** is the [[perpendicular]] distance from the pivot to that line."},
+ {t:"vars",vars:[["τ","torque magnitude, in N·m"],["F","force magnitude, in N"],["d","shortest distance from the pivot to the line of action, in m"]]},
+ {t:"eq",eq:"τ = Fd",cap:"About the pivot, for a force in the plane of rotation"}]});
 
 /* ---------- vocab2 · Edges and fits ---------- */
 /* 0 · Terms → compare, Fill "at an angle". */
@@ -28,10 +28,10 @@ rc98("vocab2",0,{p:[
 
 /* 1 · Terms → compare → Guess (clearance). H7 and g6 are ISO class labels: 7 and 6 are tolerance grades. A g shaft's upper deviation is negative and an H hole's lower deviation is zero. */
 rc98("vocab2",1,{p:[
- {t:"p",x:"Fit codes such as **H7/g6** name the allowed size bands around a common nominal size, the reference dimension."},
- {t:"p",x:"Uppercase **H** is for the hole and lowercase **g** is for the shaft. The letter places the band. The number grades its width."},
+ {t:"p",x:"**H7/g6** gives the tolerance classes for a hole and shaft with the same nominal size. A tolerance band is the range of sizes a part is allowed to have."},
+ {t:"p",x:"Uppercase **H** marks the hole and lowercase **g** marks the shaft. The letter places the band relative to nominal size. The grade sets its width for that size."},
  {t:"p",x:"Even the largest g6 shaft is smaller than the smallest H7 hole. There is always a gap, so this is a **clearance fit**."},
- {t:"p",x:"An **interference fit** always has size overlap. A **transition fit** can give a gap or overlap depending on the actual sizes."}],
+ {t:"p",x:"An **interference fit** has a shaft bigger than the hole, as in a press fit. A **transition fit** can give a gap or overlap depending on the actual sizes."}],
  g:{at:2,q:"With H7/g6, how do the allowed hole and shaft sizes compare?",o:[
   ["Always a gap",1,"The smallest H hole is at nominal size. Even the largest g shaft is below nominal."],
   ["Gap or overlap",0,"That can happen when size bands overlap. The H hole's band lies above the g shaft's band."],
@@ -40,9 +40,9 @@ rc98("vocab2",1,{p:[
 /* ---------- vocab3 · Gears and drawings ---------- */
 /* 0 · Definition → consequence, Guess (lost motion on reversal). */
 rc98("vocab3",0,{p:[
- {t:"p",x:"Mating tooth flanks, the sides of gear teeth, need a little clearance so the gears can turn without binding."},
+ {t:"p",x:"Gear teeth push against the sides of the teeth they mesh with. These sides are the **tooth flanks**. A little clearance helps the teeth turn without jamming."},
  {t:"p",x:"On reversal the driving gear moves through the gap before the opposite tooth flanks meet. The driven gear can briefly stay still."},
- {t:"p",x:"The tooth clearance is **backlash**. The delay before the driven gear moves again is **lost motion**."}],
+ {t:"p",x:"This clearance between mating tooth flanks is **backlash**. **Lost motion** is the movement of the driving gear that the driven gear does not follow."}],
  g:{at:1,q:"Reverse the driving gear under a light resisting load. When does the driven gear start to follow?",o:[
   ["After a short delay",1,"The driving teeth cross the clearance before pushing on the opposite flanks."],
   ["As soon as it reverses",0,"The flanks that were touching separate first. The opposite flanks still have a gap to close."]]}});
@@ -51,7 +51,7 @@ rc98("vocab3",0,{p:[
 rc98("vocab3",1,{p:[
  {t:"p",x:"A **datum feature** is a real part surface or shape picked as a reference, such as the flat base of a bracket."},
  {t:"p",x:"A **datum** is the ideal reference taken from that feature, such as a perfectly flat plane established from the base."},
- {t:"p",x:"Inspectors check other features [[relative to]] the datums called out on the drawing."},
+ {t:"p",x:"In geometric dimensioning and tolerancing (GD&T), inspectors check features [[relative to]] the datums named for those checks."},
  {t:"p",x:"For example, inspectors can set the base on a flat plate and check a hole's height from that plane."}]});
 
 /* ---------- vocab4 · Manufacturing talk ---------- */
@@ -60,12 +60,12 @@ rc98("vocab4",0,{p:[
  {t:"p",x:"A physical design feature can stop an assembly error before it happens."},
  {t:"p",x:"A plug with a locating tab fits only [[one way]]."},
  {t:"p",x:"The tab lines up with a matching slot. Turn the plug the wrong way and the tab blocks it."},
- {t:"take",x:"This is **poka-yoke**, or mistake-proofing."}]});
+ {t:"take",x:"This is **poka-yoke**, or mistake-proofing. It can prevent an error or make the error obvious so it can be caught."}]});
 
 /* 1 · Compare terms, no interaction. The hole example is already drawn in the figure on card 0. */
 rc98("vocab4",1,{p:[
  {t:"p",x:"**Maximum material condition** (MMC) is the allowed size that leaves the most material in the part."},
- {t:"p",x:"A hole leaves the most material when it is smallest. A shaft contains the most material when it is largest."}]});
+ {t:"p",x:"A hole leaves the most material in the part at its smallest allowed diameter. A shaft contains the most material at its largest allowed diameter."}]});
 
 /* ---------- talk-margin · Margin and derating ---------- */
 /* 0 · Plain text, Fill "more than". */
@@ -89,13 +89,14 @@ rc98("talk-margin",2,{p:[
  {t:"p",x:"Use 300 MPa allowable, 100 MPa working stress and a required factor of 1.50."},
  {t:"step",f:"300 / (100 × 1.50) − 1",v:"+1.00",u:"",fin:1}],
  g:{at:2,q:"The actual factor is 2.50 and the requirement is 3. What is the sign of the margin?",o:[
-  ["Positive",0,"An actual factor above 1 alone is insufficient. Dividing 2.50 by the required 3 gives less than 1."],
-  ["Negative",1,"The actual factor is below the required one, so the ratio in the margin formula is less than 1."]]}});
+  ["Positive",0,"The actual factor has to clear the required factor. Dividing 2.50 by 3 gives less than 1."],
+  ["Negative",1,"The actual factor is below the required one, so subtracting 1 from their ratio gives a negative result."]]}});
 
 /* 3 · Definition → worked value, Fill "below". 50% × 16 V = 0.50 × 16 V = 8.00 V. */
 rc98("talk-margin",3,{p:[
- {t:"p",x:"**Derating** means setting a working limit [[below]] a component's specified rating, often to improve reliability."},
- {t:"p",x:"Some designs use a half-voltage rule for ceramic capacitors. The actual limit depends on the part and the design guidance."},
+ {t:"p",x:"A component's **rating** is a limit stated for specific operating conditions."},
+ {t:"p",x:"**Derating** means setting a working limit [[below]] that rating, often to improve reliability."},
+ {t:"p",x:"Some designs use a half-voltage rule for ceramic capacitors, which store charge. The limit depends on the part and the design guidance."},
  {t:"vt",l:"Half of a 16 V rating",v:"8.00",u:"V"}]});
 
 /* 4 · Cause and effect, Guess (margin shrinks as actual load rises). For fixed A and F, increasing S increases the denominator of A/(SF). */
@@ -109,9 +110,9 @@ rc98("talk-margin",4,{p:[
 
 /* 5 · Shop talk → meaning, no interaction. Fifty percent is 50/100 = 0.50; the quote specifies a limit of half rated voltage. */
 rc98("talk-margin",5,{p:[
- {t:"p",x:"“Margin went negative on that joint.” Its calculated capacity falls short of the required factor for that load case."},
+ {t:"p",x:"“Margin went negative on that joint.” The calculated factor of safety is below the one required for that load case."},
  {t:"p",x:"“We derate caps to fifty percent on voltage.” The capacitors run at no more than half their rated voltage."},
- {t:"p",x:"“What factor are we holding on yield?” Which capacity-to-demand ratio must the design meet before the material permanently deforms?"}]});
+ {t:"p",x:"“What factor are we holding on yield?” What ratio of yield stress to working stress does the design have to meet?"}]});
 
 /* ---------- talk-numbers · Numbers out loud ---------- */
 /* 0 · Plain text, no interaction. */
@@ -141,18 +142,19 @@ rc98("talk-numbers",3,{p:[
  {t:"p",x:"A human hair might be about 70 µm across. The thickness varies from hair to hair."},
  {t:"p",x:"In electronics, a resistor marked **one meg** has a resistance of one megohm, or one million ohms."}]});
 
-/* 4 · Terms → ratios, Guess (about half the power). 10^(20/20) = 10; 10^(40/20) = 100; 10^(−3/10) = 0.5012. */
+/* 4 · Terms → ratios, Guess (about half the power). 10^(20/20) = 10; 10^(40/20) = 100; 10^(−3/10) = 0.5012. For equal resistances, power is proportional to voltage squared. */
 rc98("talk-numbers",4,{p:[
- {t:"p",x:"**Decibels** (dB) express ratios on a logarithmic scale, so adding dB corresponds to multiplying ratios."},
+ {t:"p",x:"**Decibels** (dB) express ratios on a logarithmic scale. If you add two changes in dB, you multiply the corresponding ratios."},
  {t:"p",x:"For power, down 3 dB means about half the original power. The multiplier is $10^{-3/10}$."},
- {t:"p",x:"To recover a power ratio, divide the dB change by ten and raise ten to that power. For voltage gain, divide by twenty instead."},
- {t:"p",x:"A voltage gain of 20 dB gives ten times the voltage. At 40 dB the ratio is a hundred."}],
+ {t:"p",x:"To recover a power ratio, divide the dB change by ten and raise ten to that power."},
+ {t:"p",x:"For a voltage ratio, divide the voltage gain in dB by twenty and raise ten to that power. A gain of 20 dB gives ten times the voltage. At 40 dB the ratio is a hundred."},
+ {t:"p",x:"When the two voltages are across equal resistances, the voltage gain and the power gain have the same dB value."}],
  g:{at:1,q:"A signal is down 3 dB. About how much power remains?",o:[
   ["Half",1,"The power multiplier is ten raised to −3/10, about 0.501."],
   ["A third",0,"The 3 labels the logarithmic change in dB. A third of the power would be a bigger drop."],
   ["A tenth",0,"A tenth of the starting power corresponds to a drop of 10 dB."]]}});
 
-/* 5 · Shop talk → tolerance, Fill "on either side". 2 × 0.0001 in = 0.0002 in; 0.0002 × 25.4 mm = 5.08 µm. */
+/* 5 · Shop talk → tolerance, Fill "on either side". Each side: 2 × 0.0001 in = 0.0002 in = 5.08 µm. */
 rc98("talk-numbers",5,{p:[
  {t:"p",x:"A shop can say “hold it to two tenths” instead of spelling out a tiny dimensional tolerance."},
  {t:"p",x:"If the drawing says **plus or minus** two shop tenths, the allowance applies [[on either side]] of the target."},
@@ -162,8 +164,8 @@ rc98("talk-numbers",5,{p:[
 /* 6 · Shop talk → meaning, no interaction. 5 × 0.001 in × 25.4 mm/in = 0.127 mm; 2 × 2.54 µm = 5.08 µm; 10^(−3/10) = 0.5012. */
 rc98("talk-numbers",6,{p:[
  {t:"p",x:"“Take another five thou off.” Remove another 0.127 mm."},
- {t:"p",x:"“Hold that bore to a couple of tenths.” Keep the hole's size within a tolerance on the order of 5 µm. Check the drawing for the limits."},
- {t:"p",x:"“We're down 3 dB at the corner.” At that frequency the power is about half its reference value."}]});
+ {t:"p",x:"“Hold that bore to a couple of tenths.” Two tenths is 5.08 µm. Check how that allowance applies to the hole's size on the drawing."},
+ {t:"p",x:"“We're down 3 dB at the corner.” At the filter's cutoff frequency, the power is about half its reference value."}]});
 
 /* ---------- req-lang-1 · Shall, will, should, may ---------- */
 /* 0 · Plain text, no interaction. */
@@ -173,14 +175,14 @@ rc98("req-lang-1",0,{p:[
 
 /* 1 · Terms, no interaction. The sample document defines its verbs this way. */
 rc98("req-lang-1",1,{p:[
- {t:"p",x:"**Shall** states a binding requirement. It sets an obligation the product or supplier has to meet."},
+ {t:"p",x:"In this lesson's wording convention, **shall** states a binding requirement. It sets an obligation the product or supplier has to meet."},
  {t:"p",x:"**Should** states a goal to aim for."},
  {t:"p",x:"**May** grants permission to act."},
  {t:"p",x:"**Will** records a fact or intent."}]});
 
 /* 2 · Rule → applied example, Guess (a missed goal need not fail acceptance). */
 rc98("req-lang-1",2,{p:[
- {t:"p",x:"**Verification** is the check that a stated requirement has been met. Acceptance compares the result with the agreed requirements."},
+ {t:"p",x:"**Verification** checks whether a requirement was met. The buyer uses that evidence to decide whether to accept what was delivered."},
  {t:"p",x:"In this wording convention, missing a **should** goal alone does not fail acceptance. The binding **shall** requirements define what must pass verification."},
  {t:"p",x:"If quiet operation is essential, give it a measurable limit and write it as a binding requirement."}],
  g:{at:1,q:"A delivered fan misses a quiet-operation “should” goal. Does that miss by itself fail acceptance?",o:[
@@ -198,11 +200,12 @@ rc98("req-lang-1",4,{p:[
  {t:"p",x:"Some organizations use **must** for binding requirements in plain-language documents."},
  {t:"p",x:"Define the verb once and use it consistently. A team's requirements convention tells readers how to interpret it."}]});
 
-/* 5 · Shop talk → meaning, no interaction. */
+/* 5 · Shop talk → meaning, no interaction. IP65 is a standard rating code for a dust-tight enclosure protected against water jets. */
 rc98("req-lang-1",5,{p:[
  {t:"p",x:"“Is that a shall or a should?” Is it a binding requirement or a goal?"},
  {t:"p",x:"“That's a will statement.” It describes a fact or intent in this document's convention."},
- {t:"p",x:"“Two shalls in one sentence.” Split the obligations so each can be verified on its own."}]});
+ {t:"p",x:"“Two shalls in one sentence.” Split the obligations so each can be verified on its own."},
+ {t:"p",x:"“The enclosure shall meet IP65.” This standard rating calls for an enclosure that keeps out dust and protects against water jets."}]});
 
 /* ---------- req-lang-2 · Write a testable requirement ---------- */
 /* 0 · Plain text, Fill "the same". */
@@ -213,9 +216,9 @@ rc98("req-lang-2",0,{p:[
 
 /* 1 · Worked wording → tolerance, no interaction. 3000 ± 50 gives 2950–3050 rpm; 3000/60 = 50.0 rev/s. The 2 s, 24 V and 25 °C are example limits and conditions. */
 rc98("req-lang-2",1,{p:[
- {t:"p",x:"Name the subject and the quantity. Give a value with units, how much it can vary and the conditions it applies under."},
- {t:"p",x:"“The motor shall reach 3000 ± 50 rpm within 2 s at 24 V and 25 °C.”"},
- {t:"p",x:"The tolerance is the allowed variation. Here the speed band runs from 2950 to 3050 rpm."}]});
+ {t:"p",x:"Name the subject, then pick what to measure. Set its value, units and allowed variation. Then state the conditions for that limit."},
+ {t:"p",x:"“The unloaded motor shall enter the 3000 ± 50 rpm speed band within 2 s of switch-on, at 24 V supply and 25 °C ambient temperature.”"},
+ {t:"p",x:"The tolerance is the allowed variation. Here the speed band runs from 2950 to 3050 revolutions per minute (rpm)."}]});
 
 /* 2 · Vague words → pass line, Guess (agree on a measurable limit). */
 rc98("req-lang-2",2,{p:[
@@ -231,7 +234,7 @@ rc98("req-lang-2",2,{p:[
 rc98("req-lang-2",3,{p:[
  {t:"p",x:"A **verification method** tells the team how it will check the requirement."},
  {t:"p",x:"**Demonstration** shows a function by operating the item and observing what it does. A **test** records measured results from operation."},
- {t:"p",x:"**Inspection** checks by looking or gauging. **Analysis** checks by calculation or modeling."}],
+ {t:"p",x:"**Inspection** checks by looking or measuring with a gauge. **Analysis** checks by calculation or modeling."}],
  g:{at:1,q:"An operator opens the door one-handed to show it works. No measured data are taken. Which method is that?",o:[
   ["Analysis",0,"Analysis relies on a calculation or model. Here the operator actually uses the door."],
   ["Demonstration",1,"The operator performs the action and observers confirm it works by watching."],
@@ -247,7 +250,7 @@ rc98("req-lang-2",4,{p:[
 rc98("req-lang-2",5,{p:[
  {t:"p",x:"“What's the pass line on ‘lightweight’?” State the maximum acceptable mass."},
  {t:"p",x:"“Verification method is test.” Operate the item and record the measurements needed to check the requirement."},
- {t:"p",x:"“Put the rationale in.” Record the reason for the limit so it can be evaluated if it changes."}]});
+ {t:"p",x:"“Put the rationale in.” Record the reason for the limit so the team can evaluate a proposed change."}]});
 
 /* ---------- req-lang-3 · Flow-down, TBD and traceability ---------- */
 /* 0 · Plain text, no interaction. */
@@ -260,14 +263,15 @@ rc98("req-lang-3",1,{p:[
  {t:"p",x:"**Flow-down** divides a system requirement into requirements for smaller parts of the system."},
  {t:"p",x:"For a drone, spread the total mass budget [[among]] the frame, battery, motors and payload, with some held back as margin."},
  {t:"p",x:"From a 5.00 kg total, reserve 0.500 kg. That leaves 4.50 kg to allocate."},
- {t:"p",x:"Budget 1.20 kg for the frame, 1.60 kg for the battery and 0.800 kg for the motors. The payload gets the remaining 0.900 kg."}]});
+ {t:"p",x:"Budget 1.20 kg for the frame, 1.60 kg for the battery and 0.800 kg for the motors. The payload gets the remaining 0.900 kg."},
+ {t:"p",x:"Check the sum with every part at its limit. That tells you whether the allocations guarantee the system stays within budget."}]});
 
 /* 2 · Cause and effect, Guess (controller must handle the full-charge voltage). 6 series cells × 4.20 V/cell = 25.2 V. */
 rc98("req-lang-3",2,{p:[
  {t:"p",x:"A team picks a **6S** battery pack, meaning six cells connected in series. Their voltages add. These cells charge up to 4.20 V each."},
- {t:"p",x:"The motor controller must accept 25.2 V at full charge. That follows from the pack the team chose."},
+ {t:"p",x:"A motor controller wired directly to that pack must be able to accept 25.2 V at full charge."},
  {t:"take",x:"A **derived requirement** follows from a design choice or technical constraint."}],
- g:{at:1,q:"Which input voltage must the motor controller be able to accept when the pack is fully charged?",o:[
+ g:{at:1,q:"A controller is wired directly to this pack. Which input voltage must it accept at full charge?",o:[
   ["4.20 V",0,"That is the voltage of just one cell. The controller sees the complete pack."],
   ["25.2 V",1,"Each of six series cells contributes 4.20 V, so the pack adds up to 25.2 V."]]}});
 
@@ -311,7 +315,7 @@ rc98("req-lang-4",1,{p:[
 rc98("req-lang-4",2,{p:[
  {t:"p",x:"Suppose a drawing and a specification give different surface finishes for the same part. The drawing was issued later."},
  {t:"p",x:"Check the **order-of-precedence clause**. It ranks the contract documents and tells you which one governs the conflict."},
- {t:"chain",items:["Rank docs","Follow priority","Raise conflict","Correct"],hl:2}],
+ {t:"chain",items:["Check ranking","Follow priority","Raise conflict","Correct"],hl:2}],
  g:{at:2,q:"You have identified which finish governs. What helps prevent the document conflict on the next order?",o:[
   ["Raise it for correction",1,"Reporting the mismatch through the contract process helps get the lower-ranked document corrected."],
   ["Archive both as they stand",0,"Keeping both records preserves the evidence but leaves the two conflicting instructions in place."]]}});
@@ -333,7 +337,7 @@ rc98("req-lang-4",4,{p:[
 
 /* 5 · Shop talk → meaning, no interaction. */
 rc98("req-lang-4",5,{p:[
- {t:"p",x:"“Check the order of precedence.” Use the clause to see which document governs, then raise the mismatch formally."},
+ {t:"p",x:"“Check the order of precedence.” Use the clause to see which document governs. Follow the contract's process for raising and correcting the mismatch."},
  {t:"p",x:"“Furnish only, or furnish and install?” Check whether the supplier also has to mount the item."},
  {t:"p",x:"“That belongs in the spec.” Put the product limit where it can be traced into verification."}]});
 
@@ -346,7 +350,8 @@ rc98("req-lang-5",0,{p:[
 
 /* 1 · Compare terms, Fill "before production". */
 rc98("req-lang-5",1,{p:[
- {t:"p",x:"In this convention, a **deviation** grants permission to depart from a requirement [[before production]]."},
+ {t:"p",x:"Sometimes a team expects to miss a requirement. Sometimes it discovers the miss after making the parts."},
+ {t:"p",x:"In this convention, the team requests a **deviation** [[before production]] for a planned departure."},
  {t:"p",x:"The approval limits the departure to a specified quantity of parts or a specified time period."},
  {t:"p",x:"A **waiver** accepts parts that have already been made and do not meet the requirement."}]});
 
@@ -365,14 +370,14 @@ rc98("req-lang-5",3,{p:[
  {t:"p",x:"It can accept the part as is, send it for correction by rework or repair, scrap it to prevent use, or return it to the supplier."},
  {t:"chain",items:["Find","Tag and hold","Set disposition","Act and record"],hl:2}]});
 
-/* 4 · Compare terms, Guess (the sleeved bore still departs from the drawing). */
+/* 4 · Compare terms, Guess (rework requires full conformance). */
 rc98("req-lang-5",4,{p:[
- {t:"p",x:"A shop restores a bore's intended opening size with a sleeve. The part works again. The drawing calls for a plain bore."},
- {t:"p",x:"**Rework** brings the part into full conformance with the drawing. If the drawing calls for a plain bore, the extra sleeve still departs from it."},
- {t:"p",x:"That is a **repair** if it makes the part usable. A repair often needs customer approval under the program's rules."}],
- g:{at:1,q:"What does the sleeve restore in this example?",o:[
-  ["Function alone",1,"The bore works again. The sleeve is still a change from the drawing."],
-  ["Function and conformance",0,"Matching the bore size satisfies only one requirement. The drawing also calls for a plain bore."]]}});
+ {t:"p",x:"A shop made a hole too wide. It fitted a sleeve inside to restore the intended diameter, and the part works."},
+ {t:"p",x:"**Rework** makes the part meet all drawing requirements again. If the drawing calls for a plain hole, the sleeve still departs from it."},
+ {t:"p",x:"Making a part usable while it still departs from the drawing is a **repair**. The program may require customer approval."}],
+ g:{at:1,q:"What would the shop need to show to call the job rework?",o:[
+  ["The hole works as intended",0,"A usable hole can still depart from the drawing. Check whether the drawing permits the sleeve."],
+  ["The part meets the drawing",1,"Rework restores full conformance. Check the whole drawing, including any restrictions on the sleeve."]]}});
 
 /* 5 · Shop talk → meaning, no interaction. The illustrative deviation covers exactly fifty housings. */
 rc98("req-lang-5",5,{p:[
@@ -404,11 +409,11 @@ rc98("req-lang-6",2,{p:[
 /* 3 · Compare scope, Guess (pump passes its bench capability check). Illustrative flow 20 L/min ≈ 3.33 × 10⁻⁴ m³/s. */
 rc98("req-lang-6",3,{p:[
  {t:"p",x:"A pump reaches 20 L/min on a bench at the specified conditions. Once installed it delivers less because the piping restricts flow."},
- {t:"p",x:"A **capability** requirement verified under the bench conditions can pass. It checks what the pump can do under those stated conditions."},
+ {t:"p",x:"A **capability** requirement checks what the pump can do under named conditions. This pump meets a 20 L/min target specified for the bench."},
  {t:"p",x:"To require that flow in service, write an **installed performance** requirement with the relevant operating conditions."}],
- g:{at:1,q:"The requirement asks whether the pump is capable of 20 L/min under the stated bench conditions. Which result decides?",o:[
-  ["The bench flow",1,"This requirement checks the pump's ability under the stated bench conditions."],
-  ["The installed flow",0,"The restriction matters to the installed system. Its flow needs a separate requirement."]]}});
+ g:{at:1,q:"The contract requires a flow of 20 L/min on the test bench. How should the team record this result?",o:[
+  ["The requirement is met",1,"The pump reached the required flow under the conditions the contract names."],
+  ["The requirement is missed",0,"That uses the installed flow to judge a requirement written for the test bench."]]}});
 
 /* 4 · Rewrite → example, Fill "who does it". */
 rc98("req-lang-6",4,{p:[
