@@ -69,3 +69,32 @@ rc98("cam-feeds-2",3,{p:[
  {t:"step",f:"nz = 3,000 × 3",v:"9,000",u:"teeth/min"},
  {t:"step",f:"v_f = nz f_z",v:"450",u:"mm/min",fin:1}]});
 
+/* ---------- cam-feeds-3 · Removal rate and power ---------- */
+/* 0 · Terms, no interaction. The figure shows Q = ap·ae·vf: mm × mm × mm/min = mm³/min. */
+rc98("cam-feeds-3",0,{p:[
+ {t:"p",x:"**Material removal rate** $Q$ is the volume cut away per minute. Treat the section being removed as a rectangle."},
+ {t:"p",x:"Its height is **axial depth** $a_p$, measured along the tool axis. Its width is **radial width** $a_e$, measured across the cut."},
+ {t:"p",x:"With both lengths in mm and feed $v_f$ in mm/min, the volume rate is in $mm^3/min$."}]});
+
+/* 1 · Rule in words → formula, Fill "per second". Divide mm³/min by 60 s/min; J/mm³ × mm³/s = J/s = W. Energies are lesson/demo estimates. */
+rc98("cam-feeds-3",1,{p:[
+ {t:"p",x:"**Specific cutting energy** $u$ is the energy needed to remove a unit volume. For watts, use removal rate $Q$ in cubic millimetres [[per second]]."},
+ {t:"eq",eq:"P = uQ",cap:"Estimated cutting power P in watts, with u in $J/mm^3$"},
+ {t:"p",x:"Convert $Q$ from $mm^3/min$ by dividing by 60. Rough model inputs are $0.7$ $J/mm^3$ for aluminum and $3$ $J/mm^3$ for low-carbon steel. Actual values depend on the cut."}]});
+
+/* 2 · Scaling, Guess. Q′ = (2ap)·ae·vf = 2Q; same u gives P′ = 2P. */
+rc98("cam-feeds-3",2,{p:[
+ {t:"p",x:"Keep radial width, feed, spindle speed and specific cutting energy fixed. Change only the axial depth."},
+ {t:"p",x:"Twice the depth removes twice the volume each second. In this model it also needs twice the cutting power."},
+ {t:"p",x:"Check the power available at the chosen rpm. An overloaded cut can slow or stall. It may also chatter, which is vibration during cutting."}],
+ g:{at:1,q:"What does doubling axial depth do to the estimated cutting power?",o:[
+  ["It stays the same",0,"The feed is unchanged, but the tool takes a deeper slice and removes more volume each second."],
+  ["It doubles",1,"The volume removed per second doubles at the same energy per unit volume."],
+  ["It quadruples",0,"Only one size of the cut changed. The width stayed fixed."]]}});
+
+/* 3 · Worked example, no interaction. 5·10·600 = 30,000 mm³/min; ÷60 = 500 mm³/s; 500·0.7 = 350 W. */
+rc98("cam-feeds-3",3,{p:[
+ {t:"giv",lab:"Steady rectangular cut · aluminum",rows:[["a_p","5","mm"],["a_e","10","mm"],["v_f","600","mm/min"],["u","0.7","J/mm^3"]]},
+ {t:"step",f:"Q = a_p a_e v_f",v:"30,000",u:"mm^3/min"},
+ {t:"step",f:"30,000 ÷ 60",v:"500",u:"mm^3/s"},
+ {t:"step",f:"P ≈ 0.7 × 500",v:"350",u:"W",fin:1}]});
