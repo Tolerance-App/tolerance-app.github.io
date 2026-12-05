@@ -153,3 +153,34 @@ rc98("cad-sketch-constraints-1",3,{p:[
  {t:"p",x:"Pin a circle's center to the **origin**, where the sketch axes cross. This fixes both center coordinates."},
  {t:"p",x:"The size [[can still change]]."},
  {t:"take",x:"Set either radius or diameter to remove that last freedom. Diameter is twice the radius, so both dimensions describe the same size."}]});
+
+/* ---------- cad-sketch-constraints-2 · Symmetry and geometric relations ---------- */
+/* 0 · Terms, Fill "stay equal". */
+rc98("cad-sketch-constraints-2",0,{p:[
+ {t:"p",x:"A **geometric relation** links features as the sketch changes. **Symmetry** keeps positions mirrored, at matching distances on either side of a line."},
+ {t:"p",x:"An **equal-radius** relation makes the two radii [[stay equal]] when you edit the size."},
+ {t:"p",x:"Two separate radius dimensions can start with matching values. Edit only one and the circles can become different sizes."}]});
+
+/* 1 · Legend → formula, Guess (both move outward). Symmetric pairs sit half their separation from the centerline. */
+rc98("cad-sketch-constraints-2",1,{p:[
+ {t:"p",x:"Measure horizontal position $x$ from the centerline of a plate of width $W$, positive to the right. Two hole centers mirror each other with spacing $p$."},
+ {t:"take",x:"Both centers move away from the centerline. Each takes half the change in spacing."},
+ {t:"eq",lab:"Left and right hole centers",eq:"x_L = −p/2,  x_R = p/2",cap:"Hole centers symmetric about x = 0"},
+ {t:"p",x:"The plate edges stay at $−W/2$ and $W/2$ as long as the width stays fixed."}],
+ g:{at:1,q:"Increase the hole spacing but keep the plate width fixed. How do the centers move?",o:[
+  ["Both toward the centerline",0,"That would make the distance between them smaller."],
+  ["Both away from the centerline",1,"The centerline stays halfway between them while their separation grows."],
+  ["Both in the same direction",0,"That would shift the pair sideways and move its midpoint off the centerline."]]}});
+
+/* 2 · Rule in words, no interaction. The figure shows W = e + p + e, so e = (W − p)/2; material to edge = e − r. */
+rc98("cad-sketch-constraints-2",2,{p:[
+ {t:"p",x:"The center spacing uses part of the width. Symmetry splits the unused width equally into the two center-to-edge distances, labeled $e$."},
+ {t:"p",x:"To keep $e$ fixed as the plate widens, subtract both margins from the new width to get the new spacing."},
+ {t:"p",x:"For the material left beyond either hole, subtract the hole radius $r$ from $e$."}]});
+
+/* 3 · Worked example, no interaction. 60/2 = 30.0 mm; (100 − 60)/2 = 20.0 mm; 20 − 5 = 15.0 mm. */
+rc98("cad-sketch-constraints-2",3,{p:[
+ {t:"giv",lab:"Centered plate · symmetric holes",rows:[["W","100","mm"],["p","60","mm"],["r","5","mm"]]},
+ {t:"step",f:"Hole centers: ±p/2",v:"±30.0",u:"mm"},
+ {t:"step",f:"e = (W − p)/2",v:"20.0",u:"mm"},
+ {t:"step",f:"Material left: e − r",v:"15.0",u:"mm",fin:1}]});
