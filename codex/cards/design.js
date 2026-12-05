@@ -146,3 +146,54 @@ rc98("review-language",5,{p:[
  {t:"p",x:"“Is that a shall or a should?” asks whether the team is required to meet it or aiming for it."},
  {t:"p",x:"“There are TBDs in the spec” means some values are [[still open]]. The team needs to decide them before relying on those requirements."},
  {t:"p",x:"“Test or analysis?” asks whether evidence will come from measurement or calculation."}]});
+
+/* ---------- case-load-cell · Case: the jittery scale ---------- */
+/* 0 · Plain text, no interaction. */
+rc98("case-load-cell",0,{p:[
+ {t:"p",x:"A **load cell** senses force. A scale uses that signal to report mass."},
+ {t:"p",x:"In this case the reading jumps with the same load on the scale. Reviewers trace the problem from the sensor through the electronics."}]});
+
+/* 1 · Process chain, Fill "directly". Given sensitivity 2 mV/V, nominal USB excitation 5 V, ADC reference 3.30 V; 12 bits give 2¹² = 4096 possible codes. */
+rc98("case-load-cell",1,{p:[
+ {t:"p",x:"The load cell's **bridge** is a network of resistors that changes its output voltage under load. USB supplies its 5 V **excitation**, the voltage that powers it."},
+ {t:"p",x:"The bridge is rated at 2 mV/V. Its signal goes [[directly]] to the microcontroller's analog-to-digital converter (ADC)."},
+ {t:"chain",items:["Bridge output","ADC","Mass reading"],hl:1},
+ {t:"p",x:"The 12-bit ADC turns voltage into a number called a code. Its 3.3 V reference sets the voltage scale. The readout jumps by whole kilograms."}]});
+
+/* 2 · Worked example, no interaction. 2 mV/V × 5 V = 10.0 mV; 2¹² = 4096; 3.30 V ÷ 4096 = 0.805664 mV; 10.0 ÷ 0.805664 = 12.41 code steps. */
+rc98("case-load-cell",2,{p:[
+ {t:"p",x:"**Full scale** is the rated load. The bridge produces 2 mV per volt of excitation at that load. Assume an ideal ADC with a 3.3 V input span and no amplifier."},
+ {t:"step",f:"Output = (2 mV/V) × 5 V",v:"10.0",u:"mV"},
+ {t:"step",f:"Code step = 3.3 V / 2^12",v:"0.806",u:"mV"},
+ {t:"step",f:"10.0 mV / 0.806 mV",v:"12.4",u:"steps",fin:1},
+ {t:"take",x:"The whole weighing range spans only about a dozen code steps. One step is also called an **LSB**, for least significant bit."}]});
+
+/* 3 · Plain text + Guess (a higher apparent load). At fixed bridge load, signal ∝ excitation; with a fixed reference, the code changes in the same direction. */
+rc98("case-load-cell",3,{p:[
+ {t:"p",x:"The USB supply can vary while the ADC's separate reference stays steady. Leave the mass on the scale and keep the ADC within its input range."},
+ {t:"p",x:"A rise in excitation raises the bridge output at the same load. With a steady reference, the ADC reports a higher code and the scale reads heavier."},
+ {t:"take",x:"A voltage change can look like a weight change."}],
+ g:{at:1,q:"If the USB voltage rises a little, what mass can the scale report?",o:[
+  ["A higher mass",1,"The bridge output rises at the same load. Against a fixed reference, the higher voltage is read as added mass."],
+  ["The same mass",0,"The mass stays fixed, but the separate reference does not track the change in the bridge's supply."]]}});
+
+/* 4 · Plain text + Guess (false low-frequency signals). Applies to interference above half the sampling rate unless it folds to DC. */
+rc98("case-load-cell",4,{p:[
+ {t:"p",x:"The ADC takes readings at regular intervals. The original circuit has no input filter to limit the range of frequencies reaching it."},
+ {t:"p",x:"**Aliasing** happens when fast changes show up in the samples as slower ones. Electrical switching noise can turn into a false wobble or offset in the reading."},
+ {t:"take",x:"Filter unwanted signals before sampling. Power-line hum can also enter the reading directly if it falls in the measured range."}],
+ g:{at:1,q:"Noise changes too fast for the ADC's sampling rate to capture. What can the noise look like in the sampled data?",o:[
+  ["A slow fluctuation",1,"Readings taken at intervals can catch different phases of the noise in a pattern that looks slow."],
+  ["A correctly recorded fast fluctuation",0,"The ADC took too few samples per cycle to distinguish that fast signal from a slower pattern."]]}});
+
+/* 5 · Process chain, Fill "together". The 24-bit device has 2²⁴ nominal digital codes; usable resolution depends on noise, gain and filtering. */
+rc98("case-load-cell",5,{p:[
+ {t:"p",x:"Use a 24-bit **sigma-delta ADC** designed for bridge sensors. It takes rapid internal samples and filters them down to a slower stream of readings."},
+ {t:"p",x:"A built-in amplifier boosts the small bridge output. Feed the ADC's reference from the bridge's excitation so the signal and reference change [[together]]."},
+ {t:"take",x:"The ADC uses the ratio of the signal to the excitation. Supply changes that scale both together cancel. That's **ratiometric** measurement."}]});
+
+/* 6 · Terms in context, no interaction. The ideal steps across full scale are 10.0 mV ÷ 0.805664 mV = 12.41, or about twelve. */
+rc98("case-load-cell",6,{p:[
+ {t:"p",x:"“Excitation and reference aren't tracking.” A change in one voltage is showing up in the reading because the other voltage stays put."},
+ {t:"p",x:"“Twelve counts across full scale.” There are only about a dozen steps from no load to rated load."},
+ {t:"p",x:"“Make it ratiometric.” Use the bridge supply as the ADC reference so the code reflects the load."}]});
