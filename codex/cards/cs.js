@@ -178,3 +178,27 @@ rc98("cs-networking-2",2,{p:[
  {t:"step",f:"t_x = L / R",v:"1.00",u:"ms per link"},
  {t:"step",f:"2 × (1.00 + 0.250)",v:"2.50",u:"ms total",fin:1}]});
 
+/* ---------- cs-networking-3 · Windows and throughput limits ---------- */
+/* 0 · Plain text, Fill "wait". Once outstanding data fills the window, an acknowledgment frees space for more. */
+rc98("cs-networking-3",0,{p:[
+ {t:"p",x:"An **acknowledgment** is a reply confirming that data arrived. A **sliding window** limits how much sent data can still be waiting for a reply."},
+ {t:"p",x:"When the window fills, even a fast sender has to [[wait]]."},
+ {t:"take",x:"An acknowledgment frees room in the window so the sender can send more data."}]});
+
+/* 1 · Legend → formula, no interaction. LFIG17 already shows the acknowledgment wait; W bytes per RTT is 8W bits per RTT. */
+rc98("cs-networking-3",1,{p:[
+ {t:"vars",vars:[["T","throughput, the delivered bit rate"],["R","rate of the slowest link, in bits/s"],["W","usable window in bytes"],["RTT","round-trip time for data and its reply, in seconds"]]},
+ {t:"eq",lab:"Ideal throughput bound",eq:"T ≤ min(R, 8W/RTT)",cap:"Steady transfer with no losses or overhead."},
+ {t:"p",x:"Take the smaller limit. The link can send at most $R$, and the window allows $W$ bytes per round trip."}]});
+
+/* 2 · Rule → worked value, Guess (minimum window doubles). 8 Mb/s = 8 × 10⁶ bits/s; 8 × 10⁶ × 0.1 ÷ 8 = 100,000 bytes. Twice R needs 200,000 bytes at the same RTT. */
+rc98("cs-networking-3",2,{p:[
+ {t:"p",x:"To use the full link rate, the window must cover the data the sender can put on the link during one round trip."},
+ {t:"eq",lab:"Window for the full link rate",eq:"W ≥ R · RTT / 8",cap:"At fixed RTT, doubling the rate doubles the required window."},
+ {t:"giv",lab:"Example link",rows:[["R","8","Mb/s"],["RTT","0.100","s"]]},
+ {t:"step",f:"8 × 10^6 × 0.100 / 8",v:"100,000",u:"bytes",fin:1}],
+ g:{at:1,q:"The link rate doubles and RTT stays fixed. How does the minimum window for full use change?",o:[
+  ["It stays the same",0,"The wait is the same, but the sender can put more bytes on the link during that wait."],
+  ["It doubles",1,"At twice the rate, twice as many bytes can be sent in the same round-trip time."],
+  ["It halves",0,"A smaller window stops the sender sooner. Full use requires enough room for the higher rate."]]}});
+
