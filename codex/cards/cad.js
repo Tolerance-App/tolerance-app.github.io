@@ -184,3 +184,35 @@ rc98("cad-sketch-constraints-2",3,{p:[
  {t:"step",f:"Hole centers: ±p/2",v:"±30.0",u:"mm"},
  {t:"step",f:"e = (W − p)/2",v:"20.0",u:"mm"},
  {t:"step",f:"Material left: e − r",v:"15.0",u:"mm",fin:1}]});
+
+/* ---------- cad-sketch-constraints-3 · Redundant and conflicting constraints ---------- */
+/* 0 · Terms, Guess (the extra angle is redundant). Perpendicular axes meet at 90°; doubling x + y = 10 gives 2x + 2y = 20. */
+rc98("cad-sketch-constraints-3",0,{p:[
+ {t:"p",x:"A **redundant** constraint repeats a rule the sketch already follows. A **conflicting** constraint demands a shape that the other rules don't allow."},
+ {t:"take",x:"The right-angle rule is redundant. A horizontal edge and a vertical edge already meet at a right angle."},
+ {t:"p",x:"For a point with coordinates $x$ and $y$, $2x + 2y = 20$ doubles both sides of $x + y = 10$. Both rules leave the same line of possible positions."}],
+ g:{at:1,q:"You add a 90° angle between two joined edges already constrained horizontal and vertical. What does the new rule do?",o:[
+  ["Adds an independent requirement",0,"The two directions already set the angle. This rule fixes no new motion."],
+  ["Repeats an existing requirement",1,"Horizontal and vertical directions already meet at 90°."],
+  ["Conflicts with an existing requirement",0,"The directions and the right angle can both hold. A different angle would conflict."]]}});
+
+/* 1 · Rule in words, no interaction. With B between A and C, AC = AB + BC; the figure uses 30 + 20 = 50 mm. */
+rc98("cad-sketch-constraints-3",1,{p:[
+ {t:"p",x:"Points are **collinear** when they lie on the same straight line. Put $B$ between $A$ and $C$."},
+ {t:"p",x:"The whole distance is the sum of the two segments. A change to either segment changes the whole by the same amount when the other stays fixed."}]});
+
+/* 2 · Terms, Fill "reports". */
+rc98("cad-sketch-constraints-3",2,{p:[
+ {t:"p",x:"A **driving dimension** tells the sketch solver (the part of CAD that applies the rules) what size the geometry must have."},
+ {t:"p",x:"A **reference dimension**, also called **driven** in SolidWorks, [[reports]] a size the geometry already has."},
+ {t:"take",x:"Use a reference dimension to read a length. When you edit the geometry, its displayed value follows the edit without adding a constraint."}]});
+
+/* 3 · Worked example, Guess (55 mm conflicts). 30 + 20 = 50.0 mm; 55 − 50 = 5.00 mm. */
+rc98("cad-sketch-constraints-3",3,{p:[
+ {t:"giv",lab:"A, B and C on a line · B in between",rows:[["AB","30","mm"],["BC","20","mm"]]},
+ {t:"p",x:"Driving $AC$ to 55 mm conflicts with the two lengths. Setting it to 50 mm would repeat information."},
+ {t:"step",f:"AC = AB + BC",v:"50.0",u:"mm",fin:1}],
+ g:{at:1,q:"A third driving dimension demands AC = 55 mm. How does it affect the sketch?",o:[
+  ["Adds a free choice of length",0,"The two existing lengths already set AC at 50 mm."],
+  ["Repeats a requirement",0,"The request is 5 mm above the 50 mm already required by the segment lengths."],
+  ["Conflicts with a requirement",1,"The distances must sum to 50 mm. They cannot satisfy 55 mm at the same time."]]}});
