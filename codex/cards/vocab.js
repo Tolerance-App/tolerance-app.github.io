@@ -110,3 +110,55 @@ rc98("talk-margin",5,{p:[
  {t:"p",x:"“Margin went negative on that joint.” Its calculated capacity falls short of the required factor for that load case."},
  {t:"p",x:"“We derate caps to fifty percent on voltage.” The ceramic capacitors run at no more than half their rated voltage."},
  {t:"p",x:"“What factor are we holding on yield?” Which capacity-to-demand ratio must the design meet before the material permanently deforms?"}]});
+
+/* ---------- talk-numbers · Numbers out loud ---------- */
+/* 0 · Plain text, no interaction. */
+rc98("talk-numbers",0,{p:[
+ {t:"p",x:"Engineers use spoken shorthand for tiny dimensions and for ratios."},
+ {t:"p",x:"The same word can mean a different quantity outside the shop. Confirm the units before cutting a part or recording a measurement."}]});
+
+/* 1 · Definition → conversion, no interaction. 1 in = 25.4 mm exactly; 0.001 × 25.4 mm = 0.0254 mm = 25.4 µm. */
+rc98("talk-numbers",1,{p:[
+ {t:"p",x:"In inch-based shop talk, a **thou** or a **mil** means a thousandth of an inch."},
+ {t:"vt",l:"One mil or thou · 0.001 in",v:"25.4",u:"µm"},
+ {t:"p",x:"You may hear mils for circuit-board trace widths and thou for machining cuts or sheet thickness."}]});
+
+/* 2 · Definition → conversion, Guess (one tenth of a thou). 0.1 × 0.001 in = 0.0001 in; 0.0001 × 25.4 mm = 2.54 µm. */
+rc98("talk-numbers",2,{p:[
+ {t:"p",x:"In an inch-based machine shop, a “tenth” is a fraction of a small shop unit."},
+ {t:"p",x:"A shop **tenth** is one tenth of a thou."},
+ {t:"vt",l:"One shop tenth · 0.0001 in",v:"2.54",u:"µm"}],
+ g:{at:1,q:"When a machinist says “one tenth”, what unit are they taking a tenth of?",o:[
+  ["An inch",0,"A tenth of an inch is much larger than the increments implied by this shop shorthand."],
+  ["A thou",1,"A thou is 0.001 in. One tenth of that is 0.0001 in."],
+  ["A millimetre",0,"This is inch-based shop talk. Its starting unit is a thousandth of an inch."]]}});
+
+/* 3 · Terms → scale, no interaction. 10⁻⁶ m / 10⁻³ m per mm = 0.001 mm; 70 µm = 0.070 mm (illustrative hair diameter); mega = 10⁶. */
+rc98("talk-numbers",3,{p:[
+ {t:"p",x:"A **micron** is a micrometre (µm). It is one thousandth of a millimetre."},
+ {t:"p",x:"A human hair might be about 70 µm across. The thickness varies from hair to hair."},
+ {t:"p",x:"In electronics, a resistor marked **one meg** has a resistance of one megohm, or one million ohms."}]});
+
+/* 4 · Terms → ratios, Guess (about half the power). 10^(20/20) = 10; 10^(40/20) = 100; 10^(−3/10) = 0.5012. */
+rc98("talk-numbers",4,{p:[
+ {t:"p",x:"**Decibels** (dB) express ratios on a logarithmic scale, so adding dB corresponds to multiplying ratios."},
+ {t:"p",x:"For power, down 3 dB means about half the original power. Multiply it by $10^{-3/10}$."},
+ {t:"p",x:"To recover a power ratio, divide the dB change by ten and raise ten to that power. For voltage gain, divide by twenty instead."},
+ {t:"p",x:"A voltage gain of 20 dB gives ten times the voltage. At 40 dB the ratio is a hundred."}],
+ g:{at:1,q:"A signal is down 3 dB. About how much power remains?",o:[
+  ["Half",1,"The power multiplier is ten raised to −3/10, about 0.501."],
+  ["A third",0,"The 3 labels the logarithmic change in dB. A third of the power would be a bigger drop."],
+  ["A tenth",0,"A tenth of the starting power corresponds to a drop of 10 dB."]]}});
+
+/* 5 · Shop talk → tolerance, Fill "on either side". 2 × 0.0001 in = 0.0002 in; 0.0002 × 25.4 mm = 5.08 µm. */
+rc98("talk-numbers",5,{p:[
+ {t:"p",x:"A shop can say “hold it to two tenths” instead of spelling out a tiny dimensional tolerance."},
+ {t:"p",x:"If the drawing says **plus or minus** two shop tenths, the allowance applies [[on either side]] of the target."},
+ {t:"vt",l:"Symmetric shop tolerance",v:"±5.08",u:"µm"},
+ {t:"p",x:"Read the drawing to confirm whether the tolerance is symmetric or given as separate upper and lower limits."}]});
+
+/* 6 · Shop talk → meaning, no interaction. 5 × 0.001 in × 25.4 mm/in = 0.127 mm; 2 × 2.54 µm = 5.08 µm; 10^(−3/10) = 0.5012. */
+rc98("talk-numbers",6,{p:[
+ {t:"p",x:"“Take another five thou off.” Remove another 0.127 mm."},
+ {t:"p",x:"“Hold that bore to a couple of tenths.” Keep the hole's size within a tolerance on the order of 5 µm. Check the drawing for the limits."},
+ {t:"p",x:"“We're down 3 dB at the corner.” At that frequency the power is about half its reference value."}]});
