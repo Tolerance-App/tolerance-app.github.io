@@ -103,3 +103,46 @@ rc98("review-types",6,{p:[
  {t:"p",x:"“We got dinged at CDR.” Reviewers [[raised]] an issue the team needs to address."},
  {t:"p",x:"“That's an action item. Who owns it?” Give that issue a named person to follow it up."},
  {t:"p",x:"“Are we through PDR yet?” Has the approach cleared its preliminary review? A **waiver** is formal permission to depart from a requirement."}]});
+
+/* ---------- review-language · Shall, should, TBD ---------- */
+/* 0 · Definition, no interaction. */
+rc98("review-language",0,{p:[
+ {t:"p",x:"A **requirement** states something the product must satisfy."},
+ {t:"take",x:"The verbs in a specification tell the team which statements set obligations and which record goals, permissions or plans."}]});
+
+/* 1 · Terms, Fill "binding". */
+rc98("review-language",1,{p:[
+ {t:"p",x:"In this writing convention, **shall** makes a statement [[binding]]."},
+ {t:"take",x:"Check every “shall” against evidence that the product meets it."},
+ {t:"p",x:"**Should** marks a goal. **May** grants permission. **Will** records a fact or an intention."}]});
+
+/* 2 · Terms + Guess (proposed value under review). */
+rc98("review-language",2,{p:[
+ {t:"p",x:"A draft specification can flag an open value with **TBD** or **TBR**."},
+ {t:"p",x:"**TBD** means “to be determined.” The team still needs to choose a value."},
+ {t:"p",x:"**TBR** means “to be resolved” or “to be reviewed.” The draft gives a proposed value that still needs confirmation."}],
+ g:{at:2,q:"A draft gives a proposed mass limit and marks it TBR. What is the status of that value?",o:[
+  ["Still under review",1,"TBR marks a proposed value awaiting confirmation."],
+  ["Already final",0,"A number can appear in a draft before the team has approved it. TBR flags that open decision."]]}});
+
+/* 3 · Terms, Fill "by measuring it". */
+rc98("review-language",3,{p:[
+ {t:"p",x:"**Verification** is gathering evidence that the product meets a requirement."},
+ {t:"p",x:"Verify a flow limit [[by measuring it]] with an instrument: that's a **test**."},
+ {t:"p",x:"Use **analysis** to calculate or simulate the result. Use **inspection** to examine the item or its drawings."},
+ {t:"p",x:"Use a **demonstration** to operate the product and observe that it performs the task."}]});
+
+/* 4 · Plain text + Guess (a timed task gives pass/fail evidence). */
+rc98("review-language",4,{p:[
+ {t:"p",x:"Two teams agree that an interface “shall be easy to use.” Later they both have to decide whether the product meets that requirement."},
+ {t:"p",x:"A timed task with a stated group of users and test conditions gives both teams the same pass or fail criterion."},
+ {t:"take",x:"Write the evidence you would accept into the requirement or its verification plan."}],
+ g:{at:1,q:"Which check gives both teams a repeatable way to decide whether the interface passes?",o:[
+  ["Time new users on a set task",1,"A specified task and time limit turn ease of use into something both teams can measure."],
+  ["Ask a reviewer for an impression",0,"An impression can give feedback. Without an agreed criterion, different reviewers can reach different pass or fail decisions."]]}});
+
+/* 5 · Terms in context, Fill "still open". */
+rc98("review-language",5,{p:[
+ {t:"p",x:"“Is that a shall or a should?” asks whether the team is required to meet it or aiming for it."},
+ {t:"p",x:"“There are TBDs in the spec” means some values are [[still open]]. The team needs to decide them before relying on those requirements."},
+ {t:"p",x:"“Test or analysis?” asks whether evidence will come from measurement or calculation."}]});
