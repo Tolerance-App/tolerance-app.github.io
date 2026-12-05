@@ -48,8 +48,8 @@ Work happens in a worktree on branch `phys-p1a`, pushed to `main` unit by unit.
 | 2d | 4/4 | ph-shadows, ph-proj, ph-proj-h, ph-river ✓ | **live** |
 | nl | 5/5 | ph-puck, ph-push, ph-fbd, ph-pair, ph-elevator | **live** |
 | app | 4/4 | ph-friction, ph-incline, ph-atwood, ph-drag | **live** |
-| circ | 0/5 | — | next |
-| en | 0/5 | — | waiting |
+| circ | 5/5 | ph-circle, ph-curve, ph-loop, ph-gravity, ph-orbit | **live** |
+| en | 0/5 | — | next |
 | mom | 0/5 | — | waiting |
 | rot | 0/4 | — | waiting |
 | tq | 0/4 | — | waiting |
@@ -207,11 +207,11 @@ Demo: the id Claude builds (✓ = built). A lesson whose demo isn't built yet st
 
 | id | lv | T | Title | Teach | Misconception / pitfall | Demo |
 |---|---|---|---|---|---|---|
-| p1-circ-1 | 1 | C | Uniform circular motion | velocity changes direction, a = v²/r toward the center, period | constant speed means no acceleration; centrifugal force outward | ph-circle |
-| p1-circ-2 | 2 | C | What makes things turn | centripetal force is a role (friction, tension, normal, gravity), flat and banked curves | centripetal force is an extra force on the FBD | ph-curve |
-| p1-circ-3 | 3 | C | Vertical circles | loop top and bottom, minimum speed at the top, apparent weight on a coaster | normal force is largest at the top | ph-loop |
-| p1-circ-4 | 2 | C | Universal gravitation | F = Gm₁m₂/r², inverse square, g at altitude, why astronauts float (free fall) | no gravity in orbit | ph-gravity |
-| p1-circ-5 | 3 | C | Orbits | circular orbit speed and period, Kepler's third law, geostationary orbit | heavier satellites need more speed | ph-orbit |
+| p1-circ-1 | 1 | C | Uniform circular motion | velocity changes direction, a = v²/r toward the center, period | constant speed means no acceleration; centrifugal force outward | ph-circle ✓ |
+| p1-circ-2 | 2 | C | What makes things turn | centripetal force is a role (friction, tension, normal, gravity), flat and banked curves | centripetal force is an extra force on the FBD | ph-curve ✓ |
+| p1-circ-3 | 3 | C | Vertical circles | loop top and bottom, minimum speed at the top, apparent weight on a coaster | normal force is largest at the top | ph-loop ✓ |
+| p1-circ-4 | 2 | C | Universal gravitation | F = Gm₁m₂/r², inverse square, g at altitude, why astronauts float (free fall) | no gravity in orbit | ph-gravity ✓ |
+| p1-circ-5 | 3 | C | Orbits | circular orbit speed and period, Kepler's third law, geostationary orbit | heavier satellites need more speed | ph-orbit ✓ |
 | p1c-circ-1 | 4 | K | Centripetal acceleration by differentiation | r(t) = R(cos ωt, sin ωt), differentiate twice, a = −ω²r | — | ph-circle |
 
 ### Section "Energy and momentum"
