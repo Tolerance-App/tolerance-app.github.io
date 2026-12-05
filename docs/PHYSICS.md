@@ -52,8 +52,8 @@ Work happens in a worktree on branch `phys-p1a`, pushed to `main` unit by unit.
 | en | 5/5 | ph-work, ph-brake, ph-skate, ph-power | **live** |
 | mom | 5/5 | ph-impulse, ph-carts, ph-com | **live** |
 | rot | 4/4 | ph-wheel, ph-inertia, ph-race | **live** |
-| tq | 0/4 | — | next |
-| osc | 0/4 | — | waiting |
+| tq | 4/4 | ph-wrench, ph-seesaw, ph-pulley, ph-skater | **live** |
+| osc | 0/4 | — | next |
 | wav | 0/5 | — | waiting |
 | fl | 0/4 | — | waiting |
 | th | 0/5 | — | waiting |
@@ -257,10 +257,10 @@ Demo: the id Claude builds (✓ = built). A lesson whose demo isn't built yet st
 
 | id | lv | T | Title | Teach | Misconception / pitfall | Demo |
 |---|---|---|---|---|---|---|
-| p1-tq-1 | 1 | C | Torque | τ = rF sinθ, lever arm, wrenches and doors | the force alone decides the turning effect | ph-wrench |
-| p1-tq-2 | 2 | C | Static equilibrium | ΣF = 0 and Στ = 0, choosing the pivot, seesaw, beam on supports, ladder | the pivot must be at the support | ph-seesaw |
-| p1-tq-3 | 3 | C | τ = Iα | rotational second law, pulley with mass, falling yo-yo | — | ph-pulley |
-| p1-tq-4 | 3 | C | Angular momentum | L = Iω, conservation: skater, diver, collapsing star | spinning faster needs a torque | ph-skater |
+| p1-tq-1 | 1 | C | Torque | τ = rF sinθ, lever arm, wrenches and doors | the force alone decides the turning effect | ph-wrench ✓ |
+| p1-tq-2 | 2 | C | Static equilibrium | ΣF = 0 and Στ = 0, choosing the pivot, seesaw, beam on supports, ladder | the pivot must be at the support | ph-seesaw ✓ |
+| p1-tq-3 | 3 | C | τ = Iα | rotational second law, pulley with mass, falling yo-yo | — | ph-pulley ✓ |
+| p1-tq-4 | 3 | C | Angular momentum | L = Iω, conservation: skater, diver, collapsing star | spinning faster needs a torque | ph-skater ✓ |
 | p1c-tq-1 | 5 | K | Torque and angular momentum as vectors | τ = r × F, τ = dL/dt, gyroscope precession | — | ph-gyro |
 
 ### Section "Oscillations and waves"
