@@ -21,7 +21,7 @@ course code, e.g. `mech`, as `subName`); `cards course <Name>` covers them. Reco
 | Manufacturing | mfg | 12 | 51 | 51 | done | b102 |
 | Drawings and GD&T | gdt | 8 | 33 | 33 | done | b103 |
 | Programming | code | 16 | 65 | 65 | done (Codex) | b143 |
-| CAM | cam | 8 | 36 | 0 | reserved: Codex | |
+| CAM | cam | 8 | 36 | 36 | done (Codex) | b162 |
 | Machine learning | ml | 12 | 49 | 49 | done (Codex) | b144 |
 | Controls | ctrl | 12 | 56 | 56 | done | b112 |
 | CAD | cad | 8 | 33 | 33 | done (Codex) | b161 |
@@ -40,7 +40,7 @@ course code, e.g. `mech`, as `subName`); `cards course <Name>` covers them. Reco
 | Linear algebra | linalg | 24 | 96 | 96 | done (Codex) | b118 |
 | Numerical methods | numm | 19 | 114 | 114 | done (Codex; fin lessons by Claude) | b108, b118, b138–b140 |
 | Physics 1 (algebra) | phys1a | 1 | 6 | 6 | done | phys module |
-| **Total** | | **344** | **1,494** | **1,736** | | |
+| **Total** | | **344** | **1,494** | **1,772** | | |
 
 Rows marked **reserved: Codex** are converted by Codex (`codex/README.md`); Claude chats skip them. Claude ships
 them when Seth says "ship codex cards <code>".
