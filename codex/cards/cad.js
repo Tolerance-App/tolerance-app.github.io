@@ -68,3 +68,33 @@ rc98("cad-modeling-2",3,{p:[
  {t:"chain",items:["Extrude plate","Cut first hole","Pattern hole","Fillet edges"],hl:3},
  {t:"p",x:"For equally spaced holes on a bolt circle, divide one full turn by the hole count to get the angle between neighbors."},
  {t:"step",f:"360° / 6",v:"60°",fin:1}]});
+
+/* ---------- cad-modeling-3 · Assemblies and mates ---------- */
+/* 0 · Terms, Guess (point-to-point distance). 3 slides + 3 spins = 6; 6 − 1 = 5 for nonzero distance; fixed leaves 0. */
+rc98("cad-modeling-3",0,{p:[
+ {t:"p",x:"An **assembly** puts parts together. A free rigid part has six motions: slide along each of three axes and spin about each axis."},
+ {t:"p",x:"A **mate** is a rule that relates two parts. A fixed part has no free motion."},
+ {t:"take",x:"Five freedoms remain. The moving point can travel on a sphere, and the part can still turn about that point."}],
+ g:{at:2,q:"One point on the free part must stay a given nonzero distance from a fixed point. How many freedoms are left?",o:[
+  ["None",0,"That would fix the part in place. Its point can still move around the fixed point."],
+  ["Five",1,"The sphere gives the point two freedoms, and the part keeps three rotations about its point."],
+  ["Six",0,"The distance rules out movement toward or away from the fixed point."]]}});
+
+/* 1 · Terms, no interaction. Face: 1 slide + 2 tilts removed; axis: 2 slides + 2 tilts removed; seating removes only 1 more. */
+rc98("cad-modeling-3",1,{p:[
+ {t:"p",x:"A **coincident** face mate keeps planar faces in the same plane. It removes three freedoms: motion away from the plane and two tilts."},
+ {t:"p",x:"A **concentric** mate puts two axes on the same line. It removes four freedoms: two sideways shifts and two tilts."}]});
+
+/* 2 · Plain text, Fill "free". */
+rc98("cad-modeling-3",2,{p:[
+ {t:"p",x:"An assembly can model the motions the real parts need to make. Think of a door on a hinge."},
+ {t:"p",x:"Leave the hinge's rotation [[free]] so you can drag the door through its travel."},
+ {t:"take",x:"Check the opening range and the **clearance** (gap) to nearby parts. If the parts overlap anywhere, that's **interference**."}]});
+
+/* 3 · Legend → formula → worked step, no interaction. Four-bar: 3(4 − 1) − 2·4 = 9 − 8 = 1. */
+rc98("cad-modeling-3",3,{p:[
+ {t:"vars",lab:"First, the symbols",vars:[["M","mobility, the number of free motions"],["n","links (rigid members), including the fixed ground link"],["j","pin joints that turn or slider joints that slide"]]},
+ {t:"eq",lab:"Planar mobility",eq:"M = 3(n − 1) − 2j",cap:"Grübler's count with independent joint constraints"},
+ {t:"p",x:"Each moving link can shift along the plane's two axes and turn. Each pin or slider takes away two relative motions."},
+ {t:"step",f:"3(4 − 1) − 2·4",v:"M = 1",fin:1},
+ {t:"rel",x:"A four-bar has four links and four pins. At regular positions, one input sets its motion."}]});
