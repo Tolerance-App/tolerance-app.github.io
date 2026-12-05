@@ -3,65 +3,67 @@
    Guess on 12 cards, Fill on 12, 15 with neither. Card indices below are zero-based. */
 
 /* ---------- daq-chain · The measurement chain ---------- */
-/* 0 · Plain text → process chain, Fill "in order". */
+/* 0 · Plain text → process chain, Fill "before". */
 rc98("daq-chain",0,{p:[
  {t:"p",x:"A data acquisition system (DAQ) records a physical quantity, such as temperature, as numbers a computer can use."},
- {t:"p",x:"The signal goes through these stages [[in order]] before you can read the saved measurements."},
+ {t:"p",x:"The system prepares the sensor signal [[before]] turning it into numbers."},
  {t:"chain",items:["sense","condition","digitize","scale","store"],hl:3},
  {t:"p",x:"Conditioning prepares the signal. Digitizing turns it into numbers, and scaling expresses those numbers in physical units."}]});
 
 /* 1 · Terms + Guess (a resistive sensor needs excitation to give a voltage reading). */
 rc98("daq-chain",1,{p:[
- {t:"p",x:"A **transducer** turns a physical quantity into an electrical signal. A resistive temperature sensor changes its resistance as it warms."},
+ {t:"p",x:"A **transducer** turns a physical quantity into an electrical change. In a resistive temperature sensor, warming changes the sensor's resistance."},
  {t:"p",x:"To read that resistance as a voltage, drive a current through it. That electrical input is called **excitation**."}],
  g:{at:1,q:"With just a voltmeter connected, can this resistive sensor produce a temperature-dependent voltage of its own?",o:[
   ["Yes",0,"It changes resistance. A voltage drop across it requires current."],
-  ["No",1,"A resistive sensor needs excitation, such as a supplied current, to produce a voltage drop you can measure."]]}});
+  ["No",1,"Its resistance changes. Supply a current to turn that change into a voltage you can measure."]]}});
 
-/* 2 · Rule in words → worked values + Guess. Near room temperature, 41 µV/°C × 100 °C ≈ 4.10 mV; 3.3/0.00410 ≈ 805. */
+/* 2 · Rule in words → worked values + Guess. 41 µV/K × 100 K ≈ 4.10 mV; 600 × 4.10 mV ≈ 2.46 V. */
 rc98("daq-chain",2,{p:[
- {t:"p",x:"A type K **thermocouple** uses two metals to produce a voltage from a temperature difference. A 100 °C span gives roughly 4.10 mV near room temperature."},
- {t:"vt",l:"ADC range · 0–3.3 V",v:"gain ≈ 800",u:""},
- {t:"p",x:"**Signal conditioning** can boost the voltage, filter out unwanted changes and protect the input from voltage spikes."}],
- g:{at:1,q:"How should you change this voltage before measuring it on a 0–3.3 V input?",o:[
-  ["Amplify it",1,"A gain of several hundred makes a few millivolts use a useful share of the range."],
+ {t:"p",x:"A type K **thermocouple** uses two metals to produce a voltage from a temperature difference. A 100 °C span near room temperature gives roughly 4.10 mV."},
+ {t:"p",x:"The **analog-to-digital converter** (ADC) turns voltage readings into numbers. Suppose its input range is 0–3.3 V."},
+ {t:"p",x:"Amplify the voltage so it uses more of the input range. **Gain** is the factor the amplifier multiplies it by."},
+ {t:"vt",l:"4.10 mV × 600",v:"2.46",u:"V"},
+ {t:"p",x:"This is **signal conditioning**. It can also filter out unwanted frequencies or protect the input from voltage spikes."}],
+ g:{at:2,q:"How should you change this voltage to use more of the converter's range?",o:[
+  ["Amplify it",1,"Multiplying the signal by a gain greater than one makes it span more of the input range."],
   ["Attenuate it",0,"Attenuation makes the voltage smaller. The sensor already uses very little of the range."]]}});
 
 /* 3 · Process in words, Fill "at regular intervals". */
 rc98("daq-chain",3,{p:[
- {t:"p",x:"The **analog-to-digital converter** (ADC) reads the conditioned voltage [[at regular intervals]] when set to a fixed sample rate."},
- {t:"p",x:"Each **sample** is one reading. The ADC represents each reading with an integer called a **raw count**."},
- {t:"p",x:"Software uses the sensor's scale and offset to turn raw counts into **engineering units**, such as kilopascals or degrees Celsius."}]});
+ {t:"p",x:"At a fixed **sample rate**, the ADC reads the conditioned voltage [[at regular intervals]]."},
+ {t:"p",x:"The time between readings stays the same. Each reading is a **sample**, stored by the ADC as an integer called a **raw count**."},
+ {t:"p",x:"Software multiplies counts by a scale factor and adds a starting value, or offset. This gives **engineering units**, such as kilopascals or degrees Celsius."}]});
 
 /* 4 · Terms → value row, no interaction. 1 kHz = 1,000 Hz = 1,000 readings/s; usable baseband ends below 500 Hz by Nyquist. */
 rc98("daq-chain",4,{p:[
  {t:"p",x:"A **channel** is one measurement path. Its **sample rate** is the number of readings it takes each second."},
  {t:"vt",l:"One channel · 1,000 readings/s",v:"1",u:"kHz"},
- {t:"p",x:"**Bandwidth** is the range of signal frequencies the system can use. At 1 kHz sampling, usable frequencies are below 500 Hz for a signal starting at zero frequency."}]});
+ {t:"p",x:"**Bandwidth** describes the span of usable signal frequencies. For a band starting at zero, sampling at 1 kHz puts the upper limit at 500 Hz. In practice the usable band ends below that."}]});
 
 /* 5 · Terms in context, no interaction. Channel 3 is a label. */
 rc98("daq-chain",5,{p:[
- {t:"p",x:"“Channel 3 is **railed**.” The reading is pinned at the high or low limit. You can't tell how far the signal went beyond it."},
+ {t:"p",x:"“Channel 3 is **railed**.” The reading is pinned at the high or low limit. The reading alone can't tell you how far the signal has gone past that limit."},
  {t:"p",x:"“What's the sample rate on the strain channels?” How often do we record how much the parts stretch?"},
  {t:"p",x:"“Raw counts or engineering units?” Check whether the file still holds the ADC integers or has been scaled."}]});
 
 /* ---------- data-sample-rate · Choosing a sample rate ---------- */
 /* 0 · Plain text, no interaction. */
 rc98("data-sample-rate",0,{p:[
- {t:"p",x:"The sample rate tells you how often the recorder takes a reading on each channel."},
+ {t:"p",x:"A **channel** is one measurement path, such as the input from one sensor. Its **sample rate** tells you how many readings it gets each second."},
  {t:"p",x:"Sample too slowly and fast changes can look slow or go unnoticed. Sample faster and the file grows."},
  {t:"take",x:"Pick a rate for the changes you need to see and the amount of data you can store."}]});
 
 /* 1 · Rule in words → formula, Fill "more than twice". For a baseband signal, Nyquist limit = f_s/2; require f_max < f_s/2. */
 rc98("data-sample-rate",1,{p:[
- {t:"p",x:"**Aliasing** is when samples make a fast oscillation look like a slower one. Filter out unwanted high frequencies before sampling."},
+ {t:"p",x:"**Aliasing** is when sampling makes a fast oscillation look slower. An **anti-alias filter** reduces unwanted high frequencies before sampling."},
  {t:"p",x:"For a band starting at zero frequency, Nyquist's rule is to sample at [[more than twice]] the highest frequency left."},
  {t:"vars",vars:[["f_s","sample rate per channel"],["f_{max}","highest frequency in the filtered signal"]]},
- {t:"eq",eq:"f_s > 2 f_{max}"}]});
+ {t:"eq",eq:"f_s > 2 f_{max}",cap:"evenly spaced samples, signal band starts at zero"}]});
 
 /* 2 · Rule → value row + Guess. 210/100 = 2.10 samples/cycle; 1,000/100 = 10. Rule of thumb: 10 × 100 Hz = 1 kHz. */
 rc98("data-sample-rate",2,{p:[
- {t:"p",x:"A vibration tops out at 100 Hz. You want to see its peaks and timing by plotting the samples directly."},
+ {t:"p",x:"A part vibrates in a 100 Hz sine wave. You want to see its peaks and timing by plotting the samples directly."},
  {t:"p",x:"Aim for about ten samples per cycle of the fastest wave you want to see. Just clearing Nyquist can leave a sparse plot."},
  {t:"vt",l:"Sample rate for 100 Hz vibration",v:"1",u:"kHz"}],
  g:{at:1,q:"Which rate will show the shape more clearly on a plot of the samples?",o:[
@@ -70,14 +72,15 @@ rc98("data-sample-rate",2,{p:[
 
 /* 3 · Worked example, no interaction. 16/8 = 2 B/sample; 8 × 2 × 1,000 = 16,000 B/s; × 3,600 = 57,600,000 B = 57.6 MB. */
 rc98("data-sample-rate",3,{p:[
- {t:"p",x:"Raw file size is channel count × bytes per reading × readings per second per channel × seconds. This leaves out file headers and timestamps."},
+ {t:"p",x:"For uncompressed readings with no headers or timestamps, multiply the channel count, bytes per reading, readings per second per channel, and seconds."},
  {t:"giv",lab:"16-bit samples · one hour (3,600 s)",rows:[["","8","channels"],["","2","B per sample"],["","1,000","samples/s each"]]},
  {t:"step",f:"8 × 2 × 1,000",v:"16,000",u:"B/s"},
- {t:"step",f:"16,000 × 3,600",v:"57.6",u:"MB",fin:1}]});
+ {t:"step",f:"16,000 × 3,600",v:"57.6",u:"MB",fin:1},
+ {t:"rel",x:"One MB is one million bytes."}]});
 
 /* 4 · Rule in words → formula → value row, Fill "shared". 1 kS/s = 1,000 samples/s; 100 kS/s ÷ 4 = 25.0 kS/s per channel. */
 rc98("data-sample-rate",4,{p:[
- {t:"p",x:"A **multiplexed** recorder switches one ADC from channel to channel. The ADC's total, or **aggregate**, sample rate is [[shared]] by the channels."},
+ {t:"p",x:"A **multiplexed** recorder switches one analog-to-digital converter (ADC) between inputs. The total, or **aggregate**, sample rate is [[shared]] by the channels."},
  {t:"vars",vars:[["f_{ch}","sample rate per channel"],["f_{tot}","aggregate sample rate"],["n","number of channels"]]},
  {t:"eq",eq:"f_{ch} = f_{tot} / n",cap:"each channel sampled equally often"},
  [{t:"vt",l:"100 kS/s · four channels",v:"25.0",u:"kS/s each"},
@@ -88,7 +91,7 @@ rc98("data-sample-rate",5,{p:[
  {t:"p",x:"Two motion sensors produce identical waves. The recorder reads one, then the other. **Phase** describes where one wave is in its cycle relative to the other."},
  {t:"p",x:"Reading channels in turn adds a **time skew** between samples. Treating them as simultaneous can make aligned waves look offset."},
  {t:"p",x:"**Simultaneous sampling** captures every input at the same instant, using separate ADCs or circuits that hold each voltage for conversion."}],
- g:{at:1,q:"If you plot both readings at the same time, what can the delay between channels look like?",o:[
+ g:{at:1,q:"If you plot the readings as if they were taken together, what can the delay look like?",o:[
   ["A phase shift",1,"The converter reads different points in the wave cycle, even though the inputs are aligned."],
   ["A gain change",0,"The converter reads at different times. It doesn't multiply one channel by a different factor."]]}});
 
@@ -96,25 +99,25 @@ rc98("data-sample-rate",5,{p:[
 rc98("data-sample-rate",6,{p:[
  {t:"p",x:"“Aggregate or per-channel?” Ask whether the advertised rate is the total or the rate each input gets."},
  {t:"p",x:"“We need simultaneous sampling on the accelerometers.” Capture those acceleration readings at the same instant so you can compare timing."},
- {t:"p",x:"“Ten times the bandwidth.” For a band starting at zero frequency, that's the rule of thumb for plotting the shape directly."}]});
+ {t:"p",x:"“Ten times the bandwidth.” Bandwidth is the span of usable frequencies. For a band starting at zero, sample at about ten times its upper end to plot the shape directly."}]});
 
 /* ---------- cond-amplify · Gain and range ---------- */
 /* 0 · Plain text, Fill "fit". */
 rc98("cond-amplify",0,{p:[
- {t:"p",x:"A sensor may send only a few millivolts to an ADC built to measure several volts."},
+ {t:"p",x:"A sensor may send only a few millivolts to an analog-to-digital converter (ADC) built to measure several volts."},
  {t:"p",x:"An amplifier changes the voltage to [[fit]] the converter's range. **Gain** is the factor it multiplies the signal by."},
  {t:"p",x:"The same sensor change now moves the reading through a larger part of the input range."}]});
 
 /* 1 · Definition → worked values + Guess. 2¹² = 4,096; 3.3 V/4,096 = 0.806 mV; halving to 1.65 V gives 0.403 mV. 10/0.80566 = 12.4; 10/0.40283 = 24.8. */
 rc98("cond-amplify",1,{p:[
- {t:"p",x:"Each bit doubles the number of ADC codes. A 12-bit ADC has 4,096 codes. One **LSB** (least significant bit) is one code step."},
+ {t:"p",x:"A 12-bit ADC has 4,096 codes, the whole numbers it can report. In voltage units, one **LSB** (least significant bit) is one code step."},
  {t:"p",x:"Each ideal code step is the voltage range divided by the number of codes. Halve the range and the signal spans about twice as many codes."},
  [{t:"vt",l:"3.3 V / 4,096 codes",v:"0.806",u:"mV per step"},
   {t:"vt",l:"10 mV / 0.806 mV per step",v:"≈ 12",u:"codes"},
   {t:"vt",l:"10 mV signal · 1.65 V range",v:"≈ 25",u:"codes"}]],
  g:{at:1,q:"The signal fits both ranges. If you halve the ADC range, it uses…",o:[
   ["about twice as many codes",1,"The number of available codes is fixed. They span half the voltage, so the same signal covers more of them."],
-  ["about half as many codes",0,"Halving the range halves the volts per step. It keeps the same number of available codes."]]}});
+  ["about half as many codes",0,"The voltage per step halves. The same signal now crosses more steps because the steps are smaller."]]}});
 
 /* 2 · Legend → formula → worked step, no interaction. 20.0 mV = 0.0200 V; 2.50/0.0200 = 125. */
 rc98("cond-amplify",2,{p:[
@@ -130,19 +133,19 @@ rc98("cond-amplify",3,{p:[
  {t:"take",x:"Leave **headroom**, room between the expected peak and the input limit, for brief surges called transients."}],
  g:{at:1,q:"What happens to the recorded peak?",o:[
   ["It flattens at the limit",1,"Once the input goes beyond the range, the reading pins at the top code."],
-  ["It tapers beyond the limit",0,"The ADC has no codes beyond the limit. It records the same top code until the signal returns."]]}});
+  ["It keeps rising past the limit",0,"The ADC has no higher code. It keeps reporting the top code until the voltage returns to range."]]}});
 
 /* 4 · Rule in words → formula → value rows, Fill "shared by both". 80 dB gives 10^(80/20) = 10,000; 1.00 V/10,000 = 100 µV. */
 rc98("cond-amplify",4,{p:[
- {t:"p",x:"An **instrumentation amplifier** boosts the voltage difference between its inputs. A shift [[shared by both]] inputs is common-mode voltage."},
- {t:"p",x:"The **common-mode rejection ratio** (CMRR) compares gain for the difference with gain for the shared shift."},
- {t:"p",x:"For CMRR of $d$ decibels (dB), the gain ratio is $10^{d/20}$. Divide the shared voltage by that ratio to find the equivalent input error."},
- [{t:"vt",l:"CMRR of 80 dB",v:"10,000 to 1",u:""},
-  {t:"vt",l:"Input error · 1.00 V shared shift",v:"100",u:"µV"}]]});
+ {t:"p",x:"An **instrumentation amplifier** boosts the difference between its input voltages. Interference [[shared by both]] inputs can still leak into the reading."},
+ {t:"p",x:"When both inputs shift by the same voltage, that's a **common-mode** shift. CMRR compares gain for the voltage difference with gain for that shared shift."},
+ {t:"eq",eq:"10^{d/20}",lab:"Common-mode rejection ratio",cap:"d is CMRR in decibels at the interference frequency. Inputs stay in range."},
+ {t:"p",x:"Divide the shared shift by this ratio to get the error expressed as a voltage at the input."},
+ {t:"vt",l:"1.00 V ÷ 10,000 (80 dB)",v:"100",u:"µV"}]});
 
 /* 5 · Terms in context, no interaction. Fraction 1/10 of the codes loses log₂(10) = 3.322 bits of code span. 60 Hz is a mains frequency. */
 rc98("cond-amplify",5,{p:[
- {t:"p",x:"“We're only using the bottom tenth of the range.” That's about 3.32 bits less code span than using the full range."},
+ {t:"p",x:"“We're only using the bottom tenth of the range.” The signal spans one tenth of the codes, equivalent to about 3.32 fewer bits across the signal."},
  {t:"p",x:"“Leave headroom. It'll clip on transients.” Allow room for short peaks when you set the gain."},
  {t:"p",x:"“What's the CMRR at 60 Hz?” Rejection depends on frequency. Here the concern is interference at the local power-line frequency."}]});
 
@@ -160,7 +163,7 @@ rc98("cond-bridge",0,{p:[
 rc98("cond-bridge",1,{p:[
  {t:"p",x:"For small stretches at a steady temperature, a bonded metal-foil gauge's fractional resistance change grows [[in proportion]] to strain."},
  {t:"vars",vars:[["R","starting resistance"],["ΔR","change in resistance"],["ε","strain"],["GF","gauge factor, about 2 for metal foil"]]},
- {t:"eq",lab:"Strain gauge response",eq:"ΔR / R = GF · ε"}]});
+ {t:"eq",lab:"Strain gauge response",eq:"ΔR / R = GF · ε",cap:"small strain at steady temperature"}]});
 
 /* 2 · Worked example, no interaction. 1 µε = 10⁻⁶ strain; 1,000 µε = 0.00100; 2 × 0.00100 = 0.00200 = 0.200%; 350 × 0.00200 = 0.700 Ω. */
 rc98("cond-bridge",2,{p:[
@@ -171,10 +174,10 @@ rc98("cond-bridge",2,{p:[
 
 /* 3 · Rule in words → legend → formula, Fill "cancel". Balanced arms give Vex/2 at both midpoints; first-order quarter-bridge output magnitude is Vex·(ΔR/R)/4. */
 rc98("cond-bridge",3,{p:[
- {t:"p",x:"A **Wheatstone bridge** measures between the midpoints of two branches. Here the strain gauge and three matching resistors make up the branches."},
- {t:"p",x:"At zero strain, the midpoint voltages [[cancel]] in the difference."},
+ {t:"p",x:"A **Wheatstone bridge** reads the voltage between the midpoints of two resistor pairs. A quarter bridge uses one active gauge."},
+ {t:"p",x:"At zero strain with equal resistances, both midpoints sit at the same voltage. Their voltages [[cancel]] in the output."},
  {t:"vars",vars:[["V_o","bridge output voltage"],["V_{ex}","excitation voltage powering the bridge"],["GF","gauge factor"],["ε","strain"]]},
- {t:"eq",eq:"V_o ≈ V_{ex} · GF · ε / 4",cap:"quarter bridge: one active gauge, small strain, output wired positive in tension"}]});
+ {t:"eq",eq:"V_o ≈ V_{ex} · GF · ε / 4",cap:"zero output at rest; small strain, positive in tension"}]});
 
 /* 4 · Worked value, no interaction. 500 µε = 0.000500 strain; 10.0 × 2.00 × 0.000500/4 = 0.00250 V = 2.50 mV. */
 rc98("cond-bridge",4,{p:[
@@ -187,13 +190,13 @@ rc98("cond-bridge",5,{p:[
  {t:"p",x:"Hold excitation and gauge factor fixed. In bending, put matched gauges where equal stretches and compressions can add to the output."},
  {t:"tbl",head:["Bridge","Active gauges","Output"],rows:[["Quarter","1","1×"],["Half","2","2×"],["Full","4","4×"]],hi:[2,2]},
  {t:"p",x:"These ratios hold at small strain when the gauges are wired to add. Matched gauges at the same temperature can also cancel thermal shifts."}],
- g:{at:1,q:"Four gauges feel equal amounts of stretch or compression and are wired to add. How large is the output versus one active gauge?",o:[
+ g:{at:1,q:"At small strain, how does the output of four gauges wired to add compare with one gauge at the same strain magnitude?",o:[
   ["2×",0,"Two equal contributions would double it. Here all four contribute."],
   ["4×",1,"The four equal contributions add. The circuit puts opposing strains in arms that make their signals reinforce."]]}});
 
 /* 6 · Terms in context, no interaction. Rated sensitivity 2.00 mV/V × 5.00 V = 10.0 mV at rated load. */
 rc98("cond-bridge",6,{p:[
- {t:"p",x:"“Let's go **ratiometric**.” Use the bridge excitation as the ADC's reference. The ADC measures a ratio, so a shared change in excitation cancels."},
+ {t:"p",x:"“Let's go **ratiometric**.” Use the bridge supply as the ADC's voltage reference. At fixed load the bridge output scales with that supply, so their ratio stays steady."},
  {t:"p",x:"A **load cell** measures force using strain gauges. “2 mV per volt” means each volt of excitation gives 2 mV of output at rated load."},
  {t:"vt",l:"At rated load · 5 V excitation",v:"10.0",u:"mV"}]});
 
@@ -201,7 +204,7 @@ rc98("cond-bridge",6,{p:[
 /* 0 · Plain text, no interaction. */
 rc98("cond-grounding",0,{p:[
  {t:"p",x:"An instrument's **ground** is the point it uses as its zero-voltage reference. Two instruments can use different ground points."},
- {t:"p",x:"The voltage between those points is a **ground potential difference**. It can show up in sensor readings as a repeating disturbance called hum."}]});
+ {t:"p",x:"The voltage between those points is a **ground potential difference**. If it varies at the power-line frequency, it can show up in the reading as **hum**."}]});
 
 /* 1 · Rule in words → formula → value row, Fill "grows". 50.0 mΩ = 0.0500 Ω; 2.00 A × 0.0500 Ω = 0.100 V = 100 mV. */
 rc98("cond-grounding",1,{p:[
@@ -222,7 +225,7 @@ rc98("cond-grounding",2,{p:[
 /* 3 · Terms + Guess (an equal shift cancels in the voltage difference). (V₊ + a) − (V₋ + a) = V₊ − V₋. */
 rc98("cond-grounding",3,{p:[
  {t:"p",x:"A **differential input** subtracts the voltage on one signal wire from the voltage on the other."},
- {t:"p",x:"An equal shift on both wires is **common-mode voltage**. It cancels in ideal subtraction. Real inputs reject it only in part, and both voltages must stay within the input range."},
+ {t:"p",x:"An equal voltage shift on both wires is a **common-mode** shift. It cancels in ideal subtraction. Real inputs suppress it only in part, and their input voltages must stay within range."},
  {t:"p",x:"An **isolated** input passes the measurement across an electrical barrier, interrupting the conductive path through the signal input."}],
  g:{at:1,q:"Both signal wires rise by the same amount. In an ideal differential input, what happens to the reading?",o:[
   ["It stays the same",1,"Subtracting the same added voltage on both wires cancels it."],
@@ -232,9 +235,9 @@ rc98("cond-grounding",3,{p:[
 rc98("cond-grounding",4,{p:[
  {t:"p",x:"A **twisted pair** swaps the positions of the two signal wires along the cable. That makes outside interference couple [[more evenly]] into them."},
  {t:"p",x:"With similar pickup on the two wires, the differential input can reject most of it."},
- {t:"p",x:"A **shield** is foil or braid around the pair. On a low-frequency sensor cable, bonding the shield at one end can avoid a loop through the shield."}]});
+ {t:"p",x:"A **shield** is foil or braid around the pair. On a low-frequency sensor cable, connecting it to the equipment housing at one end can avoid a loop through the shield."}]});
 
-/* 5 · Plain text, no interaction. A shared shift appears in V_signal − V_local but cancels in (V₊ + a) − (V₋ + a). */
+/* 5 · Plain text, no interaction. A source-ground shift a adds to a single-ended reading and cancels in (V₊ + a) − (V₋ + a). */
 rc98("cond-grounding",5,{p:[
  {t:"p",x:"A **single-ended input** measures one signal wire against the recorder's local ground."},
  {t:"p",x:"If the sensor's ground shifts relative to the recorder, that shift looks like part of the signal on a single-ended input."},
@@ -250,12 +253,12 @@ rc98("cond-grounding",6,{p:[
 /* 0 · Plain text, no interaction. 4 mA and 20 mA are the conventional endpoints. */
 rc98("cond-4-20",0,{p:[
  {t:"p",x:"An industrial **transmitter** converts a sensor reading into a signal for a remote recorder."},
- {t:"p",x:"In a **4–20 mA loop**, the transmitter signals by controlling the current through the circuit. That works over long cables in a factory."}]});
+ {t:"p",x:"In a **4–20 mA loop**, the transmitter signals by controlling the current through the circuit, even over long factory cables when the supply can support the loop."}]});
 
 /* 1 · Rule in words → formula → value row, Fill "in proportion". Span = 20 − 4 = 16 mA. (12 − 4)/16 = 50.0%; (16 − 4)/16 × 1.00 MPa = 0.750 MPa = 7.50 bar. */
 rc98("cond-4-20",1,{p:[
- {t:"p",x:"4 mA marks the bottom of the range and 20 mA the top. As the reading rises, the current above 4 mA grows [[in proportion]] to the fraction of the range used."},
- {t:"eq",eq:"F = (I − 4) / 16",cap:"linear transmitter; current I in mA, fraction F from 0 to 1"},
+ {t:"p",x:"The current rises from 4 to 20 mA. The amount above 4 mA grows [[in proportion]] to $F$, the fraction of the range used."},
+ {t:"eq",eq:"F = (I − 4) / 16",cap:"linear transmitter within its range; current I in mA"},
  {t:"p",x:"To recover the measurement, multiply the fraction by the size of the range and add the bottom reading."},
  [{t:"vt",l:"12 mA · fraction of range",v:"50.0",u:"%"},
   {t:"vt",l:"16 mA · pressure range 0–1.00 MPa",v:"0.750",u:"MPa"}]]});
