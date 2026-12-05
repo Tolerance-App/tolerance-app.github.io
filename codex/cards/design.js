@@ -32,7 +32,7 @@ rc98("design2",1,{p:[
 /* 0 · Plain text, no interaction. The existing figure compares loading along and across layers; 3D means three spatial dimensions. */
 rc98("design3",0,{p:[
  {t:"p",x:"A filament 3D printer builds a part in layers. A pull across the layers can split the bonds between them."},
- {t:"p",x:"For a bracket that splits this way, rotate it for printing so the main pull runs along the layers. **Infill**, the pattern inside the part, leaves the pull across those bonds if the orientation stays the same."}]});
+ {t:"p",x:"For a bracket that splits this way, rotate it for printing so the main pull runs along the layers. Adding **infill**, the pattern inside the part, still leaves the bonds carrying the pull across the layers."}]});
 
 /* 1 · Plain text + Guess (bending distorts the hole). */
 rc98("design3",1,{p:[
@@ -53,7 +53,7 @@ rc98("design4",0,{p:[
 rc98("design4",1,{p:[
  {t:"p",x:"A sharp notch is a **stress raiser**, a spot where the shape makes stress higher than in the surrounding material."},
  {t:"p",x:"**Fatigue** is damage from [[repeated]] loading. A short test can end before a crack at the notch grows enough to break the part."},
- {t:"chain",items:["Load cycles","Crack starts","Crack grows","Part breaks"],hl:2},
+ {t:"chain",items:["Cycles","Crack grows","Break"],hl:1},
  {t:"take",x:"Round the notch to lower the local stress and strain. Test for the cycles the part is expected to see in service."}]});
 
 /* ---------- review-types · PDR, CDR and friends ---------- */
@@ -93,16 +93,17 @@ rc98("review-types",4,{p:[
 rc98("review-types",5,{p:[
  {t:"p",x:"The reviewers found that a cable may rub against a bracket. The team needs to follow up after the meeting."},
  {t:"p",x:"An **action item** turns the finding into a task with an owner and a due date."},
- {t:"take",x:"Mina will check the cable clearance and report back by Friday."}],
+ {t:"take",x:"Mina will check the cable clearance and report back by Friday."},
+ {t:"p",x:"A **waiver** gives formal permission to depart from a requirement. A **milestone** marks an event or stage of the project."}],
  g:{at:1,q:"Which meeting note gives the team a task they can track to completion?",o:[
   ["Cable may rub on bracket",0,"This describes the finding. It leaves the follow-up, the owner and the deadline open."],
   ["Mina to check the cable by Friday",1,"This records what to do, who will do it and when it is due."]]}});
 
-/* 6 · Terms in context, Fill "raised". */
+/* 6 · Terms in context, Fill "needs attention". */
 rc98("review-types",6,{p:[
- {t:"p",x:"“We got dinged at CDR.” Reviewers [[raised]] an issue the team needs to address."},
+ {t:"p",x:"“We got dinged at CDR.” A finding [[needs attention]] before work can move on."},
  {t:"p",x:"“That's an action item. Who owns it?” Give that issue a named person to follow it up."},
- {t:"p",x:"“Are we through PDR yet?” Has the approach cleared its preliminary review? A **waiver** is formal permission to depart from a requirement."}]});
+ {t:"p",x:"“Are we through PDR yet?” Has the approach cleared its preliminary review?"}]});
 
 /* ---------- review-language · Shall, should, TBD ---------- */
 /* 0 · Definition, no interaction. */
@@ -128,7 +129,8 @@ rc98("review-language",2,{p:[
 /* 3 · Terms, Fill "by measuring it". */
 rc98("review-language",3,{p:[
  {t:"p",x:"**Verification** is gathering evidence that the product meets a requirement."},
- {t:"p",x:"Verify a flow limit [[by measuring it]] with an instrument: that's a **test**."},
+ {t:"p",x:"Verify a flow limit [[by measuring it]]."},
+ {t:"p",x:"For this **test**, use a flow meter under the specified conditions and compare its reading with the limit."},
  {t:"p",x:"Use **analysis** to calculate or simulate the result. Use **inspection** to examine the item or its drawings."},
  {t:"p",x:"Use a **demonstration** to operate the product and observe that it performs the task."}]});
 
@@ -157,8 +159,8 @@ rc98("case-load-cell",0,{p:[
 rc98("case-load-cell",1,{p:[
  {t:"p",x:"The load cell's **bridge** is a network of resistors that changes its output voltage under load. USB supplies its 5 V **excitation**, the voltage that powers it."},
  {t:"p",x:"The bridge is rated at 2 mV/V. Its signal goes [[directly]] to the microcontroller's analog-to-digital converter (ADC)."},
- {t:"chain",items:["Bridge output","ADC","Mass reading"],hl:1},
- {t:"p",x:"The 12-bit ADC turns voltage into a number called a code. Its 3.3 V reference sets the voltage scale. The readout jumps by whole kilograms."}]});
+ {t:"chain",items:["Bridge","ADC","Mass reading"],hl:1},
+ {t:"p",x:"Without amplification, the 12-bit ADC turns the small voltage into a number called a code. Its 3.3 V reference sets the voltage scale. The readout jumps by kilograms."}]});
 
 /* 2 · Worked example, no interaction. 2 mV/V × 5 V = 10.0 mV; 2¹² = 4096; 3.30 V ÷ 4096 = 0.805664 mV; 10.0 ÷ 0.805664 = 12.41 code steps. */
 rc98("case-load-cell",2,{p:[
@@ -177,7 +179,7 @@ rc98("case-load-cell",3,{p:[
   ["A higher mass",1,"The bridge output rises at the same load. Against a fixed reference, the higher voltage is read as added mass."],
   ["The same mass",0,"The mass stays fixed, but the separate reference does not track the change in the bridge's supply."]]}});
 
-/* 4 · Plain text + Guess (false low-frequency signals). Applies to interference above half the sampling rate unless it folds to DC. */
+/* 4 · Plain text + Guess (false low-frequency signals). Frequencies above half the sampling rate fold back into the sampled band. A whole multiple of the sampling rate folds to a constant offset. */
 rc98("case-load-cell",4,{p:[
  {t:"p",x:"The ADC takes readings at regular intervals. The original circuit has no input filter to limit the range of frequencies reaching it."},
  {t:"p",x:"**Aliasing** happens when fast changes show up in the samples as slower ones. Electrical switching noise can turn into a false wobble or offset in the reading."},
@@ -212,10 +214,11 @@ rc98("case-bracket",1,{p:[
 
 /* 2 · Legend → formula → worked step, no interaction. Example Kt = 3 comes from the question; 3 × 40 MPa = 120 MPa. Actual Kt depends on geometry and loading. */
 rc98("case-bracket",2,{p:[
- {t:"p",x:"The crack began at a sharp inside corner. The shape raises the local stress there. That local peak is a **stress concentration**, and the feature causing it is a **stress riser**."},
+ {t:"p",x:"The crack began at a sharp corner, a **stress riser**. It raises the local stress. That peak is a **stress concentration**."},
  {t:"vars",lab:"First, the symbols",vars:[["K_t","stress concentration factor set by shape and loading"],["σ_n","nominal stress, calculated without the local peak"],["σ_p","peak stress at the corner"]]},
- {t:"eq",lab:"Elastic peak stress",eq:"σ_p = K_t σ_n",cap:"Material springs back fully on unloading"},
- {t:"step",f:"3 × 40 MPa",v:"120",u:"MPa",fin:1}]});
+ {t:"eq",lab:"Elastic peak stress",eq:"σ_p = K_t σ_n",cap:"Elastic stress proportional to load"},
+ [{t:"p",x:"Example: factor 3, nominal 40 MPa."},
+  {t:"step",f:"3 × 40 MPa",v:"120",u:"MPa",fin:1}]]});
 
 /* 3 · Plain text + Guess (repeated loads can crack below yield). */
 rc98("case-bracket",3,{p:[
@@ -228,9 +231,9 @@ rc98("case-bracket",3,{p:[
 
 /* 4 · Rule in words → worked step, Fill "centre to edge". Given centre distance 4.00 mm and d = 4.50 mm; 2d = 9.00 mm; remaining strip 4.00 − 4.50/2 = 1.75 mm. */
 rc98("case-bracket",4,{p:[
- {t:"p",x:"A mounting hole is 4.5 mm across. Its centre is only 4 mm from the edge, leaving a narrow strip of metal to carry the load."},
+ {t:"p",x:"A mounting hole is 4.50 mm across. Its centre is only 4.00 mm from the edge, leaving a narrow strip of metal to carry the load."},
  {t:"p",x:"A common starting rule is at least two diameters, measured from [[centre to edge]]."},
- {t:"step",f:"2 × 4.5 mm",v:"9.00",u:"mm",fin:1},
+ {t:"step",f:"2 × 4.50 mm",v:"9.00",u:"mm",fin:1},
  {t:"p",x:"Move the centre farther in if the layout allows. Confirm the needed distance for the actual joint and load."}]});
 
 /* 5 · Plain text + Guess (loosen a nonfunctional dimension). Given tolerance ±0.01 mm; 0.0100 mm × 1000 μm/mm = 10.0 μm either side of nominal. */
@@ -256,8 +259,8 @@ rc98("case-logger",0,{p:[
 /* 1 · Process chain, Fill "temporarily". Given 1.00 kHz and 64 usable entries; 1/1000 s = 1.00 ms per sample. */
 rc98("case-logger",1,{p:[
  {t:"p",x:"A **timer interrupt** pauses the main program at regular intervals so a short routine can take one sample. Here that happens at 1 kHz, once every millisecond."},
- {t:"p",x:"A **buffer** holds samples [[temporarily]]. This one has room for 64 samples."},
- {t:"chain",items:["Take a sample","Queue it","Write to SD card"],hl:1},
+ {t:"p",x:"The **buffer** holds up to 64 samples [[temporarily]] while they wait to be written."},
+ {t:"chain",items:["Sample","Buffer","SD card"],hl:1},
  {t:"p",x:"The main loop takes samples out of the buffer and writes them to the memory card. Gaps went unnoticed for weeks."}]});
 
 /* 2 · Worked rows + Guess (fills before the write finishes). 64 ÷ 1000 s⁻¹ = 0.0640 s; 0.200 s × 1000 s⁻¹ = 200 samples; 200 − 64 = 136 more slots needed, before margin. */
@@ -271,14 +274,14 @@ rc98("case-logger",2,{p:[
   ["Before the stall ends",1,"One sample arrives each millisecond, so the 64 slots cover only 64 ms of the 200 ms stall."],
   ["After the stall ends",0,"A 200 ms stall produces 200 samples. The buffer runs out of room after only 64 ms."]]}});
 
-/* 3 · Plain text + Guess (oldest samples are lost with no marker). */
+/* 3 · Plain text + Guess (mark losses where they occur). */
 rc98("case-logger",3,{p:[
  {t:"p",x:"An **overrun** happens when a new sample arrives and all the buffer slots are full."},
- {t:"p",x:"The original logger replaced the oldest waiting sample with the newest. The stored file had gaps and the logger wrote no warning about them."},
- {t:"take",x:"Count overruns and record them in the file so a reader can tell when data is missing."}],
- g:{at:1,q:"The logger makes room by dropping the oldest waiting sample. If it records no warning, what will the saved file contain?",o:[
-  ["An unmarked gap",1,"The discarded sample never reaches storage, and the file records no indication of the loss."],
-  ["A gap marked by the logger",0,"Dropping samples by itself writes no marker. The program has to record the loss explicitly."]]}});
+ {t:"p",x:"The original logger replaced the oldest waiting sample with the newest. Log overruns where they happen in the file so readers can locate the gaps."},
+ {t:"take",x:"The original file still looked readable, but it gave readers no warning about missing data."}],
+ g:{at:1,q:"Which record shows a reader where the buffer dropped samples?",o:[
+  ["A loss marker at each overrun",1,"Each marker tells the reader where a sample was dropped."],
+  ["A total overrun count at the end",0,"The count shows how many drops occurred. It leaves their locations unknown."]]}});
 
 /* 4 · Plain text + Guess (mixed old and new bytes). 32 bits ÷ 8 bits per byte = 4 bytes, read separately on this processor. */
 rc98("case-logger",4,{p:[
