@@ -162,3 +162,42 @@ rc98("talk-numbers",6,{p:[
  {t:"p",x:"“Take another five thou off.” Remove another 0.127 mm."},
  {t:"p",x:"“Hold that bore to a couple of tenths.” Keep the hole's size within a tolerance on the order of 5 µm. Check the drawing for the limits."},
  {t:"p",x:"“We're down 3 dB at the corner.” At that frequency the power is about half its reference value."}]});
+
+/* ---------- req-lang-1 · Shall, will, should, may ---------- */
+/* 0 · Plain text, no interaction. */
+rc98("req-lang-1",0,{p:[
+ {t:"p",x:"A few small words tell the reader what kind of statement they are reading in a requirements document."},
+ {t:"p",x:"A sentence might impose an obligation, express a goal, grant permission or record a plan."}]});
+
+/* 1 · Terms, no interaction. The sample document defines its verbs this way. */
+rc98("req-lang-1",1,{p:[
+ {t:"p",x:"**Shall** states a binding requirement. It sets an obligation the product or supplier has to meet."},
+ {t:"p",x:"**Should** states a goal to aim for."},
+ {t:"p",x:"**May** grants permission to act."},
+ {t:"p",x:"**Will** records a fact or intent."}]});
+
+/* 2 · Rule → applied example, Guess (a missed goal need not fail acceptance). */
+rc98("req-lang-1",2,{p:[
+ {t:"p",x:"**Verification** is the check that a stated requirement has been met. Acceptance compares the result with the agreed requirements."},
+ {t:"p",x:"In this wording convention, missing a **should** goal alone does not fail acceptance. The binding **shall** requirements define what must pass verification."},
+ {t:"p",x:"If quiet operation is essential, give it a measurable limit and write it as a binding requirement."}],
+ g:{at:1,q:"A fan meets every requirement but misses a quiet-operation “should” goal. Based on that goal alone, what follows?",o:[
+  ["The fan fails acceptance",0,"Failure requires a missed binding requirement. “Should” expresses a goal here."],
+  ["The fan can pass acceptance",1,"A missed goal alone does not count as a failed binding requirement."]]}});
+
+/* 3 · Rule → example, Fill "separately". 20 L/min = 20 × 10⁻³ / 60 m³/s ≈ 3.33 × 10⁻⁴ m³/s; illustrative flow target. */
+rc98("req-lang-1",3,{p:[
+ {t:"p",x:"“The pump shall deliver 20 L/min and run quietly.” That sentence mixes a flow target with a vague noise goal."},
+ {t:"p",x:"Write the obligations [[separately]] so each can have its own check."},
+ {t:"p",x:"Give flow its own requirement and state the operating conditions. Give noise its own measurable limit and checking conditions."}]});
+
+/* 4 · Terms → convention, no interaction. */
+rc98("req-lang-1",4,{p:[
+ {t:"p",x:"Some organizations use **must** for binding requirements in plain-language documents."},
+ {t:"p",x:"Define the verb once and use it consistently. A team's requirements convention tells readers how to interpret it."}]});
+
+/* 5 · Shop talk → meaning, no interaction. */
+rc98("req-lang-1",5,{p:[
+ {t:"p",x:"“Is that a shall or a should?” Is it a binding requirement or a goal?"},
+ {t:"p",x:"“That's a will statement.” It describes a fact or intent in this document's convention."},
+ {t:"p",x:"“Two shalls in one sentence.” Split the obligations so each can be verified on its own."}]});
