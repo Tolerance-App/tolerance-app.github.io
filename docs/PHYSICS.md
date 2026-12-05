@@ -55,8 +55,8 @@ Work happens in a worktree on branch `phys-p1a`, pushed to `main` unit by unit.
 | tq | 4/4 | ph-wrench, ph-seesaw, ph-pulley, ph-skater | **live** |
 | osc | 4/4 | ph-spring, ph-pendulum, ph-resonance | **live** |
 | wav | 5/5 | ph-wave, ph-superpose, ph-standing, ph-db, ph-doppler | **live** |
-| fl | 0/4 | — | next |
-| th | 0/5 | — | waiting |
+| fl | 4/4 | ph-tank, ph-buoy, ph-pipe | **live** |
+| th | 0/5 | — | next |
 | td | 0/4 | — | waiting |
 
 ## The module (cleaner than the rest, on purpose)
@@ -293,10 +293,10 @@ Demo: the id Claude builds (✓ = built). A lesson whose demo isn't built yet st
 
 | id | lv | T | Title | Teach | Misconception / pitfall | Demo |
 |---|---|---|---|---|---|---|
-| p1-fl-1 | 1 | C | Density and pressure | ρ, p = F/A, p = p₀ + ρgh, gauge vs absolute, the shape of the container doesn't matter | a wider tank has more pressure at the bottom | ph-tank |
-| p1-fl-2 | 2 | C | Buoyancy | Archimedes, floating fraction = ρ_obj/ρ_fluid, ships, hot-air balloons | heavy things sink, light things float | ph-buoy |
-| p1-fl-3 | 2 | C | Flow and continuity | volume flow rate, A₁v₁ = A₂v₂, garden hose | — | ph-pipe |
-| p1-fl-4 | 3 | C | Bernoulli's equation | p + ½ρv² + ρgh constant along a streamline, faster flow lower pressure, draining tank | faster flow means higher pressure | ph-pipe |
+| p1-fl-1 | 1 | C | Density and pressure | ρ, p = F/A, p = p₀ + ρgh, gauge vs absolute, the shape of the container doesn't matter | a wider tank has more pressure at the bottom | ph-tank ✓ |
+| p1-fl-2 | 2 | C | Buoyancy | Archimedes, floating fraction = ρ_obj/ρ_fluid, ships, hot-air balloons | heavy things sink, light things float | ph-buoy ✓ |
+| p1-fl-3 | 2 | C | Flow and continuity | volume flow rate, A₁v₁ = A₂v₂, garden hose | — | ph-pipe ✓ |
+| p1-fl-4 | 3 | C | Bernoulli's equation | p + ½ρv² + ρgh constant along a streamline, faster flow lower pressure, draining tank | faster flow means higher pressure | ph-pipe ✓ |
 | p1c-fl-1 | 4 | K | Force on a dam | dp/dy = ρg, F = ∫p dA on a vertical wall | — | ph-dam |
 
 **Unit `th` · "Temperature and heat"** (algebra only: `tracks:["a"]`)
