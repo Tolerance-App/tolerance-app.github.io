@@ -42,3 +42,16 @@ rc98("design3",1,{p:[
  g:{at:1,q:"If the bend runs through a round hole, what can happen to the hole?",o:[
   ["It distorts",1,"The surrounding sheet stretches and compresses, so the hole can change shape or tear."],
   ["It stays round",0,"The hole would stay round in a nearby flat region. In the bend zone, the metal around it deforms."]]}});
+
+/* ---------- design4 · Casting and cycles ---------- */
+/* 0 · Plain text, no interaction. The existing figure shows the thick boss and the hollow made to even out wall thickness. */
+rc98("design4",0,{p:[
+ {t:"p",x:"A **boss** is a raised block or pad. A thick boss in a casting usually freezes after the thin wall next to it."},
+ {t:"p",x:"As the thick spot shrinks, it can leave a hollow inside unless more liquid metal feeds it. Keep walls more even by hollowing out the boss and blending thickness changes gradually."}]});
+
+/* 1 · Plain text + process chain, Fill "repeated". */
+rc98("design4",1,{p:[
+ {t:"p",x:"A sharp notch is a **stress raiser**, a spot where the shape makes stress higher than in the surrounding material."},
+ {t:"p",x:"**Fatigue** is damage from [[repeated]] loading. A short test can end before a crack at the notch grows enough to break the part."},
+ {t:"chain",items:["Load cycles","Crack starts","Crack grows","Part breaks"],hl:2},
+ {t:"take",x:"Round the notch to lower the local stress and strain. Test for the cycles the part is expected to see in service."}]});
