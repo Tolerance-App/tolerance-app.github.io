@@ -65,3 +65,48 @@ rc98("vocab4",0,{p:[
 rc98("vocab4",1,{p:[
  {t:"p",x:"**Maximum material condition** (MMC) is the allowed size that leaves the most material in the part."},
  {t:"p",x:"A hole leaves the most material when it is smallest. A shaft contains the most material when it is largest."}]});
+
+/* ---------- talk-margin · Margin and derating ---------- */
+/* 0 · Plain text, Fill "more than". */
+rc98("talk-margin",0,{p:[
+ {t:"p",x:"**Demand** is what a part is expected to carry. **Capacity** is what it can carry up to a chosen limit."},
+ {t:"p",x:"Engineers usually design in [[more than]] the capacity they expect to need."},
+ {t:"p",x:"The extra room can absorb some uncertainty in the load estimate or the material."}]});
+
+/* 1 · Definition → worked example, no interaction. For yield, 300 MPa / 120 MPa = 2.50. */
+rc98("talk-margin",1,{p:[
+ {t:"p",x:"The **factor of safety** is capacity divided by demand. Use the same units for both and name the limit you are checking."},
+ {t:"giv",lab:"Check against yielding",rows:[["","300","MPa at yield"],["","120","MPa applied"]]},
+ {t:"step",f:"300 / 120",v:"2.50",u:"",fin:1},
+ {t:"p",x:"The yield stress is 2.50 times the working stress. This ratio checks one limit for one load case."}]});
+
+/* 2 · Legend → formula → threshold, Guess (negative margin). 300/(100 × 1.50) − 1 = +1.00; 300/(120 × 3) − 1 = −0.1667. */
+rc98("talk-margin",2,{p:[
+ {t:"vars",vars:[["M","margin of safety"],["A","allowable stress before the required factor"],["S","working stress"],["F","required factor of safety"]]},
+ {t:"eq",eq:"M = A / (S F) − 1",cap:"Same load case and limit. Use the same stress units."},
+ {t:"p",x:"Zero meets the requirement exactly. Negative margin means the design falls short of the required factor."},
+ {t:"step",f:"300 / (100 × 1.50) − 1",v:"+1.00",u:"",fin:1}],
+ g:{at:2,q:"The actual factor is 2.50 and the requirement is 3. What is the sign of the margin?",o:[
+  ["Positive",0,"An actual factor above 1 alone is insufficient. Dividing 2.50 by the required 3 gives less than 1."],
+  ["Negative",1,"The actual factor is below the required one, so the ratio in the margin formula is less than 1."]]}});
+
+/* 3 · Definition → worked value, Fill "below". 50% × 16 V = 0.50 × 16 V = 8.00 V. */
+rc98("talk-margin",3,{p:[
+ {t:"p",x:"**Derating** means setting a working limit [[below]] a component's specified rating, often to improve reliability."},
+ {t:"p",x:"Some designs use a half-voltage rule for ceramic capacitors. The actual limit depends on the part and the design guidance."},
+ {t:"vt",l:"16 V rating · half-voltage rule",v:"8.00",u:"V max."}]});
+
+/* 4 · Cause and effect, Guess (margin shrinks as actual load rises). For fixed A and F, increasing S increases the denominator of A/(SF). */
+rc98("talk-margin",4,{p:[
+ {t:"p",x:"Loads are estimates. Materials vary from part to part, and models simplify the real assembly."},
+ {t:"p",x:"With the same allowable stress and required factor, a higher working stress leaves less margin."},
+ {t:"p",x:"That is one reason to budget margin while the loads and materials are still uncertain."}],
+ g:{at:1,q:"A revised load raises the working stress. The allowable stress and required factor stay fixed. What happens to margin?",o:[
+  ["It grows",0,"The allowable strength stays fixed. More of it is needed to cover the higher demand."],
+  ["It shrinks",1,"The required factor multiplies a larger stress, reducing the ratio of allowable to factored stress."]]}});
+
+/* 5 · Shop talk → meaning, no interaction. Fifty percent is 50/100 = 0.50; the quote specifies a limit of half rated voltage. */
+rc98("talk-margin",5,{p:[
+ {t:"p",x:"“Margin went negative on that joint.” Its calculated capacity falls short of the required factor for that load case."},
+ {t:"p",x:"“We derate caps to fifty percent on voltage.” The ceramic capacitors run at no more than half their rated voltage."},
+ {t:"p",x:"“What factor are we holding on yield?” Which capacity-to-demand ratio must the design meet before the material permanently deforms?"}]});
