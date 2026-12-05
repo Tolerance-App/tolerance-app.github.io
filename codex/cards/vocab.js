@@ -201,3 +201,48 @@ rc98("req-lang-1",5,{p:[
  {t:"p",x:"“Is that a shall or a should?” Is it a binding requirement or a goal?"},
  {t:"p",x:"“That's a will statement.” It describes a fact or intent in this document's convention."},
  {t:"p",x:"“Two shalls in one sentence.” Split the obligations so each can be verified on its own."}]});
+
+/* ---------- req-lang-2 · Write a testable requirement ---------- */
+/* 0 · Plain text, Fill "the same". */
+rc98("req-lang-2",0,{p:[
+ {t:"p",x:"A testable requirement tells people what counts as passing."},
+ {t:"p",x:"Given the same result and conditions, two readers should reach [[the same]] decision."},
+ {t:"p",x:"The requirement gives both readers a shared pass line."}]});
+
+/* 1 · Worked wording → tolerance, no interaction. 3000 ± 50 gives 2950–3050 rpm; 3000/60 = 50.0 rev/s. The 2 s, 24 V and 25 °C are example limits and conditions. */
+rc98("req-lang-2",1,{p:[
+ {t:"p",x:"Name the subject and the quantity. Give a value with units, how much it can vary and the conditions it applies under."},
+ {t:"p",x:"“The motor shall reach 3000 ± 50 rpm within 2 s at 24 V and 25 °C.”"},
+ {t:"p",x:"The tolerance is the allowed variation. Here the speed band runs from 2950 to 3050 rpm."}]});
+
+/* 2 · Vague words → pass line, Guess (agree on a measurable limit). */
+rc98("req-lang-2",2,{p:[
+ {t:"p",x:"Words like “adequate,” “fast,” “user-friendly,” “minimize” and “as required” can leave the result open to interpretation."},
+ {t:"p",x:"Give the latch a shared, measurable opening-force limit and state where and how to apply the force."},
+ {t:"p",x:"Then the force reading decides whether the latch passes."}],
+ g:{at:1,q:"Two testers disagree on whether a latch is “easy to open.” What change to the plan would resolve that?",o:[
+  ["Add a shared force limit",1,"A limit gives both testers the same basis for calling a measurement a pass."],
+  ["Add a second identical run",0,"Repeating the run leaves “easy” undefined."],
+  ["Add a third opinion",0,"Another opinion still leaves the acceptance criterion open."]]}});
+
+/* 3 · Terms → verification methods, Guess (demonstration). */
+rc98("req-lang-2",3,{p:[
+ {t:"p",x:"A **verification method** tells the team how it will check the requirement."},
+ {t:"p",x:"**Demonstration** shows a function by operating the item and observing what it does. A **test** records measured results from operation."},
+ {t:"p",x:"**Inspection** checks by looking or gauging. **Analysis** checks by calculation or modeling."}],
+ g:{at:1,q:"An operator opens the door one-handed to show it works. No measured data are taken. Which method is that?",o:[
+  ["Analysis",0,"Analysis relies on a calculation or model. Here the operator actually uses the door."],
+  ["Demonstration",1,"The operator performs the action and observers confirm it works by watching."],
+  ["Test",0,"A test in this convention would capture a measurement, such as the force applied."]]}});
+
+/* 4 · Rationale → use, Fill "why it matters". */
+rc98("req-lang-2",4,{p:[
+ {t:"p",x:"After the requirement and its verification method, add a **rationale**."},
+ {t:"p",x:"It records [[why it matters]] to meet that limit."},
+ {t:"p",x:"If someone proposes a slower warm-up limit later, the rationale identifies the operation that needs the heater ready."}]});
+
+/* 5 · Shop talk → meaning, no interaction. */
+rc98("req-lang-2",5,{p:[
+ {t:"p",x:"“What's the pass line on ‘lightweight’?” State the maximum acceptable mass."},
+ {t:"p",x:"“Verification method is test.” Operate the item and record the measurements needed to check the requirement."},
+ {t:"p",x:"“Put the rationale in.” Record the reason for the limit so it can be evaluated if it changes."}]});
