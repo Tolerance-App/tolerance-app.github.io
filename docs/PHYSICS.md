@@ -47,8 +47,8 @@ Work happens in a worktree on branch `phys-p1a`, pushed to `main` unit by unit.
 | 1d | 5/5 | ph-pos, ph-vel, ph-acc, ph-suvat, ph-fall, ph-dots (figure) | **live** |
 | 2d | 4/4 | ph-shadows, ph-proj, ph-proj-h, ph-river ✓ | **live** |
 | nl | 5/5 | ph-puck, ph-push, ph-fbd, ph-pair, ph-elevator | **live** |
-| app | 0/4 | — | next |
-| circ | 0/5 | — | waiting |
+| app | 4/4 | ph-friction, ph-incline, ph-atwood, ph-drag | **live** |
+| circ | 0/5 | — | next |
 | en | 0/5 | — | waiting |
 | mom | 0/5 | — | waiting |
 | rot | 0/4 | — | waiting |
@@ -197,10 +197,10 @@ Demo: the id Claude builds (✓ = built). A lesson whose demo isn't built yet st
 
 | id | lv | T | Title | Teach | Misconception / pitfall | Demo |
 |---|---|---|---|---|---|---|
-| p1-app-1 | 1 | C | Static and kinetic friction | f_s ≤ μ_s N (only as much as needed), f_k = μ_k N, μ_s > μ_k | static friction always equals μ_s N | ph-friction |
-| p1-app-2 | 2 | C | Inclines | tilted axes, mg sinθ along and mg cosθ into the slope, angle of repose | normal force = mg on a slope | ph-incline |
-| p1-app-3 | 3 | C | Connected objects and pulleys | same acceleration through a taut string, Atwood machine, system vs single-object FBDs | tension = weight of the hanging mass while accelerating | ph-atwood |
-| p1-app-4 | 3 | C | Springs and drag | Hooke's law F = −kx, drag grows with speed, terminal speed when drag = weight | terminal speed means no force acts | ph-drag |
+| p1-app-1 | 1 | C | Static and kinetic friction | f_s ≤ μ_s N (only as much as needed), f_k = μ_k N, μ_s > μ_k | static friction always equals μ_s N | ph-friction ✓ |
+| p1-app-2 | 2 | C | Inclines | tilted axes, mg sinθ along and mg cosθ into the slope, angle of repose | normal force = mg on a slope | ph-incline ✓ |
+| p1-app-3 | 3 | C | Connected objects and pulleys | same acceleration through a taut string, Atwood machine, system vs single-object FBDs | tension = weight of the hanging mass while accelerating | ph-atwood ✓ |
+| p1-app-4 | 3 | C | Springs and drag | Hooke's law F = −kx, drag grows with speed, terminal speed when drag = weight | terminal speed means no force acts | ph-drag ✓ |
 | p1c-app-1 | 4 | K | Terminal velocity with a differential equation | m dv/dt = mg − bv, v(t) = v_t(1 − e^(−t/τ)), time constant | — | ph-drag |
 
 **Unit `circ` · "Circular motion and gravity"**
