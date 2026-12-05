@@ -175,3 +175,30 @@ rc98("cam-feeds-speeds-1",3,{p:[
  {t:"giv",lab:"Round cutter · edge at the rim",rows:[["D","10","mm"],["n","3,000","rev/min"]]},
  {t:"step",f:"πD = π × 10",v:"31.42",u:"mm/rev"},
  {t:"step",f:"V_c = πDn / 1000",v:"94.25",u:"m/min",fin:1}]});
+
+/* ---------- cam-feeds-speeds-2 · Feed per tooth ---------- */
+/* 0 · Terms → relation, Fill "per tooth". */
+rc98("cam-feeds-speeds-2",0,{p:[
+ {t:"p",x:"**Feed rate** is how fast the tool and workpiece move past each other along the programmed path."},
+ {t:"p",x:"**Feed per tooth** is that programmed advance measured [[per tooth]]."},
+ {t:"p",x:"Count the teeth passing during the move and divide the distance advanced by that count."}]});
+
+/* 1 · Terms, no interaction. The figure shows vf = fz·z·n; (mm/tooth)·(teeth/rev)·(rev/min) = mm/min. */
+rc98("cam-feeds-speeds-2",1,{p:[
+ {t:"p",x:"Read the figure using $f_z$ for programmed advance in mm/tooth, $z$ for tooth count and $n$ for turns per minute."},
+ {t:"p",x:"The tooth count times the turns per minute gives tooth passages per minute. Multiply by the advance per passage to get feed rate $v_f$ in mm/min."}]});
+
+/* 2 · Rule in words, Guess about chip thickness in a shallow side cut. */
+rc98("cam-feeds-speeds-2",2,{p:[
+ {t:"p",x:"More tooth passages per minute require faster feed to preserve the same advance per tooth."},
+ {t:"p",x:"The programmed advance can stay the same while the chip gets thinner. In a shallow side cut, the tooth travels through a shorter arc of material and can miss the point where the chip would reach full thickness."}],
+ g:{at:1,q:"Keep the tool, rpm and feed fixed. Can a shallower cut into the side of the work make each chip thinner?",o:[
+  ["Yes",1,"A shallower side cut changes which part of the cutter's circular path is in the material."],
+  ["No",0,"Fixed feed and rpm hold the advance per tooth steady. The actual chip also depends on the engaged part of the cutter."]]}});
+
+/* 3 · Worked example, no interaction. 4·3,000 = 12,000 tooth passages/min; 0.05·12,000 = 600 mm/min. */
+rc98("cam-feeds-speeds-2",3,{p:[
+ {t:"giv",lab:"Steady feed and spindle speed",rows:[["f_z","0.0500","mm/tooth"],["z","4","teeth"],["n","3,000","rev/min"]]},
+ {t:"step",f:"zn = 4 × 3,000",v:"12,000",u:"teeth/min"},
+ {t:"step",f:"v_f = f_z zn",v:"600",u:"mm/min",fin:1},
+ {t:"p",x:"For a constant-feed move, divide travel distance by feed to find the time in minutes."}]});
