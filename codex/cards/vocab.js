@@ -18,3 +18,21 @@ rc98("vocab1",1,{p:[
  {t:"p",x:"The lever arm is the [[perpendicular]] distance from the pivot to that line."},
  {t:"vars",vars:[["τ","torque magnitude, in N·m"],["F","force magnitude, in N"],["d","shortest distance from pivot to force line, in m"]]},
  {t:"eq",eq:"τ = Fd",cap:"Force and lever arm in the plane of rotation"}]});
+
+/* ---------- vocab2 · Edges and fits ---------- */
+/* 0 · Terms → compare, Fill "at an angle". */
+rc98("vocab2",0,{p:[
+ {t:"p",x:"A sharp edge can be shaped to ease assembly or remove the sharp corner."},
+ {t:"p",x:"A **chamfer** cuts the edge [[at an angle]]."},
+ {t:"p",x:"In cross-section the chamfer is a straight bevel. A **fillet** makes a rounded blend where surfaces meet."}]});
+
+/* 1 · Terms → compare → Guess (clearance). H7 and g6 are ISO class labels: 7 and 6 are tolerance grades. A g shaft's upper deviation is negative and an H hole's lower deviation is zero. */
+rc98("vocab2",1,{p:[
+ {t:"p",x:"Fit codes such as **H7/g6** name the allowed size bands around a common nominal size, the reference dimension."},
+ {t:"p",x:"Uppercase **H** is for the hole and lowercase **g** is for the shaft. The letter places the band. The number grades its width."},
+ {t:"p",x:"Even the largest g6 shaft is smaller than the smallest H7 hole. There is always a gap, so this is a **clearance fit**."},
+ {t:"p",x:"An **interference fit** always has size overlap. A **transition fit** can give a gap or overlap depending on the actual sizes."}],
+ g:{at:2,q:"With H7/g6, how do the allowed hole and shaft sizes compare?",o:[
+  ["Always a gap",1,"The smallest H hole is at nominal size. Even the largest g shaft is below nominal."],
+  ["Gap or overlap",0,"That can happen when size bands overlap. The H hole's band lies above the g shaft's band."],
+  ["Always overlap",0,"That would require the shaft to be larger than the hole. The g shaft is below nominal."]]}});
