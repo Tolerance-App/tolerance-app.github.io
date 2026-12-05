@@ -1,5 +1,8 @@
 # Task: write one physics unit (or review one)
 
+**Not for Physics 1 (2026-12-04):** Claude is writing every Physics 1 unit (p1-…). If asked to make or review a p1
+unit, stop and tell Seth. This file stays for Physics 2 and anything Seth hands over later.
+
 Seth will say **"Do codex/tasks/physics.md for p1-<unit>."** (make) or
 **"Do codex/tasks/physics.md review p1-<unit>."** (review, in a new chat after the make chat has pushed).
 `<unit>` is a unit code from the syllabus in `docs/PHYSICS.md` (vec, 1d, 2d, nl, app, circ, en, mom, rot, tq, osc,

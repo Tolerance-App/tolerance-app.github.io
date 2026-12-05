@@ -34,6 +34,31 @@ physics: `PH.mode()` is "c" on a calculus course, so the same demo says "slope =
 course and "dx/dt = v" / "∫v dt = Δx" in the calculus one. Calculus-only lessons get extra variants (secant → tangent,
 Riemann strips, variable force) where the idea needs them.
 
+## Progress: Physics 1 (algebra)
+
+**2026-12-04: Claude is writing every Physics 1 algebra unit (Seth: "write the content for physics one, algebra first,
+don't clash with Codex").** Codex does not take any p1 unit; `codex/tasks/physics.md` says so. Calculus-only lessons
+(`p1c-…`) are not part of this pass. Each unit goes live in its own build once its checks pass and its demos are built.
+Work happens in a worktree on branch `phys-p1a`, pushed to `main` unit by unit.
+
+| Unit | Lessons | Demos | Status |
+|---|---|---|---|
+| vec | 0/4 | — | next |
+| 1d | 1/5 (p1-1d-3) | 5/5 built | waiting |
+| 2d | 0/4 | — | waiting |
+| nl | 0/5 | — | waiting |
+| app | 0/4 | — | waiting |
+| circ | 0/5 | — | waiting |
+| en | 0/5 | — | waiting |
+| mom | 0/5 | — | waiting |
+| rot | 0/4 | — | waiting |
+| tq | 0/4 | — | waiting |
+| osc | 0/4 | — | waiting |
+| wav | 0/5 | — | waiting |
+| fl | 0/4 | — | waiting |
+| th | 0/5 | — | waiting |
+| td | 0/4 | — | waiting |
+
 ## The module (cleaner than the rest, on purpose)
 
 The rest of the app is stacked `vNN.js` layers that wrap each other. Physics is a module that later builds **edit in
@@ -298,6 +323,8 @@ the 9 thermo) + 17 = 75.
 
 ## Workflow
 
+0. **Physics 1 (algebra) is Claude's (2026-12-04)**: see "Progress" above. The steps below are for Physics 2 or
+   anything Seth hands to Codex later.
 1. **Codex makes a unit** (`codex/tasks/physics.md`): writes `codex/phys/p1-<unit>.js` on branch `codex-phys-<unit>`,
    runs the checks, pushes the branch.
 2. **Codex reviews it** (same task file, review mode, new chat): fixes on the same branch, pushes.
