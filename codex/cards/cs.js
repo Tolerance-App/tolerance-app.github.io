@@ -202,3 +202,25 @@ rc98("cs-networking-3",2,{p:[
   ["It doubles",1,"At twice the rate, twice as many bytes can be sent in the same round-trip time."],
   ["It halves",0,"A smaller window stops the sender sooner. Full use requires enough room for the higher rate."]]}});
 
+/* ---------- cs-networking-4 · Retries and duplicate operations ---------- */
+/* 0 · Scenario + Guess (job status is unknown). A retry after a successful creation can produce one original plus one duplicate. */
+rc98("cs-networking-4",0,{p:[
+ {t:"p",x:"A **client**, the program making a request, asks a server to create a job. It receives no response before it gives up waiting."},
+ {t:"p",x:"The job’s status is unknown. The request may never have arrived, or the job may exist and the response may have been lost."},
+ {t:"p",x:"Creating a new job on each call is **non-idempotent**. Repeating the request can change the result by creating another job, even with reliable byte delivery on each connection."}],
+ g:{at:1,q:"What does the missing response tell the client about the job?",o:[
+  ["The job was created",0,"The client has no confirmation that the request reached the server."],
+  ["The job was never created",0,"The server may have created the job before its response was lost."],
+  ["The job’s status is unknown",1,"A missing response is possible both before any work was done and after a successful creation."]]}});
+
+/* 1 · Terms, no interaction. LFIG17 draws the atomic commit and same-key replay. */
+rc98("cs-networking-4",1,{p:[
+ {t:"p",x:"An **idempotency key** identifies one intended operation. A retry uses the same key. The server can look it up and return a saved result."},
+ {t:"p",x:"A **durable** record survives restart. An **atomic commit** saves the effect and completion record together, so either both persist or neither does."},
+ {t:"p",x:"This protects retries while the record is retained. After the record expires, an old retry can be treated as new."}]});
+
+/* 2 · Process in words, Fill "again". With separate writes, one committed effect plus one retried effect can leave two effects. */
+rc98("cs-networking-4",2,{p:[
+ {t:"p",x:"A **transport acknowledgment** confirms that bytes reached the receiving transport layer. The application still has to complete and save its work."},
+ {t:"p",x:"Suppose a server saves the effect first, then crashes before recording the operation’s key. A retry can apply the effect [[again]]."},
+ {t:"take",x:"After restart, the effect is still present but the server finds no record telling it the operation already ran."}]});
