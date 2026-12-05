@@ -43,8 +43,8 @@ Work happens in a worktree on branch `phys-p1a`, pushed to `main` unit by unit.
 
 | Unit | Lessons | Demos | Status |
 |---|---|---|---|
-| vec | 0/4 | — | next |
-| 1d | 1/5 (p1-1d-3) | 5/5 built | waiting |
+| vec | 4/4 | ph-ruler, ph-units, ph-fermi, ph-vec, ph-vecadd | **live** |
+| 1d | 1/5 (p1-1d-3) | 5/5 built | next |
 | 2d | 0/4 | — | waiting |
 | nl | 0/5 | — | waiting |
 | app | 0/4 | — | waiting |
@@ -153,10 +153,10 @@ Demo: the id Claude builds (✓ = built). A lesson whose demo isn't built yet st
 
 | id | lv | T | Title | Teach | Misconception / pitfall | Demo |
 |---|---|---|---|---|---|---|
-| p1-vec-1 | 1 | C | Units and significant figures | SI base units, prefixes, unit conversion as multiplying by 1, sig figs as honesty about precision | "more digits = more accurate"; converting area/volume units with the linear factor | ph-ruler |
-| p1-vec-2 | 1 | C | Estimates and unit checks | order of magnitude, Fermi estimates, dimensional analysis to check a formula | a formula with the right number but wrong units | ph-ruler |
-| p1-vec-3 | 2 | C | Vectors and components | magnitude and direction, components with sin/cos, angle conventions | using sin for the adjacent side; negative components | ph-vec |
-| p1-vec-4 | 2 | C | Adding vectors | tip to tail, add by components, magnitude and angle of the sum | adding magnitudes directly (3 + 4 = 7) | ph-vecadd |
+| p1-vec-1 | 1 | C | Units and significant figures | SI base units, prefixes, unit conversion as multiplying by 1, sig figs as honesty about precision | "more digits = more accurate"; converting area/volume units with the linear factor | ph-ruler ✓ (+ ph-units figure) |
+| p1-vec-2 | 1 | C | Estimates and unit checks | order of magnitude, Fermi estimates, dimensional analysis to check a formula | a formula with the right number but wrong units | ph-fermi ✓ |
+| p1-vec-3 | 2 | C | Vectors and components | magnitude and direction, components with sin/cos, angle conventions | using sin for the adjacent side; negative components | ph-vec ✓ |
+| p1-vec-4 | 2 | C | Adding vectors | tip to tail, add by components, magnitude and angle of the sum | adding magnitudes directly (3 + 4 = 7) | ph-vecadd ✓ |
 | p1c-vec-1 | 3 | K | Dot and cross products | dot = projection (work later), cross = perpendicular, right-hand rule (torque later) | order matters for cross product | ph-vecprod |
 
 **Unit `1d` · "Motion in a line"**
