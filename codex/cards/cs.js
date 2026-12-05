@@ -153,3 +153,28 @@ rc98("cs-networking-1",2,{p:[
   ["Destination transport port",1,"The destination port distinguishes service endpoints using the same transport protocol on that host."],
   ["Local link address",0,"A link address delivers a frame across the local link. It identifies the next device on that link."]]}});
 
+/* ---------- cs-networking-2 · Transmission and propagation ---------- */
+/* 0 · Terms + Guess (only transmission halves). L/(2R) = (L/R)/2; d/v is unchanged. */
+rc98("cs-networking-2",0,{p:[
+ {t:"p",x:"**Transmission delay** is the time to put all the bits of a packet onto the link."},
+ {t:"p",x:"**Propagation delay** is the time a signal takes to travel from one end of that link to the other."},
+ {t:"take",x:"At twice the bit rate, the same bits take half as long to send. The signal still takes the same time to travel the path."}],
+ g:{at:2,q:"Double the bit rate. Keep the packet, link distance and signal speed fixed. Which delay halves?",o:[
+  ["Transmission only",1,"The sender puts bits onto the link twice as fast. Travel time stays fixed."],
+  ["Propagation only",0,"Signal speed and distance are fixed, so the time to travel the link stays the same."],
+  ["Both delays",0,"A higher bit rate changes how fast the sender puts bits on the link. The signal still travels at its original speed."]]}});
+
+/* 1 · Legend + figure, no interaction. LFIG17 supplies t_x = L/R and t_p = d/v. One byte is 8 bits. */
+rc98("cs-networking-2",1,{p:[
+ {t:"vars",lab:"Putting bits on the link",vars:[["L","packet length in bits"],["R","link rate in bits per second"]]},
+ {t:"vars",lab:"Traveling along the link",vars:[["d","link distance"],["v","signal speed"]]},
+ {t:"p",x:"The figure labels transmission time $t_x$ and propagation time $t_p$. Multiply a length in bytes by $8$ to get bits."}]});
+
+/* 2 · Worked example, no interaction. 1 Mb/s = 10⁶ bits/s. 500 × 8 = 4,000 bits; 4,000/(4 × 10⁶) s = 1.00 ms; 2 × (1.00 + 0.250) ms = 2.50 ms. */
+rc98("cs-networking-2",2,{p:[
+ {t:"p",x:"On one link, the last bit arrives after $t_x + t_p$. A **store-and-forward** router waits for that last bit before sending onward."},
+ {t:"giv",lab:"Two identical links",rows:[["L","500","bytes"],["R","4","Mb/s"],["t_p","0.250","ms per link"]]},
+ {t:"p",x:"The packet is $4,000$ bits. Here $1$ Mb/s is one million bits per second."},
+ {t:"step",f:"t_x = L / R",v:"1.00",u:"ms per link"},
+ {t:"step",f:"2 × (1.00 + 0.250)",v:"2.50",u:"ms total",fin:1}]});
+
