@@ -334,3 +334,46 @@ rc98("req-lang-4",5,{p:[
  {t:"p",x:"“Check the order of precedence.” Use the clause to see which document governs, then raise the mismatch formally."},
  {t:"p",x:"“Furnish only, or furnish and install?” Check whether the supplier also has to mount the item."},
  {t:"p",x:"“That belongs in the spec.” Put the product limit where it can be traced into verification."}]});
+
+/* ---------- req-lang-5 · Deviations, waivers and MRB ---------- */
+/* 0 · Process, Fill "on hold". */
+rc98("req-lang-5",0,{p:[
+ {t:"p",x:"A part that misses its drawing or specification is **nonconforming**. The team needs a formal decision about whether it can be used."},
+ {t:"p",x:"When inspection finds a nonconforming part, record the problem and put the part [[on hold]]."},
+ {t:"p",x:"Tag it and keep it apart from accepted parts until the team decides what to do."}]});
+
+/* 1 · Compare terms, Fill "before production". */
+rc98("req-lang-5",1,{p:[
+ {t:"p",x:"In this convention, a **deviation** grants permission to depart from a requirement [[before production]]."},
+ {t:"p",x:"The approval limits the departure to a specified quantity of parts or a specified time period."},
+ {t:"p",x:"A **waiver** accepts parts that have already been made and do not meet the requirement."}]});
+
+/* 2 · Terms → consequence, Guess (a one-off approval leaves the baseline in force). */
+rc98("req-lang-5",2,{p:[
+ {t:"p",x:"Some programs use **variance** as a single term for a deviation or a waiver."},
+ {t:"p",x:"The drawing requirement still applies to the next lot. An approved **engineering change** is what revises the requirement itself."},
+ {t:"p",x:"If the same feature keeps missing the requirement, review the design and the manufacturing process before deciding what to change."}],
+ g:{at:1,q:"A waiver approved the last lot. What applies to the next lot with no new authorization?",o:[
+  ["The original drawing limit",1,"The waiver was an exception for the parts already approved."],
+  ["The limit used for the waived lot",0,"Waiving one lot does not revise the requirement for future lots."]]}});
+
+/* 3 · Terms → process, no interaction. */
+rc98("req-lang-5",3,{p:[
+ {t:"p",x:"A **material review board** (MRB) sets the **disposition**, the decision about what happens to a nonconforming part."},
+ {t:"p",x:"It can accept the part as is, send it for correction by rework or repair, scrap it to prevent use, or return it to the supplier."},
+ {t:"chain",items:["Find","Tag and hold","Set disposition","Act and record"],hl:2}]});
+
+/* 4 · Compare terms, Guess (rework requires full conformance). */
+rc98("req-lang-5",4,{p:[
+ {t:"p",x:"A shop fixes an oversize bore by adding a sleeve to bring its opening back to the intended size."},
+ {t:"p",x:"**Rework** brings the part into full conformance with the drawing. If the drawing calls for a plain bore, the extra sleeve still departs from it."},
+ {t:"p",x:"That is a **repair** if it makes the part usable. A repair often needs customer approval under the program's rules."}],
+ g:{at:1,q:"What must be true to call a correction rework?",o:[
+  ["The part functions again",0,"Restored function alone can still leave the part outside a drawing requirement."],
+  ["The part meets the full drawing",1,"Rework restores conformance to all the applicable drawing requirements."]]}});
+
+/* 5 · Shop talk → meaning, no interaction. The illustrative deviation covers exactly fifty housings. */
+rc98("req-lang-5",5,{p:[
+ {t:"p",x:"“We'll need a deviation for the next fifty housings.” Get approval before making those housings outside the requirement."},
+ {t:"p",x:"“MRB dispositioned it as repair.” The authorized fix makes the part usable while leaving a departure from the drawing."},
+ {t:"p",x:"“Don't waive it every lot. Change the drawing.” If the requirement needs to change, process an engineering change."}]});
