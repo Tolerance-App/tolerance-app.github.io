@@ -44,8 +44,8 @@ Work happens in a worktree on branch `phys-p1a`, pushed to `main` unit by unit.
 | Unit | Lessons | Demos | Status |
 |---|---|---|---|
 | vec | 4/4 | ph-ruler, ph-units, ph-fermi, ph-vec, ph-vecadd | **live** |
-| 1d | 1/5 (p1-1d-3) | 5/5 built | next |
-| 2d | 0/4 | — | waiting |
+| 1d | 5/5 | ph-pos, ph-vel, ph-acc, ph-suvat, ph-fall, ph-dots (figure) | **live** |
+| 2d | 0/4 | — | next |
 | nl | 0/5 | — | waiting |
 | app | 0/4 | — | waiting |
 | circ | 0/5 | — | waiting |

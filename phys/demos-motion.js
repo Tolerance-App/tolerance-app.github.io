@@ -98,6 +98,19 @@ function fall(cfg){
    return {svg,lab:{v0:fx(v0)+" m/s",h0:fx(h0,0)+" m",t:fx(t,2)+" s"+(th>8?" (sped up)":"")},
     out:{t:fx(t,2)+" s",y:fx(Math.max(0,Y(t)))+" m",v:fx(t>=th-1e-6?V(th):V(t))+" m/s",th:fx(th,2)+" s"}}}}}
 
+
+/* ---------- 3. motion-diagram figure (no controls): a ball drawn at equal time steps ----------
+   v.p picks a preset (positions in m on a 0–20 m track). Used as figure frames: {demo:"ph-dots", v:{p:0}}. */
+const DOTS=[[0,6,10.5,13.5,15],[2,6,10,14,18],[1,2,4,8,15]];
+function dots(){return {t:"Motion diagram",hint:"",ui:()=>"",ro:()=>"",
+ run(v){const P=DOTS[+v.p||0],SX=x=>22+x*12.8,TY=50;let s=Ln(14,TY,290,TY,"var(--mu)",2);
+  for(let k=0;k<=20;k+=5)s+=Ln(SX(k),TY,SX(k),TY+4,"var(--mu)",1.2)+T(SX(k),TY+16,num(k),{fs:9.5,mono:1,c:"var(--mu)"});
+  s+=T(4,12,"position x in m",{a:"start",fs:10,c:"var(--mu)"});
+  P.forEach((x,i)=>{const cx=SX(x),op=(.35+.65*i/(P.length-1)).toFixed(2);
+   s+=`<circle cx="${f1(cx)}" cy="${TY-9}" r="6.5" style="fill:var(--blue);stroke:none;opacity:${op}"/>`;
+   s+=T(cx,TY-21,"t"+"₀₁₂₃₄"[i],{fs:10.5,c:"var(--mu)"})});
+  return {svg:`<svg viewBox="0 0 300 74">${s}</svg>`}}}}
+
 /* ---------- variants (lesson ids are in docs/PHYSICS.md) ---------- */
 Object.assign(DEMOS,{
  "ph-pos":track({title:"Where is the cart?",T:6,x0:-6,v0:4,a:-1.5,g:0,graphs:[0,1],ro:["x","dx","d","v"],
@@ -108,6 +121,7 @@ Object.assign(DEMOS,{
   hint:"On the v–t graph the slope is the acceleration and the shaded area is the displacement. Make a negative: the line tilts down, and once it crosses zero the new area is orange: the cart is going backward."}),
  "ph-suvat":track({title:"Constant acceleration, three graphs",T:6,v0:-3,a:1.5,g:0,graphs:[0,1,2],ro:["x","v"],
   hint:"Same motion, three graphs. Flip between them at one time: the slope of x–t is the height of v–t, and the slope of v–t is the height of a–t. Constant a means a flat a–t line, a straight v–t line and a parabola on x–t."}),
+ "ph-dots":dots(),
  "ph-fall":fall({title:"Thrown straight up",v0:12,h0:0,gr:0,
   hint:"Play it. Rising dots are on the left, falling dots on the right: at every height the ball is as fast going down as going up. At the top v = 0 for an instant, but the acceleration is still g, downward. Try the Moon."})
 });
