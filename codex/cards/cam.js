@@ -235,3 +235,41 @@ rc98("cam-feeds-speeds-3",3,{p:[
  {t:"step",f:"n_{req} = 1000 V_c / (πD)",v:"6,366",u:"rpm"},
  {t:"step",f:"n = n_{max}",v:"5,000",u:"rpm"},
  {t:"step",f:"Actual V_c = πDn / 1000",v:"157.1",u:"m/min",fin:1}]});
+
+/* ---------- cam-feeds-speeds-4 · Power and torque constraints ---------- */
+/* 0 · Terms → takeaway, no interaction. */
+rc98("cam-feeds-speeds-4",0,{p:[
+ {t:"p",x:"**Torque** is the twisting effort needed to turn the tool. **Power** is the energy delivered each second."},
+ {t:"p",x:"Check how much of each the spindle can deliver at the cutting speed you plan to run."},
+ {t:"take",x:"A cut can be within the power limit and still demand more torque than the spindle delivers at low rpm."}]});
+
+/* 1 · Terms → unit conversion, Fill "per second". The figure gives ae·ap·vf in mm³/min; dividing by 60 yields mm³/s. */
+rc98("cam-feeds-speeds-4",1,{p:[
+ {t:"p",x:"For a rectangular cut, use radial width $a_e$ and axial depth $a_p$ in mm and feed $v_f$ in mm/min."},
+ {t:"p",x:"For the power calculation, express the removal rate $Q$ in cubic millimetres [[per second]]."},
+ {t:"p",x:"Divide the rate in the figure by 60 to change $mm^3/min$ to $mm^3/s$."}]});
+
+/* 2 · Legend → formulas, Guess. (2π rad/rev)·n/60 = ω; T = Pcut/ω, so at fixed Pcut, lower ω means higher T. */
+rc98("cam-feeds-speeds-4",2,{p:[
+ [{t:"p",x:"**Specific cutting energy** $u$ is energy per cut volume, in $J/mm^3$. With removal rate $Q$ in $mm^3/s$, estimated cutting power $P_{cut}$ is in watts."},
+  {t:"eq",eq:"P_{cut} = uQ"}],
+ {t:"p",x:"Hold the removal rate and cutting energy per volume fixed. Compare the torque $T$ needed at different positive spindle speeds."},
+ [{t:"p",x:"At the same cutting power, a slower spindle needs more torque."},
+  {t:"eq",eq:"T = P_{cut} / ω",cap:"Angular speed $ω$ in rad/s, torque in N·m"}],
+ {t:"p",x:"From spindle speed $n$ in rev/min, calculate angular speed $ω = 2πn / 60$."}],
+ g:{at:2,q:"If the spindle turns more slowly at the same cutting power, how does required torque change?",o:[
+  ["It falls",0,"At a slower speed, the spindle makes fewer turns to deliver the same energy each second. Each turn needs more twisting effort."],
+  ["It rises",1,"The same power at lower angular speed requires higher torque."],
+  ["It stays the same",0,"Power stays fixed here. Torque depends on both power and angular speed."]]}});
+
+/* 3 · Worked example, no interaction. 5·2·600 = 6,000 mm³/min; 6,000/60 = 100 mm³/s; 2·100 = 200 W. */
+rc98("cam-feeds-speeds-4",3,{p:[
+ {t:"giv",lab:"Steady rectangular cut · constant specific energy",rows:[["a_e","5","mm"],["a_p","2","mm"],["v_f","600","mm/min"],["u","2","J/mm^3"]]},
+ {t:"step",f:"Q = a_e a_p v_f / 60",v:"100",u:"mm^3/s"},
+ {t:"step",f:"P_{cut} = uQ",v:"200",u:"W",fin:1}]});
+
+/* 4 · Model limits, Fill "varies with". */
+rc98("cam-feeds-speeds-4",4,{p:[
+ {t:"p",x:"Specific cutting energy [[varies with]] the material and cutting conditions."},
+ {t:"p",x:"Changing the material or how the edge engages can change the energy needed to remove the same volume."},
+ {t:"p",x:"Use the model to screen power and torque. Check tool life, chatter (cutting vibration), chip evacuation (clearing chips out of the cut), and manufacturer settings separately."}]});
