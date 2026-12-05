@@ -197,3 +197,52 @@ rc98("case-load-cell",6,{p:[
  {t:"p",x:"“Excitation and reference aren't tracking.” A change in one voltage is showing up in the reading because the other voltage stays put."},
  {t:"p",x:"“Twelve counts across full scale.” There are only about a dozen steps from no load to rated load."},
  {t:"p",x:"“Make it ratiometric.” Use the bridge supply as the ADC reference so the code reflects the load."}]});
+
+/* ---------- case-bracket · Case: the cracked bracket ---------- */
+/* 0 · Plain text, no interaction. */
+rc98("case-bracket",0,{p:[
+ {t:"p",x:"A metal bracket holds a sensor. The bracket cracks during testing."},
+ {t:"p",x:"Reviewers start at the crack, then check the drawing for details that make the part harder to build or more likely to fail."}]});
+
+/* 1 · Plain text, Fill "steady". The alloy and temper 6061-T6, static factor 3 and 2 h = 7200 s are given case data. */
+rc98("case-bracket",1,{p:[
+ {t:"p",x:"The sensor bracket was cut from 6061-T6 aluminium. The label names the alloy and its heat-treated condition."},
+ {t:"p",x:"Its **static** check used a [[steady]] load. The calculated capacity was three times the applied load for that check."},
+ {t:"take",x:"In a vibration test, the load varied over and over. The bracket cracked after two hours."}]});
+
+/* 2 · Legend → formula → worked step, no interaction. Example Kt = 3 comes from the question; 3 × 40 MPa = 120 MPa. Actual Kt depends on geometry and loading. */
+rc98("case-bracket",2,{p:[
+ {t:"p",x:"The crack began at a sharp inside corner. The shape raises the local stress there. That local peak is a **stress concentration**, and the feature causing it is a **stress riser**."},
+ {t:"vars",lab:"First, the symbols",vars:[["K_t","stress concentration factor set by shape and loading"],["σ_n","nominal stress, calculated without the local peak"],["σ_p","peak stress at the corner"]]},
+ {t:"eq",lab:"Elastic peak stress",eq:"σ_p = K_t σ_n",cap:"Material springs back fully on unloading"},
+ {t:"step",f:"3 × 40 MPa",v:"120",u:"MPa",fin:1}]});
+
+/* 3 · Plain text + Guess (repeated loads can crack below yield). */
+rc98("case-bracket",3,{p:[
+ {t:"p",x:"**Yield** is the start of permanent deformation. Under a steady load, a ductile metal can sometimes yield a little at the corner and spread the load into nearby material."},
+ {t:"p",x:"Under repeated loads, **fatigue** can start and grow a crack at the stress peak even below yield."},
+ {t:"take",x:"Round the inside corner with a fillet to lower the peak. Check fatigue for the expected vibration loads and number of cycles."}],
+ g:{at:1,q:"If the peak stress stays below yield during each vibration cycle, can a crack still grow there?",o:[
+  ["Yes, after repeated cycles",1,"Repeated stress at the corner can start and grow a fatigue crack even when the part springs back each cycle."],
+  ["Only once the metal yields",0,"Yield measures permanent deformation from a load. Fatigue can accumulate below that stress."]]}});
+
+/* 4 · Rule in words → worked step, Fill "centre to edge". Given centre distance 4.00 mm and d = 4.50 mm; 2d = 9.00 mm; remaining strip 4.00 − 4.50/2 = 1.75 mm. */
+rc98("case-bracket",4,{p:[
+ {t:"p",x:"A mounting hole is 4.5 mm across. Its centre is only 4 mm from the edge, leaving a narrow strip of metal to carry the load."},
+ {t:"p",x:"A common starting rule is at least two diameters, measured from [[centre to edge]]."},
+ {t:"step",f:"2 × 4.5 mm",v:"9.00",u:"mm",fin:1},
+ {t:"p",x:"Move the centre farther in if the layout allows. Confirm the needed distance for the actual joint and load."}]});
+
+/* 5 · Plain text + Guess (loosen a nonfunctional dimension). Given tolerance ±0.01 mm; 0.0100 mm × 1000 μm/mm = 10.0 μm either side of nominal. */
+rc98("case-bracket",5,{p:[
+ {t:"p",x:"A **tolerance** is the allowed variation from the specified dimension. The position of a visible face has a tolerance of ±0.01 mm, even though nothing fits against it."},
+ {t:"p",x:"Unless its position matters to strength, clearance or appearance, allow it more variation. Tight limits take more machining and inspection and can increase scrap."}],
+ g:{at:1,q:"The face's position has no functional or appearance requirement. How should the team revise its tolerance?",o:[
+  ["Allow more variation",1,"Loosening the limit removes machining and inspection effort that the face does not need."],
+  ["Allow less variation",0,"A tighter limit adds work. This face gains no benefit from tighter control of its position."]]}});
+
+/* 6 · Terms in context, no interaction. 0.01 mm = 10 μm because 1 mm = 1000 μm. */
+rc98("case-bracket",6,{p:[
+ {t:"p",x:"“It initiated at the stress riser.” The crack started at the feature that raised the local stress."},
+ {t:"p",x:"“Put a radius in that corner.” Add a rounded transition where the walls meet."},
+ {t:"p",x:"“Do you really need ten microns on that face?” Explain what requires the ±0.01 mm tolerance, or loosen it."}]});
