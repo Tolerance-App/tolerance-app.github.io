@@ -377,3 +377,45 @@ rc98("req-lang-5",5,{p:[
  {t:"p",x:"“We'll need a deviation for the next fifty housings.” Get approval before making those housings outside the requirement."},
  {t:"p",x:"“MRB dispositioned it as repair.” The authorized fix makes the part usable while leaving a departure from the drawing."},
  {t:"p",x:"“Don't waive it every lot. Change the drawing.” If the requirement needs to change, process an engineering change."}]});
+
+/* ---------- req-lang-6 · Limits, bounds and ambiguity ---------- */
+/* 0 · Plain text, no interaction. */
+rc98("req-lang-6",0,{p:[
+ {t:"p",x:"A **bound** is the edge of the allowed range. Words such as “within,” “up to” and “between” need clear limits."},
+ {t:"p",x:"Say whether a reading exactly at a bound passes. For a percentage limit, name the amount the percentage is taken from."}]});
+
+/* 1 · Compare limits, Guess (the bound is included). At the illustrative 50 °C limit, equality satisfies ≤ and fails <. */
+rc98("req-lang-6",1,{p:[
+ {t:"p",x:"A temperature requirement says “shall not exceed 50 °C.”"},
+ {t:"p",x:"Exactly 50 °C passes. “Not to exceed” means less than or equal to: $≤ 50$ °C."},
+ {t:"p",x:"“Less than 50 °C” means $< 50$ °C. The value at the bound is excluded."}],
+ g:{at:1,q:"The measurement is exactly 50 °C. Does it meet a “shall not exceed 50 °C” requirement?",o:[
+  ["It passes",1,"Exceed means go above. Equality is allowed."],
+  ["It fails",0,"That would be true for “less than 50 °C”. This wording includes the bound."]]}});
+
+/* 2 · Reference → compare, Fill "at every reading". 0.0500 × 100 kPa = 5.00 kPa; 0.0500 × 20.0 kPa = 1.00 kPa. */
+rc98("req-lang-6",2,{p:[
+ {t:"p",x:"“Within 5%” needs a reference, such as the target value, the current reading or the sensor's full measurement span."},
+ {t:"p",x:"With a full span of 100 kPa, ±5% of full scale allows ±5.00 kPa [[at every reading]]."},
+ {t:"p",x:"At a 20.0 kPa reading, the full-scale allowance is still ±5.00 kPa. An allowance of ±5% of reading gives ±1.00 kPa there."}]});
+
+/* 3 · Compare scope, Guess (pump passes its bench capability check). Illustrative flow 20 L/min ≈ 3.33 × 10⁻⁴ m³/s. */
+rc98("req-lang-6",3,{p:[
+ {t:"p",x:"A pump reaches 20 L/min on a bench at the specified conditions. Once installed it delivers less because the piping restricts flow."},
+ {t:"p",x:"A **capability** requirement verified under the bench conditions can pass. It checks what the pump can do under those stated conditions."},
+ {t:"p",x:"To require that flow in service, write an **installed performance** requirement with the relevant operating conditions."}],
+ g:{at:1,q:"The requirement asks whether the pump is capable of 20 L/min under the stated bench conditions. Which result decides?",o:[
+  ["The bench flow",1,"This requirement checks the pump's ability under the stated bench conditions."],
+  ["The installed flow",0,"The restriction matters to the installed system. Its flow needs a separate requirement."]]}});
+
+/* 4 · Rewrite → example, Fill "who does it". */
+rc98("req-lang-6",4,{p:[
+ {t:"p",x:"“The data shall be archived.” This is **passive voice**. The data receive the action and the sentence leaves the actor unnamed."},
+ {t:"p",x:"Name [[who does it]] so the team can assign and verify the obligation."},
+ {t:"p",x:"“The ground station shall archive the data.” Now the sentence names the responsible part of the system."}]});
+
+/* 5 · Shop talk → meaning, no interaction. Fifty refers to the example bound of 50 °C, and five percent means 5/100. */
+rc98("req-lang-6",5,{p:[
+ {t:"p",x:"“Five percent of what?” Name the reading, full scale or other reference used to calculate the allowed error."},
+ {t:"p",x:"“Is fifty inclusive?” Say whether equality at that limit passes."},
+ {t:"p",x:"“Who's the subject of that shall?” Name the part or team that has to do the work."}]});
