@@ -246,3 +246,47 @@ rc98("req-lang-2",5,{p:[
  {t:"p",x:"“What's the pass line on ‘lightweight’?” State the maximum acceptable mass."},
  {t:"p",x:"“Verification method is test.” Operate the item and record the measurements needed to check the requirement."},
  {t:"p",x:"“Put the rationale in.” Record the reason for the limit so it can be evaluated if it changes."}]});
+
+/* ---------- req-lang-3 · Flow-down, TBD and traceability ---------- */
+/* 0 · Plain text, no interaction. */
+rc98("req-lang-3",0,{p:[
+ {t:"p",x:"A system requirement sets a limit or goal for the whole design. A team then has to write requirements the individual parts can meet."},
+ {t:"p",x:"Each part's requirement should serve a clear purpose in the system."}]});
+
+/* 1 · Definition → mass budget, Fill "among". 5.00 − 0.500 = 4.50 kg; 4.50 − 1.20 − 1.60 − 0.800 = 0.900 kg left for payload. */
+rc98("req-lang-3",1,{p:[
+ {t:"p",x:"**Flow-down** divides a system requirement into requirements for smaller parts of the system."},
+ {t:"p",x:"For a drone, spread the total mass budget [[among]] the frame, battery, motors and payload, with some held back as margin."},
+ {t:"p",x:"From a 5.00 kg total, reserve 0.500 kg. That leaves 4.50 kg to allocate."},
+ {t:"p",x:"Budget 1.20 kg for the frame, 1.60 kg for the battery and 0.800 kg for the motors. The payload gets the remaining 0.900 kg."}]});
+
+/* 2 · Cause and effect, Guess (controller must handle the full-charge voltage). 6 series cells × 4.20 V/cell = 25.2 V. */
+rc98("req-lang-3",2,{p:[
+ {t:"p",x:"A team picks a **6S** battery pack, meaning six cells connected in series. Their voltages add. These cells charge up to 4.20 V each."},
+ {t:"p",x:"The motor controller must accept 25.2 V at full charge. That follows from the pack the team chose."},
+ {t:"take",x:"A **derived requirement** follows from a design choice or technical constraint."}],
+ g:{at:1,q:"Which input voltage must the motor controller be able to accept when the pack is fully charged?",o:[
+  ["4.20 V",0,"That is the voltage of just one cell. The controller sees the complete pack."],
+  ["25.2 V",1,"Each of six series cells contributes 4.20 V, so the pack adds up to 25.2 V."]]}});
+
+/* 3 · Definition → consequence, Fill "back to". */
+rc98("req-lang-3",3,{p:[
+ {t:"p",x:"A **parent** requirement sets a higher-level need. A **child** requirement helps satisfy it."},
+ {t:"p",x:"**Traceability** links a child requirement [[back to]] the parent it supports."},
+ {t:"p",x:"If the system mass limit changes, follow those links to the frame, battery and other budgets, then recheck affected requirements."},
+ {t:"p",x:"An unlinked child is an **orphan**. It might need a link added, or it might be **gold plating**, extra work with no agreed need."}]});
+
+/* 4 · Terms → action, Guess (preliminary value). */
+rc98("req-lang-3",4,{p:[
+ {t:"p",x:"Requirements can carry status tags while the team works out the values. Check the project's definitions for those tags."},
+ {t:"p",x:"In this convention, **TBR** means “to be resolved.” A working value is in place and awaits confirmation."},
+ {t:"p",x:"**TBD** means “to be determined.” A value is still missing. For either tag, assign an owner and a date to settle it."}],
+ g:{at:1,q:"The draft gives a current limit tagged TBR. How should the team treat that value?",o:[
+  ["As a confirmed limit",0,"The tag tells reviewers the stated value still needs a decision."],
+  ["As a provisional limit",1,"The draft has a value, but the team still has to confirm it."]]}});
+
+/* 5 · Shop talk → meaning, no interaction. */
+rc98("req-lang-3",5,{p:[
+ {t:"p",x:"“Who owns that TBD and when does it close?” Name who will supply the missing value and by what date."},
+ {t:"p",x:"“That's a derived requirement off the battery choice.” The pack selection determines what the controller needs to handle."},
+ {t:"p",x:"“This one has no parent. Is it gold plating?” Check whether it serves a real need and record the link if it does."}]});
