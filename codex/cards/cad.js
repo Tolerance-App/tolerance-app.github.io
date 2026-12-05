@@ -98,3 +98,31 @@ rc98("cad-modeling-3",3,{p:[
  {t:"p",x:"Each moving link can shift along the plane's two axes and turn. Each pin or slider takes away two relative motions."},
  {t:"step",f:"3(4 − 1) − 2·4",v:"M = 1",fin:1},
  {t:"rel",x:"A four-bar has four links and four pins. At regular positions, one input sets its motion."}]});
+
+/* ---------- cad-modeling-4 · Robust parametric models ---------- */
+/* 0 · Rule in words, no interaction. Span subtracts two e margins; n holes make n − 1 gaps, so pitch = (W − 2e)/(n − 1). */
+rc98("cad-modeling-4",0,{p:[
+ {t:"p",x:"A **parameter** is a named value that drives the model. Link hole locations to plate width and the distance from each end to the nearest hole center."},
+ {t:"p",x:"Subtract both end distances from the width to get the span between outer hole centers. **Pitch** is that span divided by the number of equal gaps."}]});
+
+/* 1 · Plain text, Guess (use a stable reference). */
+rc98("cad-modeling-4",1,{p:[
+ {t:"p",x:"A **reference** is the piece of geometry a feature uses to locate itself. A rounded edge can disappear or be split when earlier geometry changes."},
+ {t:"p",x:"Locate the hole from the original layout sketch. For a fillet that fails during rebuild, put it late and select edges that survive the edits you expect."},
+ {t:"take",x:"Use base sketches, planes and axes when they express what needs to stay fixed through an edit."}],
+ g:{at:1,q:"You need to locate a hole even when the corner rounding changes. Which geometry is the more stable reference?",o:[
+  ["An edge made by the rounding",0,"Changing the fillet can replace or split that edge, leaving the hole without its reference."],
+  ["The base layout sketch",1,"The layout exists before the fillet, so edits to the rounding leave the hole reference intact."]]}});
+
+/* 2 · Terms + value row, Fill "together". Example lengths in 25 mm steps: 50, 50 + 25 = 75, 75 + 25 = 100; 3·2 = 6 variants. */
+rc98("cad-modeling-4",2,{p:[
+ {t:"p",x:"A **configuration** is a saved variant of one model. Each variant can use its own bracket length or hole pattern."},
+ {t:"p",x:"The variants update [[together]] when you edit shared geometry."},
+ {t:"p",x:"For example, keep lengths of 50, 75 and 100 mm in the same model. An edit to a shared rib carries across all lengths."},
+ {t:"vt",l:"Each of 3 lengths with 2 patterns",v:"6",u:"variants"}]});
+
+/* 3 · Plain text, Fill "on the model". */
+rc98("cad-modeling-4",3,{p:[
+ {t:"p",x:"A **tolerance** is the allowed variation from a target. People making and checking a part need the same dimensions, tolerances and notes."},
+ {t:"p",x:"With **model-based definition** (MBD), the authoritative requirements live [[on the model]]."},
+ {t:"take",x:"The annotated 3D model gives the designer, inspector and CAM (software for planning machining) a common source."}]});
