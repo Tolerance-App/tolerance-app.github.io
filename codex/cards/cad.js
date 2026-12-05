@@ -126,3 +126,30 @@ rc98("cad-modeling-4",3,{p:[
  {t:"p",x:"A **tolerance** is the allowed variation from a target. People making and checking a part need the same dimensions, tolerances and notes."},
  {t:"p",x:"With **model-based definition** (MBD), the authoritative requirements live [[on the model]]."},
  {t:"take",x:"The annotated 3D model gives the designer, inspector and CAM (software for planning machining) a common source."}]});
+
+/* ---------- cad-sketch-constraints-1 · Degrees of freedom ---------- */
+/* 0 · Plain text, Fill "drops". Pinning both coordinates of a free point leaves 2 − 2 = 0. */
+rc98("cad-sketch-constraints-1",0,{p:[
+ {t:"p",x:"A **degree of freedom** is one way a sketch can move or change shape on its own. A circle, for example, can change size without moving its center."},
+ {t:"p",x:"A **constraint** says what must stay true, through a geometric relationship or a dimension. The freedom count [[drops]] each time a new rule rules out a free motion."},
+ {t:"take",x:"Fix both coordinates of a free point and it has no motion left."}]});
+
+/* 1 · Terms, no interaction. The figure shows x and y for the point (2 DOF) and radius for the circle (2 + 1 = 3 DOF). */
+rc98("cad-sketch-constraints-1",1,{p:[
+ {t:"p",x:"A point in the sketch plane has two independent coordinates. The horizontal coordinate is $x$ and the vertical coordinate is $y$."},
+ {t:"p",x:"A free circle needs both coordinates for its center and one more value, its radius $r$, to set its size."}]});
+
+/* 2 · Plain text, Guess (slide along the guide). One fixed vertical coordinate leaves 2 − 1 = 1 freedom. */
+rc98("cad-sketch-constraints-1",2,{p:[
+ {t:"p",x:"A **construction line** is a guide for positioning sketch geometry. A point must stay on a fixed, horizontal guide."},
+ {t:"take",x:"The point can slide along the guide. The line sets its vertical coordinate, leaving its horizontal coordinate free."},
+ {t:"p",x:"A constraint removes only the motion it actually prevents."}],
+ g:{at:1,q:"How can the point still move?",o:[
+  ["Along the guide",1,"Sliding changes only the horizontal coordinate, so the point stays on the guide."],
+  ["Across the guide",0,"That would change the vertical coordinate and take the point off the guide."]]}});
+
+/* 3 · Plain text, Fill "can still change". Center fixed at the origin removes 2 of 3 freedoms; diameter is twice the radius. */
+rc98("cad-sketch-constraints-1",3,{p:[
+ {t:"p",x:"Pin a circle's center to the **origin**, where the sketch axes cross. This fixes both center coordinates."},
+ {t:"p",x:"The size [[can still change]]."},
+ {t:"take",x:"Set either radius or diameter to remove that last freedom. Diameter is twice the radius, so both dimensions describe the same size."}]});
