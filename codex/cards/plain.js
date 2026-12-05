@@ -6,7 +6,7 @@
 /* ---------- translated-jobs · Who does what ---------- */
 /* 0 · Plain text, no interaction. */
 rc98("translated-jobs",0,{p:[
- {t:"p",x:"Think of a device with a case, a circuit board and code running inside it."},
+ {t:"p",x:"A handheld device has a case, a circuit board that connects its electronic parts and code that tells it what to do."},
  {t:"p",x:"Different engineers work on different parts of the same device. Their work has to fit together."}]});
 
 /* 1 · Plain text with example, no interaction. */
@@ -32,11 +32,11 @@ rc98("translated-jobs",3,{p:[
 
 /* 4 · Scenario → definition, Guess (teams need a shared signal connection). */
 rc98("translated-jobs",4,{p:[
- {t:"p",x:"A sensor board sends a signal along a wire to another board. Separate teams are designing the boards."},
+ {t:"p",x:"A sensor on one board measures temperature and sends a signal along a wire to another board. Separate teams are designing the boards."},
  {t:"p",x:"The teams need to agree where that wire connects on each board. An **interface** is where parts meet and the agreement about how they connect."},
  {t:"p",x:"**Systems engineers** coordinate those agreements and the **requirements**, the things the whole device must do."}],
  g:{at:1,q:"What decision do the teams need to make together?",o:[
-  ["Which contacts carry the signal",1,"Both teams need the same connection plan so the signal reaches the intended contact."],
+  ["Which connection points carry the signal",1,"Both teams need the same plan so the signal reaches the intended connection point."],
   ["Where every part sits on each board",0,"The boards can use different layouts. The shared decision is how they connect."]]}});
 
 /* 5 · Definitions with examples, no interaction. */
@@ -47,11 +47,11 @@ rc98("translated-jobs",5,{p:[
 
 /* 6 · Workplace phrases, Fill "until". */
 rc98("translated-jobs",6,{p:[
- {t:"p",x:"“I spent all day in bring-up.” The team was getting a new board working for the first time."},
- {t:"p",x:"“We're blocked on the vendor.” Work has to wait [[until]] the outside supplier delivers something the team needs."},
- {t:"p",x:"For example, testing can start once the cables the vendor owes the team arrive."},
- {t:"p",x:"“That's an interface problem, ask systems.” Check the agreement about how the teams' parts connect."},
- {t:"p",x:"In a **design review**, colleagues examine a design for problems. A **board respin** revises the board design. A **regression run** checks that things that used to work still do after a change."}]});
+ {t:"p",x:"“I spent all day in bring-up.” I was getting a new board working."},
+ {t:"p",x:"“We're blocked on the vendor.” Work has to wait [[until]] the supplier delivers."},
+ {t:"p",x:"For example, testing can start once the missing cables arrive."},
+ {t:"p",x:"“That's an interface problem, ask systems.” Check how the teams' parts are meant to connect."},
+ {t:"p",x:"A **design review** looks for design problems. A **board respin** revises the circuit board. A **regression run** checks that features still work after a change."}]});
 
 /* ---------- translated-words · Dinner-table decoder ---------- */
 /* 0 · Plain text, no interaction. */
@@ -72,7 +72,7 @@ rc98("translated-words",2,{p:[
  [{t:"pc",l:"In spec",c:"inside the allowed range",v:"10.08 mm"},
   {t:"pc",l:"Out of spec",c:"above the upper limit",v:"10.12 mm",warn:1}]]});
 
-/* 3 · Worked example, Guess (compare spare power with demand). 12.0 W − 10.0 W = 2.00 W of example headroom; 2.00/10.0 = 0.200 = 20.0% = 1/5; 2.00/12.0 ≈ 16.7%. Values are illustrative. */
+/* 3 · Worked example, Guess (compare spare power with demand). 12.0 W − 10.0 W = 2.0 W of example headroom; 2.0/10.0 = 0.200 = 20.0% = 1/5; 2.0/12.0 ≈ 16.7%. Values are illustrative. */
 rc98("translated-words",3,{p:[
  {t:"p",x:"**Margin** is spare room beyond what the design needs. A device needs 10.0 W and its supply can deliver 12.0 W."},
  [{t:"p",x:"Here, compare the spare power with the power the device needs."},
