@@ -95,9 +95,9 @@ rc98("cad-modeling-3",2,{p:[
 rc98("cad-modeling-3",3,{p:[
  {t:"vars",lab:"First, the symbols",vars:[["M","mobility, the number of free motions"],["n","links (rigid members), including the fixed ground link"],["j","pin joints that turn or slider joints that slide"]]},
  {t:"eq",lab:"Planar mobility",eq:"M = 3(n − 1) − 2j",cap:"Grübler's count with independent joint constraints"},
- {t:"p",x:"Each moving link can shift along the plane's two axes and turn. Each pin or slider takes away two relative motions."},
+ {t:"p",x:"Each moving link gets two slides and a turn. Each pin or slider takes away two motions."},
  {t:"step",f:"3(4 − 1) − 2·4",v:"M = 1",fin:1},
- {t:"rel",x:"A four-bar has four links and four pins. At regular positions, one input sets its motion."}]});
+ {t:"rel",x:"A four-bar needs one input at regular positions."}]});
 
 /* ---------- cad-modeling-4 · Robust parametric models ---------- */
 /* 0 · Rule in words, no interaction. Span subtracts two e margins; n holes make n − 1 gaps, so pitch = (W − 2e)/(n − 1). */
