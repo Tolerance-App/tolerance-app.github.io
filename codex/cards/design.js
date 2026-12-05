@@ -246,3 +246,57 @@ rc98("case-bracket",6,{p:[
  {t:"p",x:"“It initiated at the stress riser.” The crack started at the feature that raised the local stress."},
  {t:"p",x:"“Put a radius in that corner.” Add a rounded transition where the walls meet."},
  {t:"p",x:"“Do you really need ten microns on that face?” Explain what requires the ±0.01 mm tolerance, or loosen it."}]});
+
+/* ---------- case-logger · Case: the missing samples ---------- */
+/* 0 · Plain text, no interaction. */
+rc98("case-logger",0,{p:[
+ {t:"p",x:"A data **logger** takes sensor readings and saves them for later use."},
+ {t:"p",x:"In this case, some readings never made it to storage. Reviewers follow the path of a sample to see where the gaps began."}]});
+
+/* 1 · Process chain, Fill "temporarily". Given 1.00 kHz and 64 usable entries; 1/1000 s = 1.00 ms per sample. */
+rc98("case-logger",1,{p:[
+ {t:"p",x:"A **timer interrupt** pauses the main program at regular intervals so a short routine can take one sample. Here that happens at 1 kHz, once every millisecond."},
+ {t:"p",x:"A **buffer** holds samples [[temporarily]]. This one has room for 64 samples."},
+ {t:"chain",items:["Take a sample","Queue it","Write to SD card"],hl:1},
+ {t:"p",x:"The main loop takes samples out of the buffer and writes them to the memory card. Gaps went unnoticed for weeks."}]});
+
+/* 2 · Worked rows + Guess (fills before the write finishes). 64 ÷ 1000 s⁻¹ = 0.0640 s; 0.200 s × 1000 s⁻¹ = 200 samples; 200 − 64 = 136 more slots needed, before margin. */
+rc98("case-logger",2,{p:[
+ {t:"p",x:"A write to the SD card can stall for 200 ms or more while the card rearranges data internally. Sampling continues every millisecond."},
+ {t:"step",f:"64 × 1 ms",v:"64.0",u:"ms"},
+ {t:"take",x:"Even starting empty, the buffer fills before the write finishes."},
+ {t:"step",f:"200 ms / 1 ms",v:"200",u:"samples",fin:1},
+ {t:"p",x:"That many slots cover this stall only with an empty buffer at the start. Allow room for samples already waiting and for longer stalls."}],
+ g:{at:1,q:"The buffer starts empty. When does it fill relative to the end of a 200 ms write stall?",o:[
+  ["Before the stall ends",1,"One sample arrives each millisecond, so the 64 slots cover only 64 ms of the 200 ms stall."],
+  ["After the stall ends",0,"A 200 ms stall produces 200 samples. The buffer runs out of room after only 64 ms."]]}});
+
+/* 3 · Plain text + Guess (oldest samples are lost with no marker). */
+rc98("case-logger",3,{p:[
+ {t:"p",x:"An **overrun** happens when a new sample arrives and all the buffer slots are full."},
+ {t:"p",x:"The original logger replaced the oldest waiting sample with the newest. The stored file had gaps and the logger wrote no warning about them."},
+ {t:"take",x:"Count overruns and record them in the file so a reader can tell when data is missing."}],
+ g:{at:1,q:"The logger makes room by dropping the oldest waiting sample. If it records no warning, what will the saved file contain?",o:[
+  ["An unmarked gap",1,"The discarded sample never reaches storage, and the file records no indication of the loss."],
+  ["A gap marked by the logger",0,"Dropping samples by itself writes no marker. The program has to record the loss explicitly."]]}});
+
+/* 4 · Plain text + Guess (mixed old and new bytes). 32 bits ÷ 8 bits per byte = 4 bytes, read separately on this processor. */
+rc98("case-logger",4,{p:[
+ {t:"p",x:"The main loop reads a 32-bit sample counter. This 8-bit processor reads its four bytes one at a time. The timer interrupt can update the counter between those reads."},
+ {t:"p",x:"The loop can combine old and new bytes into a number the counter never held."},
+ {t:"take",x:"An **atomic** read is one that other code cannot interrupt partway through. It gives the loop a consistent copy of the counter."}],
+ g:{at:1,q:"What can the main loop get if the counter changes partway through the read?",o:[
+  ["A mix of old and new bytes",1,"It can read some bytes before the interrupt and others after the update."],
+  ["Only bytes from the old value",0,"The early bytes can be old, but later reads return the updated bytes if the interrupt ran in between."]]}});
+
+/* 5 · Plain text, Fill "longest". Given mean 2.00 ms versus a 200 ms stall; the stall takes 200 ÷ 2 = 100 times the average. */
+rc98("case-logger",5,{p:[
+ {t:"p",x:"The tests reported an average write time of 2 ms. That average can look good even when a rare write takes much longer."},
+ {t:"p",x:"**Latency** is the time a write takes to finish. Size the buffer for the [[longest]] stall the system is designed to handle."},
+ {t:"take",x:"Test slow writes and stalls that come close together. The next stall can start with samples still waiting in the buffer."}]});
+
+/* 6 · Terms in context, no interaction. */
+rc98("case-logger",6,{p:[
+ {t:"p",x:"“What's your worst-case write latency?” How long can a write keep samples waiting in the conditions we design for?"},
+ {t:"p",x:"“Is that read atomic?” Can an interrupt change the counter while we're reading it?"},
+ {t:"p",x:"“Count your overruns.” Record when a new sample arrives to a full buffer so users can find the missing measurements."}]});
