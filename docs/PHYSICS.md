@@ -49,8 +49,8 @@ Work happens in a worktree on branch `phys-p1a`, pushed to `main` unit by unit.
 | nl | 5/5 | ph-puck, ph-push, ph-fbd, ph-pair, ph-elevator | **live** |
 | app | 4/4 | ph-friction, ph-incline, ph-atwood, ph-drag | **live** |
 | circ | 5/5 | ph-circle, ph-curve, ph-loop, ph-gravity, ph-orbit | **live** |
-| en | 0/5 | — | next |
-| mom | 0/5 | — | waiting |
+| en | 5/5 | ph-work, ph-brake, ph-skate, ph-power | **live** |
+| mom | 0/5 | — | next |
 | rot | 0/4 | — | waiting |
 | tq | 0/4 | — | waiting |
 | osc | 0/4 | — | waiting |
@@ -220,11 +220,11 @@ Demo: the id Claude builds (✓ = built). A lesson whose demo isn't built yet st
 
 | id | lv | T | Title | Teach | Misconception / pitfall | Demo |
 |---|---|---|---|---|---|---|
-| p1-en-1 | 1 | C | Work | W = Fd cosθ, sign of work, no work by a perpendicular force | holding something heavy does work on it | ph-work |
-| p1-en-2 | 2 | C | Kinetic energy and the work–energy theorem | KE = ½mv², W_net = ΔKE, stopping distance ∝ v² | doubling speed doubles stopping distance | ph-brake |
-| p1-en-3 | 2 | C | Potential energy and conservation | mgh, ½kx², energy bar charts, path independence | a steeper slide gives a faster bottom speed | ph-skate |
-| p1-en-4 | 3 | C | Friction and lost energy | thermal energy, W_nc = ΔE, energy bar charts with friction | energy is destroyed | ph-skate |
-| p1-en-5 | 3 | C | Power | P = W/t = Fv, watts and horsepower, climbing stairs | power and energy the same | ph-power |
+| p1-en-1 | 1 | C | Work | W = Fd cosθ, sign of work, no work by a perpendicular force | holding something heavy does work on it | ph-work ✓ |
+| p1-en-2 | 2 | C | Kinetic energy and the work–energy theorem | KE = ½mv², W_net = ΔKE, stopping distance ∝ v² | doubling speed doubles stopping distance | ph-brake ✓ |
+| p1-en-3 | 2 | C | Potential energy and conservation | mgh, ½kx², energy bar charts, path independence | a steeper slide gives a faster bottom speed | ph-skate ✓ |
+| p1-en-4 | 3 | C | Friction and lost energy | thermal energy, W_nc = ΔE, energy bar charts with friction | energy is destroyed | ph-skate ✓ |
+| p1-en-5 | 3 | C | Power | P = W/t = Fv, watts and horsepower, climbing stairs | power and energy the same | ph-power ✓ |
 | p1c-en-1 | 4 | K | Work by a variable force | W = ∫F dx as area under F–x, spring work ½kx² derived | — | ph-fx |
 | p1c-en-2 | 4 | K | Force from potential energy | F = −dU/dx, energy diagrams, turning points, stable and unstable equilibrium | — | ph-well |
 
