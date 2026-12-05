@@ -56,8 +56,8 @@ Work happens in a worktree on branch `phys-p1a`, pushed to `main` unit by unit.
 | osc | 4/4 | ph-spring, ph-pendulum, ph-resonance | **live** |
 | wav | 5/5 | ph-wave, ph-superpose, ph-standing, ph-db, ph-doppler | **live** |
 | fl | 4/4 | ph-tank, ph-buoy, ph-pipe | **live** |
-| th | 0/5 | — | next |
-| td | 0/4 | — | waiting |
+| th | 5/5 | ph-expand, ph-gas, ph-calor, ph-phase, ph-conduct | **live** |
+| td | 0/4 | — | next |
 
 ## The module (cleaner than the rest, on purpose)
 
@@ -303,11 +303,11 @@ Demo: the id Claude builds (✓ = built). A lesson whose demo isn't built yet st
 
 | id | lv | T | Title | Teach | Misconception / pitfall | Demo |
 |---|---|---|---|---|---|---|
-| p1-th-1 | 1 | C | Temperature and expansion | Celsius and kelvin, ΔL = αL₀ΔT, expansion gaps | heat and temperature the same | ph-expand |
-| p1-th-2 | 2 | C | The ideal gas | pV = nRT, kinetic picture: temperature as average molecular KE | — | ph-gas |
-| p1-th-3 | 2 | C | Specific heat and calorimetry | Q = mcΔT, water's high c, mixing to equilibrium | metal feels colder because it is colder | ph-calor |
-| p1-th-4 | 3 | C | Phase changes | latent heat, flat heating curve during melting/boiling | adding heat always raises temperature | ph-phase |
-| p1-th-5 | 3 | C | Heat transfer | conduction, convection, radiation, insulation | cold flows in | ph-conduct |
+| p1-th-1 | 1 | C | Temperature and expansion | Celsius and kelvin, ΔL = αL₀ΔT, expansion gaps | heat and temperature the same | ph-expand ✓ |
+| p1-th-2 | 2 | C | The ideal gas | pV = nRT, kinetic picture: temperature as average molecular KE | — | ph-gas ✓ |
+| p1-th-3 | 2 | C | Specific heat and calorimetry | Q = mcΔT, water's high c, mixing to equilibrium | metal feels colder because it is colder | ph-calor ✓ |
+| p1-th-4 | 3 | C | Phase changes | latent heat, flat heating curve during melting/boiling | adding heat always raises temperature | ph-phase ✓ |
+| p1-th-5 | 3 | C | Heat transfer | conduction, convection, radiation, insulation | cold flows in | ph-conduct ✓ |
 
 **Unit `td` · "Thermodynamics"** (algebra only: `tracks:["a"]`)
 
