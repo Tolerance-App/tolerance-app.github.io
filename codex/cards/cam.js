@@ -28,14 +28,15 @@ rc98("cam-feeds-1",2,{p:[
 rc98("cam-feeds-1",3,{p:[
  {t:"giv",lab:"Round end mill · cutting at the rim",rows:[["V_c","100","m/min"],["D","10","mm"]]},
  {t:"step",f:"πD = π × 10",v:"31.42",u:"mm/rev"},
- {t:"step",f:"1000 V_c ÷ πD",v:"3,183",u:"rpm",fin:1}]});
+ {t:"step",f:"1000 V_c / (πD)",v:"3,183",u:"rpm",fin:1}]});
 
 /* 4 · Compare materials, Guess about the usual carbide speed ranking. */
 rc98("cam-feeds-1",4,{p:[
  {t:"p",x:"Suppose the cutter uses **carbide**, a hard tool material. The work material affects how much heat builds up at its edge."},
- {t:"p",x:"Aluminum alloys typically allow the highest cutting speeds of these materials. They are relatively soft and conduct heat away from the edge well."},
- {t:"chain",items:["Aluminum","Mild steel","Stainless","Titanium"],hl:0},
- {t:"p",x:"The chain runs from typically faster to slower. Many stainless and titanium alloys conduct heat poorly and need lower speeds. Use tool data for the actual alloy and setup."}],
+ {t:"p",x:"Aluminum alloys typically cut fastest in this group. They are relatively soft and conduct heat away from the edge well."},
+ [{t:"p",x:"One typical order, from faster to slower."},
+  {t:"chain",items:["Aluminum","Mild steel","Stainless","Titanium"],hl:0}],
+ {t:"p",x:"Many stainless and titanium alloys conduct heat poorly and need lower speeds. Use tool data for the actual alloy and setup."}],
  g:{at:1,q:"Which work material usually allows the highest speed with a suitable carbide cutter?",o:[
   ["Mild steel",0,"Mild steel can run faster than many stainless alloys, but aluminum usually cuts with less resistance and carries heat away faster."],
   ["Stainless steel",0,"Many stainless alloys keep more heat near the edge, limiting cutting speed."],
@@ -72,9 +73,8 @@ rc98("cam-feeds-2",3,{p:[
 /* ---------- cam-feeds-3 · Removal rate and power ---------- */
 /* 0 · Terms, no interaction. The figure shows Q = ap·ae·vf: mm × mm × mm/min = mm³/min. */
 rc98("cam-feeds-3",0,{p:[
- {t:"p",x:"**Material removal rate** $Q$ is the volume cut away per minute. Treat the section being removed as a rectangle."},
- {t:"p",x:"Its height is **axial depth** $a_p$, measured along the tool axis. Its width is **radial width** $a_e$, measured across the cut."},
- {t:"p",x:"With both lengths in mm and feed $v_f$ in mm/min, the volume rate is in $mm^3/min$."}]});
+ {t:"p",x:"**Material removal rate** $Q$ is the volume cut per minute, in $mm^3/min$ here. Model the cut as a rectangle."},
+ {t:"p",x:"Measure axial depth $a_p$ along the tool axis and radial width $a_e$ across the cut. Use mm for both, and mm/min for feed $v_f$."}]});
 
 /* 1 · Rule in words → formula, Fill "per second". Divide mm³/min by 60 s/min; J/mm³ × mm³/s = J/s = W. Energies are lesson/demo estimates. */
 rc98("cam-feeds-3",1,{p:[
@@ -118,17 +118,16 @@ rc98("cam-feeds-4",2,{p:[
  {t:"p",x:"That arc misses the angle where the chip would reach full programmed thickness."},
  {t:"p",x:"The maximum thickness $h_{ex}$ is smaller than $f_z$. This is **radial chip thinning**."}]});
 
-/* 3 · Legend → formula → value rows, Guess. R = D/2, cos θ = (R−ae)/R = 1−2r; sin θ = 2√(r(1−r)); k(.5)=1, k(.1)=.600. */
+/* 3 · Legend → formula → value rows, Guess. R = D/2, cos θ = (R−ae)/R = 1−2r; k = sin θ = 2√(r(1−r)); k(.5)=2√.25=1; k(.1)=2√.09=.600. */
 rc98("cam-feeds-4",3,{p:[
- {t:"p",x:"Let $r = a_e / D$ be the engaged fraction and $k$ the fraction of programmed chip load the tooth reaches."},
- [{t:"eq",eq:"k = 2√{r(1 − r)}",cap:"Round cutter, $0 < r ≤ 0.5$, with $f_z$ small compared with $D$"},
-  {t:"eq",eq:"h_{ex} = k f_z",cap:"Maximum chip thickness in mm"}],
+ [{t:"p",x:"Let $r = a_e / D$ be the engaged fraction and $k$ the fraction of programmed chip thickness reached."},
+  {t:"eq",eq:"k = 2√{r(1 − r)}",cap:"Round cutter, $0 < r ≤ 0.5$, with $f_z$ small compared with $D$"}],
  [{t:"vt",l:"Tenth width · $r = 0.1$",v:"k = 0.600"},
-  {t:"vt",l:"Half width · $r = 0.5$",v:"k = 1"}]],
- g:{at:2,q:"At a tenth of the tool diameter, what fraction of the programmed thickness does the chip reach?",o:[
-  ["10%",0,"Ten percent is the fraction of the diameter engaged. It goes into the square-root relation to get the thickness fraction."],
-  ["60%",1,"The square root of 0.1 times 0.9 is 0.3. Twice that gives 0.6."],
-  ["100%",0,"Full thickness starts at half-width engagement, where the factor reaches one."]]}});
+  {t:"vt",l:"Half width · $r = 0.5$",v:"k = 1"}],
+ {t:"eq",eq:"h_{ex} = k f_z",cap:"Maximum chip thickness in mm"}],
+ g:{at:1,q:"At $r = 0.1$, what percentage of the programmed thickness does the chip reach?",o:[
+  ["10%",0,"That is the fraction of the diameter engaged. The thickness fraction comes from the equation."],
+  ["60%",1,"The square root of 0.1 times 0.9 is 0.3. Twice that gives 0.6."]]}});
 
 /* 4 · Rule in words → formula, Fill "divide by". Invert hex = k fz; fixed engagement gives the same k. */
 rc98("cam-feeds-4",4,{p:[
@@ -240,7 +239,7 @@ rc98("cam-feeds-speeds-3",3,{p:[
 /* 0 · Terms → takeaway, no interaction. */
 rc98("cam-feeds-speeds-4",0,{p:[
  {t:"p",x:"**Torque** is the twisting effort needed to turn the tool. **Power** is the energy delivered each second."},
- {t:"p",x:"Check how much of each the spindle can deliver at the cutting speed you plan to run."},
+ {t:"p",x:"Check how much of each the spindle can deliver at the planned rpm."},
  {t:"take",x:"A cut can be within the power limit and still demand more torque than the spindle delivers at low rpm."}]});
 
 /* 1 · Terms → unit conversion, Fill "per second". The figure gives ae·ap·vf in mm³/min; dividing by 60 yields mm³/s. */
@@ -251,16 +250,14 @@ rc98("cam-feeds-speeds-4",1,{p:[
 
 /* 2 · Legend → formulas, Guess. (2π rad/rev)·n/60 = ω; T = Pcut/ω, so at fixed Pcut, lower ω means higher T. */
 rc98("cam-feeds-speeds-4",2,{p:[
- [{t:"p",x:"**Specific cutting energy** $u$ is energy per cut volume, in $J/mm^3$. With removal rate $Q$ in $mm^3/s$, estimated cutting power $P_{cut}$ is in watts."},
-  {t:"eq",eq:"P_{cut} = uQ"}],
- {t:"p",x:"Hold the removal rate and cutting energy per volume fixed. Compare the torque $T$ needed at different positive spindle speeds."},
- [{t:"p",x:"At the same cutting power, a slower spindle needs more torque."},
-  {t:"eq",eq:"T = P_{cut} / ω",cap:"Angular speed $ω$ in rad/s, torque in N·m"}],
- {t:"p",x:"From spindle speed $n$ in rev/min, calculate angular speed $ω = 2πn / 60$."}],
- g:{at:2,q:"If the spindle turns more slowly at the same cutting power, how does required torque change?",o:[
-  ["It falls",0,"At a slower speed, the spindle makes fewer turns to deliver the same energy each second. Each turn needs more twisting effort."],
-  ["It rises",1,"The same power at lower angular speed requires higher torque."],
-  ["It stays the same",0,"Power stays fixed here. Torque depends on both power and angular speed."]]}});
+ [{t:"p",x:"**Specific cutting energy** $u$ is energy per volume cut, in $J/mm^3$. At removal rate $Q$ in $mm^3/s$, the estimated power $P_{cut}$ is in watts."},
+  {t:"eq",eq:"P_{cut} = uQ",cap:"Hold u and Q fixed to compare speeds at the same power."}],
+ {t:"p",x:"At the same cutting power, a slower spindle needs more torque."},
+ {t:"p",x:"For positive speed $n$ in rev/min, the angular speed in rad/s is $ω = 2πn / 60$."},
+ {t:"eq",eq:"T = P_{cut} / ω",cap:"Spindle torque T in N·m"}],
+ g:{at:1,q:"At the same cutting power, what happens to torque if the spindle slows down?",o:[
+  ["It falls",0,"The spindle makes fewer turns to deliver the same energy each second. Each turn needs more twisting effort."],
+  ["It rises",1,"The same power at lower angular speed requires higher torque."]]}});
 
 /* 3 · Worked example, no interaction. 5·2·600 = 6,000 mm³/min; 6,000/60 = 100 mm³/s; 2·100 = 200 W. */
 rc98("cam-feeds-speeds-4",3,{p:[
