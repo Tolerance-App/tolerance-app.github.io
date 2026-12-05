@@ -53,8 +53,8 @@ Work happens in a worktree on branch `phys-p1a`, pushed to `main` unit by unit.
 | mom | 5/5 | ph-impulse, ph-carts, ph-com | **live** |
 | rot | 4/4 | ph-wheel, ph-inertia, ph-race | **live** |
 | tq | 4/4 | ph-wrench, ph-seesaw, ph-pulley, ph-skater | **live** |
-| osc | 0/4 | — | next |
-| wav | 0/5 | — | waiting |
+| osc | 4/4 | ph-spring, ph-pendulum, ph-resonance | **live** |
+| wav | 0/5 | — | next |
 | fl | 0/4 | — | waiting |
 | th | 0/5 | — | waiting |
 | td | 0/4 | — | waiting |
@@ -269,10 +269,10 @@ Demo: the id Claude builds (✓ = built). A lesson whose demo isn't built yet st
 
 | id | lv | T | Title | Teach | Misconception / pitfall | Demo |
 |---|---|---|---|---|---|---|
-| p1-osc-1 | 1 | C | Simple harmonic motion | restoring force ∝ displacement, amplitude, period, frequency, x–t is a sine | period depends on amplitude | ph-spring |
-| p1-osc-2 | 2 | C | Mass on a spring | T = 2π√(m/k), energy sloshing between KE and PE, max speed at the middle | — | ph-spring |
-| p1-osc-3 | 2 | C | The pendulum | T = 2π√(L/g) for small angles, mass doesn't matter, clocks | heavier pendulum swings slower | ph-pendulum |
-| p1-osc-4 | 3 | C | Damping and resonance | amplitude decays, driven oscillator, resonance at the natural frequency (swings, bridges) | — | ph-resonance |
+| p1-osc-1 | 1 | C | Simple harmonic motion | restoring force ∝ displacement, amplitude, period, frequency, x–t is a sine | period depends on amplitude | ph-spring ✓ |
+| p1-osc-2 | 2 | C | Mass on a spring | T = 2π√(m/k), energy sloshing between KE and PE, max speed at the middle | — | ph-spring ✓ |
+| p1-osc-3 | 2 | C | The pendulum | T = 2π√(L/g) for small angles, mass doesn't matter, clocks | heavier pendulum swings slower | ph-pendulum ✓ |
+| p1-osc-4 | 3 | C | Damping and resonance | amplitude decays, driven oscillator, resonance at the natural frequency (swings, bridges) | — | ph-resonance ✓ |
 | p1c-osc-1 | 4 | K | SHM from its differential equation | m x'' = −kx, x = A cos(ωt + φ) checked by differentiating, ω = √(k/m) | — | ph-spring |
 | p1c-osc-2 | 4 | K | Physical pendulum | τ = −mgd sinθ, small-angle approximation, T = 2π√(I/mgd) | — | ph-pendulum |
 
