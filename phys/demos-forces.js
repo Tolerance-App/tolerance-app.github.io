@@ -32,7 +32,7 @@ function puck(cfg){const TT=6,m=1;
   ui:()=>pickc("s","Surface",SURF.map((s,i)=>[i,s[0]+(s[1]?" μ = "+s[1]:" (no friction)")]),cfg.s||0)+slider("v0","Starting speed v₀",1,6,.5,cfg.v0)+slider("t","Time t",0,TT,.02,0)+ctl(),
   ro:()=>rof([["Net force","f"],["Velocity","v"],["Distance so far","d"]]),
   run(v){const mu=SURF[+v.s||0][1],a=mu*g,ts=a?v.v0/a:1e9,V=s=>Math.max(0,v.v0-a*Math.min(s,ts)),X=s=>{const u=Math.min(s,ts);return v.v0*u-a*u*u/2},t=v.t;
-   const xmax=Math.max(4,X(TT)),SX=x=>16+x/xmax*262,TY=62;
+   const xmax=Math.max(4,X(TT)),SX=x=>58+x/xmax*220,TY=62;
    let s=T(4,12,SURF[+v.s||0][0]+": the only sideways force is friction",{a:"start",fs:10,c:"var(--mu)",w:700});
    s+=`<rect x="8" y="${TY}" width="284" height="10" rx="2" style="fill:${["#9BD7F5","#B98A5A","#8E6FA8"][+v.s||0]};opacity:.35;stroke:none"/>`;
    for(let k=0;k<t-1e-9;k+=.5)s+=`<circle cx="${f1(SX(X(k)))}" cy="${TY-6}" r="2.3" style="fill:var(--mu);opacity:.55;stroke:none"/>`;
@@ -49,11 +49,11 @@ function push(cfg){const TT=6;
   ui:()=>pickc("p","Push lasts",[[0,"The whole time"],[1,"First 2 s"]],cfg.p||0)+slider("F","Push F",0,20,1,cfg.F)+slider("m","Mass m",1,10,.5,cfg.m)+slider("t","Time t",0,TT,.02,0)+ctl(),
   ro:()=>rof([["Acceleration a = F/m","a"],["Velocity","v"]]),
   run(v){const on=s=>+v.p?s<2:true,a0=v.F/v.m,tp=+v.p?2:TT,V=s=>a0*Math.min(s,tp),X=s=>{const u=Math.min(s,tp);return a0*u*u/2+a0*tp*Math.max(0,s-tp)},t=v.t;
-   const xmax=Math.max(4,X(TT)),SX=x=>20+x/xmax*240,TY=64,w=14+v.m*2;
+   const xmax=Math.max(4,X(TT)),SX=x=>84+x/xmax*190,TY=64,w=14+v.m*2;
    let s=T(4,12,"No friction · the push is the only sideways force",{a:"start",fs:10,c:"var(--mu)",w:700})+Ln(8,TY,292,TY,"var(--mu)",2);
    for(let k=0;k<t-1e-9;k+=.5)s+=`<circle cx="${f1(SX(X(k)))}" cy="${TY-4}" r="2.2" style="fill:var(--mu);opacity:.5;stroke:none"/>`;
    const cx=SX(X(t));s+=box(cx-w/2,TY-6-w*.7,w,w*.7)+T(cx,TY-6-w*.35+4,fx(v.m,1).replace(".0","")+" kg",{fs:9.5,c:"#fff",w:700});
-   if(on(t)&&v.F>0)s+=force(cx-w/2-30-v.F*2.2,TY-6-w*.35,v.F*2.2,0,"var(--orange)","").replace(/<text[\s\S]*<\/text>/,"")+T(cx-w/2-34-v.F*2.2,TY-6-w*.35+4,"F",{a:"end",fs:11,w:700,c:"var(--orange)"});
+   if(on(t)&&v.F>0){const L=v.F*2.6,x0=cx-w/2-2-L;s+=Ar(x0,TY-6-w*.35,cx-w/2-2,TY-6-w*.35,"var(--orange)",2.6)+T(x0-4,TY-6-w*.35+4,"F",{a:"end",fs:11,w:700,c:"var(--orange)"})}
    if(on(t)&&a0>0)s+=Ar(cx-6,TY-14-w*.7,cx-6+a0*6,TY-14-w*.7,"var(--ok)",2.2)+T(cx+a0*6,TY-10-w*.7,"a",{a:"start",fs:11,w:700,c:"var(--ok)"});
    s+=vgraph(V,TT,t,84,"v (m/s)",on(t)?"slope = a = "+fx(a0,2)+" m/s²":"no push: v stays "+fx(V(t),1)+" m/s");
    return {svg:`<svg viewBox="0 0 300 206">${s}</svg>`,lab:{F:fx(v.F,0)+" N",m:fx(v.m)+" kg",t:fx(t,2)+" s"},out:{a:fx(on(t)?a0:0,2)+" m/s²",v:fx(V(t),2)+" m/s"}}}}}
@@ -63,7 +63,7 @@ function fbd(cfg){return {t:cfg.title,hint:cfg.hint,
  ui:()=>slider("m","Mass m",1,10,.5,cfg.m)+slider("F","Applied force F",0,100,2,cfg.F)+slider("th","Angle θ (+ pulls up, − pushes down)",-60,60,5,cfg.th),
  ro:()=>rof([["Weight mg","w"],["Normal force N","n"],["Net force (sideways)","fn"],["Acceleration","a"]]),
  run(v){const W=v.m*g,Fy=v.F*Math.sin(v.th*deg),Fx=v.F*Math.cos(v.th*deg),N=Math.max(0,W-Fy),lift=Fy>W;
-  const k=60/Math.max(100,W+Math.abs(Fy),v.F);/* px per N, shared by both panels */
+  const k=64/Math.max(30,W+Math.abs(Fy),v.F,W);/* px per N, shared by both panels */
   let s=T(4,12,"The box on a frictionless floor",{a:"start",fs:10,c:"var(--mu)",w:700})+T(296,12,"Free-body diagram",{a:"end",fs:10,c:"var(--mu)",w:700});
   /* picture */
   const FY=150,bw=46,bh=34,bx=72-bw/2,by=FY-bh;s+=Ln(8,FY,146,FY,"var(--mu)",2);for(let x=12;x<146;x+=10)s+=Ln(x,FY,x-6,FY+6,"var(--mu)",1);
@@ -74,7 +74,7 @@ function fbd(cfg){return {t:cfg.title,hint:cfg.hint,
    else s+=Ln(ax0-34*Math.cos(ang*deg),ay0+34*Math.sin(ang*deg),ax0,ay0,"var(--mu)",3)}
   s+=T(72,FY+18,lift?"it lifts off: N = 0":"",{fs:10,c:"var(--orange)",w:700});
   /* FBD: dot at (222, 92) */
-  const cx=222,cy=92;s+=Ln(160,22,160,196,"var(--line)",1);
+  const cx=222,cy=112;s+=Ln(160,22,160,196,"var(--line)",1);
   s+=`<circle cx="${cx}" cy="${cy}" r="5" style="fill:currentColor;stroke:none"/>`;
   s+=force(cx,cy,W*k,270,"var(--bad)","mg")+force(cx,cy,N*k,90,"var(--ok)","N")+force(cx,cy,v.F*k,ang,"var(--orange)","F");
   const out={w:fx(W)+" N",n:fx(N)+" N",fn:fx(Fx)+" N",a:fx(Fx/v.m,2)+" m/s²"};
@@ -86,13 +86,13 @@ function pair(cfg){const TT=4,tp=.5;
   ui:()=>slider("m1","Mass of skater A",30,100,5,cfg.m1)+slider("m2","Mass of skater B",30,100,5,cfg.m2)+slider("F","Push force (0.50 s)",100,400,20,cfg.F)+slider("t","Time t",0,TT,.02,0)+ctl(),
   ro:()=>rof([["Force on A","fa"],["Force on B","fb"],["a of A, a of B","a"],["Speeds after the push","v"]]),
   run(v){const a1=v.F/v.m1,a2=v.F/v.m2,X=(a,s)=>{const u=Math.min(s,tp);return a*u*u/2+a*tp*Math.max(0,s-tp)},t=v.t,on=t<tp;
-   const sc=110/Math.max(X(a1,TT),X(a2,TT),1),c=150,xa=c-10-X(a1,t)*sc,xb=c+10+X(a2,t)*sc,FY=120;
+   const sc=96/Math.max(X(a1,TT),X(a2,TT),1),c=150,xa=c-24-X(a1,t)*sc,xb=c+24+X(a2,t)*sc,FY=120;
    let s=T(4,12,"Ice: no friction",{a:"start",fs:10,c:"var(--mu)",w:700})+T(296,12,on?"pushing":"gliding",{a:"end",fs:10,c:on?"var(--orange)":"var(--mu)",w:700});
    s+=`<rect x="0" y="${FY}" width="300" height="8" style="fill:#9BD7F5;opacity:.3;stroke:none"/>`;
    const fig=(x,m,dir,c)=>{const h=30+m*.32,w=10+m*.12;return `<g stroke="none"><circle cx="${f1(x)}" cy="${f1(FY-h-7)}" r="7" style="fill:${c}"/><rect x="${f1(x-w/2)}" y="${f1(FY-h)}" width="${f1(w)}" height="${f1(h)}" rx="${f1(w/2.5)}" style="fill:${c}"/></g>`+T(x,FY+20,m+" kg",{fs:10,mono:1,c:"var(--mu)"})};
    s+=fig(xa,v.m1,-1,"var(--blue)")+fig(xb,v.m2,1,"var(--orange)");
    if(on){const L=v.F*.11;s+=force(xa-6,FY-40,L,180,"var(--blue)","F on A")+force(xb+6,FY-40,L,0,"var(--orange)","F on B")}
-   else{const v1=a1*tp,v2=a2*tp;s+=Ar(xa,FY-82,xa-v1*14,FY-82,"var(--blue)",2)+Ar(xb,FY-82,xb+v2*14,FY-82,"var(--orange)",2)+T(xa-v1*14-4,FY-78,fx(v1,2)+" m/s",{a:"end",fs:10,mono:1,c:"var(--blue)"})+T(xb+v2*14+4,FY-78,fx(v2,2)+" m/s",{a:"start",fs:10,mono:1,c:"var(--orange)"})}
+   else{const v1=a1*tp,v2=a2*tp;s+=Ar(xa,FY-82,xa-v1*12,FY-82,"var(--blue)",2)+Ar(xb,FY-82,xb+v2*12,FY-82,"var(--orange)",2)+T(xa,FY-92,fx(v1,2)+" m/s",{fs:10,mono:1,c:"var(--blue)"})+T(xb,FY-92,fx(v2,2)+" m/s",{fs:10,mono:1,c:"var(--orange)"})}
    return {svg:`<svg viewBox="0 0 300 150">${s}</svg>`,lab:{m1:v.m1+" kg",m2:v.m2+" kg",F:v.F+" N",t:fx(t,2)+" s"},
     out:{fa:v.F+" N ←",fb:v.F+" N →",a:fx(a1,2)+", "+fx(a2,2)+" m/s²",v:fx(a1*tp,2)+", "+fx(a2*tp,2)+" m/s"}}}}}
 
@@ -101,8 +101,8 @@ function elev(cfg){const m=60;
  return {t:cfg.title,hint:cfg.hint,
   ui:()=>slider("a","Elevator acceleration a (up +)",-4,4,.2,cfg.a)+slider("v","Elevator velocity v (up +)",-3,3,.5,cfg.v),
   ro:()=>rof([["Weight mg","w"],["Scale reads N","n"],["As a mass reading","kg"]]),
-  run(v){const N=Math.max(0,m*(g+v.a)),k=.11;
-   let s=T(4,12,"60 kg person on a scale",{a:"start",fs:10,c:"var(--mu)",w:700});
+  run(v){const N=Math.max(0,m*(g+v.a)),k=.085;
+   let s="";
    s+=`<rect x="40" y="22" width="110" height="170" rx="4" style="fill:var(--s2);stroke:var(--line)"/>`+Ln(95,4,95,22,"var(--mu)",1.5);
    /* person */
    s+=`<g stroke="none"><circle cx="95" cy="88" r="10" style="fill:var(--blue)"/><rect x="83" y="100" width="24" height="50" rx="8" style="fill:var(--blue)"/><rect x="85" y="146" width="8" height="30" rx="3" style="fill:var(--blue)"/><rect x="97" y="146" width="8" height="30" rx="3" style="fill:var(--blue)"/></g>`;
@@ -111,7 +111,7 @@ function elev(cfg){const m=60;
    if(Math.abs(v.v)>.01)s+=Ar(22,110,22,110-v.v*14,"var(--blue)",2.2)+T(22,v.v>0?110-v.v*14-6:110-v.v*14+14,"v",{fs:11,w:700,c:"var(--blue)"});
    if(Math.abs(v.a)>.01)s+=Ar(28+2,150,30,150-v.a*10,"var(--ok)",2.2)+T(30,v.a>0?150-v.a*10-6:150-v.a*10+14,"a",{fs:11,w:700,c:"var(--ok)"});
    /* forces on the person, FBD on the right */
-   const cx=230,cy=104;s+=T(230,30,"forces on the person",{fs:10,c:"var(--mu)",w:700});
+   const cx=230,cy=110;s+=T(230,14,"forces on the 60 kg person",{fs:10,c:"var(--mu)",w:700});
    s+=`<circle cx="${cx}" cy="${cy}" r="5" style="fill:currentColor;stroke:none"/>`+force(cx,cy,m*g*k,270,"var(--bad)","mg")+force(cx,cy,N*k,90,"var(--ok)","N");
    s+=T(230,196,"scale: "+fx(N,0)+" N",{fs:12,mono:1,w:700,c:"var(--ok)"});
    return {svg:`<svg viewBox="0 0 300 204">${s}</svg>`,lab:{a:fx(v.a)+" m/s²",v:fx(v.v)+" m/s"},out:{w:fx(m*g,0)+" N",n:fx(N,0)+" N",kg:fx(N/g)+" kg"}}}}}

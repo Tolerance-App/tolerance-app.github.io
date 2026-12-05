@@ -46,8 +46,8 @@ Work happens in a worktree on branch `phys-p1a`, pushed to `main` unit by unit.
 | vec | 4/4 | ph-ruler, ph-units, ph-fermi, ph-vec, ph-vecadd | **live** |
 | 1d | 5/5 | ph-pos, ph-vel, ph-acc, ph-suvat, ph-fall, ph-dots (figure) | **live** |
 | 2d | 4/4 | ph-shadows, ph-proj, ph-proj-h, ph-river ✓ | **live** |
-| nl | 0/5 | — | next |
-| app | 0/4 | — | waiting |
+| nl | 5/5 | ph-puck, ph-push, ph-fbd, ph-pair, ph-elevator | **live** |
+| app | 0/4 | — | next |
 | circ | 0/5 | — | waiting |
 | en | 0/5 | — | waiting |
 | mom | 0/5 | — | waiting |
@@ -187,11 +187,11 @@ Demo: the id Claude builds (✓ = built). A lesson whose demo isn't built yet st
 
 | id | lv | T | Title | Teach | Misconception / pitfall | Demo |
 |---|---|---|---|---|---|---|
-| p1-nl-1 | 1 | C | Force and the first law | force as a push or pull, inertia, constant velocity needs no net force | motion needs a force to keep going | ph-puck |
-| p1-nl-2 | 1 | C | Second law: F = ma | net force, mass as resistance to acceleration, newton defined | force gives velocity, not acceleration | ph-push |
-| p1-nl-3 | 2 | C | Free-body diagrams | weight, normal, tension, applied; one object, forces only on it; sum by components | normal force always = mg; "force of motion" arrows | ph-fbd |
-| p1-nl-4 | 2 | C | Third-law pairs | equal and opposite on different objects, never on the same FBD | the bigger/faster object pushes harder | ph-pair |
-| p1-nl-5 | 3 | C | Apparent weight and elevators | scale reads N, N = m(g + a) | the scale reads less whenever you move down (only while accelerating down) | ph-elevator |
+| p1-nl-1 | 1 | C | Force and the first law | force as a push or pull, inertia, constant velocity needs no net force | motion needs a force to keep going | ph-puck ✓ |
+| p1-nl-2 | 1 | C | Second law: F = ma | net force, mass as resistance to acceleration, newton defined | force gives velocity, not acceleration | ph-push ✓ |
+| p1-nl-3 | 2 | C | Free-body diagrams | weight, normal, tension, applied; one object, forces only on it; sum by components | normal force always = mg; "force of motion" arrows | ph-fbd ✓ |
+| p1-nl-4 | 2 | C | Third-law pairs | equal and opposite on different objects, never on the same FBD | the bigger/faster object pushes harder | ph-pair ✓ |
+| p1-nl-5 | 3 | C | Apparent weight and elevators | scale reads N, N = m(g + a) | the scale reads less whenever you move down (only while accelerating down) | ph-elevator ✓ |
 
 **Unit `app` · "Friction, inclines and pulleys"**
 
