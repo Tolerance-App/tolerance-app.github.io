@@ -51,8 +51,8 @@ Work happens in a worktree on branch `phys-p1a`, pushed to `main` unit by unit.
 | circ | 5/5 | ph-circle, ph-curve, ph-loop, ph-gravity, ph-orbit | **live** |
 | en | 5/5 | ph-work, ph-brake, ph-skate, ph-power | **live** |
 | mom | 5/5 | ph-impulse, ph-carts, ph-com | **live** |
-| rot | 0/4 | — | next |
-| tq | 0/4 | — | waiting |
+| rot | 4/4 | ph-wheel, ph-inertia, ph-race | **live** |
+| tq | 0/4 | — | next |
 | osc | 0/4 | — | waiting |
 | wav | 0/5 | — | waiting |
 | fl | 0/4 | — | waiting |
@@ -247,10 +247,10 @@ Demo: the id Claude builds (✓ = built). A lesson whose demo isn't built yet st
 
 | id | lv | T | Title | Teach | Misconception / pitfall | Demo |
 |---|---|---|---|---|---|---|
-| p1-rot-1 | 1 | C | Angular position and speed | radians, ω, v = rω, every point has the same ω | outer points have larger ω | ph-wheel |
-| p1-rot-2 | 2 | C | Constant angular acceleration | the rotational kinematic equations, tangential vs centripetal acceleration | — | ph-wheel |
-| p1-rot-3 | 2 | C | Moment of inertia and rotational KE | I depends on where the mass is, KE = ½Iω² | I depends only on mass | ph-inertia |
-| p1-rot-4 | 3 | C | Rolling | v = Rω without slipping, energy split, the ramp race (sphere, disk, hoop) | heavier things roll down faster | ph-race |
+| p1-rot-1 | 1 | C | Angular position and speed | radians, ω, v = rω, every point has the same ω | outer points have larger ω | ph-wheel ✓ |
+| p1-rot-2 | 2 | C | Constant angular acceleration | the rotational kinematic equations, tangential vs centripetal acceleration | — | ph-wheel ✓ |
+| p1-rot-3 | 2 | C | Moment of inertia and rotational KE | I depends on where the mass is, KE = ½Iω² | I depends only on mass | ph-inertia ✓ |
+| p1-rot-4 | 3 | C | Rolling | v = Rω without slipping, energy split, the ramp race (sphere, disk, hoop) | heavier things roll down faster | ph-race ✓ |
 | p1c-rot-1 | 4 | K | Moment of inertia by integration | I = ∫r² dm for a rod and a disk, parallel-axis theorem | — | ph-inertia |
 
 **Unit `tq` · "Torque and angular momentum"**
