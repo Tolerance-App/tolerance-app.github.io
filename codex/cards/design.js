@@ -12,3 +12,18 @@ rc98("design1",0,{p:[
 rc98("design1",1,{p:[
  {t:"p",x:"Add a **fillet**, a rounded transition at the inside corner, to reduce the local stress peak."},
  {t:"p",x:"For a loaded bolt hole, start with about two hole diameters from its centre to the edge. Check the actual load, material and joint rules for the final spacing."}]});
+
+/* ---------- design2 · Make it buildable ---------- */
+/* 0 · Plain text, no interaction. The existing figure compares corner and cutter radii. */
+rc98("design2",0,{p:[
+ {t:"p",x:"A pocket is a recess cut into a solid part. A round end mill leaves a curved inside corner when it cuts the pocket walls."},
+ {t:"p",x:"Give the corner a radius a little larger than the cutter's radius so the tool can sweep around it. A sharp corner needs another operation."}]});
+
+/* 1 · Plain text + Guess (less heating when wider). With current, length, thickness and material fixed, R falls as width rises, so I²R falls. */
+rc98("design2",1,{p:[
+ {t:"p",x:"A **trace** is a strip of copper that carries current on a printed circuit board (PCB). Its resistance turns some electrical energy into heat."},
+ {t:"take",x:"At the same current, a wider trace has less resistance and generates less heat."},
+ {t:"p",x:"A **copper pour**, a broad area of copper connected to the trace, can give that current more room to flow."}],
+ g:{at:1,q:"Same current and copper thickness. If you widen the trace without changing its length, it generates…",o:[
+  ["less heat",1,"Wider copper offers more area for current to flow through. Lower resistance means less heat at the same current."],
+  ["more heat",0,"The increased area lowers resistance. The trace generates less heat when the current stays fixed."]]}});
