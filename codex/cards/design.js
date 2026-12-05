@@ -27,3 +27,18 @@ rc98("design2",1,{p:[
  g:{at:1,q:"Same current and copper thickness. If you widen the trace without changing its length, it generates…",o:[
   ["less heat",1,"Wider copper offers more area for current to flow through. Lower resistance means less heat at the same current."],
   ["more heat",0,"The increased area lowers resistance. The trace generates less heat when the current stays fixed."]]}});
+
+/* ---------- design3 · Process limits ---------- */
+/* 0 · Plain text, no interaction. The existing figure compares loading along and across layers; 3D means three spatial dimensions. */
+rc98("design3",0,{p:[
+ {t:"p",x:"A filament 3D printer builds a part in layers. A pull across the layers can split the bonds between them."},
+ {t:"p",x:"For a bracket that splits this way, rotate it for printing so the main pull runs along the layers. **Infill**, the pattern inside the part, leaves the pull across those bonds if the orientation stays the same."}]});
+
+/* 1 · Plain text + Guess (bending distorts the hole). */
+rc98("design3",1,{p:[
+ {t:"p",x:"The **bend line** marks where flat sheet metal will be bent. Around the bend, the outside stretches and the inside compresses."},
+ {t:"p",x:"A hole in the bend zone can stretch out of round or tear as the metal changes shape."},
+ {t:"take",x:"Leave a few sheet thicknesses between the hole edge and the bend line as a starting point. Check the shop's limit for that material, bend radius and tooling."}],
+ g:{at:1,q:"If the bend runs through a round hole, what can happen to the hole?",o:[
+  ["It distorts",1,"The surrounding sheet stretches and compresses, so the hole can change shape or tear."],
+  ["It stays round",0,"The hole would stay round in a nearby flat region. In the bend zone, the metal around it deforms."]]}});
