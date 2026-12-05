@@ -50,8 +50,8 @@ Work happens in a worktree on branch `phys-p1a`, pushed to `main` unit by unit.
 | app | 4/4 | ph-friction, ph-incline, ph-atwood, ph-drag | **live** |
 | circ | 5/5 | ph-circle, ph-curve, ph-loop, ph-gravity, ph-orbit | **live** |
 | en | 5/5 | ph-work, ph-brake, ph-skate, ph-power | **live** |
-| mom | 0/5 | — | next |
-| rot | 0/4 | — | waiting |
+| mom | 5/5 | ph-impulse, ph-carts, ph-com | **live** |
+| rot | 0/4 | — | next |
 | tq | 0/4 | — | waiting |
 | osc | 0/4 | — | waiting |
 | wav | 0/5 | — | waiting |
@@ -232,11 +232,11 @@ Demo: the id Claude builds (✓ = built). A lesson whose demo isn't built yet st
 
 | id | lv | T | Title | Teach | Misconception / pitfall | Demo |
 |---|---|---|---|---|---|---|
-| p1-mom-1 | 1 | C | Momentum and impulse | p = mv, J = FΔt = Δp, airbags and bending knees | momentum and kinetic energy the same | ph-impulse |
-| p1-mom-2 | 2 | C | Conservation of momentum | isolated system, recoil and explosions | momentum conserved for each object | ph-carts |
-| p1-mom-3 | 2 | C | Inelastic collisions | stick together, KE lost, find the speed after | energy is conserved in every collision | ph-carts |
-| p1-mom-4 | 3 | C | Elastic collisions | KE and p conserved; equal masses swap velocities; light hits heavy bounces back | — | ph-carts |
-| p1-mom-5 | 3 | C | Center of mass and 2D collisions | center of mass formula, it moves at constant velocity with no outside force, glancing collisions by components | — | ph-com |
+| p1-mom-1 | 1 | C | Momentum and impulse | p = mv, J = FΔt = Δp, airbags and bending knees | momentum and kinetic energy the same | ph-impulse ✓ |
+| p1-mom-2 | 2 | C | Conservation of momentum | isolated system, recoil and explosions | momentum conserved for each object | ph-carts ✓ |
+| p1-mom-3 | 2 | C | Inelastic collisions | stick together, KE lost, find the speed after | energy is conserved in every collision | ph-carts ✓ |
+| p1-mom-4 | 3 | C | Elastic collisions | KE and p conserved; equal masses swap velocities; light hits heavy bounces back | — | ph-carts ✓ |
+| p1-mom-5 | 3 | C | Center of mass and 2D collisions | center of mass formula, it moves at constant velocity with no outside force, glancing collisions by components | — | ph-com ✓ |
 | p1c-mom-1 | 4 | K | Impulse as an integral | J = ∫F dt as area under a force–time curve | — | ph-ft |
 | p1c-mom-2 | 4 | K | Center of mass by integration | x_cm = ∫x dm / M, rod with varying density | — | ph-rod |
 | p1c-mom-3 | 5 | K | The rocket equation | variable mass, Δv = v_e ln(m₀/m_f) derived from momentum | — | ph-rocket |
