@@ -33,8 +33,8 @@ rc98("cs2",0,{p:[
 /* 1 · Terms + Guess (more negative values). 2⁷ = 128 patterns per top-bit state; lower weights sum to 127, so −128…−1 and 0…127 give 128 negatives, 127 positives, one zero. */
 rc98("cs2",1,{p:[
  {t:"p",x:"**Two’s complement** lets bits represent negative integers. With $8$ bits, the leftmost bit contributes $−128$ when set. The other weights stay positive."},
- [{t:"pc",l:"Top bit clear",c:"Lower bits contribute 0 to 127",v:"0 to 127"},
-  {t:"pc",l:"Top bit set",c:"Add −128 to that same range",v:"−128 to −1"}],
+ [{t:"pc",l:"Top bit clear",c:"Lower bits only",v:"0 to 127"},
+  {t:"pc",l:"Top bit set",c:"Subtract 128",v:"−128 to −1"}],
  {t:"take",x:"There is one more negative value than positive. Zero uses one of the nonnegative patterns."}],
  g:{at:1,q:"In this format, which sign has more representable values?",o:[
   ["More negative values",1,"The top-bit-set patterns are all negative. The other half includes zero."],
@@ -77,8 +77,8 @@ rc98("cs-data-structures-2",0,{p:[
  {t:"p",x:"To **pop**, remove and return the top item. That is the most recently added item still on the stack."},
  {t:"take",x:"Use a stack when nested work finishes in reverse order. A closing bracket needs the most recent opener that is still unmatched."}],
  g:{at:1,q:"You push A, then B, onto an empty stack. Which item comes off first?",o:[
-  ["A",0,"A was added first and now sits below B. Serving the oldest item first is queue order."],
-  ["B",1,"The second push puts B on top, where it is ready to be popped."]]}});
+  ["A",0,"A was added first and now sits under B. The stack removes the item on top."],
+  ["B",1,"The second push puts B on top, so B is the first item removed."]]}});
 
 /* 1 · Terms, no interaction. LFIG84 already compares queue types; its priority example serves 2 first because 2 < 5, 8 and 6. */
 rc98("cs-data-structures-2",1,{p:[
@@ -87,9 +87,8 @@ rc98("cs-data-structures-2",1,{p:[
 
 /* 2 · Rule in words, no interaction. LFIG17 supplies (6 + 3) mod 8 = 9 mod 8 = 1; occupied slots are 6, 7 and 0. */
 rc98("cs-data-structures-2",2,{p:[
- {t:"p",x:"A **circular queue** uses a fixed-size array like a ring. Its capacity $C$ is the number of slots, and its **head** is the front slot."},
- {t:"p",x:"With room to add an item, move forward from the head by $count$, the number of stored items."},
- {t:"p",x:"Take the result **modulo** $C$, meaning the remainder after division by $C$. That wraps any index past the end back into the array."}]});
+ {t:"p",x:"A **circular queue** uses an array as a ring. Its **head** marks the front, and its capacity $C$ is the number of slots."},
+ {t:"p",x:"If there’s room, add the item count to the head index. Taking the sum **modulo** $C$ gives its remainder after division by $C$."}]});
 
 /* ---------- cs-data-structures-3 · Hash collisions and growth ---------- */
 /* 0 · Definition → formula, Fill "the same". A collision occurs when different keys give equal remainders modulo m. */
@@ -100,29 +99,28 @@ rc98("cs-data-structures-3",0,{p:[
  {t:"p",x:"A **collision** happens when different keys land in [[the same]] bucket."},
  {t:"take",x:"With separate chaining, colliding entries share a list. Search that list for the exact key."}]});
 
-/* 2 · Plain text + figure, Fill "less often". LFIG17: 29 mod 8 = 5, 21 mod 8 = 5, 29 mod 16 = 13, 21 mod 16 = 5. Resize costs sum geometrically: 1 + 2 + … + 2ʲ = 2ʲ⁺¹ − 1. */
+/* 2 · Plain text + figure, Fill "constant". LFIG17: 29 mod 8 = 5, 21 mod 8 = 5, 29 mod 16 = 13, 21 mod 16 = 5. At a fixed load threshold the resize costs sum geometrically: 1 + 2 + … + 2ʲ = 2ʲ⁺¹ − 1. */
 rc98("cs-data-structures-3",2,{p:[
- {t:"p",x:"When the number of buckets changes, recompute each entry’s bucket index. An entry can keep its index, but the resize still visits all $n$ entries, costing $O(n)$."},
- {t:"p",x:"At a fixed load threshold, doubling makes resizes happen [[less often]] as the table grows."},
- {t:"take",x:"Each doubling allows twice as many insertions before the next resize. Averaged over many insertions, resizing adds constant work per insertion, called amortized $O(1)$."}]});
+ {t:"p",x:"A resize recomputes all $n$ bucket indices in $O(n)$ time. With doubling, resizes add [[constant]] work per insertion on average."},
+ {t:"p",x:"At a fixed load factor limit, each doubling allows twice as many inserts before the next resize. The average is **amortized** $O(1)$."}]});
 
 /* ---------- cs-data-structures-4 · Ordered structure tradeoffs ---------- */
 /* 0 · Definition → Guess (arbitrary-key search can be linear). The root takes one read; an update follows at most one logarithmic-height path; a search may inspect all n keys. */
 rc98("cs-data-structures-4",0,{p:[
- {t:"p",x:"A **binary min-heap** stores keys in a tree. Each parent is no larger than either child. Levels fill from top to bottom, and the last fills from the left."},
- {t:"p",x:"The **root**, the top node, holds the minimum. Reading it takes constant work, $O(1)$."},
+ {t:"p",x:"In a **binary min-heap**, no parent key exceeds either child’s key. The smallest key sits at the **root**, the top node."},
  {t:"p",x:"An arbitrary key can be in either branch. Without a separate index, a lookup can inspect all $n$ keys, so its worst case is $O(n)$."},
- {t:"p",x:"Inserting a key or removing the minimum fixes order along one path. The tree has logarithmic height, so the repair takes $O(log n)$."}],
- g:{at:2,q:"How many keys might you check to find a specified key other than the minimum?",o:[
+ {t:"p",x:"Reading the root takes one access, $O(1)$."},
+ {t:"p",x:"Levels fill from top to bottom and left to right, keeping the tree short. Inserting a key or removing the minimum repairs one path, taking $O(log n)$."}],
+ g:{at:1,q:"How many keys might you check to find a specified key other than the minimum?",o:[
   ["Only the root",0,"The root gives direct access to the minimum. Other keys are stored below it."],
   ["Only one path",0,"The heap orders parents against children. It gives no left-versus-right rule for picking a branch."],
   ["All the keys",1,"Both branches can contain the target, so a search may inspect the whole heap."]]}});
 
 /* 1 · Terms → range cost, no interaction. LFIG17 shows search-tree order; one boundary search costs O(log n), then reporting k matches adds O(k). */
 rc98("cs-data-structures-4",1,{p:[
- {t:"p",x:"In a **binary search tree**, smaller keys go left and larger keys go right. That order tells you which branch to search."},
- {t:"p",x:"A **balanced** tree keeps its longest path short. With $n$ keys, lookup, insertion and deletion take $O(log n)$."},
- {t:"p",x:"For a range, find its lower end, then visit keys in sorted order until the upper end. Reporting $k$ matches takes $O(log n + k)$ in total."}]});
+ {t:"p",x:"In a **binary search tree**, key order tells you which branch to search."},
+ {t:"p",x:"A **balanced** tree stays short. Looking up, adding or deleting a key takes $O(log n)$ for $n$ keys."},
+ {t:"p",x:"For a range, find its lower end, then visit matches in order. Reporting $k$ matches takes $O(log n + k)$."}]});
 
 /* 2 · Compare → process, Fill "shifting". Array insertion can move all n items; n arrivals × O(log k) = O(n log k) for 2 ≤ k ≤ n. For k = 1, tracking the maximum takes O(n). */
 rc98("cs-data-structures-4",2,{p:[
@@ -136,7 +134,7 @@ rc98("cs-data-structures-4",2,{p:[
 rc98("cs-networking-1",0,{p:[
  {t:"p",x:"A network sends data in chunks. An **IP packet** is a chunk labeled with addresses used by the Internet Protocol (IP)."},
  {t:"p",x:"A **router** forwards IP packets [[between networks]]."},
- {t:"p",x:"For each step to the next device, the **link layer** puts the packet inside a **frame** that carries it across that local link."}]});
+ {t:"p",x:"The **link layer** wraps the packet in a **frame** for one local link. The frame’s link address identifies the receiving device on that link."}]});
 
 /* 1 · Process in words, no interaction. LFIG17 draws the nested wrappers. */
 rc98("cs-networking-1",1,{p:[
@@ -166,13 +164,12 @@ rc98("cs-networking-2",0,{p:[
 
 /* 1 · Legend + figure, no interaction. LFIG17 supplies t_x = L/R and t_p = d/v. One byte is 8 bits. */
 rc98("cs-networking-2",1,{p:[
- {t:"vars",lab:"Putting bits on the link",vars:[["L","packet length in bits"],["R","link rate in bits per second"]]},
- {t:"vars",lab:"Traveling along the link",vars:[["d","link distance"],["v","signal speed"]]},
- {t:"p",x:"The figure labels transmission time $t_x$ and propagation time $t_p$. Multiply a length in bytes by $8$ to get bits."}]});
+ {t:"vars",vars:[["L","packet length in bits"],["R","link rate in bits per second"],["d","link distance"],["v","signal speed"]]},
+ {t:"p",x:"The figure labels transmission time $t_x$ and propagation time $t_p$. Each byte is $8$ bits."}]});
 
 /* 2 · Worked example, no interaction. 1 Mb/s = 10⁶ bits/s. 500 × 8 = 4,000 bits; 4,000/(4 × 10⁶) s = 1.00 ms; 2 × (1.00 + 0.250) ms = 2.50 ms. */
 rc98("cs-networking-2",2,{p:[
- {t:"p",x:"On one link, the last bit arrives after $t_x + t_p$. A **store-and-forward** router waits for that last bit before sending onward."},
+ {t:"p",x:"With no other delays, the last bit arrives after $t_x + t_p$ on each link. A **store-and-forward** router waits for that bit before sending onward."},
  {t:"giv",lab:"Two identical links",rows:[["L","500","bytes"],["R","4","Mb/s"],["t_p","0.250","ms per link"]]},
  {t:"p",x:"The packet is $4,000$ bits. Here $1$ Mb/s is one million bits per second."},
  {t:"step",f:"t_x = L / R",v:"1.00",u:"ms per link"},
@@ -181,15 +178,15 @@ rc98("cs-networking-2",2,{p:[
 /* ---------- cs-networking-3 · Windows and throughput limits ---------- */
 /* 0 · Plain text, Fill "wait". Once outstanding data fills the window, an acknowledgment frees space for more. */
 rc98("cs-networking-3",0,{p:[
- {t:"p",x:"An **acknowledgment** is a reply confirming that data arrived. A **sliding window** limits how much sent data can still be waiting for a reply."},
+ {t:"p",x:"An **acknowledgment** is a reply confirming that data arrived. **Round-trip time** ($RTT$) counts seconds from sending data to getting that reply."},
+ {t:"p",x:"The **sliding window**, $W$, limits how many bytes can be sent while still waiting for their replies."},
  {t:"p",x:"When the window fills, even a fast sender has to [[wait]]."},
  {t:"take",x:"An acknowledgment frees room in the window so the sender can send more data."}]});
 
 /* 1 · Legend → formula, no interaction. LFIG17 already shows the acknowledgment wait; W bytes per RTT is 8W bits per RTT. */
 rc98("cs-networking-3",1,{p:[
- {t:"vars",vars:[["T","throughput, the delivered bit rate"],["R","rate of the slowest link, in bits/s"],["W","usable window in bytes"],["RTT","round-trip time for data and its reply, in seconds"]]},
- {t:"eq",lab:"Ideal throughput bound",eq:"T ≤ min(R, 8W/RTT)",cap:"Steady transfer with no losses or overhead."},
- {t:"p",x:"Take the smaller limit. The link can send at most $R$, and the window allows $W$ bytes per round trip."}]});
+ {t:"p",x:"**Throughput** is the delivered bit rate. The slowest link’s rate $R$ and the bits per round trip both limit it."},
+ {t:"eq",lab:"Throughput ceiling in bits/s",eq:"min(R, 8W/RTT)",cap:"Steady transfer, no losses or overhead."}]});
 
 /* 2 · Rule → worked value, Guess (minimum window doubles). 8 Mb/s = 8 × 10⁶ bits/s; 8 × 10⁶ × 0.1 ÷ 8 = 100,000 bytes. Twice R needs 200,000 bytes at the same RTT. */
 rc98("cs-networking-3",2,{p:[
@@ -215,9 +212,8 @@ rc98("cs-networking-4",0,{p:[
 
 /* 1 · Terms, no interaction. LFIG17 draws the atomic commit and same-key replay. */
 rc98("cs-networking-4",1,{p:[
- {t:"p",x:"An **idempotency key** identifies one intended operation. A retry uses the same key. The server can look it up and return a saved result."},
- {t:"p",x:"A **durable** record survives restart. An **atomic commit** saves the effect and completion record together, so either both persist or neither does."},
- {t:"p",x:"This protects retries while the record is retained. After the record expires, an old retry can be treated as new."}]});
+ {t:"p",x:"An **idempotency key** identifies one operation across retries. A **durable** record survives restart."},
+ {t:"p",x:"An **atomic commit** saves the effect and record together or saves neither. After the record expires, a retry can run again."}]});
 
 /* 2 · Process in words, Fill "again". With separate writes, one committed effect plus one retried effect can leave two effects. */
 rc98("cs-networking-4",2,{p:[
