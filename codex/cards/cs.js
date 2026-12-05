@@ -70,3 +70,24 @@ rc98("cs-data-structures-1",2,{p:[
   ["Move A left",0,"A already sits at the first slot, so there is nowhere for it to move left."],
   ["Leave every item in place",0,"The slot after A is occupied. Appending X would put it after C."]]}});
 
+/* ---------- cs-data-structures-2 · Stacks and queues ---------- */
+/* 0 · Terms + Guess (last added comes off first). Items A then B leave B above A, so the first removal returns B. */
+rc98("cs-data-structures-2",0,{p:[
+ {t:"p",x:"A **stack** holds items like a pile of plates. To **push** an item, set it on top of the pile."},
+ {t:"p",x:"To **pop**, remove and return the top item. That is the most recently added item still on the stack."},
+ {t:"take",x:"Use a stack when nested work finishes in reverse order. A closing bracket needs the most recent opener that is still unmatched."}],
+ g:{at:1,q:"You push A, then B, onto an empty stack. Which item comes off first?",o:[
+  ["A",0,"A was added first and now sits below B. Serving the oldest item first is queue order."],
+  ["B",1,"The second push puts B on top, where it is ready to be popped."]]}});
+
+/* 1 · Terms, no interaction. LFIG84 already compares queue types; its priority example serves 2 first because 2 < 5, 8 and 6. */
+rc98("cs-data-structures-2",1,{p:[
+ {t:"p",x:"A plain **queue** serves items first come, first served. Use it for jobs that should run in arrival order, such as waiting print jobs."},
+ {t:"p",x:"**Enqueue** adds an item at the back. **Dequeue** removes and returns the item at the front."}]});
+
+/* 2 · Rule in words, no interaction. LFIG17 supplies (6 + 3) mod 8 = 9 mod 8 = 1; occupied slots are 6, 7 and 0. */
+rc98("cs-data-structures-2",2,{p:[
+ {t:"p",x:"A **circular queue** uses a fixed-size array like a ring. Its capacity $C$ is the number of slots, and its **head** is the front slot."},
+ {t:"p",x:"With room to add an item, move forward from the head by $count$, the number of stored items."},
+ {t:"p",x:"Take the result **modulo** $C$, meaning the remainder after division by $C$. That wraps any index past the end back into the array."}]});
+
