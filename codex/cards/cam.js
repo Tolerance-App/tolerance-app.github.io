@@ -148,3 +148,30 @@ rc98("cam-feeds-4",5,{p:[
   ["2.25× as much",0,"That squares the length ratio. A tip-loaded beam's deflection uses the cube of that ratio."],
   ["About 3.38× as much",1,"The cube of the length ratio gives the deflection ratio."]]}});
 
+/* ---------- cam-feeds-speeds-1 · Spindle and cutting speed ---------- */
+/* 0 · Terms → scaling, Guess. At fixed n, Vc′/Vc = D′/D, so D′ = 2D gives 2Vc. */
+rc98("cam-feeds-speeds-1",0,{p:[
+ {t:"p",x:"**Spindle speed** counts turns of the tool per minute. In **peripheral milling**, the side of the cutter does the cutting."},
+ {t:"p",x:"**Cutting speed** is how fast the edge travels along its circular path past the work. At the same spindle speed, doubling the diameter doubles that edge speed."},
+ {t:"p",x:"The larger circle gives the edge twice as far to travel in each turn."}],
+ g:{at:1,q:"Two cutters turn at the same rpm. How fast does the outside edge of the double-diameter cutter travel?",o:[
+  ["Half as fast",0,"Both turn equally often. An edge farther from the center travels farther per turn."],
+  ["Just as fast",0,"The turns per minute match, but the distance per turn is longer for the larger tool."],
+  ["Twice as fast",1,"The path is twice as long per turn at the same number of turns per minute."]]}});
+
+/* 1 · Legend → rule → formula, Fill "multiplied by". πD mm/rev × n rev/min ÷ 1,000 mm/m = Vc m/min. */
+rc98("cam-feeds-speeds-1",1,{p:[
+ {t:"vars",vars:[["D","cutter diameter (mm)"],["n","spindle speed (rev/min)"],["V_c","cutting speed at the rim (m/min)"]]},
+ {t:"p",x:"The distance per turn is [[multiplied by]] the turns per minute. Then convert millimetres to metres."},
+ {t:"eq",eq:"V_c = πDn / 1000",cap:"Round cutter, edge at diameter D"}]});
+
+/* 2 · Process in words, no interaction. The figure gives C = πD; the mm-to-m conversion is 1 m = 1,000 mm. */
+rc98("cam-feeds-speeds-1",2,{p:[
+ {t:"p",x:"Follow one edge around the circle in the figure. It travels one **circumference**, the distance around the rim, in each turn."},
+ {t:"p",x:"With diameter in mm, the path length is also in mm. Multiplying by the number of turns per minute gives mm/min before the conversion to m/min."}]});
+
+/* 3 · Worked example, no interaction. π·10 = 31.4159 mm/rev; π·10·3,000/1,000 = 94.2478 m/min. */
+rc98("cam-feeds-speeds-1",3,{p:[
+ {t:"giv",lab:"Round cutter · edge at the rim",rows:[["D","10","mm"],["n","3,000","rev/min"]]},
+ {t:"step",f:"πD = π × 10",v:"31.42",u:"mm/rev"},
+ {t:"step",f:"V_c = πDn / 1000",v:"94.25",u:"m/min",fin:1}]});
