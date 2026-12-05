@@ -290,3 +290,47 @@ rc98("req-lang-3",5,{p:[
  {t:"p",x:"“Who owns that TBD and when does it close?” Name who will supply the missing value and by what date."},
  {t:"p",x:"“That's a derived requirement off the battery choice.” The pack selection determines what the controller needs to handle."},
  {t:"p",x:"“This one has no parent. Is it gold plating?” Check whether it serves a real need and record the link if it does."}]});
+
+/* ---------- req-lang-4 · Contract wording engineers meet ---------- */
+/* 0 · Plain text, Fill "takes priority". */
+rc98("req-lang-4",0,{p:[
+ {t:"p",x:"Engineering contracts define who does the work and which documents describe it."},
+ {t:"p",x:"When documents conflict, the contract can say which one [[takes priority]]."},
+ {t:"p",x:"For example, the contract may rank the product specification ahead of the drawing."}]});
+
+/* 1 · Terms → consequence, Fill "easy to miss". */
+rc98("req-lang-4",1,{p:[
+ {t:"p",x:"The **statement of work** (SOW) tells the supplier what work to perform. The **product specification** defines what the product must meet."},
+ {t:"p",x:"A product limit buried in the SOW can be [[easy to miss]] when a team plans its checks from the specification."},
+ {t:"p",x:"For example, a tester using the specification alone might never see a temperature limit that appears only in the SOW."}]});
+
+/* 2 · Rule → process, Guess (the agreed ranking controls). */
+rc98("req-lang-4",2,{p:[
+ {t:"p",x:"Suppose a drawing and a specification give different surface finishes for the same part. The drawing was issued later."},
+ {t:"p",x:"Check the **order-of-precedence clause**. It ranks the contract documents and tells you which one governs the conflict."},
+ {t:"chain",items:["Check ranking","Follow higher document","Raise conflict","Correct the record"],hl:0}],
+ g:{at:1,q:"The contract includes an order-of-precedence clause. What decides which surface finish to follow?",o:[
+  ["The issue dates",0,"A later issue date alone does not change the priority set by the contract."],
+  ["The agreed ranking",1,"The clause determines which document governs a conflict."],
+  ["The supplier's preference",0,"The supplier follows the ranking already agreed in the contract."]]}});
+
+/* 3 · Compare terms, no interaction. */
+rc98("req-lang-4",3,{p:[
+ {t:"p",x:"**Furnish** means supply the item. **Install** means put the item in place."},
+ {t:"p",x:"“Furnish and install” assigns both jobs to the same party."},
+ {t:"p",x:"If the supplier buys the valves and the buyer mounts them, say who furnishes them and who installs them."}]});
+
+/* 4 · Contract phrases, Guess (the list leaves room for other items). */
+rc98("req-lang-4",4,{p:[
+ {t:"p",x:"A contract list starts with “including but not limited to.”"},
+ {t:"p",x:"The list gives examples and can include other items covered by the clause."},
+ {t:"p",x:"With “calibration and/or training,” say explicitly what is owed. If either service or both can be requested, say who chooses."}],
+ g:{at:1,q:"What scope does “including but not limited to” give the list?",o:[
+  ["It can cover other items",1,"The listed items are examples of what the clause covers."],
+  ["It covers the listed items only",0,"The words “not limited to” leave room for other items."]]}});
+
+/* 5 · Shop talk → meaning, no interaction. */
+rc98("req-lang-4",5,{p:[
+ {t:"p",x:"“Check the order of precedence.” Use the clause to see which document governs, then raise the mismatch formally."},
+ {t:"p",x:"“Furnish only, or furnish and install?” Check whether the supplier also has to mount the item."},
+ {t:"p",x:"“That belongs in the spec.” Put the product limit where it can be traced into verification."}]});
