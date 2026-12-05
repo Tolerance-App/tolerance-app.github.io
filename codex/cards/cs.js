@@ -106,3 +106,28 @@ rc98("cs-data-structures-3",2,{p:[
  {t:"p",x:"At a fixed load threshold, doubling makes resizes happen [[less often]] as the table grows."},
  {t:"take",x:"Each doubling allows twice as many insertions before the next resize. Averaged over many insertions, resizing adds constant work per insertion, called amortized $O(1)$."}]});
 
+/* ---------- cs-data-structures-4 · Ordered structure tradeoffs ---------- */
+/* 0 · Definition → Guess (arbitrary-key search can be linear). The root takes one read; an update follows at most one logarithmic-height path; a search may inspect all n keys. */
+rc98("cs-data-structures-4",0,{p:[
+ {t:"p",x:"A **binary min-heap** stores keys in a tree. Each parent is no larger than either child. Levels fill from top to bottom, and the last fills from the left."},
+ {t:"p",x:"The **root**, the top node, holds the minimum. Reading it takes constant work, $O(1)$."},
+ {t:"p",x:"An arbitrary key can be in either branch. Without a separate index, a lookup can inspect all $n$ keys, so its worst case is $O(n)$."},
+ {t:"p",x:"Inserting a key or removing the minimum fixes order along one path. The tree has logarithmic height, so the repair takes $O(log n)$."}],
+ g:{at:2,q:"How many keys might you check to find a specified key other than the minimum?",o:[
+  ["Only the root",0,"The root gives direct access to the minimum. Other keys are stored below it."],
+  ["Only one path",0,"The heap orders parents against children. It gives no left-versus-right rule for picking a branch."],
+  ["All the keys",1,"Both branches can contain the target, so a search may inspect the whole heap."]]}});
+
+/* 1 · Terms → range cost, no interaction. LFIG17 shows search-tree order; one boundary search costs O(log n), then reporting k matches adds O(k). */
+rc98("cs-data-structures-4",1,{p:[
+ {t:"p",x:"In a **binary search tree**, smaller keys go left and larger keys go right. That order tells you which branch to search."},
+ {t:"p",x:"A **balanced** tree keeps its longest path short. With $n$ keys, lookup, insertion and deletion take $O(log n)$."},
+ {t:"p",x:"For a range, find its lower end, then visit keys in sorted order until the upper end. Reporting $k$ matches takes $O(log n + k)$ in total."}]});
+
+/* 2 · Compare → process, Fill "shifting". Array insertion can move all n items; n arrivals × O(log k) = O(n log k) for 2 ≤ k ≤ n. For k = 1, tracking the maximum takes O(n). */
+rc98("cs-data-structures-4",2,{p:[
+ {t:"p",x:"A sorted array supports binary search in $O(log n)$. Inserting in order can require [[shifting]] later items to make room."},
+ {t:"p",x:"Inserting near the front can move nearly all $n$ items. That is $O(n)$ work even with spare capacity."},
+ {t:"p",x:"To keep the $k$ largest values from a stream, fill a min-heap with the first $k$. Its root is the smallest retained value."},
+ {t:"p",x:"Replace the root when a larger value arrives. Keeping at least two values, $n$ arrivals take $O(n log k)$ in total. For one value, just track the maximum."}]});
+
