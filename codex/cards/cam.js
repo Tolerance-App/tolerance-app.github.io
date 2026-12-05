@@ -202,3 +202,36 @@ rc98("cam-feeds-speeds-2",3,{p:[
  {t:"step",f:"zn = 4 × 3,000",v:"12,000",u:"teeth/min"},
  {t:"step",f:"v_f = f_z zn",v:"600",u:"mm/min",fin:1},
  {t:"p",x:"For a constant-feed move, divide travel distance by feed to find the time in minutes."}]});
+
+/* ---------- cam-feeds-speeds-3 · Machine limits and actual feed ---------- */
+/* 0 · Process chain, Fill "before". */
+rc98("cam-feeds-speeds-3",0,{p:[
+ {t:"p",x:"The machine may be unable to reach the requested spindle speed or feed rate."},
+ {t:"p",x:"Apply the spindle limit [[before]] choosing the feed rate for the target advance per tooth."},
+ {t:"chain",items:["Request rpm","Apply rpm limit","Find feed","Check feed limit"],hl:1},
+ {t:"p",x:"Each step uses what the machine can actually deliver at the preceding step."}]});
+
+/* 1 · Legend → formula, no interaction. 1,000 converts m/min to mm/min; divide by πD mm/rev, then cap and compute vf. */
+rc98("cam-feeds-speeds-3",1,{p:[
+ {t:"p",x:"For a round tool of diameter $D$ in mm and target edge speed $V_c$ in m/min, first find the required rpm $n_{req}$."},
+ {t:"eq",eq:"n_{req} = 1000 V_c / (πD)"},
+ {t:"p",x:"If $n_{req}$ exceeds the machine's limit $n_{max}$, the actual speed $n$ is capped at $n_{max}$."},
+ {t:"p",x:"Find the required feed $v_f$ in mm/min from $n$, tooth count $z$, and target advance $f_z$ in mm/tooth."},
+ {t:"eq",eq:"v_f = f_z zn"}]});
+
+/* 2 · Compare cases, Guess. fz = vf/(zn); at fixed vf and z, lower n raises fz. At fixed n and z, lower vf lowers fz. */
+rc98("cam-feeds-speeds-3",2,{p:[
+ {t:"p",x:"Consider the same cutter in two cases. In each case, only one machine limit is reached."},
+ {t:"p",x:"With rpm capped and the original feed unchanged, fewer cutting teeth pass per minute. Each tooth gets more advance."},
+ {t:"p",x:"With feed capped and rpm unchanged, the same number of tooth passages shares less advance. The actual feed per tooth drops."}],
+ g:{at:1,q:"The spindle runs slower than requested while feed stays at its original setting. How does actual feed per tooth compare with the target?",o:[
+  ["Higher",1,"Fewer tooth passages share the same distance advanced per minute."],
+  ["Lower",0,"That would happen if feed dropped at fixed rpm. Here the number of tooth passages per minute drops."],
+  ["The same",0,"To keep the same advance per tooth, feed would need to fall in proportion to rpm."]]}});
+
+/* 3 · Worked example, no interaction. 1,000·200/(π·10) = 6,366.20 rpm > 5,000 rpm; π·10·5,000/1,000 = 157.080 m/min. */
+rc98("cam-feeds-speeds-3",3,{p:[
+ {t:"giv",lab:"Round cutter · edge at the rim",rows:[["D","10","mm"],["V_c","200","m/min target"],["n_{max}","5,000","rpm limit"]]},
+ {t:"step",f:"n_{req} = 1000 V_c / (πD)",v:"6,366",u:"rpm"},
+ {t:"step",f:"n = n_{max}",v:"5,000",u:"rpm"},
+ {t:"step",f:"Actual V_c = πDn / 1000",v:"157.1",u:"m/min",fin:1}]});
