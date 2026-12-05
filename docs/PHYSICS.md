@@ -45,8 +45,8 @@ Work happens in a worktree on branch `phys-p1a`, pushed to `main` unit by unit.
 |---|---|---|---|
 | vec | 4/4 | ph-ruler, ph-units, ph-fermi, ph-vec, ph-vecadd | **live** |
 | 1d | 5/5 | ph-pos, ph-vel, ph-acc, ph-suvat, ph-fall, ph-dots (figure) | **live** |
-| 2d | 0/4 | — | next |
-| nl | 0/5 | — | waiting |
+| 2d | 4/4 | ph-shadows, ph-proj, ph-proj-h, ph-river ✓ | **live** |
+| nl | 0/5 | — | next |
 | app | 0/4 | — | waiting |
 | circ | 0/5 | — | waiting |
 | en | 0/5 | — | waiting |
@@ -175,11 +175,11 @@ Demo: the id Claude builds (✓ = built). A lesson whose demo isn't built yet st
 
 | id | lv | T | Title | Teach | Misconception / pitfall | Demo |
 |---|---|---|---|---|---|---|
-| p1-2d-1 | 1 | C | Motion in a plane | position and velocity vectors, x and y independent | a sideways push changes the fall time | ph-shadows |
-| p1-2d-2 | 2 | C | Projectiles from level ground | components of launch velocity, time of flight, max height, range, 45° for max range on level ground | horizontal velocity changes; v = 0 at the top | ph-proj |
-| p1-2d-3 | 3 | C | Launched horizontally or from a height | dropped vs thrown ball land together; solving with the quadratic for t | horizontal speed affects fall time | ph-proj-h |
-| p1-2d-4 | 3 | C | Relative velocity | velocities add as vectors; river crossing, plane in wind | adding speeds as numbers | ph-river |
-| p1c-2d-1 | 4 | K | Projectile path with calculus | r(t), v = dr/dt, a = dv/dt; eliminate t to get the parabola; max range angle by setting a derivative to zero | — | ph-proj |
+| p1-2d-1 | 1 | C | Motion in a plane | position and velocity vectors, x and y independent | a sideways push changes the fall time | ph-shadows ✓ |
+| p1-2d-2 | 2 | C | Projectiles from level ground | components of launch velocity, time of flight, max height, range, 45° for max range on level ground | horizontal velocity changes; v = 0 at the top | ph-proj ✓ |
+| p1-2d-3 | 3 | C | Launched horizontally or from a height | dropped vs thrown ball land together; solving with the quadratic for t | horizontal speed affects fall time | ph-proj-h ✓ |
+| p1-2d-4 | 3 | C | Relative velocity | velocities add as vectors; river crossing, plane in wind | adding speeds as numbers | ph-river ✓ |
+| p1c-2d-1 | 4 | K | Projectile path with calculus | r(t), v = dr/dt, a = dv/dt; eliminate t to get the parabola; max range angle by setting a derivative to zero | — | ph-proj ✓ |
 
 ### Section "Forces"
 
