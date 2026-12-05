@@ -97,7 +97,7 @@ rc98("cad-modeling-3",3,{p:[
  {t:"eq",lab:"Planar mobility",eq:"M = 3(n − 1) − 2j",cap:"Grübler's count with independent joint constraints"},
  {t:"p",x:"Each moving link gets two slides and a turn. Each pin or slider takes away two motions."},
  {t:"step",f:"3(4 − 1) − 2·4",v:"M = 1",fin:1},
- {t:"rel",x:"Four links and four pins leave one free motion."}]});
+ {t:"rel",x:"A four-bar has four links, four pins and one free motion."}]});
 
 /* ---------- cad-modeling-4 · Robust parametric models ---------- */
 /* 0 · Rule in words, no interaction. Span subtracts two e margins; n holes make n − 1 gaps, so pitch = (W − 2e)/(n − 1). */
