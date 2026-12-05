@@ -91,3 +91,18 @@ rc98("cs-data-structures-2",2,{p:[
  {t:"p",x:"With room to add an item, move forward from the head by $count$, the number of stored items."},
  {t:"p",x:"Take the result **modulo** $C$, meaning the remainder after division by $C$. That wraps any index past the end back into the array."}]});
 
+/* ---------- cs-data-structures-3 · Hash collisions and growth ---------- */
+/* 0 · Definition → formula, Fill "the same". A collision occurs when different keys give equal remainders modulo m. */
+rc98("cs-data-structures-3",0,{p:[
+ {t:"p",x:"A **key**, such as a name or ID, identifies an entry. A **hash table** groups entries into slots called buckets."},
+ {t:"p",x:"A **hash function** turns a key into a number $h$. With $m$ buckets, use the remainder of $h$ divided by $m$ to pick the bucket."},
+ {t:"eq",lab:"Bucket index",eq:"h mod m",cap:"nonnegative hash, buckets numbered from zero"},
+ {t:"p",x:"A **collision** happens when different keys land in [[the same]] bucket."},
+ {t:"take",x:"With separate chaining, colliding entries share a list. Search that list for the exact key."}]});
+
+/* 2 · Plain text + figure, Fill "less often". LFIG17: 29 mod 8 = 5, 21 mod 8 = 5, 29 mod 16 = 13, 21 mod 16 = 5. Resize costs sum geometrically: 1 + 2 + … + 2ʲ = 2ʲ⁺¹ − 1. */
+rc98("cs-data-structures-3",2,{p:[
+ {t:"p",x:"When the number of buckets changes, recompute each entry’s bucket index. An entry can keep its index, but the resize still visits all $n$ entries, costing $O(n)$."},
+ {t:"p",x:"At a fixed load threshold, doubling makes resizes happen [[less often]] as the table grows."},
+ {t:"take",x:"Each doubling allows twice as many insertions before the next resize. Averaged over many insertions, resizing adds constant work per insertion, called amortized $O(1)$."}]});
+
