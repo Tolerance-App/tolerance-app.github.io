@@ -22,3 +22,28 @@ rc98("cs1",1,{p:[
   ["About twice as many",0,"Doubling the work fits a full scan. A middle-item check can discard about half the search range."],
   ["About one more",1,"One extra halving brings the larger search range back down to the old size."]]}});
 
+/* ---------- cs2 · Bits and overflow ---------- */
+/* 0 · Definition → value rows, no interaction. One byte is 8 bits; 2⁸ = 256 patterns, with sum of positive bit weights 2⁸ − 1 = 255. */
+rc98("cs2",0,{p:[
+ {t:"p",x:"A **bit** stores either $0$ or $1$. A byte groups $8$ bits."},
+ {t:"p",x:"An **unsigned** integer uses nonnegative weights. The rightmost bit is worth $1$ when set, and each position to its left doubles the weight."},
+ {t:"eq",lab:"Patterns in one byte",eq:"2^8 = 256"},
+ {t:"vt",l:"All bits clear to all bits set",v:"0 to 255"}]});
+
+/* 1 · Terms + Guess (more negative values). 2⁷ = 128 patterns per top-bit state; lower weights sum to 127, so −128…−1 and 0…127 give 128 negatives, 127 positives, one zero. */
+rc98("cs2",1,{p:[
+ {t:"p",x:"**Two’s complement** lets bits represent negative integers. With $8$ bits, the leftmost bit contributes $−128$ when set. The other weights stay positive."},
+ [{t:"pc",l:"Top bit clear",c:"Lower bits contribute 0 to 127",v:"0 to 127"},
+  {t:"pc",l:"Top bit set",c:"Add −128 to that same range",v:"−128 to −1"}],
+ {t:"take",x:"There is one more negative value than positive. Zero uses one of the nonnegative patterns."}],
+ g:{at:1,q:"In this format, which sign has more representable values?",o:[
+  ["More negative values",1,"The top-bit-set patterns are all negative. The other half includes zero."],
+  ["More positive values",0,"The top-bit-clear patterns include zero, which is neither positive nor negative."],
+  ["Equal counts",0,"The two top-bit groups have the same size, but one pattern in the clear group represents zero."]]}});
+
+/* 2 · Rule in words → formula, Fill "wraps around". 255 + 1 = 256 = 2⁸; dividing by 256 leaves remainder 0, and the low 8 bits are all zero. */
+rc98("cs2",2,{p:[
+ {t:"p",x:"**Overflow** happens when the exact result falls outside the range a fixed-width integer can hold."},
+ {t:"p",x:"If an unsigned $8$-bit register keeps just the lowest $8$ bits, addition [[wraps around]] at the end of its range."},
+ {t:"eq",lab:"Result kept in the register",eq:"255 + 1 → 0",cap:"The extra high bit is discarded."}]});
+
