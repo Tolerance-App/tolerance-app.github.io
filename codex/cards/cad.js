@@ -72,10 +72,10 @@ rc98("cad-modeling-2",3,{p:[
 /* ---------- cad-modeling-3 · Assemblies and mates ---------- */
 /* 0 · Terms, Guess (point-to-point distance). 3 slides + 3 spins = 6; 6 − 1 = 5 for nonzero distance; fixed leaves 0. */
 rc98("cad-modeling-3",0,{p:[
- {t:"p",x:"An **assembly** puts parts together. A free rigid part has six motions: slide along each of three axes and spin about each axis."},
- {t:"p",x:"A **mate** is a rule that relates two parts. A fixed part has no free motion."},
- {t:"take",x:"Five freedoms remain. The moving point can travel on a sphere, and the part can still turn about that point."}],
- g:{at:2,q:"One point on the free part must stay a given nonzero distance from a fixed point. How many freedoms are left?",o:[
+ {t:"p",x:"In an **assembly**, a free rigid part can slide along and spin about each of three axes, for six freedoms."},
+ {t:"take",x:"Five freedoms remain. The moving point can travel on a sphere, and the part can still turn about that point."},
+ {t:"p",x:"A **mate** is a rule that relates parts, like the fixed distance in this example. A fixed part has no free motion."}],
+ g:{at:1,q:"One point on the part stays a fixed, nonzero distance from an anchor. How many freedoms remain?",o:[
   ["None",0,"That would fix the part in place. Its point can still move around the fixed point."],
   ["Five",1,"The sphere gives the point two freedoms, and the part keeps three rotations about its point."],
   ["Six",0,"The distance rules out movement toward or away from the fixed point."]]}});
@@ -93,11 +93,11 @@ rc98("cad-modeling-3",2,{p:[
 
 /* 3 · Legend → formula → worked step, no interaction. Four-bar: 3(4 − 1) − 2·4 = 9 − 8 = 1. */
 rc98("cad-modeling-3",3,{p:[
- {t:"vars",lab:"First, the symbols",vars:[["M","mobility, the number of free motions"],["n","links (rigid members), including the fixed ground link"],["j","pin joints that turn or slider joints that slide"]]},
+ {t:"vars",lab:"First, the symbols",vars:[["M","mobility, the number of free motions"],["n","links (rigid members), including the fixed ground link"],["j","number of pin or slider joints"]]},
  {t:"eq",lab:"Planar mobility",eq:"M = 3(n − 1) − 2j",cap:"Grübler's count with independent joint constraints"},
  {t:"p",x:"Each moving link gets two slides and a turn. Each pin or slider takes away two motions."},
  {t:"step",f:"3(4 − 1) − 2·4",v:"M = 1",fin:1},
- {t:"rel",x:"A four-bar needs one input at regular positions."}]});
+ {t:"rel",x:"Four links and four pins leave one free motion."}]});
 
 /* ---------- cad-modeling-4 · Robust parametric models ---------- */
 /* 0 · Rule in words, no interaction. Span subtracts two e margins; n holes make n − 1 gaps, so pitch = (W − 2e)/(n − 1). */
@@ -119,7 +119,7 @@ rc98("cad-modeling-4",2,{p:[
  {t:"p",x:"A **configuration** is a saved variant of one model. Each variant can use its own bracket length or hole pattern."},
  {t:"p",x:"The variants update [[together]] when you edit shared geometry."},
  {t:"p",x:"For example, keep lengths of 50, 75 and 100 mm in the same model. An edit to a shared rib carries across all lengths."},
- {t:"vt",l:"Each of 3 lengths with 2 patterns",v:"6",u:"variants"}]});
+ {t:"vt",l:"3 lengths × 2 patterns",v:"6",u:"variants"}]});
 
 /* 3 · Plain text, Fill "on the model". */
 rc98("cad-modeling-4",3,{p:[
@@ -174,9 +174,8 @@ rc98("cad-sketch-constraints-2",1,{p:[
 
 /* 2 · Rule in words, no interaction. The figure shows W = e + p + e, so e = (W − p)/2; material to edge = e − r. */
 rc98("cad-sketch-constraints-2",2,{p:[
- {t:"p",x:"The center spacing uses part of the width. Symmetry splits the unused width equally into the two center-to-edge distances, labeled $e$."},
- {t:"p",x:"To keep $e$ fixed as the plate widens, subtract both margins from the new width to get the new spacing."},
- {t:"p",x:"For the material left beyond either hole, subtract the hole radius $r$ from $e$."}]});
+ {t:"p",x:"To keep the two equal margins $e$ as the plate widens, subtract both from the new width. The rest is the new center spacing."},
+ {t:"p",x:"The distance from the hole rim to the plate edge is $e − r$, where $r$ is the hole radius."}]});
 
 /* 3 · Worked example, no interaction. 60/2 = 30.0 mm; (100 − 60)/2 = 20.0 mm; 20 − 5 = 15.0 mm. */
 rc98("cad-sketch-constraints-2",3,{p:[
@@ -190,7 +189,8 @@ rc98("cad-sketch-constraints-2",3,{p:[
 rc98("cad-sketch-constraints-3",0,{p:[
  {t:"p",x:"A **redundant** constraint repeats a rule the sketch already follows. A **conflicting** constraint demands a shape that the other rules don't allow."},
  {t:"take",x:"The right-angle rule is redundant. A horizontal edge and a vertical edge already meet at a right angle."},
- {t:"p",x:"For a point with coordinates $x$ and $y$, $2x + 2y = 20$ doubles both sides of $x + y = 10$. Both rules leave the same line of possible positions."}],
+ {t:"p",x:"For a point with coordinates $x$ and $y$, $2x + 2y = 20$ doubles both sides of $x + y = 10$. Both rules leave the same line of possible positions."},
+ {t:"p",x:"A **driving** dimension sets a size. A **driven** dimension reads the size the rules produce."}],
  g:{at:1,q:"You add a 90° angle between two joined edges already constrained horizontal and vertical. What does the new rule do?",o:[
   ["Adds an independent requirement",0,"The two directions already set the angle. This rule fixes no new motion."],
   ["Repeats an existing requirement",1,"Horizontal and vertical directions already meet at 90°."],
@@ -230,9 +230,8 @@ rc98("cad-sketch-constraints-4",0,{p:[
 
 /* 1 · Legend → formula, no interaction. Pythagoras on either half gives h² + (b/2)² = L². */
 rc98("cad-sketch-constraints-4",1,{p:[
- {t:"p",x:"An **isosceles triangle** has two equal sides of length $L$. Center its horizontal base of length $b$ at the origin."},
- {t:"p",x:"The signed height $h$ locates the **apex**, the corner opposite the base."},
- {t:"eq",eq:"h = ±√{L^2 − (b/2)^2}",cap:"Use Pythagoras on either half of a valid triangle."}]});
+ {t:"p",x:"An **isosceles triangle** has equal sides of length $L$ and base length $b$. Its **apex**, the corner opposite the base, sits at signed height $h$."},
+ {t:"eq",eq:"h = ±√{L^2 − (b/2)^2}",cap:"Pythagoras with the horizontal base centered at the origin."}]});
 
 /* 2 · Rule in words, Guess (no solution beyond the flat limit). At b = 2L, b/2 = L and h = 0; b/2 > L makes h² negative. */
 rc98("cad-sketch-constraints-4",2,{p:[
