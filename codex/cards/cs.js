@@ -47,3 +47,26 @@ rc98("cs2",2,{p:[
  {t:"p",x:"If an unsigned $8$-bit register keeps just the lowest $8$ bits, addition [[wraps around]] at the end of its range."},
  {t:"eq",lab:"Result kept in the register",eq:"255 + 1 → 0",cap:"The extra high bit is discarded."}]});
 
+/* ---------- cs-data-structures-1 · Arrays and linked nodes ---------- */
+/* 0 · Terms, no interaction. LFIG84 shows zero-based indexing: fourth position is 4 − 1 = 3, and the final index is n − 1. */
+rc98("cs-data-structures-1",0,{p:[
+ {t:"p",x:"A **data structure** organizes values and their relationships. An **array** puts its values in consecutive slots."},
+ {t:"p",x:"A slot’s position number is its **index**. In zero-based indexing, count how many slots you move from the start."}]});
+
+/* 1 · Terms, no interaction. LFIG17 draws the list; the fourth node is reached after 4 − 1 = 3 next links. */
+rc98("cs-data-structures-1",1,{p:[
+ {t:"p",x:"A **singly linked list** stores each value in a node with one link, called **next**. It points to the following node."},
+ {t:"p",x:"Start at the **head**, the list’s reference to its first node. Follow next links until you reach the node you want."},
+ {t:"p",x:"At the last node, next is **null**, meaning there is nowhere else to go."}]});
+
+/* 2 · Compare → Guess (shift later elements right). In [A, B, C, empty], B goes 1 → 2 and C goes 2 → 3, freeing index 1 for X. */
+rc98("cs-data-structures-1",2,{p:[
+ {t:"p",x:"An array can jump straight to an index. Starting with only the head of a singly linked list, you visit nodes one link at a time."},
+ {t:"p",x:"In a **packed array**, used slots are consecutive. Suppose you have $[A, B, C]$ and a spare slot at the end."},
+ {t:"p",x:"To put $X$ before $B$ and preserve order, move $C$ one slot right, then move $B$ into the slot $C$ left."},
+ {t:"take",x:"The gap can now take $X$. The order is $[A, X, B, C]$."}],
+ g:{at:2,q:"How should the existing items move to make room for X between A and B?",o:[
+  ["Move B and C right",1,"The spare slot lets later items shift right and frees the slot after A."],
+  ["Move A left",0,"A already sits at the first slot, so there is nowhere for it to move left."],
+  ["Leave every item in place",0,"The slot after A is occupied. Appending X would put it after C."]]}});
+
