@@ -12,27 +12,27 @@ rc98("cs1",0,{p:[
  {t:"p",x:"Reading an array slot by its known position takes [[constant]] work as the array grows."},
  {t:"take",x:"That read takes one slot access at any array size. Its growth is $O(1)$."}]});
 
-/* 1 · Terms + Guess (binary search grows by one check per doubling). Halving 2ⁱ i times leaves one; a scan does n checks; two full passes nested do n × n = n². */
+/* 1 · Terms + Guess (binary search grows by one check per doubling). For n ≥ 1, worst case is ⌊log₂ n⌋ + 1 item checks; a scan does n checks; n × n = n². */
 rc98("cs1",1,{p:[
- {t:"p",x:"In a sorted array, **binary search** checks the middle item. If it misses, the order tells you which half can still contain the target."},
- {t:"p",x:"Doubling the array adds about **one** worst-case check. Repeated halving gives logarithmic growth, $O(log n)$."},
+ {t:"p",x:"**Binary search** jumps to the middle of a sorted array. If it misses, it keeps searching the half where the target could still be."},
+ {t:"p",x:"Doubling the array adds one check in the worst case. Counting how often you can halve $n$ gives logarithmic growth, $O(log n)$."},
  {t:"p",x:"A **scan** checks each of the $n$ items once in a full pass. That is linear growth, $O(n)$."},
  {t:"p",x:"If an inner loop checks all $n$ items for each of $n$ outer iterations, there are $n × n$ checks. That is quadratic growth, $O(n^2)$."}],
  g:{at:1,q:"Double the sorted array size. How does the worst-case number of binary-search checks change?",o:[
-  ["About twice as many",0,"Doubling the work fits a full scan. A middle-item check can discard about half the search range."],
-  ["About one more",1,"One extra halving brings the larger search range back down to the old size."]]}});
+  ["Twice as many checks",0,"A full scan doubles its work. Binary search can discard about half the range in one check."],
+  ["One more check",1,"The first check brings the larger search range back down to the old size."]]}});
 
 /* ---------- cs2 · Bits and overflow ---------- */
 /* 0 · Definition → value rows, no interaction. One byte is 8 bits; 2⁸ = 256 patterns, with sum of positive bit weights 2⁸ − 1 = 255. */
 rc98("cs2",0,{p:[
  {t:"p",x:"A **bit** stores either $0$ or $1$. A byte groups $8$ bits."},
  {t:"p",x:"An **unsigned** integer uses nonnegative weights. The rightmost bit is worth $1$ when set, and each position to its left doubles the weight."},
- {t:"eq",lab:"Patterns in one byte",eq:"2^8 = 256"},
+ {t:"eq",lab:"Patterns in one byte",eq:"2^8 = 256",cap:"Each of the eight positions has two possible bit values."},
  {t:"vt",l:"All bits clear to all bits set",v:"0 to 255"}]});
 
 /* 1 · Terms + Guess (more negative values). 2⁷ = 128 patterns per top-bit state; lower weights sum to 127, so −128…−1 and 0…127 give 128 negatives, 127 positives, one zero. */
 rc98("cs2",1,{p:[
- {t:"p",x:"**Two’s complement** lets bits represent negative integers. With $8$ bits, the leftmost bit contributes $−128$ when set. The other weights stay positive."},
+ {t:"p",x:"A **signed** integer can be negative. In 8-bit **two’s complement**, the leftmost bit has weight $−128$. The other weights stay positive."},
  [{t:"pc",l:"Top bit clear",c:"Lower bits only",v:"0 to 127"},
   {t:"pc",l:"Top bit set",c:"Subtract 128",v:"−128 to −1"}],
  {t:"take",x:"There is one more negative value than positive. Zero uses one of the nonnegative patterns."}],
@@ -59,9 +59,9 @@ rc98("cs-data-structures-1",1,{p:[
  {t:"p",x:"Start at the **head**, the list’s reference to its first node. Follow next links until you reach the node you want."},
  {t:"p",x:"At the last node, next is **null**, meaning there is nowhere else to go."}]});
 
-/* 2 · Compare → Guess (shift later elements right). In [A, B, C, empty], B goes 1 → 2 and C goes 2 → 3, freeing index 1 for X. */
+/* 2 · Compare → Guess (shift later elements right). The fourth node is 4 − 1 links from the head. In [A, B, C, empty], B goes 1 → 2 and C goes 2 → 3. */
 rc98("cs-data-structures-1",2,{p:[
- {t:"p",x:"An array can jump straight to an index. Starting with only the head of a singly linked list, you visit nodes one link at a time."},
+ {t:"p",x:"An array can jump straight to an index. Starting at a list’s head, reaching its fourth node takes three next links."},
  {t:"p",x:"In a **packed array**, used slots are consecutive. Suppose you have $[A, B, C]$ and a spare slot at the end."},
  {t:"p",x:"To put $X$ before $B$ and preserve order, move $C$ one slot right, then move $B$ into the slot $C$ left."},
  {t:"take",x:"The gap can now take $X$. The order is $[A, X, B, C]$."}],
@@ -88,68 +88,69 @@ rc98("cs-data-structures-2",1,{p:[
 /* 2 · Rule in words, no interaction. LFIG17 supplies (6 + 3) mod 8 = 9 mod 8 = 1; occupied slots are 6, 7 and 0. */
 rc98("cs-data-structures-2",2,{p:[
  {t:"p",x:"A **circular queue** uses an array as a ring. Its **head** marks the front, and its capacity $C$ is the number of slots."},
- {t:"p",x:"If there’s room, add the item count to the head index. Taking the sum **modulo** $C$ gives its remainder after division by $C$."}]});
+ {t:"p",x:"If there’s room, add the item count to the head index. For the next insertion index, take that sum **modulo** $C$, the remainder after division by $C$."}]});
 
 /* ---------- cs-data-structures-3 · Hash collisions and growth ---------- */
 /* 0 · Definition → formula, Fill "the same". A collision occurs when different keys give equal remainders modulo m. */
 rc98("cs-data-structures-3",0,{p:[
- {t:"p",x:"A **key**, such as a name or ID, identifies an entry. A **hash table** groups entries into slots called buckets."},
- {t:"p",x:"A **hash function** turns a key into a number $h$. With $m$ buckets, use the remainder of $h$ divided by $m$ to pick the bucket."},
- {t:"eq",lab:"Bucket index",eq:"h mod m",cap:"nonnegative hash, buckets numbered from zero"},
- {t:"p",x:"A **collision** happens when different keys land in [[the same]] bucket."},
- {t:"take",x:"With separate chaining, colliding entries share a list. Search that list for the exact key."}]});
+ {t:"p",x:"A **key** identifies an entry. A **hash table** groups entries into **buckets**."},
+ {t:"p",x:"A **hash function** turns a key into a nonnegative number $h$. Let $m$ count the buckets."},
+ {t:"p",x:"Different keys **collide** when they land in [[the same]] bucket."},
+ {t:"eq",lab:"Bucket index",eq:"h mod m",cap:"Remainder of h divided by m. Buckets start at zero."},
+ {t:"p",x:"With **separate chaining**, colliding keys share a list. **Load factor** averages list length over all buckets."}]});
 
 /* 2 · Plain text + figure, Fill "constant". LFIG17: 29 mod 8 = 5, 21 mod 8 = 5, 29 mod 16 = 13, 21 mod 16 = 5. At a fixed load threshold the resize costs sum geometrically: 1 + 2 + … + 2ʲ = 2ʲ⁺¹ − 1. */
 rc98("cs-data-structures-3",2,{p:[
- {t:"p",x:"A resize recomputes all $n$ bucket indices in $O(n)$ time. With doubling, resizes add [[constant]] work per insertion on average."},
- {t:"p",x:"At a fixed load factor limit, each doubling allows twice as many inserts before the next resize. The average is **amortized** $O(1)$."}]});
+ {t:"p",x:"Double the bucket count at the same load factor each time. Resizing adds [[constant]] work per insertion on average."},
+ {t:"p",x:"Each resize computes one new bucket index per entry, taking $O(n)$ time for $n$ entries. Doubling gives twice as many inserts between resizes. This is **amortized** $O(1)$ resize work per insert."}]});
 
 /* ---------- cs-data-structures-4 · Ordered structure tradeoffs ---------- */
 /* 0 · Definition → Guess (arbitrary-key search can be linear). The root takes one read; an update follows at most one logarithmic-height path; a search may inspect all n keys. */
 rc98("cs-data-structures-4",0,{p:[
- {t:"p",x:"In a **binary min-heap**, no parent key exceeds either child’s key. The smallest key sits at the **root**, the top node."},
- {t:"p",x:"An arbitrary key can be in either branch. Without a separate index, a lookup can inspect all $n$ keys, so its worst case is $O(n)$."},
- {t:"p",x:"Reading the root takes one access, $O(1)$."},
+ {t:"p",x:"A **binary min-heap** is a tree. Each node has up to two children with keys at least as large as its own. The top node is the **root**."},
+ {t:"p",x:"A search can have to check both branches and inspect all $n$ keys. Its worst case is $O(n)$."},
+ {t:"p",x:"The smallest key is at the root. Reading it takes one access, $O(1)$."},
  {t:"p",x:"Levels fill from top to bottom and left to right, keeping the tree short. Inserting a key or removing the minimum repairs one path, taking $O(log n)$."}],
- g:{at:1,q:"How many keys might you check to find a specified key other than the minimum?",o:[
-  ["Only the root",0,"The root gives direct access to the minimum. Other keys are stored below it."],
-  ["Only one path",0,"The heap orders parents against children. It gives no left-versus-right rule for picking a branch."],
-  ["All the keys",1,"Both branches can contain the target, so a search may inspect the whole heap."]]}});
+ g:{at:1,q:"With no separate key index, how much of the heap might a search check in the worst case?",o:[
+  ["Only the root",0,"The root gives direct access to the minimum. Other keys can be stored below it."],
+  ["Only one path",0,"The heap orders parents and children, but that order alone cannot tell you which branch holds the target."],
+  ["The whole heap",1,"Both branches can contain a candidate key, so a search may check every node."]]}});
 
 /* 1 · Terms → range cost, no interaction. LFIG17 shows search-tree order; one boundary search costs O(log n), then reporting k matches adds O(k). */
 rc98("cs-data-structures-4",1,{p:[
- {t:"p",x:"In a **binary search tree**, key order tells you which branch to search."},
- {t:"p",x:"A **balanced** tree stays short. Looking up, adding or deleting a key takes $O(log n)$ for $n$ keys."},
- {t:"p",x:"For a range, find its lower end, then visit matches in order. Reporting $k$ matches takes $O(log n + k)$."}]});
+ {t:"p",x:"In a **binary search tree** with distinct keys, smaller keys go left and larger keys go right at each node."},
+ {t:"p",x:"A **balanced** tree keeps paths short. For $n$ keys, lookup, insertion and deletion take $O(log n)$."},
+ {t:"p",x:"Find the first key in the range, then visit matches in order. Reporting $k$ matches takes $O(log n + k)$."}]});
 
 /* 2 · Compare → process, Fill "shifting". Array insertion can move all n items; n arrivals × O(log k) = O(n log k) for 2 ≤ k ≤ n. For k = 1, tracking the maximum takes O(n). */
 rc98("cs-data-structures-4",2,{p:[
  {t:"p",x:"A sorted array supports binary search in $O(log n)$. Inserting in order can require [[shifting]] later items to make room."},
  {t:"p",x:"Inserting near the front can move nearly all $n$ items. That is $O(n)$ work even with spare capacity."},
- {t:"p",x:"To keep the $k$ largest values from a stream, fill a min-heap with the first $k$. Its root is the smallest retained value."},
- {t:"p",x:"Replace the root when a larger value arrives. Keeping at least two values, $n$ arrivals take $O(n log k)$ in total. For one value, just track the maximum."}]});
+ {t:"p",x:"To keep the $k$ largest of $n$ arrivals, insert the first $k$ into a min-heap one at a time. Its root is the smallest retained value."},
+ {t:"p",x:"Replace the root when a larger value arrives. For $2 ≤ k ≤ n$, the total work is $O(n log k)$. For $k = 1$, just track the maximum."}]});
 
 /* ---------- cs-networking-1 · Packets and network layers ---------- */
 /* 0 · Terms, Fill "between networks". Each frame carries the packet across one local link. */
 rc98("cs-networking-1",0,{p:[
  {t:"p",x:"A network sends data in chunks. An **IP packet** is a chunk labeled with addresses used by the Internet Protocol (IP)."},
  {t:"p",x:"A **router** forwards IP packets [[between networks]]."},
- {t:"p",x:"The **link layer** wraps the packet in a **frame** for one local link. The frame’s link address identifies the receiving device on that link."}]});
+ {t:"p",x:"The **link layer** wraps the packet in a **frame** for one local link, the connection to the next device."},
+ {t:"p",x:"To forward a packet to another network, a router removes the incoming frame and wraps the packet for the next link."}]});
 
 /* 1 · Process in words, no interaction. LFIG17 draws the nested wrappers. */
 rc98("cs-networking-1",1,{p:[
- {t:"p",x:"On the sender, application data passes through transport, then IP, then the link layer."},
- {t:"p",x:"Each layer adds information its receiver needs around the data it was given. This wrapping is called **encapsulation**."}]});
+ {t:"p",x:"An application is the program sending the data. The **transport layer** moves data between programs on different hosts, or networked devices."},
+ {t:"p",x:"On the sender, data passes from application to transport to IP to link. Each adds control information. This wrapping is **encapsulation**."}]});
 
-/* 2 · Terms + Guess (destination port). Destination IP stays the same for both services; the destination transport port distinguishes them. */
+/* 2 · Terms + Guess (same host, different service). With the host and protocol fixed, changing the destination port can select a different service. */
 rc98("cs-networking-1",2,{p:[
- {t:"p",x:"An **IP address** identifies a destination at the network layer. The **transport layer** delivers data to and from programs on hosts."},
- {t:"p",x:"A **transport port** is a number that helps identify a service endpoint, the place where a program receives transport data on the host."},
- {t:"take",x:"A router picks the next hop using network information such as the destination IP address."}],
- g:{at:1,q:"Two services share the same host and IP address. Which number tells transport which service should receive the data?",o:[
-  ["Destination IP address",0,"The destination IP is the same for both services. It gets the packet to the host."],
-  ["Destination transport port",1,"The destination port distinguishes service endpoints using the same transport protocol on that host."],
-  ["Local link address",0,"A link address delivers a frame across the local link. It identifies the next device on that link."]]}});
+ {t:"p",x:"A router uses the destination IP address to send a packet toward the right host. A **port** is a number carried by the transport protocol."},
+ {t:"p",x:"Changing the destination port can reach a different service on the same host. A **service endpoint** is where a program receives the data."},
+ {t:"take",x:"A frame’s link address identifies the receiving device on the current link."}],
+ g:{at:1,q:"You send to the same IP address with the same transport protocol, but change the destination port. Which destination could change?",o:[
+  ["The host",0,"The IP address stays the same, so the data is still going to that host."],
+  ["The service on the host",1,"A different destination port can identify a different service endpoint on that host."],
+  ["The device taking the next frame",0,"The link address selects a device on the local link. The destination port assigns data to an endpoint at the destination host."]]}});
 
 /* ---------- cs-networking-2 · Transmission and propagation ---------- */
 /* 0 · Terms + Guess (only transmission halves). L/(2R) = (L/R)/2; d/v is unchanged. */
@@ -170,28 +171,28 @@ rc98("cs-networking-2",1,{p:[
 /* 2 · Worked example, no interaction. 1 Mb/s = 10⁶ bits/s. 500 × 8 = 4,000 bits; 4,000/(4 × 10⁶) s = 1.00 ms; 2 × (1.00 + 0.250) ms = 2.50 ms. */
 rc98("cs-networking-2",2,{p:[
  {t:"p",x:"With no other delays, the last bit arrives after $t_x + t_p$ on each link. A **store-and-forward** router waits for that bit before sending onward."},
- {t:"giv",lab:"Two identical links",rows:[["L","500","bytes"],["R","4","Mb/s"],["t_p","0.250","ms per link"]]},
- {t:"p",x:"The packet is $4,000$ bits. Here $1$ Mb/s is one million bits per second."},
+ {t:"giv",lab:"Two identical links",rows:[["","500","bytes per packet"],["R","4","Mb/s"],["t_p","0.250","ms per link"]]},
+ {t:"p",x:"The packet length $L$ is $4,000$ bits. Here $1$ Mb/s is one million bits per second."},
  {t:"step",f:"t_x = L / R",v:"1.00",u:"ms per link"},
  {t:"step",f:"2 × (1.00 + 0.250)",v:"2.50",u:"ms total",fin:1}]});
 
 /* ---------- cs-networking-3 · Windows and throughput limits ---------- */
 /* 0 · Plain text, Fill "wait". Once outstanding data fills the window, an acknowledgment frees space for more. */
 rc98("cs-networking-3",0,{p:[
- {t:"p",x:"An **acknowledgment** is a reply confirming that data arrived. **Round-trip time** ($RTT$) counts seconds from sending data to getting that reply."},
- {t:"p",x:"The **sliding window**, $W$, limits how many bytes can be sent while still waiting for their replies."},
+ {t:"p",x:"An **acknowledgment** is a reply confirming that data arrived. **Round-trip time** ($RTT$) runs from sending data to receiving that reply."},
+ {t:"p",x:"The **sliding window**, $W$, caps how many bytes can be sent and still be waiting for acknowledgment."},
  {t:"p",x:"When the window fills, even a fast sender has to [[wait]]."},
  {t:"take",x:"An acknowledgment frees room in the window so the sender can send more data."}]});
 
 /* 1 · Legend → formula, no interaction. LFIG17 already shows the acknowledgment wait; W bytes per RTT is 8W bits per RTT. */
 rc98("cs-networking-3",1,{p:[
- {t:"p",x:"**Throughput** is the delivered bit rate. The slowest link’s rate $R$ and the bits per round trip both limit it."},
- {t:"eq",lab:"Throughput ceiling in bits/s",eq:"min(R, 8W/RTT)",cap:"Steady transfer, no losses or overhead."}]});
+ {t:"p",x:"**Throughput** is the delivered bit rate. The slowest link’s rate $R$ and the window each cap it."},
+ {t:"eq",lab:"Throughput ceiling in bits/s",eq:"min(R, 8W/RTT)",cap:"Steady transfer, fixed RTT in seconds, 8 bits/byte, no losses or overhead."}]});
 
 /* 2 · Rule → worked value, Guess (minimum window doubles). 8 Mb/s = 8 × 10⁶ bits/s; 8 × 10⁶ × 0.1 ÷ 8 = 100,000 bytes. Twice R needs 200,000 bytes at the same RTT. */
 rc98("cs-networking-3",2,{p:[
  {t:"p",x:"To use the full link rate, the window must cover the data the sender can put on the link during one round trip."},
- {t:"eq",lab:"Window for the full link rate",eq:"W ≥ R · RTT / 8",cap:"At fixed RTT, doubling the rate doubles the required window."},
+ {t:"eq",lab:"Window for the full link rate",eq:"W ≥ R · RTT / 8",cap:"Under the same ideal model, doubling R at fixed RTT doubles the minimum window."},
  {t:"giv",lab:"Example link",rows:[["R","8","Mb/s"],["RTT","0.100","s"]]},
  {t:"step",f:"8 × 10^6 × 0.100 / 8",v:"100,000",u:"bytes",fin:1}],
  g:{at:1,q:"The link rate doubles and RTT stays fixed. How does the minimum window for full use change?",o:[
@@ -202,7 +203,7 @@ rc98("cs-networking-3",2,{p:[
 /* ---------- cs-networking-4 · Retries and duplicate operations ---------- */
 /* 0 · Scenario + Guess (job status is unknown). A retry after a successful creation can produce one original plus one duplicate. */
 rc98("cs-networking-4",0,{p:[
- {t:"p",x:"A **client**, the program making a request, asks a server to create a job. It receives no response before it gives up waiting."},
+ {t:"p",x:"A **client** program asks a **server** to create a job. The server handles requests, but the client gets no reply before it stops waiting."},
  {t:"p",x:"The job’s status is unknown. The request may never have arrived, or the job may exist and the response may have been lost."},
  {t:"p",x:"Creating a new job on each call is **non-idempotent**. Repeating the request can change the result by creating another job, even with reliable byte delivery on each connection."}],
  g:{at:1,q:"What does the missing response tell the client about the job?",o:[
@@ -213,7 +214,7 @@ rc98("cs-networking-4",0,{p:[
 /* 1 · Terms, no interaction. LFIG17 draws the atomic commit and same-key replay. */
 rc98("cs-networking-4",1,{p:[
  {t:"p",x:"An **idempotency key** identifies one operation across retries. A **durable** record survives restart."},
- {t:"p",x:"An **atomic commit** saves the effect and record together or saves neither. After the record expires, a retry can run again."}]});
+ {t:"p",x:"An **atomic commit** saves the effect and record together or saves neither. Once the record expires, the server loses its way to recognize an old retry."}]});
 
 /* 2 · Process in words, Fill "again". With separate writes, one committed effect plus one retried effect can leave two effects. */
 rc98("cs-networking-4",2,{p:[
