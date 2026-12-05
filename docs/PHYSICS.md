@@ -54,8 +54,8 @@ Work happens in a worktree on branch `phys-p1a`, pushed to `main` unit by unit.
 | rot | 4/4 | ph-wheel, ph-inertia, ph-race | **live** |
 | tq | 4/4 | ph-wrench, ph-seesaw, ph-pulley, ph-skater | **live** |
 | osc | 4/4 | ph-spring, ph-pendulum, ph-resonance | **live** |
-| wav | 0/5 | — | next |
-| fl | 0/4 | — | waiting |
+| wav | 5/5 | ph-wave, ph-superpose, ph-standing, ph-db, ph-doppler | **live** |
+| fl | 0/4 | — | next |
 | th | 0/5 | — | waiting |
 | td | 0/4 | — | waiting |
 
@@ -280,11 +280,11 @@ Demo: the id Claude builds (✓ = built). A lesson whose demo isn't built yet st
 
 | id | lv | T | Title | Teach | Misconception / pitfall | Demo |
 |---|---|---|---|---|---|---|
-| p1-wav-1 | 1 | C | What a wave is | energy moves, the medium doesn't travel; transverse and longitudinal; v = fλ | the material travels with the wave | ph-wave |
-| p1-wav-2 | 2 | C | Wave speed and superposition | v = √(T/μ) on a string, interference, beats | a higher frequency travels faster | ph-superpose |
-| p1-wav-3 | 2 | C | Standing waves | nodes and antinodes, harmonics on a string, open and closed pipes, instruments | — | ph-standing |
-| p1-wav-4 | 3 | C | Sound intensity and decibels | intensity ∝ 1/r², β = 10 log(I/I₀), +10 dB = ×10 intensity | twice as far = half the intensity | ph-db |
-| p1-wav-5 | 3 | C | The Doppler effect | moving source and observer, sirens, radar guns | the pitch rises as it gets closer (it's constant while approaching) | ph-doppler |
+| p1-wav-1 | 1 | C | What a wave is | energy moves, the medium doesn't travel; transverse and longitudinal; v = fλ | the material travels with the wave | ph-wave ✓ |
+| p1-wav-2 | 2 | C | Wave speed and superposition | v = √(T/μ) on a string, interference, beats | a higher frequency travels faster | ph-superpose ✓ |
+| p1-wav-3 | 2 | C | Standing waves | nodes and antinodes, harmonics on a string, open and closed pipes, instruments | — | ph-standing ✓ |
+| p1-wav-4 | 3 | C | Sound intensity and decibels | intensity ∝ 1/r², β = 10 log(I/I₀), +10 dB = ×10 intensity | twice as far = half the intensity | ph-db ✓ |
+| p1-wav-5 | 3 | C | The Doppler effect | moving source and observer, sirens, radar guns | the pitch rises as it gets closer (it's constant while approaching) | ph-doppler ✓ |
 | p1c-wav-1 | 4 | K | The wave function | y(x,t) = A sin(kx − ωt), k and ω, transverse velocity ∂y/∂t, the wave equation | wave speed and particle speed the same | ph-wave |
 
 ### Section "Fluids and heat"
