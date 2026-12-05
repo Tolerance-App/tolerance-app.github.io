@@ -98,3 +98,53 @@ rc98("cam-feeds-3",3,{p:[
  {t:"step",f:"Q = a_p a_e v_f",v:"30,000",u:"mm^3/min"},
  {t:"step",f:"30,000 ÷ 60",v:"500",u:"mm^3/s"},
  {t:"step",f:"P ≈ 0.7 × 500",v:"350",u:"W",fin:1}]});
+
+/* ---------- cam-feeds-4 · Chip thinning and stickout ---------- */
+/* 0 · Terms → value rows, Fill "as a fraction of". 0.5 = 1/2; 0.1 = 1/10. */
+rc98("cam-feeds-4",0,{p:[
+ {t:"p",x:"**Radial engagement** $a_e$ is how far the cutter steps sideways into the material. The cutter diameter is $D$."},
+ {t:"p",x:"Write the width of the cut [[as a fraction of]] the diameter."},
+ [{t:"vt",l:"Half the tool diameter",v:"a_e / D = 0.5"},
+  {t:"vt",l:"A tenth of the diameter",v:"a_e / D = 0.1"}]]});
+
+/* 1 · Terms, no interaction. With a round cutter the chip reaches fz at 90°; the arc reaches 90° starting at ae/D = 1/2. */
+rc98("cam-feeds-4",1,{p:[
+ {t:"p",x:"**Programmed chip load** $f_z$ is how far the cutter advances per tooth, in mm/tooth."},
+ {t:"p",x:"For a round cutter with a small advance per tooth, a cut at least half a diameter wide includes the angle where the chip reaches that full thickness."}]});
+
+/* 2 · Cause and effect, no interaction. */
+rc98("cam-feeds-4",2,{p:[
+ {t:"p",x:"In a light side cut, each tooth passes through a short arc of material."},
+ {t:"p",x:"That arc misses the angle where the chip would reach full programmed thickness."},
+ {t:"p",x:"The maximum thickness $h_{ex}$ is smaller than $f_z$. This is **radial chip thinning**."}]});
+
+/* 3 · Legend → formula → value rows, Guess. R = D/2, cos θ = (R−ae)/R = 1−2r; sin θ = 2√(r(1−r)); k(.5)=1, k(.1)=.600. */
+rc98("cam-feeds-4",3,{p:[
+ {t:"p",x:"Let $r = a_e / D$ be the engaged fraction and $k$ the fraction of programmed chip load the tooth reaches."},
+ [{t:"eq",eq:"k = 2√{r(1 − r)}",cap:"Round cutter, $0 < r ≤ 0.5$, with $f_z$ small compared with $D$"},
+  {t:"eq",eq:"h_{ex} = k f_z",cap:"Maximum chip thickness in mm"}],
+ [{t:"vt",l:"Tenth width · $r = 0.1$",v:"k = 0.600"},
+  {t:"vt",l:"Half width · $r = 0.5$",v:"k = 1"}]],
+ g:{at:2,q:"At a tenth of the tool diameter, what fraction of the programmed thickness does the chip reach?",o:[
+  ["10%",0,"Ten percent is the fraction of the diameter engaged. It goes into the square-root relation to get the thickness fraction."],
+  ["60%",1,"The square root of 0.1 times 0.9 is 0.3. Twice that gives 0.6."],
+  ["100%",0,"Full thickness starts at half-width engagement, where the factor reaches one."]]}});
+
+/* 4 · Rule in words → formula, Fill "divide by". Invert hex = k fz; fixed engagement gives the same k. */
+rc98("cam-feeds-4",4,{p:[
+ {t:"p",x:"A cutting edge is slightly rounded. Below a minimum chip thickness it can rub, make heat and spoil the finish. **Flank wear** wears away the side of the cutting edge."},
+ {t:"p",x:"To set the programmed chip load for a target chip thickness, [[divide by]] the thinning factor."},
+ {t:"eq",eq:"f_z = h_{ex} / k",cap:"Use the target thickness $h_{ex}$ and the factor $k$ at the chosen width."},
+ {t:"p",x:"At the same rpm, a larger programmed chip load takes a higher feed rate. Stay within the tool and machine limits."}]});
+
+/* 5 · Scaling, Guess. δ = FL³/(3EI), I = πD⁴/64; (1+.50)³ = 3.375; stiffness ratio (10/6)⁴ = 7.716. */
+rc98("cam-feeds-4",5,{p:[
+ {t:"p",x:"**Stickout** $L$ is the length past the holder. Model the tool as a solid round beam gripped at one end and pushed sideways at its tip."},
+ [{t:"eq",eq:"δ ∝ L^3 / D^4",cap:"Tip deflection δ at the same tip force and tool material"},
+  {t:"vt",l:"Stickout up 50% · same $D$",v:"3.38×",u:"deflection"}],
+ {t:"p",x:"**Stiffness** is force per unit deflection. At the same stickout, the model gives a 10 mm tool about 7.72 times the stiffness of a 6 mm tool."}],
+ g:{at:1,q:"Leave the diameter fixed and increase stickout by 50%. How much does the tip now deflect?",o:[
+  ["1.5× as much",0,"That would scale deflection directly with length. A tip-loaded beam bends in proportion to length cubed."],
+  ["2.25× as much",0,"That squares the length ratio. A tip-loaded beam's deflection uses the cube of that ratio."],
+  ["About 3.38× as much",1,"The cube of the length ratio gives the deflection ratio."]]}});
+
