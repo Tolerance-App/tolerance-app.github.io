@@ -41,3 +41,31 @@ rc98("cam-feeds-1",4,{p:[
   ["Stainless steel",0,"Many stainless alloys keep more heat near the edge, limiting cutting speed."],
   ["Aluminum alloy",1,"Aluminum alloys usually cut with relatively low resistance and carry heat away well."]]}});
 
+/* ---------- cam-feeds-2 · Feed rate and chip load ---------- */
+/* 0 · Terms → compare pair, Fill "too thin". */
+rc98("cam-feeds-2",0,{p:[
+ {t:"p",x:"Programmed **chip load** $f_z$ is the advance per cutting tooth, in mm/tooth. How thick the chip actually gets also depends on how much of the tool is in the cut."},
+ {t:"p",x:"When the chip is [[too thin]], the edge can rub and heat the work."},
+ {t:"p",x:"A rubbing edge slides over material it is barely removing. An overly thick chip can overload or break that edge."}]});
+
+/* 1 · Terms, no interaction. The figure shows vf = n·z·fz; (rev/min)·(teeth/rev)·(mm/tooth) = mm/min. */
+rc98("cam-feeds-2",1,{p:[
+ {t:"p",x:"**Feed rate** $v_f$ is how fast the tool advances through the work, in mm/min."},
+ {t:"p",x:"Count the teeth passing each minute using spindle speed $n$ in rpm and tooth count $z$. Multiply by the programmed advance $f_z$ per tooth."}]});
+
+/* 2 · Cause and effect, Guess. At fixed feed and tooth count, doubling n gives fz′ = vf/(2nz) = fz/2. */
+rc98("cam-feeds-2",2,{p:[
+ {t:"p",x:"Toolmakers specify a chip-load range to keep the force on the edge in a usable range. Cutting speed also affects how much heat reaches the edge."},
+ {t:"p",x:"At the same feed, doubling spindle speed halves the advance per tooth. A thin chip can turn a cut into rubbing."},
+ {t:"p",x:"In a cut that is rubbing because feed per tooth is too low, raising feed within the tool's range can restore chip thickness. Squeal and dust-like chips can be clues."}],
+ g:{at:1,q:"Double the rpm of the same tool and leave the feed rate fixed. What happens to the programmed chip load?",o:[
+  ["It doubles",0,"More teeth pass each minute. The same total advance is shared among more teeth."],
+  ["It stays the same",0,"A fixed feed holds advance per minute steady. The number of tooth passages per minute changes."],
+  ["It halves",1,"Twice as many tooth passages share the same advance per minute."]]}});
+
+/* 3 · Worked example, no interaction. 3,000 rev/min × 3 teeth/rev = 9,000 teeth/min; 9,000 × 0.05 mm/tooth = 450 mm/min. */
+rc98("cam-feeds-2",3,{p:[
+ {t:"giv",lab:"Steady milling feed",rows:[["n","3,000","rpm"],["z","3","teeth"],["f_z","0.0500","mm/tooth"]]},
+ {t:"step",f:"nz = 3,000 × 3",v:"9,000",u:"teeth/min"},
+ {t:"step",f:"v_f = nz f_z",v:"450",u:"mm/min",fin:1}]});
+
