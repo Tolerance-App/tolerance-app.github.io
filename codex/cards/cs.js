@@ -131,3 +131,25 @@ rc98("cs-data-structures-4",2,{p:[
  {t:"p",x:"To keep the $k$ largest values from a stream, fill a min-heap with the first $k$. Its root is the smallest retained value."},
  {t:"p",x:"Replace the root when a larger value arrives. Keeping at least two values, $n$ arrivals take $O(n log k)$ in total. For one value, just track the maximum."}]});
 
+/* ---------- cs-networking-1 · Packets and network layers ---------- */
+/* 0 · Terms, Fill "between networks". Each frame carries the packet across one local link. */
+rc98("cs-networking-1",0,{p:[
+ {t:"p",x:"A network sends data in chunks. An **IP packet** is a chunk labeled with addresses used by the Internet Protocol (IP)."},
+ {t:"p",x:"A **router** forwards IP packets [[between networks]]."},
+ {t:"p",x:"For each step to the next device, the **link layer** puts the packet inside a **frame** that carries it across that local link."}]});
+
+/* 1 · Process in words, no interaction. LFIG17 draws the nested wrappers. */
+rc98("cs-networking-1",1,{p:[
+ {t:"p",x:"On the sender, application data passes through transport, then IP, then the link layer."},
+ {t:"p",x:"Each layer adds information its receiver needs around the data it was given. This wrapping is called **encapsulation**."}]});
+
+/* 2 · Terms + Guess (destination port). Destination IP stays the same for both services; the destination transport port distinguishes them. */
+rc98("cs-networking-1",2,{p:[
+ {t:"p",x:"An **IP address** identifies a destination at the network layer. The **transport layer** delivers data to and from programs on hosts."},
+ {t:"p",x:"A **transport port** is a number that helps identify a service endpoint, the place where a program receives transport data on the host."},
+ {t:"take",x:"A router picks the next hop using network information such as the destination IP address."}],
+ g:{at:1,q:"Two services share the same host and IP address. Which number tells transport which service should receive the data?",o:[
+  ["Destination IP address",0,"The destination IP is the same for both services. It gets the packet to the host."],
+  ["Destination transport port",1,"The destination port distinguishes service endpoints using the same transport protocol on that host."],
+  ["Local link address",0,"A link address delivers a frame across the local link. It identifies the next device on that link."]]}});
+
