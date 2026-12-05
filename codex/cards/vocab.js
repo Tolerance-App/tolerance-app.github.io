@@ -36,3 +36,20 @@ rc98("vocab2",1,{p:[
   ["Always a gap",1,"The smallest H hole is at nominal size. Even the largest g shaft is below nominal."],
   ["Gap or overlap",0,"That can happen when size bands overlap. The H hole's band lies above the g shaft's band."],
   ["Always overlap",0,"That would require the shaft to be larger than the hole. The g shaft is below nominal."]]}});
+
+/* ---------- vocab3 · Gears and drawings ---------- */
+/* 0 · Definition → consequence, Guess (lost motion on reversal). */
+rc98("vocab3",0,{p:[
+ {t:"p",x:"**Backlash** is clearance between mating tooth flanks, the sides of gear teeth. A little clearance helps the gears turn without binding."},
+ {t:"p",x:"On reversal the driving gear moves through the gap before the opposite tooth flanks meet. The driven gear can briefly stay still."},
+ {t:"take",x:"That delay in picking up the load is lost motion."}],
+ g:{at:1,q:"Reverse the driving gear under a light resisting load. When does the driven gear start to follow?",o:[
+  ["After a short delay",1,"The driving teeth cross the clearance before pushing on the opposite flanks."],
+  ["As soon as it reverses",0,"The flanks that were touching separate first. The opposite flanks still have a gap to close."]]}});
+
+/* 1 · Terms → example, Fill "relative to". */
+rc98("vocab3",1,{p:[
+ {t:"p",x:"A **datum feature** is a real part surface or shape picked as a reference, such as the flat base of a bracket."},
+ {t:"p",x:"A **datum** is the ideal reference taken from that feature, such as a perfectly flat plane established from the base."},
+ {t:"p",x:"Inspectors check other features [[relative to]] the datums called out on the drawing."},
+ {t:"p",x:"For example, inspectors can set the base on a flat plate and check a hole's height from that plane."}]});
