@@ -405,6 +405,10 @@ Plan and checklist: `docs/UI_POLISH_PLAN.md`.
   never remove it, or `rise` replays). `hap171(kind)` is the one vibration helper (Android; Capacitor replaces it
   later). "Last one ·" is a prefix on the line above the question (Seth's pick), not in placement. Home's roll
   remembers the old numbers in `CH171`, never in `st`.
+- **b172 toasts, undo, sheets, forms.** All notes go through `toast172(msg,{undo,done,ms})`. Removing a friend saves
+  nothing until the 5 s Undo window ends: `mergeP28` keeps every removal in `st.unfriend`, so remove-then-re-add
+  could be undone by sync. `og.png` is the link-preview image (icon-512 stays the app icon). Only Google sign-in
+  has a busy state; adding a friend and restoring finish instantly.
 
 ## Testing
 

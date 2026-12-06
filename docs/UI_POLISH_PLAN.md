@@ -53,7 +53,7 @@ ledge buttons with press-down (`.btn` IX:118, keep — Seth likes the darker bot
 6. **Almost done:** on the last question the progress label reads "Last one" (Zeigarnik, honest).
 7. **Match:** a correct pair's two tiles fade/settle together (common fate).
 
-### v172 — Toasts, sheets, undo, forms, empty states (Sonnet) · 37, 54, 62, 68, 85, 95, 107–109, 88
+### v172 — Toasts, sheets, undo, forms, empty states (Sonnet) · 37, 54, 62, 68, 85, 95, 107–109, 88 · ✅ done 2026-12-06 (busy state only on Google sign-in; the others finish instantly)
 1. **One toast system** `toast172(msg,{undo,ms})`: stacks newest on top (max 3), exit shorter than entrance
    (150 vs 250 ms), timer pauses while `document.hidden`, `role=status`. Route `toast48`, `rsNote`, and the v46
    inline toast through it (wrap; keep their names working).
