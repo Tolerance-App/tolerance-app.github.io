@@ -22,6 +22,25 @@ see REFERENCE → "Launch safety").
 | Device testing | Our own ~40-device matrix (Playwright), not a plugin. The "mobile agent testers" plugin wasn't found; the GitHub plugin failed to connect (auth error). |
 | Apple account | Not enrolled yet: money is tight, Seth expects to enroll in 1–2 weeks (around 2026-12-11 to 12-18). Phases 0–5 don't need it; do those first. Everything native waits on it. |
 
+## Target date and weekly timeline (added 2026-12-06)
+
+**Live on the App Store about 2027-01-20** (early spring semester, before midterms). Why: Ohmie (EE-focused,
+launched 2026-06-16, ~50–80k downloads, no free tier) proves the market and more copies are appearing. Full
+research: `docs/MARKET.md`. Critical path: **Apple enrollment**.
+
+| Week | Phases | Seth |
+|---|---|---|
+| Dec 7–13 | Finish b173 polish. Phase 4 mockups **timeboxed to 3 days, Home only**. | Enroll in Apple Developer (Individual recommended, $99). Settle the store name (App Store + USPTO check). |
+| Dec 14–20 | Phase 5 (Home only). On Apple approval: Phase 7 start (reserve name, Capacitor, Actions → TestFlight, native sign-in, `APP.native`, strip beta/admin/price survey). | Make the App Store Connect API key. |
+| Dec 21–Jan 3 | Phase 6 paywall, Phase 9 basic notifications, Phase 8 haptics. TestFlight to Seth, then testers. | RevenueCat account, products, Small Business Program. |
+| Jan 4–10 | Tester fixes, store assets, privacy labels, testers' free year, website move screen. | Terms/privacy review (ask CU Law about a free startup clinic first). |
+| Jan 11–13 | Phase 10: submit (plan for one rejection round). | Phone pass on TestFlight. |
+| ~Jan 20 | Live. Free launch push (CU clubs, r/EngineeringStudents, lab demo clips). | — |
+| Feb–Mar | Android ($25), weekly updates, preview video, more ME/aero content. | — |
+
+**Deferred to hit the date:** redesign beyond Home, the `tolerance-staging` org (TestFlight is the app's staging),
+iPad, preview video, the haptics lab sheet, paid ads.
+
 ## Open — to discuss with Seth
 
 - **The website after launch.** Seth wants the site shut down with a "We've moved to the app" screen, but keep a
@@ -399,11 +418,12 @@ Local notifications (`@capacitor/local-notifications`), scheduled on the phone: 
 
 1. Phase 0 (workflow) → 2. Phase 1 (matrix) → 3. Phase 2 (quick fixes) → 4. Phase 3 (security, web parts) →
 5. Phase 4 (research + mockups; Seth picks) → 6. Phase 5 (redesign); Phase 5b (Codex cards) runs alongside 1–6 → 7. Phases 7, 6, 8, 9 once Apple approves →
-8. Phase 10.
+8. Phase 10. Dates: see "Target date and weekly timeline" above (live ~2027-01-20).
 
 **Seth's to-do list**
-- Enroll in the Apple Developer Program ($99/yr) when money allows (aim: 1–2 weeks). Nothing before Phase 7 waits on it.
-- Create the `tolerance-staging` GitHub org and the `tolerance-staging` Firebase project (Claude gives exact steps).
+- Enroll in the Apple Developer Program ($99/yr) **the week of Dec 7** (it's now the critical path for the ~Jan 20 date).
+- Settle the App Store name before the App Store Connect record.
+- Create the `tolerance-staging` GitHub org and the `tolerance-staging` Firebase project (Claude gives exact steps). Deferred until after launch (2026-12-06).
 - Send 3–5 loved / 2 hated app screens (Mobbin or your phone).
 - Decide the website plan.
 - Later: RevenueCat account, App Store Connect products, Small Business Program, lawyer review.
