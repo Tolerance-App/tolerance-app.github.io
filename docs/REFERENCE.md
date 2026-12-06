@@ -409,6 +409,10 @@ Plan and checklist: `docs/UI_POLISH_PLAN.md`.
   nothing until the 5 s Undo window ends: `mergeP28` keeps every removal in `st.unfriend`, so remove-then-re-add
   could be undone by sync. `og.png` is the link-preview image (icon-512 stays the app icon). Only Google sign-in
   has a busy state; adding a friend and restoring finish instantly.
+- **b173 onboarding.** Brand-new users only (`OB173`; never on course edit or placement retake): courses → main focus
+  (more than one course) → daily goal → find your level → "Your plan". `st.focus` is new (a course id), also becomes
+  `st.cur`, and is for the Phase 6 paywall. No fake waiting on the plan screen. If the app reloads mid-way, the user
+  lands on the plain level screen.
 
 ## Testing
 

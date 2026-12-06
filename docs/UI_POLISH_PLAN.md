@@ -74,7 +74,7 @@ ledge buttons with press-down (`.btn` IX:118, keep — Seth likes the darker bot
 9. **OG image:** make a 1200×630 `og.png` (dark bg, icon + "Tolerance — short daily engineering lessons") via a
    headless screenshot of a small HTML file; point `og:image` at it (IX:20). Keep icon-512 for icons.
 
-### v173 — Onboarding (Sonnet; screenshots to Seth before push) · 13–18, 20, 30
+### v173 — Onboarding (Sonnet; screenshots to Seth before push) · 13–18, 20, 30 · ✅ done 2026-12-06 (Seth OK’d the screenshots)
 1. Intro dots: count all real screens (today "Page N of 2" for 3 screens, IX:4091/4106).
 2. Course picker: unchanged behavior, plus progress at the top of each onboarding step (step dots).
 3. **New: "Main focus"** (only if >1 course picked): "Which one matters most right now?" one choice, first-picked

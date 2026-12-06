@@ -174,6 +174,12 @@ def run():
                 if others:
                     G = dict(fx[others[0]]); G["ts"] = int(time.time() * 1000) + 30000
                     ctx, pg, errs = page(b, port, local=F, cloud=G); check(f"{n}/merge+{others[0]}", union(F, G), pg, errs); ctx.close()
+                # st.focus (b173): a newer copy without it must not drop it
+                has = dict(F); has["focus"] = "elec"; has["ts"] = int(time.time() * 1000) - 3600e3
+                nofocus = {k: v for k, v in F.items() if k != "focus"}; nofocus["ts"] = int(time.time() * 1000) + 30000
+                ctx, pg, errs = page(b, port, local=has, cloud=nofocus); after = check(f"{n}/focus", F, pg, errs)
+                if after.get("focus") != "elec": fails.append(f"{n}/focus: st.focus lost in merge ({after.get('focus')})")
+                ctx.close()
                 ctx, pg, errs = page(b, port, local=F)
                 pg.evaluate(PLAY, ["mech-shear-1"])
                 mid = state(pg)
