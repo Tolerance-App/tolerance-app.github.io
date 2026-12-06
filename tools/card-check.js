@@ -54,6 +54,9 @@ function staticIssues(l,ci,sp){const iss=[];
 
 function measure(label){const iss=[],H=812,W=375;
  const f=document.querySelector(".lesson .foot");if(f)f.classList.remove("wait98");   // Continue showing
+ /* measure the resting layout: the screen's "rise" and the new piece's in98 start 8 px low, and how far they have
+    run after a short sleep depends on the machine (GitHub runners flagged different cards each run) */
+ document.getAnimations().forEach(a=>{try{if(isFinite(a.effect.getComputedTiming().endTime))a.finish()}catch(e){}});
  const se=document.scrollingElement||document.documentElement;se.scrollTop=0;
  /* everything on the card (and the hint under it) must end above the Continue bar, with the page at the top */
  const els=[...document.querySelectorAll(".lesson .lbody > *")].filter(e=>e.offsetParent);
