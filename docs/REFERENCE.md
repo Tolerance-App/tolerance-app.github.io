@@ -168,6 +168,9 @@ Seth's top rule: **a new build must never reset anyone's progress.**
 
 ## Design decisions (don't undo without asking)
 
+- **Survey sheets (b167, Seth):** "Which describes you?" and the price question open on Home only, never on the
+  result screen, one per app load, and none before 2 finished lessons. Phase 7 removes the price question.
+- **Look back and return (b167):** `rwReturn` puts the saved live DOM back, so Poke and other handlers survive.
 - **rc card indices are `LS` indices** (b140): `build()` puts "In plain English: …" at `cards[0]` (and a "How it sounds
   at work" card last when `talk` exists), so `rc98(id, 0, …)` is that plain card, not the first authored card. b138/b139
   numbered from the authored list and were one slot early; v140 shifts them. Check with `LS.find(l=>l.id==…).cards`.
