@@ -1,0 +1,28 @@
+# Triaged device-matrix findings (tools/devices.py). One substring of a report line per line, then "  # why".
+# A line here hides matching findings from the report and from CI's pass/fail. Remove a line once it's fixed.
+# Triaged 2026-12-04 (b142 branch). Tap targets under Apple's 44 pt: all existing, all deferred to the Phase 5
+# redesign (touch-target sizes are part of the new design tokens; growing them now would change the look twice).
+tap target under 44px · button.fbflag (  # Phase 5: flag button 34-38 px
+tap target under 44px · button.gear64 (  # Phase 5: settings gear 34 px
+tap target under 44px · button.xbtn (  # Phase 5: lesson close 38 px
+tap target under 44px · button.xbtn.bkb (  # Phase 5: lesson back 38 px
+tap target under 44px · button.stat.off (  # Phase 5: streak/XP chips 34 px tall
+tap target under 44px · button.subpill (  # Phase 5: course pill 42 px tall
+tap target under 44px · button#tbtn.tbtn (  # Phase 5: Tools button 42 px tall
+tap target under 44px · button.pokebtn (  # Phase 5: Poke 35 px tall
+tap target under 44px · button#fbskip.fbskip (  # Phase 5: "skip" text link under feedback, 28 px tall
+tap target under 44px · button.k.  # Phase 5: calculator keys 42 px tall (5 columns at 320 px leave little room)
+tap target under 44px · button.workbtn (  # Phase 5: "Work it out" 38 px tall
+tap target under 44px · button.pill.ang29 (  # Phase 5: RAD/DEG pill 36 px
+tap target under 44px · span.df67 (  # Phase 5: tappable defined terms inline in text (link-like, 18-23 px lines)
+tap target under 44px · button.labflask (  # Phase 5: Lab list flask buttons 42 px wide
+tap target under 44px · button.labsel (  # Phase 5: Lab picker 43 px
+tap target under 44px · button.oball (  # Phase 5: onboarding "All" chip 32 px
+tap target under 44px · button.lnk25 (  # Phase 5: result-screen text link 23 px
+tap target under 44px · button.opt.mt (  # Phase 5: match options 41 px at some widths
+tap target under 44px · button.pickr (  # Phase 5: sheet pick rows 36 px
+tap target under 44px · button.btn.ghost (  # Phase 5: ghost buttons on Home
+tap target under 44px · button (  # Phase 5: unclassed small buttons in question footers (Got it, Check, key pills)
+tap target under 44px · button.btn.sm (  # Phase 5: small Start/Resume buttons (36 px tall)
+tap target under 44px · button.dl-ppl.empty (  # Phase 5: "Share Tolerance with friends" row under Today's lesson, 25 px
+slow start (3G, uncompressed local server)  # known: first web load is ~1.4 MB gzipped (~30 s on slow 3G). The App Store build bundles files locally; for the web, revisit with Phase 3 bad-network work (split lesson content out of index.html)

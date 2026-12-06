@@ -1,0 +1,98 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Seth's stats page (stats.html) signs in like the app. Paste the device ID it shows here,
+    // then publish the rules. Only listed IDs can read lesson stats and saved progress.
+    function isAdmin() {
+      return request.auth != null && request.auth.uid in ['WHBKG7KuQRSLpzV30OufPId1VRb2', 'P2jBBhX9biR9oE6z9bZtLtGGnUf2', 'u0izSBG81pVQ2pqO1EGF8RDzB3m2', '2XLhCOa10YY7DrCgB9CyG3a6Awn2', 'Qpuv5OLWVcSYxi6055NJi3TyfgI2'];
+    }
+
+    // Each device gets its own anonymous account. Progress is private to that account:
+    // nobody else can read it, not even the project owner through the app.
+    // b137: only the documents the app uses (progress, its backup, check.html's probe), so an account can't be
+    // used as free storage. Each is still capped at Firestore's 1 MB per document.
+    match /data/users/{uid}/{doc} {
+      allow read, write: if request.auth != null && request.auth.uid == uid && doc in ['progress', 'progress_bak', 'probe'];
+      allow read: if isAdmin();
+    }
+
+    // Friend cards: a small public-ish row (chosen name, streak, XP, whether today is done).
+    // Any signed-in user can read one by its ID, which is what lets a friend code work (the app
+    // reads friends one document at a time, fbnet.js). Listing the whole collection is only for
+    // the stats page (isAdmin). Only the owner of the row can write it, and only the fields below.
+    match /people/{uid} {
+      allow get: if request.auth != null;
+      allow list: if isAdmin();
+      allow write: if request.auth != null
+                   && request.auth.uid == uid
+                   && request.resource.data.keys().hasOnly(['streak','last','today','title','xp','nick'])
+                   && (!('nick' in request.resource.data) || request.resource.data.nick is string)
+                   && (!('nick' in request.resource.data) || request.resource.data.nick.size() <= 30)
+                   && (!('xp' in request.resource.data) || request.resource.data.xp is number)
+                   // b135: friends' apps show these fields, so their types are fixed too
+                   && (!('streak' in request.resource.data) || request.resource.data.streak is number)
+                   && (!('last' in request.resource.data) || (request.resource.data.last is string && request.resource.data.last.size() <= 20))
+                   && (!('today' in request.resource.data) || (request.resource.data.today is string && request.resource.data.today.size() <= 20))
+                   && (!('title' in request.resource.data) || (request.resource.data.title is string && request.resource.data.title.size() <= 200));
+      // b136: "Delete my account and data" removes the owner's own friend card
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // In-app feedback. A tester can write and re-read their own feedback document.
+    // Nobody else can read it except the admin flags page (flags.html, isAdmin).
+    match /fb/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      // b137: the shape the app writes ({items, n, last}), at most 200 items
+      allow create, update: if request.auth != null && request.auth.uid == uid
+                            && request.resource.data.keys().hasOnly(['items','n','last'])
+                            && request.resource.data.items is list && request.resource.data.items.size() <= 200;
+      allow read: if isAdmin();
+    }
+
+    // Flag triage for flags.html: status, category, fixed-in build and a note per flag,
+    // keyed "{uid}_{itemId}". Admin devices only.
+    match /fbtri/{fid} {
+      allow read: if isAdmin();
+      allow write: if isAdmin()
+                   && request.resource.data.keys().hasOnly(['s','c','fix','note','at','by'])
+                   && (!('note' in request.resource.data) || (request.resource.data.note is string && request.resource.data.note.size() <= 500));
+    }
+
+    // Anonymous lesson stats (b34). Any device can add a record about itself; nobody can change one,
+    // only its owner can find and delete its own (b136), and only the stats page (isAdmin) reads them all.
+    match /ev/{eid} {
+      allow read: if isAdmin();
+      // b136: "Delete my account and data" finds and deletes the device's own records (query on u == own uid)
+      allow list, delete: if request.auth != null && resource.data.u == request.auth.uid;
+      allow create: if request.auth != null
+                    && eid.matches(request.auth.uid + '_[a-z0-9]+')
+                    && request.resource.data.u == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['u','k','id','t','sub','br','lv','n','sc','pass','sec','ok','miss','end','at','v','d','ts'])
+                    && request.resource.data.k is string && request.resource.data.k.size() <= 20
+                    && (!('id' in request.resource.data) || (request.resource.data.id is string && request.resource.data.id.size() <= 120))
+                    && (!('t' in request.resource.data) || (request.resource.data.t is string && request.resource.data.t.size() <= 120))
+                    && (!('ok' in request.resource.data) || (request.resource.data.ok is list && request.resource.data.ok.size() <= 40))
+                    && (!('miss' in request.resource.data) || (request.resource.data.miss is list && request.resource.data.miss.size() <= 40))
+                    && request.resource.data.ts is number
+                    // b142 (draft, Phase 3 quota): the remaining strings are capped too, so one record stays small
+                    && (!('sub' in request.resource.data) || (request.resource.data.sub is string && request.resource.data.sub.size() <= 40))
+                    && (!('br' in request.resource.data) || (request.resource.data.br is string && request.resource.data.br.size() <= 120))
+                    && (!('end' in request.resource.data) || (request.resource.data.end is string && request.resource.data.end.size() <= 20))
+                    && (!('v' in request.resource.data) || (request.resource.data.v is string && request.resource.data.v.size() <= 12))
+                    && (!('d' in request.resource.data) || (request.resource.data.d is string && request.resource.data.d.size() <= 12));
+    }
+
+    // b142 (draft, Phase 0): remote feature switches (v142 FLAG()). Any signed-in app may read the one doc;
+    // only Seth's admin devices can change it. Holds booleans and per-device beta lists, nothing personal.
+    match /cfg/{doc} {
+      allow get: if request.auth != null && doc == 'app';
+      allow write: if isAdmin() && doc == 'app';
+    }
+
+    // Anything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

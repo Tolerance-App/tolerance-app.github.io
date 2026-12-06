@@ -1,0 +1,46 @@
+# Launch plan Phase 0: a branch that passed `check` is copied to the staging site, a separate origin
+# (https://tolerance-staging.github.io), so a broken build can never touch real progress (localStorage and anonymous
+# accounts are per origin) and test writes go to the staging Firebase project (fbnet.js picks it by hostname).
+#
+# Dormant until Seth sets it up (2 steps, see docs/LAUNCH_PLAN.md → Phase 0 → "Staging setup"):
+#   1. GitHub org `tolerance-staging` with a public repo `tolerance-staging.github.io` (Pages from main, root).
+#   2. A deploy key with write access on that repo; its private half saved here as the secret STAGING_DEPLOY_KEY.
+# Without the secret this workflow does nothing and says so.
+name: staging
+on:
+  workflow_run:
+    workflows: ["check"]
+    types: [completed]
+jobs:
+  deploy:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch != 'main' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Skip if staging isn't set up yet
+        id: gate
+        env:
+          KEY: ${{ secrets.STAGING_DEPLOY_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then echo "::notice::STAGING_DEPLOY_KEY not set: staging deploy skipped"; echo "go=0" >> "$GITHUB_OUTPUT"; else echo "go=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == '1'
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Push to tolerance-staging.github.io
+        if: steps.gate.outputs.go == '1'
+        env:
+          KEY: ${{ secrets.STAGING_DEPLOY_KEY }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          mkdir -p ~/.ssh && printf '%s\n' "$KEY" > ~/.ssh/id_staging && chmod 600 ~/.ssh/id_staging
+          ssh-keyscan github.com >> ~/.ssh/known_hosts
+          rm -rf .git .github tools/out
+          # staging is never indexed by search engines
+          sed -i 's#<head>#<head><meta name="robots" content="noindex,nofollow">#' index.html
+          printf '{"branch":"%s","sha":"%s"}\n' "$BRANCH" "$SHA" > staging.json
+          touch .nojekyll
+          git init -q -b main && git add -A
+          git -c user.name="staging bot" -c user.email="actions@users.noreply.github.com" commit -qm "staging: $BRANCH @ ${SHA:0:7}"
+          GIT_SSH_COMMAND="ssh -i ~/.ssh/id_staging" git push -f git@github.com:tolerance-staging/tolerance-staging.github.io.git main
+          echo "::notice::Staging updated: https://tolerance-staging.github.io/ ($BRANCH @ ${SHA:0:7}). Live in 1-2 min."

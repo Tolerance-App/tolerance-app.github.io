@@ -36,7 +36,7 @@ mechanical and aerospace student). Testers mostly on phones. Working name **Tole
   `const _x=fn; fn=function(){ … _x.apply(this,arguments) … }`. Functions get reassigned (`fn=function`), so check
   `docs/CODEMAP.md` for which layer's version runs.
 - **A new build = a new `vNN.js` file plus a script tag before the boot line.** The checklist is in the `new-build` skill
-  (FB.ver, version.json bump, NEWS, TF48, codemap). Current latest: v163.
+  (FB.ver, version.json bump, NEWS, TF48, codemap). Current latest: v164.
 - Key globals: `st` (user state, localStorage `tol3`), `SS` (current session), `LS` (lessons after `build()`),
   `QX` (question by key), `view`, `NET`, `DEMOS`, `QD30`. Storage code goes through `NET.db.doc(path).set(...)`,
   the artifact-style API from `fbnet.js`.
@@ -74,6 +74,9 @@ accent, monospace numbers. Never lock scrolling with `body{position:fixed}` (bre
   before "done"** (2× when fine detail matters, e.g. small demo labels; `1x` otherwise, ~440 vs ~1,500 tokens).
   Keep 2× for shots sent to Seth. Saving tokens must never mean missing bugs.
 - Persona playtests: "playtest <persona>" runs the `playtester` agent (`design/playtest/README.md`).
+- `python tools/sanity.py` (static: secrets, wiring, version.json), `python tools/progress_test.py` (old saves never
+  shrink), `python tools/devices.py [--full]` (device matrix, failures-only report in `tools/out/matrix/report.txt`).
+  CI runs them all on every push (`.github/workflows/check.yml`).
 - Exit code 1 means issues. Report exactly what ran (mock, real Firebase via `check.html`, or a real phone).
 
 ## Working with Seth

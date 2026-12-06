@@ -52,55 +52,87 @@ Fine for a beta; not for paying users.
    is always possible.
 
 **Pieces to build**
-- [ ] `.github/workflows/check.yml`: headless Chrome + Python, runs the checks above on every branch push and PR.
-- [ ] Staging host: a second GitHub org (e.g. `tolerance-staging`, free) whose Pages site gets a copy of the branch.
+- [x] `.github/workflows/check.yml`: headless Chrome + Python, runs the checks above on every branch push and PR.
+      (b164: sanity, layer load, progress test, `check.py all`, `cards all`, 8-profile matrix; full 40 via
+      "Run workflow" with *full* ticked. Verified on GitHub 2026-12-04: everything green incl. WebKit matrix, except
+      one real find: `calc1-implicit-2` card 2 equation scrolls sideways by 2 px with Linux fonts (fine on Windows).)
+- [~] Staging host: a second GitHub org (e.g. `tolerance-staging`, free) whose Pages site gets a copy of the branch.
       **Not** a subfolder of `tolerance-app.github.io` (same origin = shares real progress). Seth creates the org
-      (2 min); Claude writes the deploy action.
-- [ ] Staging Firebase project (`tolerance-staging`, Spark, free) so test writes never land in real stats (`ev/`) or
+      (2 min); Claude writes the deploy action. **Action written** (`.github/workflows/staging.yml`, dormant until
+      the secret exists; see "Staging setup" below).
+- [~] Staging Firebase project (`tolerance-staging`, Spark, free) so test writes never land in real stats (`ev/`) or
       flags. `fbnet.js` picks the config by hostname. Seth creates the project in the console; Claude wires it.
-- [ ] Progress-safety test (`tools/progress_test.py`): loads saved `tol3` snapshots from old builds (b100, b120,
+      **Wired** (b164): `CFG_STAGING` in fbnet.js; until it's filled in, staging runs offline (tested with a failing
+      SDK: lessons finish, progress saves locally, no errors).
+- [x] Progress-safety test (`tools/progress_test.py`): loads saved `tol3` snapshots from old builds (b100, b120,
       b139, a fresh one, a corrupt one) into the new build and asserts `done`, `xp`, `best`, `days`, `blind`,
       `doneAt`, `miss` never shrink. This turns Seth's top rule into a test that runs on every push.
-- [ ] Remote kill switch: a Firestore doc `cfg/app` (admin-write, public-read) with feature flags
+      (Done: 21 scenarios on 4 fixtures made by the real b100/b120/b139/b140 builds, local + cloud copy checked,
+      0 problems; a deliberately bad layer is caught with 32 problems.)
+- [~] Remote kill switch: a Firestore doc `cfg/app` (admin-write, public-read) with feature flags
       (`paywall`, `notif`, `haptics`, `newHome`). Big features ship dark and get turned on without a deploy, and
-      turned off in seconds if they break.
-- [ ] Update CLAUDE.md "Hosting" and the `new-build` skill to the branch → staging → ship flow. Seth's
-      "commit means push" rule becomes "ship means merge to main".
+      turned off in seconds if they break. **Client done** (v142 `FLAG()`, tested on mock); the `cfg` rule is
+      drafted in `docs/firestore.rules.draft` and needs Seth to publish it.
+- [~] Update CLAUDE.md "Hosting" and the `new-build` skill to the branch → staging → ship flow. Seth's
+      "commit means push" rule becomes "ship means merge to main". (new-build skill + CLAUDE.md list the new checks;
+      the Hosting rule changes once staging is live, so it isn't switched yet.)
 
 **Done when:** a throwaway branch goes red on a deliberately broken lesson, green after the fix, shows up on
-staging, and a merge reaches the live site. **Status:** not started.
+staging, and a merge reaches the live site. **Status:** merged to main in b164 (2026-12-06); staging not set up yet, so pushes to main still deploy straight to testers. Waiting on
+Seth: staging org + deploy key, staging Firebase project, publishing the `cfg` rule.
+
+**Staging setup (Seth, ~10 min):**
+1. github.com → your avatar → *Your organizations* → *New organization* → Free → name `tolerance-staging`.
+2. In it, *New repository* `tolerance-staging.github.io`, Public, add a README. Settings → Pages → Deploy from
+   branch `main`, `/ (root)`.
+3. On your PC: `ssh-keygen -t ed25519 -f staging_key -N ""` (makes `staging_key` and `staging_key.pub`).
+4. Staging repo → Settings → Deploy keys → Add: paste `staging_key.pub`, tick *Allow write access*.
+5. Main repo (`Tolerance-App/tolerance-app.github.io`) → Settings → Secrets and variables → Actions → New secret
+   `STAGING_DEPLOY_KEY` = the whole contents of `staging_key`. Then delete both key files from your PC.
+6. Firebase console → Add project `tolerance-staging` (Spark) → Build → Authentication → enable Anonymous →
+   Firestore → create (production mode) → Project settings → add a Web app → copy its `firebaseConfig` into chat;
+   Claude pastes it into `CFG_STAGING` and the rules get published there too.
+Never paste the private key into chat.
 
 ## Phase 1 — 40-device test matrix
 
-- [ ] `tools/devices.py` (Playwright, Chromium **and WebKit** = Safari's engine), driven by `tools/check.py matrix`.
-- [ ] ~40 profiles: iPhone SE (320/375 wide), 13 mini, 15/16, 16 Pro Max, Plus; Pixel 5/7/8 Pro; Galaxy S9+/S23/
+- [x] `tools/devices.py` (Playwright, Chromium **and WebKit** = Safari's engine). Run directly (`python tools/devices.py`),
+      not through check.py. WebKit isn't installed on Seth's PC (`python -m playwright install webkit` adds it); CI has it.
+- [x] 40 profiles: iPhone SE (320/375 wide), 13 mini, 15/16, 16 Pro Max, Plus; Pixel 5/7/8 Pro; Galaxy S9+/S23/
       A-series/Fold (folded 280 px); iPad mini/Air/Pro portrait + landscape; each at DPR 2–3.
-- [ ] Crossed with text scale 85 / 100 / 115 / 135 / 150 % (root font-size), dark/light, reduced motion, and a
+- [x] Crossed with text scale 85 / 100 / 115 / 135 / 150 % (root font-size), dark/light, reduced motion, and a
       slow-3G profile on a subset.
-- [ ] Per run: every main screen (onboarding, Home, Learn path, a lesson card of each type, each question type,
+- [x] Per run: every main screen (onboarding, Home, Learn path, a lesson card of each type, each question type,
       Field calc, Lab, Practice, Settings, paywall when it exists), plus a demo sample. Reports overflow, clipped
       text, horizontal scroll, tap targets < 44 px, overlapping fixed elements, console errors, and a contact sheet
       of screenshots for Claude to look at.
-- [ ] Runs in CI on a reduced set (8 profiles) per push; full 40 before every "ship".
-- [ ] **Keep it cheap on Claude usage.** The browsers run on Seth's PC (or GitHub Actions, free for public repos),
+- [x] Runs in CI on a reduced set (8 profiles) per push; full 40 before every "ship".
+- [x] **Keep it cheap on Claude usage.** The browsers run on Seth's PC (or GitHub Actions, free for public repos),
       not inside Claude, so running 40 devices costs Claude almost nothing. What costs tokens is Claude *reading*
       the results, so: the report is text only and lists **failures only**, grouped ("text clipped on 6 devices at
       150%" is one line, not six); screenshots are saved to disk and Claude opens only the ones for a failure, at
       1×; the full contact sheet is for Seth to look at, not Claude. Use the `test-runner` agent so the raw output
       never enters the main chat.
 
-**Done when:** full run report is empty or every item is triaged. **Status:** not started.
+**Done when:** full run report is empty or every item is triaged. **Status:** done 2026-12-04, merged to main in b164 (2026-12-06). Full run: 40 profiles × 20 screens (Chromium; WebKit runs in
+CI), 0 untriaged failures. 24 groups triaged in `tools/matrix_ignore.txt`: 23 tap targets under 44 px (icon buttons
+34–38 px, Poke, keypad keys at 42 px, inline term links…), all for Phase 5, and slow first web load (~1.4 MB gzipped,
+≈30 s on slow 3G; irrelevant to the bundled App Store build). Landscape phones correctly show v45's "turn upright"
+screen. No overflow, clipping, covered buttons, small inputs or page errors anywhere.
 
 ## Phase 2 — Quick fixes (small, high-annoyance)
 
-- [ ] **Return-to-Home at 15 min.** Today: `v44.js` (`RS44_MS = 1 h`) and `index.html` `RS_MAX_H = 12`. New layer sets
+- [x] **Return-to-Home at 15 min.** (b164; mock-tested, needs a phone pass.) Today: `v44.js` (`RS44_MS = 1 h`) and `index.html` `RS_MAX_H = 12`. New layer sets
       15 min for the "away" check, keeps the saved spot (doesn't clear it) and shows a **Resume card at the top of
       Home**: course name + lesson title + "question 4 of 8", one tap back in. The card goes away when the lesson is
       finished or dismissed; the saved spot still expires at 12 h.
-- [ ] **Why "Beam calculations and design checks"?** Seth doesn't know the lesson and keeps landing on it as "Today's
+- [x] **Why "Beam calculations and design checks"?** Found (b164): `dailyPick` took the first open lesson in path
+      order, not the lowest level (v25's note said lowest level first), so in Mechanical level-4 `mech-beams-2`
+      (Structures) beat level-1 Thermal lessons and came back daily until done. Now lowest level wins. The card
+      already showed the course name ("Mechanical · Structures · Level 4"). Seth doesn't know the lesson and keeps landing on it as "Today's
       lesson". Find out what picks today's lesson (course order? a stale resume? a course Seth isn't in?). Fix the
       cause, and always show the **course name** next to today's lesson so it's never a mystery.
-- [ ] Check with `tools/check.py` + a phone test on staging.
+- [~] Check with `tools/check.py` + a phone test on staging. (Mock checks done; phone test waits on staging.)
 
 ## Phase 3 — Security, round 2 (the parts that apply)
 
@@ -110,14 +142,15 @@ Round 1 is done (b135–b137). Triage of round 2 against Tolerance:
 support bot, biometrics, payments on the web.
 
 **Applies — to do**
-- [ ] **Quota exhaustion (the real "bot attack" risk).** Spark can't bill, but it *can* run out: 50k reads / 20k
+- [~] **Quota exhaustion (the real "bot attack" risk).** b164 drafts size caps on the rest of the `ev` strings
+      (rules file only, not published). Per-user daily caps need a counter doc + app change; not started. Spark can't bill, but it *can* run out: 50k reads / 20k
       writes per day. A script making anonymous accounts and spamming `ev/` or `fb/` writes would take the app down
       for everyone until midnight Pacific. Fixes: tighten rules so each `ev/` write is small and typed; per-user
       daily caps where rules can express them (counter doc); check Firebase's anonymous-signup per-IP limit is on;
       a usage alert I check (Firebase console → Usage) and a daily read in `stats.html`.
 - [ ] **App Check** (App Attest on iOS) once the wrapper exists, then enforce it on Firestore. Lock the browser API
       key to allowed origins at the same time (REFERENCE notes these were waiting for the wrapper).
-- [ ] **Secrets sweep in CI:** fail the build if anything that looks like a private key/token is committed (the
+- [x] **Secrets sweep in CI:** (`tools/sanity.py`, runs first in check.yml) fail the build if anything that looks like a private key/token is committed (the
       Firebase web config is public by design; RevenueCat's *public* SDK key is fine; any secret key is not).
 - [ ] **Self-host fonts** (item 42): Inter + JetBrains Mono (`index.html`) and STIX Two Text (`v98.js`) load from
       Google's servers, which sends every visitor's IP to Google (Munich ruling) and fails offline/in the wrapper.
@@ -125,20 +158,26 @@ support bot, biometrics, payments on the web.
 - [ ] **Bundle math.js and KaTeX** (audit 2026-12-04): both load from cdnjs at runtime (`index.html:1579` math.js,
       `v60.js` KaTeX, SRI list in `v137.js`). Fails offline and in the wrapper, and Apple dislikes downloaded code
       (guideline 2.5.2). Copy the exact pinned versions into the repo and point the loaders at local files.
-- [ ] **Zoom lock / accessibility** (round-2 §2): the viewport has `maximum-scale=1, user-scalable=no`, which blocks
+- [~] **Zoom lock / accessibility** (round-2 §2): b164 drops the lock, bumps any input under 16 px to 16 px on focus,
+      adds touch-action:manipulation. Needs the real-iPhone check. Before b164 the viewport had `maximum-scale=1, user-scalable=no`, which blocks
       pinch zoom for everyone. Inputs at 14–15 px exist (would zoom on iOS if unlocked). Fix: all inputs ≥ 16 px,
       then drop the lock; verify no screen jumps on focus on a real iPhone.
-- [ ] **Accessibility basics** (items 36–37): 0 `alt=` attributes today (figures are SVG; give them `role="img"` +
+- [~] **Accessibility basics** (items 36–37): b164 gives every SVG role=img + aria-label (icons in buttons aria-hidden).
+      Keyboard order, contrast and the VoiceOver pass are still to do. 0 `alt=` attributes today (figures are SVG; give them `role="img"` +
       `aria-label`), keyboard order, contrast check of the palette, VoiceOver pass on one full lesson. Accessibility
       statement page only after that pass, stating WCAG 2.2 AA as the target and listing known gaps.
-- [ ] **Bad-network resilience** (round-2 §3.2): no fetch has a timeout today (0 `AbortController`). Add timeouts +
+- [~] **Bad-network resilience** (round-2 §3.2): b164 adds the 8 s version.json timeout and the "Something went wrong"
+      screen. Firestore calls deliberately get no timeout (see REFERENCE). Figure placeholders and deep-link checks
+      are still to do. no fetch has a timeout today (0 `AbortController`). Add timeouts +
       readable "connection problem, retry" states for the Firestore/version checks; image/figure placeholders;
       a global "something broke, tap to reload" screen instead of a blank page; deep links (later: notification taps)
       check the lesson still exists. Purchase reconnect handling lands in Phase 6.
 - [ ] **Honeypot:** optional, last. A fake admin path in rules that alerts if hit. Detection only.
 
 **Done when:** rules diff reviewed with Seth (rules are published by hand — **ask before any rules change**),
-matrix green, offline + slow-3G checks pass. **Status:** not started.
+matrix green, offline + slow-3G checks pass. **Status:** web parts started, merged to main in b164: secrets
+sweep, zoom unlock, SVG labels, version timeout, crash screen, drafted rules. Left: App Check (wrapper), fonts (with
+Phase 5), keyboard/contrast/VoiceOver, quota counters, honeypot.
 
 ## Phase 4 — Design research and mockups (needs Seth)
 

@@ -41,7 +41,7 @@ don't rename anything in code or UI unless Seth asks.
   The last wrapper loaded wins, and every wrapper must call through to the one before it.
 - **A new build is a new file:** `vNN.js`, plus one `<script src="vNN.js">` tag placed after the previous one
   and before the boot line `<script>applyTheme();build();home();netInit();</script>`. Current order:
-  `fbsdk.js → fbnet.js → v32.js → v33.js → v34.js → v35.js → v36.js → v37.js → v38.js → v39.js → v40.js → v41.js → v42.js → v43.js → v44.js → v45.js → v46.js → v47.js → v48.js → v49.js → v50.js → v51.js → v52.js → v53.js → v54.js → v55.js → v56.js → v57.js → v58.js → v59.js → v60.js → v61.js → v62.js → v63.js → v64.js → v65.js → v66.js → v67.js → v68.js → v69.js → v70.js → v71.js → v72.js → v73.js → v74.js → v75.js → v76.js → v77.js → v78.js → v79.js → v80.js → v81.js → v82.js → v83.js → v84.js → v85.js → v86.js → v87.js → v88.js → v89.js → v90.js → v91.js → v92.js → v93.js → v94.js → v95.js → v96.js → v97.js → v98.js → v99.js → v100.js → v101.js → v102.js → v103.js → v104.js → v105.js → v106.js → v107.js → v108.js → v109.js → v110.js → v111.js → v112.js → v113.js → v114.js → v115.js → v116.js → v117.js → v118.js → v119.js → phys/kit.js → phys/demos-motion.js → phys/p1-1d.js → v120.js → v121.js → v122.js → v123.js → v124.js → v125.js → v126.js → v127.js → v128.js → v129.js → v130.js → v131.js → v132.js → v133.js → v134.js → v135.js → v136.js → v137.js → v138.js → v139.js → v140.js → boot`. `boot135.js` and `boot137.js` load before the base script (see Launch safety).
+  `fbsdk.js → fbnet.js → v32.js → v33.js → v34.js → v35.js → v36.js → v37.js → v38.js → v39.js → v40.js → v41.js → v42.js → v43.js → v44.js → v45.js → v46.js → v47.js → v48.js → v49.js → v50.js → v51.js → v52.js → v53.js → v54.js → v55.js → v56.js → v57.js → v58.js → v59.js → v60.js → v61.js → v62.js → v63.js → v64.js → v65.js → v66.js → v67.js → v68.js → v69.js → v70.js → v71.js → v72.js → v73.js → v74.js → v75.js → v76.js → v77.js → v78.js → v79.js → v80.js → v81.js → v82.js → v83.js → v84.js → v85.js → v86.js → v87.js → v88.js → v89.js → v90.js → v91.js → v92.js → v93.js → v94.js → v95.js → v96.js → v97.js → v98.js → v99.js → v100.js → v101.js → v102.js → v103.js → v104.js → v105.js → v106.js → v107.js → v108.js → v109.js → v110.js → v111.js → v112.js → v113.js → v114.js → v115.js → v116.js → v117.js → v118.js → v119.js → phys/kit.js → phys/demos-motion.js → phys/p1-1d.js → v120.js → v121.js → v122.js → v123.js → v124.js → v125.js → v126.js → v127.js → v128.js → v129.js → v130.js → v131.js → v132.js → v133.js → v134.js → v135.js → v136.js → v137.js → v138.js → v139.js → v140.js → v141.js → v142.js → boot`. `boot135.js` and `boot137.js` load before the base script (see Launch safety).
   - Don't rewrite or reformat old layers inside `index.html`. Prefer small, targeted wrappers in the new file.
   - Set `FB.ver="bNN"`, and add a "What's new" entry with `NEWS.unshift({d, t:[…]})` when testers would notice the change.
   - **Bump `version.json` to `{"v":"bNN"}`** with every build. Since v42 the app fetches it (no-store) on open
@@ -372,6 +372,23 @@ Seth's top rule: **a new build must never reset anyone's progress.**
   correct variants in `a`. "Write it from scratch" cards (numm-fin-10 … 14): task → "write it on paper first"
   → answer in code blocks. Code lines wrap under their own indentation.
 
+- **Resume card and Today's lesson (b141, launch plan Phase 2):** away from a lesson/review/practice for 15 min or more
+  (app hidden, or reopened) → Home with a "Pick up where you left off" card that sticks under the top bar (the path
+  scrolls to the bottom, so a card at the very top would be off-screen); under 15 min the lesson resumes as before.
+  The saved spot is kept (v44 used to drop it after 1 h) and still expires at RS_MAX_H = 12 h; the card goes on
+  finish, quit (✕) or dismiss. A saved spot also suppresses that day's "Today's lesson" splash. `dailyPick` now
+  takes the lowest-level open lesson of the course (ties: path order); it used to take the first in path order,
+  which put level-4 `mech-beams-2` ahead of level-1 Thermal lessons in Mechanical (Seth's "Beam calculations"
+  question). `st.daily.p="lv1"` marks a pick made by the new rule.
+- **Kill switch, crash screen, a11y, zoom (b142, Phases 0 + 3):** `FLAG(name)` reads Firestore `cfg/app`
+  (booleans + `beta:{flag:[uids]}`), cached in localStorage `tol_cfg`; `?flag=a,b` forces flags for one visit.
+  New big features (paywall, notif, haptics, newHome) check a flag and ship dark. version.json fetches time out
+  after 8 s; Firestore calls are deliberately not timed out (a timed-out read + successful write could push a stale
+  copy). A blank page with a recorded error shows "Something went wrong" + Reload after 4 s. SVGs get role="img" +
+  aria-label (icons in buttons get aria-hidden). Pinch zoom is unlocked (viewport meta); inputs under 16 px are
+  bumped to 16 px on focus. The staging origin (tolerance-staging.github.io) uses `CFG_STAGING` in fbnet.js and
+  runs offline until it is filled in, and shows a STAGING tag.
+
 ## Testing
 
 - No test suite is checked in. What has worked: Playwright with Chrome (`/usr/bin/google-chrome` or the local
@@ -410,6 +427,13 @@ Seth's top rule: **a new build must never reset anyone's progress.**
   `--home <Course> [--done N]`, `--lesson <id> [--done N]`. Gotcha: without a portrait `screen` and `is_mobile`, a
   touch context in headless Chrome reports landscape and v45's "turn your phone upright" cover blocks every tap.
   Seth picked this over MiroFish (which only simulates reactions to a pitch, never uses the app).
+- **Launch-plan checks (b164, was b141–b142, Phases 0–1):** `python tools/sanity.py` (secrets, script wiring, version.json vs
+  the newest layer's FB.ver, sizes, CSP; no browser, 1 s). `python tools/progress_test.py` (real saves from b100,
+  b120, b139 and a fresh one in tools/fixtures/progress/, through local/blank-cloud/restore/merge/play/corrupt;
+  ~2 min; `make <ref> <name> [ids]` adds a fixture from any old commit; `--extra bad.js` proves it catches a
+  regression). `python tools/devices.py [--full]` (device matrix, 8 or 40 profiles, Chromium + WebKit when
+  installed; failures-only report in tools/out/matrix/report.txt, screenshots + contact sheet index.html there;
+  triaged items in tools/matrix_ignore.txt). GitHub Actions runs all of them on every push (`.github/workflows/check.yml`).
 - Run `check.html` on the live site to test the real Firebase connection.
 - Report exactly what ran: mock tests, real Firebase, or a real phone. Never say something was tested or
   deployed unless it was.

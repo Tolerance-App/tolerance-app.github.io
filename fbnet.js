@@ -17,6 +17,11 @@
     messagingSenderId: "1009554687061",
     appId: "1:1009554687061:web:d2caeebf8155b19a0540dc"
   };
+  /* Launch plan Phase 0: the staging site (separate origin, tolerance-staging.github.io) must never write to the real
+     project (stats in ev/, flags in fb/). It uses the tolerance-staging Firebase project; until Seth creates it and its
+     web config is pasted below, staging runs offline (boot fails cleanly, the app keeps local progress only). */
+  var CFG_STAGING = null;
+  if (/(^|\.)tolerance-staging\.github\.io$/.test(location.hostname)) CFG = CFG_STAGING;
   var SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
 
   var FB = { ready: null, uid: null, err: "", db: null, auth: null, fs: null };
@@ -39,6 +44,7 @@
   async function boot() {
     /* fbsdk.js (bundled alongside this file) defines window.FBSDK. Falling back to the
        CDN only helps where that file is missing; some sandboxes block the CDN. */
+    if (!CFG) throw new Error("staging: no Firebase config yet, running offline");
     var S = window.FBSDK;
     if (!S) {
       var a = await import(SDK + "firebase-app.js"), b = await import(SDK + "firebase-auth.js"), c = await import(SDK + "firebase-firestore.js");
