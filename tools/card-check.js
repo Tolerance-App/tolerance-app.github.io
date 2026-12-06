@@ -12,6 +12,13 @@
    tall or anything is wider than the screen. Returns [{id:"lesson#cN", issues:[...]}] plus a summary line. */
 (function(){
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* cardScreen fits the figure two frames later (v121 fitL121); wait for those frames, as a person would see it.
+   A fixed sleep was not enough on slow GitHub runners. The timeout covers a page that runs no frames. */
+const frames=()=>Promise.race([new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,0)))),sleep(500)]);
+/* v121's fit reads the page height while the screen's 8 px rise is still running, so a fast device shrinks the figure
+   about 10 px more than a slow one. Check the slow-device case on every machine: finish the rise, then fit again. */
+async function settle(){await frames();document.getAnimations().forEach(a=>{try{if(isFinite(a.effect.getComputedTiming().endTime))a.finish()}catch(e){}});
+ try{if(typeof fit121=="function")fit121()}catch(e){}}
 const TYPES={p:["x"],eq:["eq"],vars:["vars"],giv:["rows"],step:["f","v"],tbl:["head","rows"],term:["s","x"],vt:["l","v"],pc:["l","v","c"],chain:["items"],rel:["x"],take:["x"],code:["l"]};
 const MATHF=["eq","v","u","f","s"];
 function strs(o,path,out){if(typeof o=="string")out.push([path,o]);else if(Array.isArray(o))o.forEach((v,i)=>strs(v,path+"["+i+"]",out));else if(o&&typeof o=="object")for(const k in o)strs(o[k],path+"."+k,out);return out}
@@ -74,12 +81,12 @@ function measure(label){const iss=[],H=812,W=375;
  return iss}
 
 async function layoutIssues(l,ci){const iss=[];
- startId(l.id);if(SS)SS.logged34=1;await sleep(30);SS.ci=ci;cardScreen();await sleep(60);
+ startId(l.id);if(SS)SS.logged34=1;await sleep(30);SS.ci=ci;cardScreen();await sleep(60);await settle();
  if(!RV98){iss.push("reveal card did not render");return iss}
  const R0=RV98,nG=R0.sp.g?R0.sp.g.o.length:0;
  /* pass 0: plain taps (and the first option); passes 1..n-1: answer the Guess with each other option */
  for(let pass=0;pass<Math.max(1,nG);pass++){
-  if(pass){SS.ci=ci;cardScreen();await sleep(30)}
+  if(pass){SS.ci=ci;cardScreen();await sleep(30);await settle()}
   const R=RV98;let guard=0,state=0;
   while(guard++<40){
    const n=shown98(R),it=R.items[n-1],cl=closed98(R).length;
@@ -91,7 +98,7 @@ async function layoutIssues(l,ci){const iss=[];
   if(!fin98(R))iss.push("pass "+pass+": card never finished");
   const g=document.querySelector("#go");if(g&&(g.disabled||g.closest(".foot.wait98")))iss.push("Continue still hidden at the end")}
  /* coming back shows it whole */
- SS.ci=ci;cardScreen();await sleep(30);if(RV98&&!fin98(RV98))iss.push("revisited card is not shown whole");
+ SS.ci=ci;cardScreen();await sleep(30);await settle();if(RV98&&!fin98(RV98))iss.push("revisited card is not shown whole");
  else iss.push(...measure("revisit (whole card)"));
  return [...new Set(iss)]}
 

@@ -237,7 +237,7 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Units, estimates and ve
       {t:"step",f:"R_x = 5.0 + 8.0 cos 60°",v:"9.0",u:"m"},
       {t:"step",f:"R_y = 0 + 8.0 sin 60°",v:"6.93",u:"m"},
       {t:"step",f:"R = √{9.0^2 + 6.93^2}",v:"11.4",u:"m",fin:1},
-      {t:"rel",x:"Angle: tan⁻¹(6.93 / 9.0) = 37.6°. Less than 5.0 + 8.0 = 13 m ✓"}]},
+      {t:"rel",x:"Angle: tan⁻¹(6.93/9.0) = 37.6°. R < A + B ✓"}]},
   /* 5 · subtraction · Guess. v2 − v1 = (0,20) − (20,0) = (−20, 20); |Δv| = 28.3 m/s */
   {p:[{t:"p",x:"To subtract, flip the vector and add: $A − B = A + (−B)$. A car turns a corner: 20 m/s east, then 20 m/s north."},
       {t:"step",f:"Δv = (0, 20) − (20, 0)",v:"(−20, 20)",u:"m/s"},
