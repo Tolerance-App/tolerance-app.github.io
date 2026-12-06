@@ -401,6 +401,10 @@ Plan and checklist: `docs/UI_POLISH_PLAN.md`.
   ignored). Focus ring shows only after a keyboard key (`html.kbd170`). Tapping the current tab scrolls to the top.
   The plan's "animate progress bars with scaleX" was skipped: the bars are redrawn each screen, so their width
   never animates.
+- **b171 motion and answer feel.** `.lbody` gets `dir171f`/`dir171b` for the slide (add the class to the new element,
+  never remove it, or `rise` replays). `hap171(kind)` is the one vibration helper (Android; Capacitor replaces it
+  later). "Last one ·" is a prefix on the line above the question (Seth's pick), not in placement. Home's roll
+  remembers the old numbers in `CH171`, never in `st`.
 
 ## Testing
 

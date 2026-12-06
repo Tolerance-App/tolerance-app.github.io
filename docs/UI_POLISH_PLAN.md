@@ -38,7 +38,7 @@ ledge buttons with press-down (`.btn` IX:118, keep — Seth likes the darker bot
 8. **Tap the active tab → smooth scroll to top** (wrap `nav()` tab onclick; same view + scrollY>0 → scrollTo top,
    don't re-render). Learn tab keeps its "centre current node" when coming from another tab.
 
-### v171 — Lesson motion and answer feel (Sonnet) · 76, 87, 89, 90, 97, 99, 69/113, 14
+### v171 — Lesson motion and answer feel (Sonnet) · 76, 87, 89, 90, 97, 99, 69/113, 14 · ✅ done 2026-12-06 ("Last one" goes on the line above the question)
 1. **Directional slides:** next card/question enters from the right (translateX 24px→0 + fade, ~240 ms strong
    ease-out `cubic-bezier(.2,.8,.2,1)`); `lBack()` enters from the left. Other screens keep `rise`. Implement by a
    class on `.screen` set just before the re-render (e.g. `body.dir-fwd` / `dir-back`), cleared after.
