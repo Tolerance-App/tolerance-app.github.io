@@ -392,6 +392,16 @@ Seth's top rule: **a new build must never reset anyone's progress.**
   bumped to 16 px on focus. The staging origin (tolerance-staging.github.io) uses `CFG_STAGING` in fbnet.js and
   runs offline until it is filled in, and shows a STAGING tag.
 
+## UI polish (b170–b175)
+Plan and checklist: `docs/UI_POLISH_PLAN.md`.
+- **b170 foundations.** The theme is set by a small script in `<head>` before first paint; keep it matching
+  `applyTheme()`. Small buttons get a 44 px hit area from an invisible `::after` (v170.js); a new small button needs
+  adding to that list. The gear and the lesson ✕ have their areas shifted away from their neighbours.
+  `tools/devices.py` measures the span of taps that reach a control, not just its box (one-time tip bubbles are
+  ignored). Focus ring shows only after a keyboard key (`html.kbd170`). Tapping the current tab scrolls to the top.
+  The plan's "animate progress bars with scaleX" was skipped: the bars are redrawn each screen, so their width
+  never animates.
+
 ## Testing
 
 - No test suite is checked in. What has worked: Playwright with Chrome (`/usr/bin/google-chrome` or the local

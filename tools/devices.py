@@ -92,7 +92,11 @@ AUDIT = r"""()=>{const W=innerWidth,H=innerHeight,out=[],d=document.scrollingEle
  const tap=[...document.querySelectorAll('button,a[href],[onclick],[role=button],input:not([type=hidden]),select,textarea')].filter(vis).filter(inSh);
  for(const e of tap){if(e.closest('[aria-hidden=true]'))continue;const b=e.getBoundingClientRect();if(b.bottom<0||b.top>H||b.right<0||b.left>W)continue;
   if(e.parentElement&&e.parentElement.closest('button,[onclick],[role=button],a[href]'))continue;
-  if(b.width<44||b.height<44)out.push(['tap target under 44px',nm(e),Math.round(b.width)+'x'+Math.round(b.height)]);}
+  // a small box with a bigger invisible hit area (::after, b170) passes only if the taps that reach it span 44 px
+  const span=(ax,ay)=>{const y0=scrollY,sy=document.querySelector('.sheet,.sheet #tbody'),s0=sy&&sy.scrollTop;document.querySelectorAll('.coach,.fbtip').forEach(q=>q.style.pointerEvents='none');/* one-time tip bubbles, not part of the layout */e.scrollIntoView({block:'center'});const c=e.getBoundingClientRect(),x=c.left+c.width/2,y=c.top+c.height/2;
+   const on=k=>{const px=x+ax*k,py=y+ay*k;if(px<0||py<0||px>=W||py>=H)return false;const t=document.elementFromPoint(px,py);return !!t&&(t==e||e.contains(t))};
+   let n=0;if(on(0)){n=1;for(let k=1;k<30&&on(k);k++)n++;for(let k=1;k<30&&on(-k);k++)n++}scrollTo(0,y0);if(sy)sy.scrollTop=s0;return n};
+  if((b.width<44&&span(1,0)<43)||(b.height<44&&span(0,1)<43))out.push(['tap target under 44px',nm(e),Math.round(b.width)+'x'+Math.round(b.height)]);}
  const prim=[...document.querySelectorAll('#go,.btn,.fab')].filter(vis).filter(inSh);
  for(const e of prim){const b=e.getBoundingClientRect();if(b.bottom<=0||b.top>=H||b.right<=0||b.left>=W)continue;const x=Math.min(W-1,Math.max(0,b.left+b.width/2)),y=Math.min(H-1,Math.max(0,b.top+b.height/2));
   let t=document.elementFromPoint(x,y);if(!t||t==e||e.contains(t)||t.contains(e))continue;
