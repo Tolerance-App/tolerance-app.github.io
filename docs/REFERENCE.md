@@ -404,6 +404,15 @@ Seth's top rule: **a new build must never reset anyone's progress.**
   takes the lowest-level open lesson of the course (ties: path order); it used to take the first in path order,
   which put level-4 `mech-beams-2` ahead of level-1 Thermal lessons in Mechanical (Seth's "Beam calculations"
   question). `st.daily.p="lv1"` marks a pick made by the new rule.
+- **Chip feedback and hint letters (b239, `v239.js`, both behind flags, off):** `FLAG("chipfb")`: `key239(x)` works out
+  a fill question's answer key from its QD30 equations and `qNums` chips (as written or SI; one equation, else two chained
+  through a shared symbol), time-boxed 300 ms and cached in `K239`; a partial (timed-out) key gives no feedback. Labelled
+  numbers ("ρ = 1.0") only go in their own symbol's box, and a symbol named without a number is the asked unknown, because
+  round numbers make coincidences common (L = q when S·CL = 1). Coverage at b239: 169 of 376 mapped questions (155 one-step,
+  14 two-step). Boxes are judged only when a Solve misses, so a coincidental match can only make it more lenient. Two misses
+  → "Tap to show the right numbers" (sets `SS.poked`). Step 1 of a two-step question never carries into the answer box.
+  `FLAG("partial")`: card blanks (`.bl98`) show 0–3 leading letters (`hint239`): none for ≤4 letters or easy comparison
+  words, fewer when the word already appears in the card or earlier cards. Admin toggles in Settings store `tol_f239`.
 - **Kill switch, crash screen, a11y, zoom (b142, Phases 0 + 3):** `FLAG(name)` reads Firestore `cfg/app`
   (booleans + `beta:{flag:[uids]}`), cached in localStorage `tol_cfg`; `?flag=a,b` forces flags for one visit.
   New big features (paywall, notif, haptics, newHome) check a flag and ship dark. version.json fetches time out
