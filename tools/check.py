@@ -139,7 +139,7 @@ try:
                 for k, st in enumerate(("default", w)):
                     pg.evaluate("""a=>{window._h&&_h.remove();window._h=demoHost();_h.style.zIndex=99999;_h.style.background=getComputedStyle(document.body).backgroundColor;_h.style.height='100%';mountDemo(_h,a[0]);_h.querySelector('.dsvg').style.padding='8px 0';demoState(_h,a[1])}""", [i, st])
                     el = pg.locator("body > div:last-child .dsvg").first
-                    png = el.screenshot(timeout=5000) if el.count() and el.bounding_box() and el.bounding_box()["height"] > 1 else pg.locator("body > div:last-child").screenshot(timeout=5000)
+                    png = el.screenshot(timeout=20000, animations="disabled") if el.count() and el.bounding_box() and el.bounding_box()["height"] > 1 else pg.locator("body > div:last-child").screenshot(timeout=20000, animations="disabled")
                     with open(os.path.join(out, "panels", "%s__%d.png" % (i.replace(":", "_"), k)), "wb") as f: f.write(png)
                     panels.append(("%s · %s" % (i, st), png))
                 if len(panels) == 12 or n == len(ids) - 1:
