@@ -49,7 +49,6 @@ ph-wheel
 rocket
 st-frame
 st-truss
-st-truss-cut
 st-twoforce
 x:aero-propulsion-4
 x:aero-stability-control-2
@@ -57,7 +56,6 @@ x:cad-sketch-constraints-4
 x:cam-feeds-3
 x:code-matlab-3
 x:ctrl-pid-2
-x:elec-mcu-1
 x:elec-mcu-2
 x:elec-motors-drives-4
 x:mat-basics-1

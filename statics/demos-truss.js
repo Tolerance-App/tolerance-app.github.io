@@ -43,7 +43,10 @@ function drawTruss(o){const G=o.G,P=i=>[o.x0+G.J[i][0]*o.S,o.y0-G.J[i][1]*o.S],R
   s+=Ln(a[0],a[1],b[0],b[1],c,on&&!o.q?4:2.5,!o.q&&on&&Math.abs(f)<.5?"5 4":null)});
  /* member labels, nudged off the member */
  if(!o.q)G.M.forEach(([i,j],k)=>{if(o.hi&&!o.hi.includes(k))return;const a=P(i),b=P(j),t=(o.at&&o.at[k])||.5,x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t,[dx,dy]=(o.off&&o.off[k])||[0,0];
-  s+=T(x+dx,y+dy+4,val(R.f[k]),{fs:10.5,w:700,c:col(R.f[k]),cls:"h52"})});
+  /* push the number out along the member's normal until its box clears the line */
+  const len=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/len,ny=(b[0]-a[0])/len,txt=val(R.f[k]),d=dx*nx+dy*ny,
+   need=Math.abs(nx)*txt.length*3.2+Math.abs(ny)*6+3,e=Math.max(0,need-Math.abs(d))*((d||-ny)<0?-1:1);
+  s+=T(x+dx+nx*e,y+dy+ny*e+4,txt,{fs:10.5,w:700,c:col(R.f[k]),cls:"h52"})});
  /* supports: pin at joint 0, roller at the other end */
  const s0=P(G.S[0][0]),s1=P(G.S[2][0]);
  s+=`<polygon points="${f1(s0[0])},${f1(s0[1])} ${f1(s0[0]-9)},${f1(s0[1]+15)} ${f1(s0[0]+9)},${f1(s0[1]+15)}" style="fill:var(--s2);stroke:var(--mu);stroke-width:1.5"/>`+Ln(s0[0]-14,s0[1]+15,s0[0]+14,s0[1]+15,"var(--mu)",2.5);
