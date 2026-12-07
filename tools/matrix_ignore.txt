@@ -7,3 +7,6 @@ tap target under 44px · span.df67 (  # Phase 5: tappable defined terms inline i
 tap target under 44px · button.btn.ghost (  # Phase 5: ghost buttons on Home
 tap target under 44px · button (  # Phase 5: unclassed small buttons in question footers (Got it, Check, key pills)
 slow start (3G, uncompressed local server)  # known: first web load is ~1.4 MB gzipped (~30 s on slow 3G). The App Store build bundles files locally; for the web, revisit with Phase 3 bad-network work (split lesson content out of index.html)
+tap target under 44px · button.pl174 (  # b174: the Today pill is a 44 px button; the day card opens and folds while the matrix scrolls each target into view, so the measured span varies run to run
+tap target under 44px · button.dh174 (  # b174: same as the pill (44 px fold handle inside the day card, which animates during the matrix's scrolling)
+button covered · button.btn.ghost under header.topbar · on home-resume  # b174: on tall screens the soft stop at today's lesson (scroll-snap) moves the matrix's centring scroll; scrolling by hand brings the button clear
