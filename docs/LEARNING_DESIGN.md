@@ -125,6 +125,7 @@ swaps ~2 in 3, so read each one):
 - Machine elements, b185: 36 cards; Fill 30% → 49% (78 of 158; 47 cards have a Guess). Fluency fixes on 4 cards.
 - Electrical, b186: 14 cards; Fill 27% → 46% (32 of 70; 23 cards have a Guess). Fluency fixes on 3 cards.
 - Aerospace, b187: 16 cards; Fill 27% → 50% (32 of 64; 20 cards have a Guess).
+- Controls, b188: 15 cards; Fill 27% → 52% (29 of 56; 17 cards have a Guess).
 
 - `python tools/fluency.py …` ranks cards that read badly: odd word order (GPT-2 surprised by a common word,
   given everything already on the card), dense sentences, grammar (LanguageTool, local; spelling and style off),
