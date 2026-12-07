@@ -494,7 +494,10 @@ Local notifications (`@capacitor/local-notifications`), scheduled on the phone: 
 8. Phase 10. Dates: see "Fast track" above (v1.0 submit by Dec 11, v1.1 with the paywall live ~Jan 12).
 
 **Seth's to-do list**
-- ~~Enroll in the Apple Developer Program~~ enrolled 2026-12-06, approved 2026-12-07. Now: bundle ID, app record, API key → GitHub secrets, Paid Apps agreement (see "Fast track").
+- ~~Enroll in the Apple Developer Program~~ enrolled 2026-12-06, approved 2026-12-07. Done 2026-12-07: bundle ID,
+  app record, API key + the four GitHub secrets, TestFlight installed, Paid Apps agreement signed (Processing), bank
+  (Processing), W-9 (Active). EU trader status (DSA) left unanswered on purpose. Left: support email, EU decision,
+  store text approval. Was: bundle ID, app record, API key → GitHub secrets, Paid Apps agreement (see "Fast track").
 - Settle the App Store name before the App Store Connect record.
 - Create the `tolerance-staging` GitHub org and the `tolerance-staging` Firebase project (Claude gives exact steps). Deferred until after launch (2026-12-06).
 - Send 3–5 loved / 2 hated app screens (Mobbin or your phone).
