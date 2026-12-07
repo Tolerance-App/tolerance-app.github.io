@@ -43,7 +43,8 @@ function staticIssues(l,ci,sp){const iss=[];
   if(((noBl.match(/\*\*/g)||[]).length)%2)iss.push("unpaired ** in "+path);
   if((noBl.match(/\{/g)||[]).length!=(noBl.match(/\}/g)||[]).length)iss.push("unbalanced { } in "+path);
   (noBl.match(/\$[^$]*\$/g)||[]).forEach(m=>{if(/\[\[/.test(m))iss.push("blank inside $math$ in "+path)})});
- all.forEach(([path,s])=>{(s.match(/\$[^$]*\[\[[^\]]*\]\][^$]*\$/g)||[]).forEach(m=>iss.push("blank inside $math$: "+m))});
+ /* b182: pair chips left to right (as the renderer does); the old pattern also matched the text between two chips */
+ all.forEach(([path,s])=>{(s.match(/\$[^$]*\$/g)||[]).forEach(m=>{if(/\[\[/.test(m))iss.push("blank inside $math$: "+m)})});
  if(fills>1)iss.push(fills+" Fill words on one card (max 1)");
  const g=sp.g;
  if(g!=null){

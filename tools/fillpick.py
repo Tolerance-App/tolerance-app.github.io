@@ -36,10 +36,12 @@ subsonic supersonic laminar turbulent elastic plastic stable unstable open close
 REL = T1 + T2
 PRED = re.compile(r"^\s*($|[.,;:)!?]|(as|to|with|and|or|but|than|in|at|for|when|if|along|across)\b)")  # predicative use
 PHRASES = ["one way", "more than twice", "less than half", "at right angles", "in phase", "out of phase",
-           "in series", "in parallel", "the same"]
+           "in series", "in parallel", "the same", "speeds up", "slows down", "goes up", "goes down", "builds up"]
+CURPH = ["speeds up", "slows down", "goes up", "goes down", "builds up"]
 RELSET = set(REL)
 MODEL = "roberta-base"
-ADD, SWAP = 0.5, 0.65  # score a candidate needs to be suggested as an add, or to replace a non-relation Fill
+ADD, SWAP = 0.5, 0.65
+FREE_NEW, FREE_CUR = 0.6, 0.85  # "too obvious": stricter for new picks; an existing Fill is dropped only when near-certain  # score a candidate needs to be suggested as an add, or to replace a non-relation Fill
 
 
 class MLM:
@@ -95,6 +97,20 @@ def tier(w, after, before=""):
     return 0
 
 
+def cur_tier(w, after, before):
+    """An existing Fill: a phrase holding a relation word ("twice the", "higher than", "speeds up") counts as that
+    relation, so the picker doesn't swap a good phrase for a single word."""
+    t = tier(w, after, before)
+    if t:
+        return t
+    words = w.lower().split()
+    if any(x in T1 for x in words) or any(ph in w.lower() for ph in CURPH):
+        return 1.0
+    if any(x in T2 for x in words):
+        return 0.6
+    return 0.3
+
+
 def candidates(raw):
     """(word, start, end, isCurrent, tier) in the plain sentence, outside math chips and bold terms. The existing
     Fill always comes back (tier 0.3 when it isn't a relation word), so it can be kept or swapped."""
@@ -104,14 +120,15 @@ def candidates(raw):
         w = fill.group(1)
         i = txt.find(w)
         if i >= 0:
-            out.append((w, i, i + len(w), True, tier(w, txt[i + len(w):], txt[:i]) or 0.3))
+            out.append((w, i, i + len(w), True, cur_tier(w, txt[i + len(w):], txt[:i])))
     banned = []
     for m in re.finditer(r"\$[^$]+\$|\*\*[^*]+\*\*", raw):
         banned.append(C.plain(m.group(0)))
     def ok(a, b):
         return not any(bt and bt in txt and txt.find(bt) <= a < txt.find(bt) + len(bt) for bt in banned)
     found = [m for ph in PHRASES for m in re.finditer(r"\b" + re.escape(ph) + r"\b", txt, re.I)]
-    found += list(re.finditer(r"\b(more|less) ([a-z]+)\b", txt))
+    found += [m for m in re.finditer(r"\b(more|less) ([a-z]+)\b", txt)
+              if not re.search(r"\b(one|any|once|no)\s*$", txt[:m.start()])]  # "one more thing" isn't a relation
     found += [m for m in re.finditer(r"\b[a-z]+\b", txt) if m.group(0) in RELSET]
     for m in found:
         t = tier(m.group(0), txt[m.end():], txt[:m.start()])
@@ -159,7 +176,7 @@ def run(lessons):
                             if not r:
                                 continue
                             p, rank, rivals, relmass = r
-                            free = p > 0.6
+                            free = p > (FREE_CUR if is_cur else FREE_NEW)
                             good = not free and not give and not starts
                             sc = (tr * (0.4 + min(relmass, 0.6)) * (1 - p) + (0.15 if rivals else 0)
                                   - (0.15 if pi == 0 else 0)) if good else -1

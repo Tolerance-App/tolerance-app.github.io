@@ -116,9 +116,13 @@ from `content-export/` (run `python tools/check.py export` first). Shared reader
 `all | course <sub> | <lessonId> …` and write `tools/out/<tool>/report.md` (worst first) plus `report.json`.
 Setup: torch + transformers, `python -m pip install language_tool_python` (needs Java); GPT-2, RoBERTa and
 LanguageTool (~1 GB together) download on first run. A course takes about a minute; `all` about 8 minutes.
-Full-catalogue run (b180): Fill on 459 of 1,887 cards (24%); taking every keep/swap/add gets 555 (29%); 513 cards
+Full-catalogue run (b180): Fill on 459 of 1,887 cards (24%); taking every keep/swap/add gets 569 (30%); 513 cards
 have a Guess, so 73% is the ceiling. The 787 "none" cards need rewording to give them a relation word, which is
 how to reach the 50–60% target.
+
+Course passes (every change judged by hand; picker precision on a random sample: adds and drops ~8 in 10,
+swaps ~2 in 3, so read each one):
+- Machine elements, b185: 36 cards; Fill 30% → 49% (78 of 158; 47 cards have a Guess). Fluency fixes on 4 cards.
 
 - `python tools/fluency.py …` ranks cards that read badly: odd word order (GPT-2 surprised by a common word,
   given everything already on the card), dense sentences, grammar (LanguageTool, local; spelling and style off),
