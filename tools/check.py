@@ -68,6 +68,16 @@ def demo_report(rep, secs, full=False):
     else:
         t = " ".join("%s:%d" % (r["id"], len(r["issues"])) for r in out)
         print(t[:15000]); print("full report: tools/out/" + ("demos.json" if full else "demos_part.json"))
+    # tools/demo_backlog.txt: demos still to be hand-fixed (not exemptions). Only demos outside it fail the run; naming
+    # demos on the command line (full=False) always fails on any finding.
+    p = os.path.join(HERE, "demo_backlog.txt")
+    if full and os.path.exists(p):
+        old = {l.split("#")[0].strip() for l in open(p, encoding="utf-8")}
+        new = [r for r in out if r["id"] not in old]
+        print("new (not in demo_backlog.txt): %d · backlog still flagged: %d" % (len(new), len(out) - len(new)))
+        for r in new[:20]:
+            print(r["id"], "|", " ; ".join(r["issues"][:4]))
+        return 1 if new else 0
     return 1 if out else 0
 
 def sheet_page(b, panels, cols, width, out, dpr=1):

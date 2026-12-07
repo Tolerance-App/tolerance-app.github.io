@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false   # every part reports, even after another one fails
       matrix:
-        part: [lessons, progress, cards, devices, breakit]
+        part: [lessons, progress, cards, devices, breakit, demos]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,6 +48,9 @@ jobs:
       - name: Reveal cards
         if: matrix.part == 'cards'
         run: python tools/check.py cards all
+      - name: Demo layout (every slider swept)
+        if: matrix.part == 'demos'
+        run: python tools/check.py demos all --jobs 4
       - name: Device matrix (8 profiles; full 40 on manual runs)
         if: matrix.part == 'devices'
         run: python tools/devices.py ${{ inputs.full && '--full' || '' }}

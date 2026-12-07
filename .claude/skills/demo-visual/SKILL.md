@@ -23,10 +23,10 @@ description: How to build or restyle Tolerance Lab demos, figures and lesson vis
 - Use theme CSS variables for colours so dark and light both work. Monospace for numbers.
 
 ## Checks (must be clean before shipping)
-1. `python tools/check.py demos <demoId…>` or `demolessons <lessonId…>`. It mounts each demo at default, every
-   slider's min and max and every pill option, and reports `text-text`, `text-line` and `clipped`.
-   Ship with an empty report.
-2. The checker ignores curves, so look at it yourself:
-   `python tools/check.py shot <lessonId> <scratchpad>/demo.png`, with the lesson opened to its demo card.
+1. `python tools/check.py demos <demoId…>` or `demolessons <lessonId…>`. It sweeps every slider (5 points), every
+   pill, 16 combinations and animation frames, and reports labels on text, lines, curves, shapes, or cut off.
+   Ship with an empty report (new demos never go in `tools/demo_backlog.txt`).
+2. `python tools/check.py demosheet <demoId…> <scratchpad>/sheet` and look at the sheets. The checker cannot see
+   canvas drawings or judge grouping (a legend swatch nearer the wrong label), so canvas demos need 2× shots.
 3. Physics check: the demo's equations and slider ranges must match the lesson's numbers (hand to the
    `content-checker` agent if unsure).

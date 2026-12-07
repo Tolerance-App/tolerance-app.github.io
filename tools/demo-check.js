@@ -16,7 +16,7 @@
      overflow        the demo is wider than its card at 375 or 360 px
      html-text       HTML text inside the demo overlaps other HTML text or a label in the picture
    Exemptions (nothing broader):
-     - h52 halo labels may cross THIN lines (stroke up to 2 px) and fills drawn BEFORE them: the line breaks around them (v52).
+     - h52 halo labels may cross THIN lines (stroke up to 2 px) : the line breaks around them (v52). A halo does not excuse a label half on a filled shape.
      - a legend label beside its own key swatch (rect up to 12 x 4, KEY115) ignores that swatch.
      - shapes inside defs / marker / clipPath / mask / pattern are not painted where they sit.
      - a label's own background: an opaque shape drawn after a line and before the label, covering the whole label,
@@ -92,7 +92,7 @@ function scanSvg(svg,add){const R=svg.getBoundingClientRect(),pt=svg.createSVGPo
    if(g.sa>=.12&&!(a.halo&&g.ord<a.ord&&g.hw<=1.05*g.scale)){const pad=Math.min(5,g.hw+.5);
     for(const [x,y] of stroke(g))if(a.has(x,y,pad)&&++hit>=2)break}
    if(hit>=2){add(g.straight?"text-line":"text-stroke",say(a.s)+" × "+shapeName(g.el,g.cs));continue}
-   if(f>.12&&f<.88&&!(a.halo&&g.ord<a.ord))add("text-fill-edge",say(a.s)+" × "+shapeName(g.el,g.cs));
+   if(f>.12&&f<.88)add("text-fill-edge",say(a.s)+" × "+shapeName(g.el,g.cs));
    else if(f>=.88&&g.fa>.6&&g.ord>a.ord)add("text-fill-edge",say(a.s)+" under "+shapeName(g.el,g.cs))}}
  return T}
 

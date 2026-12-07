@@ -24,7 +24,8 @@ description: Checklist for shipping a new Tolerance build (vNN.js layer, script 
 8. If an `ev` record gains a field: add it to `hasOnly([...])` in `firestore.rules` and tell Seth to publish the rules.
 9. **Checks** (all must pass):
    - `python tools/check.py lessons <touched ids>`, or `course <Name>` for content changes.
-   - `python tools/check.py demos <ids>` for any demo touched.
+   - `python tools/check.py demos <ids>` (slider sweep) for any demo touched or added, then `demosheet <ids> OUTDIR`
+     and look. The checker cannot see canvas.
    - `python tools/check.py eval "FB.ver"` → "bNN" (proves the layer loads without throwing).
    - `python tools/sanity.py` (version.json matches FB.ver, script files exist, no secrets, CSP).
    - `python tools/progress_test.py` whenever the build touches saving, sync, `st` fields, boot or resume (~2 min).
