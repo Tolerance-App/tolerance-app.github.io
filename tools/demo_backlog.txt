@@ -83,3 +83,5 @@ c1func
 c1product
 # flaky: depends on timing
 ctQuadAlt
+# Linux fonts only (CI)
+x:gdt-datums-1
