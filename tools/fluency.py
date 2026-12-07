@@ -150,7 +150,7 @@ def audit(lessons, use_lt=True):
                 continue
             if k == "prose":
                 per.setdefault(sid, []).append(b)
-                if w.lower() in FUNC and b > T_ORDER:
+                if w.lower() in FUNC and b > T_ORDER and sents[sid]["field"] not in ("vars", "cap"):  # legends and captions are telegraphic
                     iss.append(("order", f"'{w}' unexpected ({b:.0f} bits) in “{sents[sid]['t'][:80]}”"))
         for sid, bs in per.items():  # dense: full prose sentences only (caps and legends are telegraphic on purpose)
             if len(bs) >= 7 and sents[sid]["field"] == "x":
