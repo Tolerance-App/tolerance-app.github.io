@@ -1,0 +1,10 @@
+{"persona":"on-junior-testout","build":"b245","start":"--home Mechanical","minutes_used":6,"actions":48,"words_read":1267,
+ "lessons_started":0,"lessons_finished":0,"questions":8,"correct_first_try":8,
+ "quit":{"did":true,"where":"Practice hub after Unit 1 test-out result","why":"Budget spent; Continue after passing dumped me on the Practice hub with a tour tip instead of the path, so Unit 2 Test out was not one tap away."},
+ "issues":[
+  {"sev":"minor","kind":"confusing","where":"Test out result screen","what":"Result screen headline reads 'Practice done / No mistakes left to fix.' with an Accuracy card. It is a test-out pass, and the 'Unit done 8/8' sheet appears over it. Wrong wording for what just happened.","evidence":"tools/playtest_out/on-junior-testout/shot04.png"},
+  {"sev":"minor","kind":"confusing","where":"Result screen after test-out, Continue button","what":"Continue led to the Practice hub with a tooltip ('Tap to finish') rather than back to the path, so going to Unit 2 Test out takes extra steps.","evidence":"tools/playtest_out/on-junior-testout/shot05.png"},
+  {"sev":"minor","kind":"slow","where":"First run then Home","what":"Even with a Mechanical start a first-run steel-bar guess screen and Today card come first. A Home Screen install prompt then appeared and swallowed the first Test out tap.","evidence":"'Quick setup Add Tolerance to your Home Screen?' overlay after tapping Test out"},
+  {"sev":"polish","kind":"layout","where":"Test out questions","what":"Breadcrumb shows each question's lesson and a 'Practice' label, not 'Test out'.","evidence":"screen text"}],
+ "delights":["Test out visible on each unit card, with a clear explanation (8 questions, 7 to pass, nothing lost if fail)","Mostly typed numeric answers with units and a keypad: felt fair for a junior","Explanations name the usual slip, e.g. 'forgets the ratio'","Whole Unit 1 passed in about 2 minutes"],
+ "app_errors":[],"nps":7}

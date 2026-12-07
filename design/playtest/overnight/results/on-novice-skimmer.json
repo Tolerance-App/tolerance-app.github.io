@@ -1,0 +1,11 @@
+{"persona":"on-novice-skimmer","build":"b245","start":"--fresh","minutes_used":5,"actions":14,"words_read":729,
+ "lessons_started":1,"lessons_finished":0,"questions":1,"correct_first_try":0,
+ "quit":{"did":true,"where":"SI units and prefixes, idea 2 of 4 (kg·m/s2 card)","why":"Budget of 4 min spent; after a wrong answer, a wall of text and an unknown unit symbol, no motivation to continue"},
+ "issues":[
+ {"sev":"major","kind":"content","where":"first-run teaser question, rocket nozzle answer panel","what":"Explanation is a 60-word paragraph with Mach 1, Mach 3.2, kPa, log-scale graph, gamma, and three sliders; a skimmer who got it wrong sees a jargon wall with no obvious single thing to play with","evidence":"tools/playtest_out/on-novice-skimmer/shot02.png"},
+ {"sev":"major","kind":"confusing","where":"first lesson SI units and prefixes idea 2","what":"Table plus 'kg·m/s2' with no picture or plain meaning; a non-engineer hits an unknown symbol on the very first lesson","evidence":"tools/playtest_out/on-novice-skimmer/shot03.png"},
+ {"sev":"minor","kind":"slow","where":"first-run flow","what":"About 9 taps (role, course pick, teaser, two coach-mark overlays, tap-anywhere cards) before one lesson idea is read","evidence":"actions 1-9"},
+ {"sev":"minor","kind":"confusing","where":"Pick 3 courses","what":"Header says 3 of 3 but 4 rows are ticked (Engineering Basics free extra plus 3); 30+ courses listed incl. Calculus III for a non-engineer","evidence":"tools/playtest_out/on-novice-skimmer/shot01.png"},
+ {"sev":"polish","kind":"layout","where":"Learn path first load","what":"Path opens scrolled to the bottom with two stacked coach overlays; many controls reported covered","evidence":"Learn screen after Continue"}],
+ "delights":["Role and course choices are preselected, so Continue is the only decision","Teaser question has a picture and a tempting plain-language option","Clean tap-through idea cards with a progress bar"],
+ "app_errors":[],"nps":4}

@@ -1,0 +1,12 @@
+{"persona":"on-novice-careful","build":"b245","start":"--fresh","minutes_used":12,"actions":33,"words_read":1174,
+ "lessons_started":1,"lessons_finished":0,"questions":3,"correct_first_try":2,
+ "quit":{"did":false,"where":"SI units and prefixes, question 3 (match prefixes)","why":"time budget (12 min) ran out; nothing broken"},
+ "issues":[
+ {"sev":"major","kind":"content","where":"first-run teaser question (rocket nozzle) + lab","what":"A career-changer with rusty algebra gets a rocket-nozzle question and a lab full of Mach, gamma, isentropic flow, log-scale pressure graph, expansion ratio. The intuitive answer (river widens, slows) is marked wrong. Feels like 'this is not for me' on screen one.","evidence":"tools/playtest_out/on-novice-careful/shot02.png; 'Model: 1-D isentropic flow, γ = 1.20, chamber 3300 K and 7.0 MPa...'"},
+ {"sev":"minor","kind":"confusing","where":"Learn path, Engineering Basics","what":"Three units each show an open first lesson (Unit 3, 2, 1 all open), units are listed in reverse and the path opens scrolled to the bottom. Unclear where to start; the 'Start here' coach mark helps.","evidence":"controls list: Levers and torque open, Mass and weight open, SI units and prefixes open"},
+ {"sev":"minor","kind":"confusing","where":"SI units lesson idea 2 and 3, underlined words 'built from', 'bigger'","what":"Underlined words look tappable; tapping 'built from' showed no visible definition in text or screenshot.","evidence":"tools/playtest_out/on-novice-careful/shot03.png"},
+ {"sev":"minor","kind":"confusing","where":"course picker","what":"Header says 'Pick 3 courses 3 of 3' but four rows are ticked (Engineering Basics is a free extra); Shop vocab and Mechanical preselected for a total beginner.","evidence":"tools/playtest_out/on-novice-careful/shot01.png"},
+ {"sev":"polish","kind":"slow","where":"after wrong answer","what":"Continue is locked ('Read the explanation first') for a few seconds with no countdown.","evidence":"'Read the explanation first' then Continue after 4 s"}
+ ],
+ "delights":["Plain-English card then table cards, one piece at a time, suit a careful reader","Unit-conversion lab with grid and factor boxes made m2 vs cm2 clear","Explanation names the exact mistake ('Using 100 gives 250 m')","Tip bubbles were short and dismissible"],
+ "app_errors":[],"nps":6}

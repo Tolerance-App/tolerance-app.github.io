@@ -1,0 +1,11 @@
+{"persona":"on-hs-curious","build":"b245","start":"--fresh","minutes_used":8,"actions":13,"words_read":766,
+ "lessons_started":1,"lessons_finished":0,"questions":1,"correct_first_try":0,
+ "quit":{"did":true,"where":"SI units and prefixes, idea 3 of 4","why":"Three dry text/table cards in a row (units table, prefixes) after the fun nozzle demo felt like homework; budget also spent"},
+ "issues":[
+ {"sev":"major","kind":"boring","where":"Engineering Basics > Units and numbers > SI units and prefixes, ideas 1-3","what":"The first lesson a fresh user lands on is a units table with no demo or slider, a big drop from the rocket nozzle teaser","evidence":"tools/playtest_out/on-hs-curious/shot05.png; 'SI gives everyone the same base units.'"},
+ {"sev":"minor","kind":"confusing","where":"Home after first-run, first screen","what":"Learn path opens scrolled to the bottom, with Unit 3 and 'End of Engineering Basics for now' on top and Unit 1 below, behind two stacked coach overlays that need a tap each","evidence":"scroll 1447 of 1447; 'Your day ... Tap to continue' then 'Start here'"},
+ {"sev":"minor","kind":"confusing","where":"Pick 3 courses","what":"Title says Pick 3 but 4 rows are pre-checked (Engineering Basics free extra plus 3); 30 courses is a long list","evidence":"tools/playtest_out/on-hs-curious/shot01.png"},
+ {"sev":"polish","kind":"layout","where":"Teaser question after answering","what":"After answering, the page jumps to the middle so the question and the nozzle drawing scroll out of view","evidence":"tools/playtest_out/on-hs-curious/shot02.png"}
+ ],
+ "delights":["Rocket nozzle teaser: sliders for altitude, expansion ratio and throat radius respond live, exhaust verdict changes to Under-expanded at 25 km","Teaser explanation uses a river analogy that matches how a 16-year-old thinks"],
+ "app_errors":[],"nps":6}

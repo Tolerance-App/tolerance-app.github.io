@@ -1,0 +1,13 @@
+{"persona":"on-grad-controls","build":"b245","start":"--home Controls --done 3","minutes_used":6,"actions":20,"words_read":670,
+ "lessons_started":1,"lessons_finished":0,"questions":3,"correct_first_try":3,
+ "quit":{"did":false,"where":"Routh and gain limits, idea 3 of 6","why":"6-minute budget ran out after the first Predict question"},
+ "issues":[
+ {"sev":"major","kind":"confusing","where":"Start with --home Controls --done 3","what":"Despite the home/done flags, the run opened on the first-run steel-bar teaser, which a returning Controls user must sit through (about 5 taps) before reaching Controls.","evidence":"first screen: 'A steel bar, one meter long and 20 mm square'"},
+ {"sev":"minor","kind":"bug","where":"Routh and gain limits idea 1, tap-anywhere piece 1","what":"First tap-anywhere tap at (195,760) did nothing; a second was needed.","evidence":"screen unchanged after first tapxy"},
+ {"sev":"minor","kind":"content","where":"Routh idea 2, plant G(s) chips","what":"Chip '1, 5 = the plant's rates, s−1' is ambiguous. The poles are at 0, -1, -5 rad/s; 's−1' reads like the pole at s=-1, not a unit of 1/s. The pole at the origin is not mentioned.","evidence":"'1, 5 / the plant's rates, s−1'"},
+ {"sev":"minor","kind":"content","where":"Routh idea 1","what":"'raising the feedback gain makes oscillations grow' is loose: only for this plant, and gain can also stabilise. Needs 'for this loop'.","evidence":"'when raising the feedback gain makes oscillations grow'"},
+ {"sev":"minor","kind":"content","where":"Routh table / predict","what":"Table lacks the K=30 marginal case (jw crossing, sqrt(5) rad/s) and the sign-change counting rule; fine for an intro.","evidence":"'Stable means every first-column entry is positive'"},
+ {"sev":"polish","kind":"feel","where":"First-run teaser","what":"Tip drop counts up to 12.9 mm then settles at 12.5 mm; the overshoot briefly reads as a wrong value.","evidence":"screen showed 12.9 mm, then 12.5 mm after wait"}
+ ],
+ "delights":["Cantilever numbers check out: 12.5 mm, 3.13 mm, 16x stiffer on edge","Model line states assumptions (E=200 GPa, own weight ignored)","Routh table s^3+6s^2+5s+K and (30-K)/6 are correct; predict-before-reveal on the table is well placed","Bolt torque answer carries the lubrication caveat"],
+ "app_errors":[],"nps":7}

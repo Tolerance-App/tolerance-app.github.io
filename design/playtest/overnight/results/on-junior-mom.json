@@ -1,0 +1,11 @@
+{"persona":"on-junior-mom","build":"b245","start":"--home \"Mechanics of materials\" --done 2","minutes_used":15,"actions":36,"words_read":883,
+ "lessons_started":1,"lessons_finished":0,"questions":3,"correct_first_try":2,
+ "quit":{"did":true,"where":"Shear stress in a round shaft, question 3 (after 6 idea cards, demo, 2 calc questions)","why":"5-min budget was exhausted long before the first question (about 15 min by the persona's tap/word rule); content also too easy for a Mechanics of materials junior."},
+ "issues":[
+ {"sev":"major","kind":"slow","where":"lesson idea cards 1-6","what":"Six tap-to-reveal idea cards (2-3 taps each) before any real question; first hard question at roughly action 27. An impatient junior who already knows tau=Tc/J gets nothing from this.","evidence":"tools/playtest_out/on-junior-mom/shot02.png (one sentence per screen, big empty space)"},
+ {"sev":"major","kind":"boring","where":"Shear stress in a round shaft, PREDICT card and MC 'At the centre of a solid shaft...'","what":"Two-option predict and the centre-stress MC were both just stated on the previous card; too easy for someone who took the course. Home starts at Level 1 basics even with --done 2.","evidence":"'Zero at the centre, largest at the surface, in a straight line.' then MC answer 'zero'"},
+ {"sev":"minor","kind":"slow","where":"wrong-answer feedback","what":"Continue is blocked ('Give it a quick read') after a wrong answer even though the explanation was already read.","evidence":"'Give it a quick read' on the 40 mm / 10 mm radius question"},
+ {"sev":"minor","kind":"feel","where":"first run teaser","what":"Despite --home, a first-run teaser (thumb-thick bar guess) plays before Today's lesson; needs Skip.","evidence":"tools/playtest_out/on-junior-mom/shot01.png"},
+ {"sev":"polish","kind":"layout","where":"fill question 'Work it out' chip","what":"Given values read '30 mm400 N·m' with no separator in the text (probably separate chips visually).","evidence":"Work it out 30 mm400 N·m"}],
+ "delights":["All numbers checked correct (J=38.3e3 mm4, 65.2/94.3/39.8/75.5 MPa)","Torsion demo sliders are clear and responsive, readouts match","Wrong-answer 'why' names the specific mistake (pi d^4/16, surface value)","'Stress alone says nothing about whether it holds' framing is right"],
+ "app_errors":[],"nps":5}

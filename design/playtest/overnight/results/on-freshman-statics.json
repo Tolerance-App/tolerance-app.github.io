@@ -1,0 +1,11 @@
+{"persona":"on-freshman-statics","build":"b245","start":"--home Statics --done 1","minutes_used":17,"actions":37,"words_read":1097,
+ "lessons_started":1,"lessons_finished":0,"questions":2,"correct_first_try":1,
+ "quit":{"did":false,"where":"statics moment-of-a-force question 2","why":"ran out of time budget"},
+ "issues":[
+ {"sev":"minor","kind":"content","where":"first-run before Statics home","what":"Generic steel-bar and bolt-torque teaser shown before any Statics, off-topic for a student cramming for a midterm","evidence":"tools/playtest_out/on-freshman-statics/shot01.png"},
+ {"sev":"minor","kind":"confusing","where":"Moment of a force ideas 3-4","what":"Numeric bracket example cards have no diagram, only text; diagram appears only in the later demo","evidence":"tools/playtest_out/on-freshman-statics/shot04.png"},
+ {"sev":"minor","kind":"bug","where":"tap-anywhere idea cards (idea 4, 6)","what":"First tapxy 195 760 after a reveal was sometimes ignored, needed a second tap","evidence":"Varignon card stayed unchanged after tap"},
+ {"sev":"polish","kind":"slow","where":"idea cards","what":"2-3 taps per ~40 words and big empty lower half of screen","evidence":"shot02.png"},
+ {"sev":"polish","kind":"confusing","where":"numeric keypad","what":"k, M and x10n keys unexplained","evidence":"keypad controls list"}],
+ "delights":["Bracket moment demo with live d, F*d and x*Fy-y*Fx readouts","Wrong-answer why names the exact slip (full distance, cosine)","Content matches class: Varignon, CCW positive","Numbers re-derived correct"],
+ "app_errors":[],"nps":7}

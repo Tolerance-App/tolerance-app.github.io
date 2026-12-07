@@ -1,0 +1,11 @@
+{"persona":"on-engineer-refresh","build":"b245","start":"--home Electrical","minutes_used":7,"actions":63,"words_read":1385,
+ "lessons_started":1,"lessons_finished":1,"questions":7,"correct_first_try":7,
+ "quit":{"did":false,"where":"","why":""},
+ "issues":[
+ {"sev":"minor","kind":"confusing","where":"Volts, amp-hours and watt-hours idea 3 predict card","what":"Tap-anywhere does nothing until predict is answered; no hint, big empty lower screen","evidence":"tools/playtest_out/on-engineer-refresh/shot02.png"},
+ {"sev":"minor","kind":"slow","where":"idea cards","what":"4-5 taps per 30-60 word idea; final tap only reveals Continue","evidence":"lesson ideas 1-5"},
+ {"sev":"polish","kind":"content","where":"first run with --home Electrical","what":"Teaser is mechanical (bar, bolt) though Electrical chosen","evidence":"first two screens"},
+ {"sev":"polish","kind":"boring","where":"match question","what":"Pairs displayed already aligned, matching trivial","evidence":"Match the pairs screen"},
+ {"sev":"polish","kind":"feel","where":"every question","what":"Can't solve this? Skip (beta) is noise for confident users","evidence":"quoted text"}],
+ "delights":["Accurate bar-bend teaser (12.5 mm)","Battery curve demo with I x R sag","Wrong-answer why names the specific mistake (series cells)","Workplace framing, calm results screen"],
+ "app_errors":[],"nps":7}

@@ -1,0 +1,13 @@
+{"persona":"on-esl-careful","build":"b245","start":"--fresh","minutes_used":12,"actions":19,"words_read":961,
+ "lessons_started":1,"lessons_finished":0,"questions":2,"correct_first_try":2,
+ "quit":{"did":false,"where":"physics-algebra Units and significant figures, idea 3 of 7","why":"ran out of 12-minute budget (about 14 min by reading+taps rule); not a rage quit"},
+ "issues":[
+ {"sev":"major","kind":"confusing","where":"teaser question feedback after 'rocket nozzle'","what":"Feedback is a 230-word wall with jargon (Mach, isentropic, gamma, chamber pressure, expansion ratio) plus a lab with three sliders; costs a slow reader about 2 minutes before the first lesson. An answer option has an idiom ('like a river that widens').","evidence":"tools/playtest_out/on-esl-careful/shot02.png"},
+ {"sev":"minor","kind":"confusing","where":"Pick 3 courses","what":"Three courses are already ticked and the badge '3 of 3' is unclear (chosen or remaining?). My first tap on Mechanical deselected it and the badge became '2 of 3'. Also 30 courses in a long list.","evidence":"tools/playtest_out/on-esl-careful/shot01.png"},
+ {"sev":"minor","kind":"confusing","where":"first home screen","what":"Home opened on Physics 1 (algebra) scrolled to the bottom, units listed top-down in reverse order (Unit 3 first), and two stacked tip bubbles to dismiss.","evidence":"screen text: Section 2 / Unit 3 ... Unit 1 at end"},
+ {"sev":"minor","kind":"confusing","where":"lesson idea 2 of 7, 'built from'","what":"The phrase 'built from' is outlined like a tappable word; tapping it showed no definition and no visible change.","evidence":"tools/playtest_out/on-esl-careful/shot04.png"},
+ {"sev":"minor","kind":"confusing","where":"lesson idea 2 and 3 table cards","what":"Table card has no 'Tap anywhere' hint and no Continue button, so I did not know how to go on; I had to guess a tap on empty space.","evidence":"tools/playtest_out/on-esl-careful/shot03.png"},
+ {"sev":"polish","kind":"content","where":"idea 1 of 7","what":"'pound-force seconds' and 'newton seconds' unexplained for a non-native reader; 'lost the orbiter' is slightly idiomatic.","evidence":"In 1999 NASA lost the Mars Climate Orbiter."}
+ ],
+ "delights":["Metric table and prefix table are clear and literal","Predict question with a short worked 'Right.' explanation (1000 x 1000 = 10^6) is easy to follow","Short idea cards of 40-80 words suit slow reading"],
+ "app_errors":[],"nps":6}

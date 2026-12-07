@@ -1,0 +1,12 @@
+{"persona":"on-demo-lover","build":"b245","start":"--home \"Physics 1 (algebra)\"","minutes_used":10,"actions":41,"words_read":1972,
+ "lessons_started":1,"lessons_finished":0,"questions":3,"correct_first_try":2,
+ "quit":{"did":true,"where":"Units and significant figures idea 5 of 7","why":"10-minute budget spent (about 2000 words plus 41 taps); quit lesson to try the Lab tab"},
+ "issues":[
+ {"sev":"major","kind":"confusing","where":"Units and significant figures idea 5, Convert demo","what":"The m-to-cm square demo shows L = 1.0 m but exposes no slider or control, so a demo lover cannot play with it; the first physics lesson has almost no hands-on model","evidence":"tools/playtest_out/on-demo-lover/shot04.png"},
+ {"sev":"minor","kind":"layout","where":"Home and Lab tab, first visits","what":"Home Screen install sheet appears when Home is first reached, and a Lab tip bubble also covers the list until dismissed: two overlays back to back before the first model","evidence":"Put Tolerance on your Home Screen sheet"},
+ {"sev":"minor","kind":"layout","where":"Lab, Rocket nozzle model","what":"Bottom nav bar overlaps the lower sliders (Throat radius track sits at the nav bar edge); Altitude and Shock diamonds need scrolling","evidence":"tools/playtest_out/on-demo-lover/shot10.png"},
+ {"sev":"minor","kind":"bug","where":"Lesson idea 4 tap-anywhere","what":"One tap on the empty spot did nothing and the next advanced; a tap was swallowed (seen once)","evidence":"idea 4 of 7 text unchanged after a tap"},
+ {"sev":"polish","kind":"feel","where":"First-run bar demo","what":"Tip drop reads 12.9 mm right after the guess then 12.5 mm; the number settles, looks like animation overshoot","evidence":"first-run bar screens"},
+ {"sev":"polish","kind":"layout","where":"Lesson idea 4 card","what":"Card sits at top with two-thirds of the screen empty beneath","evidence":"tools/playtest_out/on-demo-lover/shot03.png"}],
+ "delights":["First-run steel bar demo: guess, real result, flat/edge toggle showing 16x stiffer","Lab tab lists every model by lesson; rocket nozzle has sliders, graph switch and shock diamonds","Inline PREDICT questions inside cards"],
+ "app_errors":[],"nps":7}
