@@ -16,16 +16,16 @@ PH.unit({course:"p1",section:"Rotation",branch:"Torque and angular momentum",rea
 {id:"p1-tq-1",lv:1,title:"Torque",demo:"ph-wrench",eqs:["p1-tq"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"Push a door right next to its hinges and it barely moves. Push at the handle with the same force and it swings open."},
+  {p:[{t:"p",x:"Push a door right next to its hinges and it [[barely moves]]. Push at the handle with the same force and it swings open."},
       {t:"p",x:"Where and in what direction you push matters as much as how hard."}]},
   /* 1 · definition */
   {p:[{t:"eq",eq:"τ = r F sin θ",cap:"θ between r and F · counterclockwise +"},
-      {t:"p",x:"**Torque** is the turning effect of a force, in N·m. $r \\sin θ$ is the **lever arm**: the perpendicular distance from the pivot to the force's line."}]},
+      {t:"p",x:"**Torque** is the turning effect of a force, in N·m. $r \\sin θ$ is the **lever arm**: the [[perpendicular]] distance from the pivot to the force's line."}]},
   /* 2 · worked. 50 × 0.30 × sin90 = 15; × sin30 = 7.5 */
   {p:[{t:"p",x:"You push a wrench with 50 N, 0.30 m from the bolt."},
       {t:"step",f:"at 90°: 0.30 × 50 × sin 90°",v:"15",u:"N·m"},
       {t:"step",f:"at 30°: 0.30 × 50 × sin 30°",v:"7.5",u:"N·m",fin:1},
-      {t:"take",x:"Same push, half the turning effect."}]},
+      {t:"take",x:"Same push, [[half the]] turning effect."}]},
   /* 3 · zero torque · Guess */
   {p:[{t:"p",x:"Now push the door's edge straight toward the hinges."},
       {t:"take",x:"The force's line passes through the pivot, so the lever arm is zero: no torque, however hard you push."}],
@@ -33,13 +33,13 @@ PH.unit({course:"p1",section:"Rotation",branch:"Torque and angular momentum",rea
     ["Not at all",1,"θ = 0°, sin 0° = 0: the force has no lever arm."],
     ["A little, because you push hard",0,"Torque needs a lever arm. A force aimed at the pivot can't turn anything."]]}},
   /* 4 · distance · Fill "distance" */
-  {p:[{t:"p",x:"Doubling the [[distance]] from the pivot doubles the torque."},
+  {p:[{t:"p",x:"Doubling the distance from the pivot [[doubles]] the torque."},
       [{t:"pc",l:"0.20 m wrench",c:"80 N·m bolt",v:"needs 400 N"},{t:"pc",l:"0.40 m wrench",c:"same bolt",v:"needs 200 N"}],
       {t:"take",x:"That's why a longer wrench loosens a stuck bolt, and why door handles sit far from the hinges."}]},
   /* 5 · net torque. 20 × 0.50 − 30 × 0.20 = 4.0 */
   {p:[{t:"p",x:"Several forces? Add their torques, counterclockwise positive. On a wheel, 20 N at 0.50 m turns it counterclockwise and 30 N at 0.20 m clockwise, both at right angles:"},
       {t:"step",f:"Στ = 20 × 0.50 − 30 × 0.20",v:"4.0",u:"N·m",fin:1},
-      {t:"take",x:"The smaller force wins, thanks to its longer lever arm."}]}
+      {t:"take",x:"The smaller force wins, thanks to its [[longer]] lever arm."}]}
  ],
  qs:[
   {t:"fill",q:"You push at right angles to a wrench with 40 N, 0.25 m from the bolt. What torque do you apply?",a:10,tol:0.02,unit:"N·m",
@@ -69,7 +69,7 @@ PH.unit({course:"p1",section:"Rotation",branch:"Torque and angular momentum",rea
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"A tower crane lifts tonnes at the end of its long arm without toppling. The trick is a heavy counterweight on the short arm."},
-      {t:"p",x:"For something to stay put, the forces and the turning effects must both cancel."}]},
+      {t:"p",x:"For something to stay put, the forces and the turning effects must both [[cancel]]."}]},
   /* 1 · two conditions · Fill "torque" */
   {p:[{t:"eq",eq:"ΣF = 0",cap:"no linear acceleration"},
       {t:"eq",eq:"Στ = 0",cap:"no angular acceleration"},
@@ -77,7 +77,7 @@ PH.unit({course:"p1",section:"Rotation",branch:"Torque and angular momentum",rea
   /* 2 · seesaw. 40 × 1.5 = 30 × d → 2.0 */
   {p:[{t:"p",x:"A 40 kg child sits 1.5 m from the middle of a light seesaw. Where must a 30 kg child sit to balance?"},
       {t:"step",f:"40g × 1.5 = 30g × d",v:"2.0",u:"m",fin:1},
-      {t:"take",x:"g cancels. The lighter child sits farther out."}]},
+      {t:"take",x:"g cancels. The [[lighter]] child sits farther out."}]},
   /* 3 · pivot choice · Guess */
   {p:[{t:"p",x:"For an object at rest, the net torque is zero about every point, not just the real pivot."},
       {t:"take",x:"So choose the point that makes the maths easiest: usually where an unknown force acts, so its torque is zero."}],
@@ -90,7 +90,7 @@ PH.unit({course:"p1",section:"Rotation",branch:"Torque and angular momentum",rea
       {t:"step",f:"forces: L = 784 − 245",v:"539",u:"N",fin:1}]},
   /* 5 · centre of gravity */
   {p:[{t:"p",x:"Weight acts at the **centre of gravity**: the middle, for a uniform object."},
-      {t:"take",x:"The support nearer the person carries more of the load: 539 N against 245 N."}]}
+      {t:"take",x:"The support nearer the person carries [[more]] of the load: 539 N against 245 N."}]}
  ],
  qs:[
   {t:"fill",q:"A 25 kg child sits 2.0 m from the pivot of a light seesaw. How far from the pivot must a 50 kg parent sit to balance it?",a:1,tol:0.02,unit:"m",
@@ -120,7 +120,7 @@ PH.unit({course:"p1",section:"Rotation",branch:"Torque and angular momentum",rea
 {id:"p1-tq-3",lv:3,title:"Torque and angular acceleration",demo:"ph-pulley",eqs:["p1-tq","p1-rot"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"A heavy flywheel is hard to spin up and just as hard to stop. A light bicycle wheel spins up with a flick."},
+  {p:[{t:"p",x:"A heavy flywheel is hard to spin up and [[just as hard]] to stop. A light bicycle wheel spins up with a flick."},
       {t:"p",x:"Rotation has its own version of F = ma."}]},
   /* 1 · τ = Iα · Fill */
   {p:[{t:"eq",eq:"Στ = I α",cap:"rotational second law · fixed axis"},
@@ -171,14 +171,14 @@ PH.unit({course:"p1",section:"Rotation",branch:"Torque and angular momentum",rea
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"A figure skater spinning slowly pulls in her arms, and suddenly she's a blur."},
-      {t:"p",x:"Nothing pushed her round faster. So where did the extra spin come from?"}]},
+      {t:"p",x:"Nothing pushed her round [[faster]]. So where did the extra spin come from?"}]},
   /* 1 · L = Iω · Fill "torque" */
   {p:[{t:"eq",eq:"L = I ω",cap:"angular momentum, kg·m²/s"},
       {t:"p",x:"Angular momentum stays constant as long as no net outside [[torque]] acts, just as momentum stays constant without an outside force."}]},
   /* 2 · skater worked. 4.0 × 2.0 = 1.2ω → 6.67 */
   {p:[{t:"p",x:"Arms out: I = 4.0 kg·m², ω = 2.0 rad/s. Arms in: I = 1.2 kg·m²."},
       {t:"step",f:"4.0 × 2.0 = 1.2 ω",v:"6.67",u:"rad/s",fin:1},
-      {t:"take",x:"Smaller I, bigger ω: L stays 8.0 kg·m²/s."}]},
+      {t:"take",x:"Smaller I, [[bigger]] ω: L stays 8.0 kg·m²/s."}]},
   /* 3 · Guess */
   {p:[{t:"p",x:"The ice is almost frictionless, so nothing twists her from outside."},
       {t:"take",x:"Pulling the arms in changes how her mass is spread, not her angular momentum."}],
@@ -187,7 +187,7 @@ PH.unit({course:"p1",section:"Rotation",branch:"Torque and angular momentum",rea
     ["Yes: something must push her round",0,"A torque would change L. Here L stays the same; the speed-up comes from the smaller I."]]}},
   /* 4 · KE rises. ½ × 4.0 × 2.0² = 8.0 J → ½ × 1.2 × 6.67² = 26.7 J */
   {p:[{t:"tbl",head:["","Arms out","Arms in"],rows:[["L = Iω","8.0","8.0"],["KE = ½Iω²","8.0 J","26.7 J"]],hi:[1,2]},
-      {t:"take",x:"Her spin energy more than triples. Her arm muscles do work pulling the arms inward."}]},
+      {t:"take",x:"Her spin energy more than [[triples]]. Her arm muscles do work pulling the arms inward."}]},
   /* 5 · divers and stars */
   {p:[[{t:"pc",l:"A diver",c:"tucks to flip, opens to stop",v:"I down, ω up"},{t:"pc",l:"A collapsing star core",c:"shrinks to city size",v:"can spin hundreds of times a second"}],
       {t:"take",x:"Same law, from the diving board to neutron stars."}]}

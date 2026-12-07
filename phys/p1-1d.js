@@ -38,7 +38,7 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Motion in a line",ready
   {p:[{t:"giv",rows:[["walk east","30","m"],["then west","50","m"]]},
       {t:"step",f:"distance = 30 + 50",v:"80",u:"m"},
       {t:"step",f:"Δx = +30 + (−50)",v:"−20",u:"m",fin:1},
-      {t:"take",x:"Check: the walker ends 20 m west of the start, so Δx is negative with east positive."}]}
+      {t:"take",x:"Check: the walker ends 20 m west of the start, so Δx is [[negative]] with east positive."}]}
  ],
  figs:{4:{cap:"A ball drawn at five equal time steps, t₀ to t₄.",demo:"ph-dots",v:{p:0}}},
  qs:[
@@ -69,7 +69,7 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Motion in a line",ready
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"After a drive with red lights, a map app says \"average speed 48 km/h\". The speedometer showed 0, 70 and everything between."},
-      {t:"p",x:"Both are right. One is an average over the whole trip; the other is the value at one instant."}]},
+      {t:"p",x:"Both are right. One is an average over the whole trip; the other is the value [[at one instant]]."}]},
   /* 1 · average velocity · no interaction. 30/6.0 = 5.0 m/s */
   {p:[{t:"vars",lab:"First, the symbols",vars:[["v_{avg}","average velocity, in m/s"],["Δx","displacement, in m"],["Δt","time taken, in s"]]},
       {t:"eq",eq:"v_{avg} = Δx / Δt",cap:"over the whole time interval Δt"},
@@ -92,11 +92,11 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Motion in a line",ready
     ["B",1,"Its line is steeper: 15 m in 5 s against A's 5 m in 5 s."],
     ["A",0,"A's line is higher, so A is further along. But speed is the slope, and A's line is flatter."]]}},
   /* 5 · tangent, figure x = t². tangent at t = 2 through (1,0) and (3,8): slope 8/2 = 4.0 m/s (= 2t) */
-  {p:[{t:"p",x:"A curved x–t graph means the velocity is changing. The velocity at one instant is the slope of the **tangent** line there."},
+  {p:[{t:"p",x:"A curved x–t graph means the velocity [[is changing]]. The velocity at one instant is the slope of the **tangent** line there."},
       {t:"step",f:"slope at t = 2 s: 8 / 2",v:"4.0",u:"m/s"},
       {t:"take",x:"Where the curve is flat for an instant, the object is stopped for an instant."}]},
   /* 6 · negative slope · no interaction. (4 − 12)/2.0 = −4.0 m/s; speed 4.0 m/s */
-  {p:[{t:"p",x:"A line sloping down means the position is decreasing: moving in the negative direction."},
+  {p:[{t:"p",x:"A line sloping down means the position is [[decreasing]]: moving in the negative direction."},
       {t:"vt",l:"from 12 m to 4 m in 2.0 s",v:"v = −4.0",u:"m/s"},
       {t:"take",x:"**Speed** is the size of the velocity: 4.0 m/s here. Velocity adds the direction, shown by the sign."}]}
  ],
@@ -152,7 +152,7 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Motion in a line",ready
   {p:[{t:"p",x:"On a velocity–time graph, the **slope** is the acceleration: rise $Δv$ over run $Δt$."},
       {t:"step",f:"Δv = 10 − 2",v:"8.0",u:"m/s"},
       {t:"step",f:"a = 8.0 / 4.0",v:"2.0",u:"m/s²",fin:1},
-      {t:"take",x:"Flat line: zero acceleration. Steeper line: larger acceleration."}]},
+      {t:"take",x:"Flat line: zero acceleration. Steeper line: [[larger]] acceleration."}]},
   /* 4 · area · Guess, figure. 2.0×4.0 = 8.0; ½×4.0×8.0 = 16; total 24 m (check: average v 6.0 × 4.0 = 24) */
   {p:[{t:"p",x:"The **area** between the line and the time axis is the **displacement**: velocity × time, added up."},
       {t:"step",f:"rectangle  2.0 × 4.0",v:"8.0",u:"m"},
@@ -226,7 +226,7 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Motion in a line",ready
   {p:[{t:"giv",rows:[["v_0","25.0","m/s"],["v","0","m/s"],["a","−7.00","m/s²"]]},
       {t:"step",f:"Δx = (0 − 25.0^2) / (2 × −7.00)",v:"44.6",u:"m",fin:1},
       {t:"step",f:"t = 25.0 / 7.00",v:"3.57",u:"s"},
-      {t:"take",x:"Check: a is negative because the car slows while moving forward, and Δx comes out positive."}]},
+      {t:"take",x:"Check: a is negative because the car slows while moving forward, and Δx comes out [[positive]]."}]},
   /* 5 · constant a only · Guess */
   {p:[{t:"p",x:"A sports car's acceleration is biggest at the start and falls off as it gets faster."},
       [{t:"pc",l:"Use them",c:"steady braking, free fall without air resistance",v:"a constant ✓"},{t:"pc",l:"Don't",c:"a changes during the motion",v:"split it up",warn:1}],
@@ -269,7 +269,7 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Motion in a line",ready
  rc:[
   /* 0 · hook. Apollo 15, 1971 */
   {p:[{t:"p",x:"In 1971 an Apollo 15 astronaut dropped a hammer and a falcon feather on the Moon at the same moment."},
-      {t:"p",x:"With no air to slow the feather, they hit the ground together."}]},
+      {t:"p",x:"With no air to slow the feather, they hit the ground [[together]]."}]},
   /* 1 · g, mass doesn't matter · Guess */
   {p:[{t:"p",x:"Near Earth's surface, with air resistance ignored, everything falls with the same acceleration $g$ = 9.8 m/s², straight down."},
       {t:"take",x:"Mass doesn't matter. Both balls speed up by 9.8 m/s every second and land together."}],

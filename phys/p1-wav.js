@@ -20,10 +20,10 @@ PH.unit({course:"p1",section:"Oscillations and waves",branch:"Waves and sound",r
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"In a stadium wave, each fan just stands up and sits down. Nobody walks anywhere, yet the wave races round the whole stadium."},
-      {t:"take",x:"A wave carries energy from place to place. The medium it moves through stays where it is."}]},
+      {t:"take",x:"A wave carries energy from place to place. The medium it moves through [[stays where it is]]."}]},
   /* 1 · two kinds · Fill "longitudinal" */
   {p:[{t:"tbl",head:["Kind","The medium moves","Examples"],rows:[["transverse","across the direction of travel","a shaken rope, a guitar string"],["longitudinal","along the direction of travel","sound, a pushed slinky"]]},
-      {t:"p",x:"Sound is a [[longitudinal]] wave: the air is squeezed and stretched as it shuffles back and forth."}]},
+      {t:"p",x:"Sound is a longitudinal wave: the air is squeezed and stretched as it shuffles back and forth."}]},
   /* 2 · vocabulary */
   {p:[{t:"vars",lab:"The words",vars:[["λ","wavelength: crest to crest, in m"],["f","frequency: crests passing per second, in Hz"],["v","wave speed: how fast a crest travels, in m/s"]]},
       {t:"eq",eq:"v = f λ",cap:"one wavelength passes every period"}]},
@@ -67,7 +67,7 @@ PH.unit({course:"p1",section:"Oscillations and waves",branch:"Waves and sound",r
 {id:"p1-wav-2",lv:2,title:"Wave speed and superposition",demo:"ph-superpose",eqs:["p1-wav"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"Tighten a guitar string and its note goes up. Waves run along a tighter string faster."},
+  {p:[{t:"p",x:"Tighten a guitar string and its note goes up. Waves run along a tighter string [[faster]]."},
       {t:"p",x:"And when two waves meet, they simply add."}]},
   /* 1 · string speed. √(100/0.010) = 100 */
   {p:[{t:"eq",eq:"v = √{F / μ}",cap:"F tension (N) · μ mass per metre (kg/m)"},
@@ -82,11 +82,11 @@ PH.unit({course:"p1",section:"Oscillations and waves",branch:"Waves and sound",r
   {p:[{t:"p",x:"Where two waves overlap, their displacements add. Crest on crest makes a bigger crest: [[constructive]] interference. Crest on trough cancels: destructive."},
       {t:"tbl",head:["Two waves, amplitude A","Combined"],rows:[["in step (0°)","2A"],["opposite (180°)","0"]]}]},
   /* 4 · noise cancelling */
-  {p:[{t:"p",x:"Noise-cancelling headphones listen to the noise and play the opposite wave, so the two cancel at your ear."},
+  {p:[{t:"p",x:"Noise-cancelling headphones listen to the noise and play the [[opposite]] wave, so the two cancel at your ear."},
       {t:"take",x:"After overlapping, waves carry on unchanged, as if they had never met."}]},
   /* 5 · beats. 442 − 440 = 2 */
   {p:[{t:"eq",eq:"f_{beat} = |f_1 − f_2|",cap:"two close frequencies"},
-      {t:"p",x:"Two close notes drift in and out of step, so the sound swells and fades. 440 Hz and 442 Hz together pulse 2 times a second."},
+      {t:"p",x:"Two close notes drift in and out of step, so the sound [[swells and fades]]. Together, 440 Hz and 442 Hz pulse twice a second."},
       {t:"take",x:"Musicians tune by ear until the beats disappear."}]}
  ],
  qs:[
@@ -121,7 +121,7 @@ PH.unit({course:"p1",section:"Oscillations and waves",branch:"Waves and sound",r
 {id:"p1-wav-3",lv:2,title:"Standing waves",demo:"ph-standing",eqs:["p1-wav"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"Pluck a guitar string and you get one clear note, not a random noise. Only certain waves fit between the fixed ends."},
+  {p:[{t:"p",x:"Pluck a guitar string and you get one clear note, not a random noise. Only certain waves [[fit]] between the fixed ends."},
       {t:"p",x:"Waves reflecting back and forth add up into a **standing wave**."}]},
   /* 1 · nodes · Fill "node" */
   {p:[{t:"p",x:"A standing wave doesn't travel. Some points never move at all: each is a [[node]]. Halfway between nodes, the antinodes swing the most."},
@@ -132,7 +132,7 @@ PH.unit({course:"p1",section:"Oscillations and waves",branch:"Waves and sound",r
       {t:"step",f:"L = 0.65 m, v = 286 m/s: f₁ = 286/1.30",v:"220",u:"Hz",fin:1}]},
   /* 3 · harmonics */
   {p:[{t:"tbl",head:["Harmonic","Half-waves on the string","Frequency"],rows:[["n = 1 (fundamental)","1","220 Hz"],["n = 2","2","440 Hz"],["n = 3","3","660 Hz"]]},
-      {t:"take",x:"A plucked string sounds all of these at once. The mix is what gives each instrument its sound."}]},
+      {t:"take",x:"A plucked string sounds all of these [[at once]]. The mix is what gives each instrument its sound."}]},
   /* 4 · pipes · Guess */
   {p:[{t:"p",x:"Air in a pipe works the same way. An open end is an antinode; a closed end is a node. Compare a pipe open at both ends with one the same length but closed at one end."},
       {t:"take",x:"Closed: a quarter wave fits, λ = 4L, so f = nv/4L with only odd n. Open: f = nv/2L, like the string."}],
@@ -175,7 +175,7 @@ PH.unit({course:"p1",section:"Oscillations and waves",branch:"Waves and sound",r
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"The loudest sound you can stand carries about a trillion times the intensity of the faintest one you can hear."},
-      {t:"p",x:"Decibels squash that huge range into numbers from 0 to about 130."}]},
+      {t:"p",x:"Decibels [[squash]] that huge range into numbers from 0 to about 130."}]},
   /* 1 · intensity. 1.0/(4π × 100) = 7.96e-4 */
   {p:[{t:"eq",eq:"I = P / 4π r^2",cap:"small source, sound spreading evenly in all directions"},
       {t:"p",x:"Intensity is power per square metre. A car horn putting out 1.0 W, heard 10 m away:"},
@@ -188,12 +188,12 @@ PH.unit({course:"p1",section:"Oscillations and waves",branch:"Waves and sound",r
     ["It halves",0,"The area of the sphere goes as r², so twice the distance spreads the sound over 4 times the area."]]}},
   /* 3 · decibels · Fill "ten" */
   {p:[{t:"eq",eq:"β = 10 log(I / I_0)",cap:"log base 10 · I₀ = 10⁻¹² W/m², the faintest sound we hear"},
-      {t:"p",x:"Each extra 10 dB means [[ten]] times the intensity."},
+      {t:"p",x:"Each extra 10 dB [[multiplies]] the intensity by ten."},
       {t:"tbl",head:["Level","Intensity (W/m²)"],rows:[["0 dB","10⁻¹²"],["60 dB, talking","10⁻⁶"],["120 dB, near pain","1"]]}]},
   /* 4 · example. 10 log(7.96e8) = 89.0 */
   {p:[{t:"p",x:"The horn at 10 m:"},
       {t:"step",f:"β = 10 log(7.96 × 10⁻⁴ / 10⁻¹²)",v:"89.0",u:"dB",fin:1},
-      {t:"take",x:"At 20 m: a quarter of the intensity, 6 dB less, so 83 dB."}]},
+      {t:"take",x:"At 20 m: a quarter of the intensity, 6 dB [[less]], so 83 dB."}]},
   /* 5 · rules of thumb. 10 log 2 = 3.01; 10 log 4 = 6.02 */
   {p:[{t:"tbl",head:["Change","Level"],rows:[["2 × the intensity (two equal sources)","+3 dB"],["twice as far away (open space)","−6 dB"],["10 × the intensity","+10 dB"]]},
       {t:"take",x:"Two identical machines at 70 dB make 73 dB, not 140 dB."}]}
@@ -230,11 +230,11 @@ PH.unit({course:"p1",section:"Oscillations and waves",branch:"Waves and sound",r
 {id:"p1-wav-5",lv:3,title:"The Doppler effect",demo:"ph-doppler",eqs:["p1-wav"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"An ambulance races past. Its siren sounds high as it comes toward you, then drops suddenly the moment it passes."},
+  {p:[{t:"p",x:"An ambulance races past. Its siren sounds high as it comes toward you, then [[drops]] suddenly the moment it passes."},
       {t:"p",x:"The siren never changed. Its motion did."}]},
   /* 1 · why · Fill "higher" */
   {p:[{t:"p",x:"A moving source chases the waves it sends ahead and runs away from the ones it sends behind."},
-      {t:"p",x:"Ahead, the wavefronts bunch up: shorter wavelength, so the pitch is [[higher]]. Behind, they spread out and the pitch is lower."}]},
+      {t:"p",x:"Ahead, the wavefronts bunch up: [[shorter]] wavelength, so the pitch is higher. Behind, they spread out and the pitch is lower."}]},
   /* 2 · formula */
   {p:[{t:"eq",eq:"f = f_0 v / (v ∓ u)",cap:"− approaching · + moving away"},
       {t:"vars",lab:"Symbols",vars:[["f₀","the frequency the source sends out"],["v","speed of sound, 343 m/s"],["u","speed of the source"]]}]},
@@ -249,7 +249,7 @@ PH.unit({course:"p1",section:"Oscillations and waves",branch:"Waves and sound",r
     ["No: it's steady, then drops as it passes",1,"Constant speed, constant shift."],
     ["Yes, it keeps rising",0,"What rises is the loudness. The pitch only depends on how fast it's coming toward you."]]}},
   /* 5 · uses */
-  {p:[{t:"p",x:"If you move toward a still source instead, you meet the waves faster: f = f₀(v + u)/v."},
+  {p:[{t:"p",x:"If you move toward a still source instead, you meet the waves [[more often]]: f = f₀(v + u)/v."},
       {t:"take",x:"Radar speed guns, ultrasound scans of blood flow and weather radar all measure speed from the Doppler shift of reflected waves."}]}
  ],
  qs:[

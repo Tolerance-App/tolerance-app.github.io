@@ -18,14 +18,14 @@ PH.unit({course:"p1",section:"Fluids and heat",branch:"Temperature and heat",tra
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"Long bridges have toothed metal gaps across the road. Drive over one on a hot afternoon and on a cold morning, and the gap is a different size."},
-      {t:"p",x:"Almost everything grows a little when it warms up."}]},
+      {t:"p",x:"Almost everything [[grows]] a little when it warms up."}]},
   /* 1 · scales */
   {p:[{t:"eq",eq:"T(K) = T(°C) + 273.15",cap:"a change of 1 °C is a change of 1 K"},
       {t:"tbl",head:["","°C","K"],rows:[["absolute zero","−273.15","0"],["water freezes","0","273.15"],["body temperature","37","310"],["water boils","100","373.15"]]}]},
   /* 2 · heat vs temperature · Fill "energy" */
   {p:[{t:"p",x:"Temperature says how hot something is: it tracks the average energy of its jiggling molecules."},
-      {t:"p",x:"Heat is different. It's [[energy]] moving from a hotter thing to a colder one."},
-      {t:"take",x:"A warm bath holds far more thermal energy than a cup of boiling water, at a lower temperature."}]},
+      {t:"p",x:"Heat is different. It's energy moving from a hotter thing to a colder one."},
+      {t:"take",x:"A warm bath holds far [[more thermal]] energy than a cup of boiling water, at a lower temperature."}]},
   /* 3 · formula. 12e-6 × 60 × 15 = 0.0108 m */
   {p:[{t:"eq",eq:"ΔL = α L_0 ΔT",cap:"α: how much each metre grows per kelvin"},
       {t:"p",x:"Steel has α = 12 × 10⁻⁶ /K. A 60 m steel deck warming from 20 °C to 35 °C:"},
@@ -38,7 +38,7 @@ PH.unit({course:"p1",section:"Fluids and heat",branch:"Temperature and heat",tra
     ["It gets smaller, as the metal grows inward",0,"The metal around the hole grows outward too. Every dimension scales up, holes included."]]}},
   /* 5 · gaps. table for 60 m steel */
   {p:[{t:"tbl",head:["60 m steel deck at","Length change from 20 °C"],rows:[["−20 °C","−28.8 mm"],["35 °C","+10.8 mm"],["50 °C","+21.6 mm"]]},
-      {t:"take",x:"Expansion joints leave room for this. Without them, the deck would push hard on its supports."}]}
+      {t:"take",x:"Expansion joints [[leave room]] for this. Without them, the deck would push hard on its supports."}]}
  ],
  qs:[
   {t:"fill",q:"Convert 25 °C to kelvin.",a:298.15,tol:0.001,unit:"K",
@@ -71,7 +71,7 @@ PH.unit({course:"p1",section:"Fluids and heat",branch:"Temperature and heat",tra
 {id:"p1-th-2",lv:2,title:"The ideal gas",demo:"ph-gas",eqs:["p1-th"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"A sealed bag of crisps puffs up at the top of a mountain. Car tyres read low on a frosty morning."},
+  {p:[{t:"p",x:"A sealed bag of crisps [[puffs up]] at the top of a mountain. Car tyres read low on a frosty morning."},
       {t:"p",x:"Gases respond simply to pressure, volume and temperature."}]},
   /* 1 · law */
   {p:[{t:"eq",eq:"p V = n R T",cap:"R = 8.314 J/(mol·K)"},
@@ -127,7 +127,7 @@ PH.unit({course:"p1",section:"Fluids and heat",branch:"Temperature and heat",tra
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"At the beach at noon, the sand scorches your feet but the sea is still cool. Both had the same sunshine all morning."},
-      {t:"p",x:"Some materials need far more energy to warm up than others."}]},
+      {t:"p",x:"Some materials need far [[more energy]] to warm up than others."}]},
   /* 1 · formula */
   {p:[{t:"eq",eq:"Q = m c ΔT",cap:"c: specific heat, J/(kg·K) · no melting or boiling"},
       {t:"tbl",head:["Material","c (J/(kg·K))"],rows:[["water","4186"],["aluminium","900"],["iron","450"],["copper","385"]]}]},
@@ -138,7 +138,7 @@ PH.unit({course:"p1",section:"Fluids and heat",branch:"Temperature and heat",tra
   {p:[{t:"p",x:"Water's specific heat is huge: about 9 times iron's. So water warms up and cools down [[slowly]]."},
       {t:"take",x:"That's why seaside towns have mild winters and cool summers, and why water is used to carry heat in radiators."}]},
   /* 4 · mixing. (0.5 × 900 × 100 + 0.5 × 4186 × 20)/(450 + 2093) = 34.2 */
-  {p:[{t:"p",x:"In an insulated cup, heat lost by the hot thing equals heat gained by the cold thing. 0.50 kg of aluminium at 100 °C into 0.50 kg of water at 20 °C:"},
+  {p:[{t:"p",x:"In an insulated cup, heat lost by the hot thing [[equals]] heat gained by the cold thing. Drop 0.50 kg of aluminium at 100 °C into 0.50 kg of water at 20 °C:"},
       {t:"step",f:"T = (450 × 100 + 2093 × 20) / (450 + 2093)",v:"34.2",u:"°C",fin:1}]},
   /* 5 · Guess: benches */
   {p:[{t:"p",x:"On a cold day in the park, a metal bench feels much colder than a wooden one beside it."},
@@ -180,7 +180,7 @@ PH.unit({course:"p1",section:"Fluids and heat",branch:"Temperature and heat",tra
 {id:"p1-th-4",lv:3,title:"Phase changes",demo:"ph-phase",eqs:["p1-th"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"A pot of water at a rolling boil sits at 100 °C. Turn the hob up full and it boils harder, but it doesn't get any hotter."},
+  {p:[{t:"p",x:"A pot of water at a rolling boil sits at 100 °C. Turn the hob up full and it boils harder, but it doesn't get any [[hotter]]."},
       {t:"p",x:"Where does the extra energy go?"}]},
   /* 1 · flat steps · Fill "constant" */
   {p:[{t:"p",x:"While ice melts, or water boils, the heat goes into pulling molecules apart, not into speeding them up. So the temperature stays [[constant]] until the change is done."},
@@ -199,7 +199,7 @@ PH.unit({course:"p1",section:"Fluids and heat",branch:"Temperature and heat",tra
     ["Boiling it away",1,"Water's latent heat of boiling is enormous."],
     ["Heating it from 0 to 100 °C",0,"That's 83.7 kJ. Boiling it away takes 452 kJ."]]}},
   /* 5 · steam and sweat */
-  {p:[{t:"p",x:"It runs the other way too. Steam condensing on your skin gives up 2260 kJ for every kilogram, which is why steam burns are so bad."},
+  {p:[{t:"p",x:"Latent heat runs the other way too. Steam condensing on your skin [[gives up]] 2260 kJ for every kilogram, which is why steam burns are so bad."},
       {t:"take",x:"Sweat cools you for the same reason: evaporating takes energy from your skin."}]}
  ],
  qs:[
@@ -234,10 +234,10 @@ PH.unit({course:"p1",section:"Fluids and heat",branch:"Temperature and heat",tra
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"\"Shut the door, you're letting the cold in!\" On a winter day it feels that way."},
-      {t:"p",x:"But cold doesn't flow anywhere. Heat is getting out."}]},
+      {t:"p",x:"But cold doesn't flow anywhere. Heat is getting [[out]]."}]},
   /* 1 · three ways · Fill "hot" */
   {p:[{t:"tbl",head:["Way","How","Example"],rows:[["conduction","through touching material","a hot pan handle"],["convection","a moving fluid carries it","warm air rising off a radiator"],["radiation","infrared, even through empty space","sunshine, a campfire"]]},
-      {t:"p",x:"All three carry heat from [[hot]] to cold."}]},
+      {t:"p",x:"All three carry heat from hot to cold."}]},
   /* 2 · formula */
   {p:[{t:"eq",eq:"P = k A ΔT / d",cap:"conduction through a slab of thickness d"},
       {t:"tbl",head:["Material","k (W/(m·K))"],rows:[["copper","400"],["glass","0.80"],["brick","0.60"],["wood","0.12"],["fibreglass","0.04"]]}]},
@@ -252,7 +252,7 @@ PH.unit({course:"p1",section:"Fluids and heat",branch:"Temperature and heat",tra
     ["It makes heat",0,"A jacket makes no heat. It only slows down the heat leaving your body."]]}},
   /* 5 · flask */
   {p:[{t:"p",x:"A vacuum flask stops all three: the vacuum between its walls blocks conduction and convection, and the shiny walls reflect radiation."},
-      {t:"take",x:"Hot drinks stay hot and cold ones stay cold."}]}
+      {t:"take",x:"Hot drinks [[stay hot]] and cold ones stay cold."}]}
  ],
  qs:[
   /* 0.12 × 2.0 × 20/0.040 = 120 */

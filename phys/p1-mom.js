@@ -19,11 +19,11 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Momentum and collisio
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"Jump off a wall onto concrete and it hurts. Jump onto a gym mat from the same height and it doesn't."},
-      {t:"p",x:"You land at the same speed both times. What differs is how long it takes you to stop."}]},
+      {t:"p",x:"You land at the same speed both times. What differs is [[how long]] it takes you to stop."}]},
   /* 1 · momentum. 1500 × 20 = 30,000; 0.15 × 40 = 6.0 */
   {p:[{t:"eq",eq:"p = m v",cap:"momentum, in kg·m/s · a vector, along v"},
       {t:"tbl",head:["Object","Momentum"],rows:[["1500 kg car at 20 m/s","30,000 kg·m/s"],["0.15 kg ball at 40 m/s","6.0 kg·m/s"]]},
-      {t:"p",x:"Momentum measures how hard something is to stop."}]},
+      {t:"p",x:"Momentum measures how [[hard]] something is to stop."}]},
   /* 2 · Guess. truck 2000 vs bullet 4 */
   {p:[{t:"p",x:"A 2000 kg truck rolls at 1.0 m/s. A 10 g bullet flies at 400 m/s."},
       {t:"take",x:"Truck: 2000 kg·m/s. Bullet: 0.010 × 400 = 4.0 kg·m/s. Mass counts as much as speed."}],
@@ -38,9 +38,9 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Momentum and collisio
       [{t:"pc",l:"Airbag",c:"Δt = 0.10 s",v:"10.5 kN"},{t:"pc",l:"Dashboard",c:"Δt = 0.010 s",v:"105 kN",warn:1}],
       {t:"take",x:"Same impulse, ten times the time, a tenth of the force. Crumple zones and bent knees work the same way."}]},
   /* 5 · p vs KE */
-  {p:[{t:"p",x:"Momentum and kinetic energy are different things:"},
+  {p:[{t:"p",x:"Momentum and kinetic energy aren't the same thing:"},
       {t:"tbl",head:["","1 kg at 2 m/s","2 kg at 1 m/s"],rows:[["momentum mv","2 kg·m/s","2 kg·m/s"],["KE ½mv²","2 J","1 J"]]},
-      {t:"take",x:"Same momentum, different energy. Momentum has a direction; energy doesn't."}]}
+      {t:"take",x:"Same momentum, [[different]] energy. Momentum has a direction; energy doesn't."}]}
  ],
  qs:[
   {t:"fill",q:"A 57 g tennis ball is served at 50 m/s. What is its momentum?",a:2.85,tol:0.02,unit:"kg·m/s",
@@ -70,7 +70,7 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Momentum and collisio
 {id:"p1-mom-2",lv:2,title:"Conservation of momentum",demo:"ph-carts",eqs:["p1-mom"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"Two skaters stand still on ice, then push off each other. Both slide away, in opposite directions."},
+  {p:[{t:"p",x:"Two skaters stand still on ice, then push off each other. Both slide away, in [[opposite]] directions."},
       {t:"p",x:"Neither could have moved without the other pushing back."}]},
   /* 1 · law · Fill "outside" */
   {p:[{t:"eq",eq:"Σp_{before} = Σp_{after}",cap:"Σp = m₁v₁ + m₂v₂ + …"},
@@ -89,7 +89,7 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Momentum and collisio
   {p:[[{t:"pc",l:"Each object",c:"pushed by the other",v:"momentum changes"},{t:"pc",l:"The system",c:"pushes cancel",v:"total stays put"}],
       {t:"p",x:"Conservation is about the total, never one object alone."}]},
   /* 5 · rockets */
-  {p:[{t:"p",x:"A rocket in space has nothing to push against. It throws hot gas backward at high speed; the gas carries backward momentum, so the rocket gains the same amount forward."},
+  {p:[{t:"p",x:"A rocket in space has nothing to push against. It throws hot gas backward at high speed. The gas carries backward momentum, so the rocket gains [[the same]] amount forward."},
       {t:"take",x:"Same physics as the rifle, done continuously."}]}
  ],
  figs:{2:{cap:"Spring apart: 1 kg and 3 kg carts. The total momentum stays zero, but each cart's changes.",demo:"ph-carts",v:{ty:2,m1:1,m2:3,v1:0,v2:0,t:.6}}},
@@ -124,7 +124,7 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Momentum and collisio
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"In a crash test, two cars crumple and lock together. Work out their speed afterward and you know how violent the crash was."},
-      {t:"p",x:"Momentum is the tool, because it survives every collision."}]},
+      {t:"p",x:"Momentum is the tool, because it [[survives]] every collision."}]},
   /* 1 · stick together. 1.0 × 2.0/2.0 = 1.0 */
   {p:[{t:"eq",eq:"v = Σp / (m_1+m_2)",cap:"perfectly inelastic: they stick"},
       {t:"step",f:"1.0 kg at 2.0 m/s hits 1.0 kg at rest: v = 2.0 / 2.0",v:"1.0",u:"m/s",fin:1}]},
@@ -140,7 +140,7 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Momentum and collisio
       {t:"step",f:"v = (100 × 5.0 − 80 × 4.0) / 180",v:"1.0",u:"m/s",fin:1},
       {t:"take",x:"Positive: they move off the way the 100 kg player was going."}]},
   /* 4 · where KE goes */
-  {p:[{t:"p",x:"During the brief collision, the forces between the objects are huge compared with friction or gravity, so the outside forces barely matter."},
+  {p:[{t:"p",x:"During the brief collision, the forces between the objects are huge compared with friction or gravity, so the outside forces [[barely matter]]."},
       {t:"take",x:"Momentum is conserved through the crash. KE is kept only if nothing crumples, heats up or makes noise: an elastic collision."}]},
   /* 5 · car crash. 1200 × 20/3000 = 8.0; KE 240 → 96 kJ */
   {p:[{t:"p",x:"A 1200 kg car at 20 m/s hits a stationary 1800 kg car, and they lock together."},
@@ -179,7 +179,7 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Momentum and collisio
 {id:"p1-mom-4",lv:3,title:"Elastic collisions",demo:"ph-carts",eqs:["p1-mom"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"Pull back one ball of a Newton's cradle and let go. One ball flies out the other end, and the rest barely move."},
+  {p:[{t:"p",x:"Pull back one ball of a Newton's cradle and let go. One ball flies out the other end, and the rest [[barely move]]."},
       {t:"p",x:"That's what happens when kinetic energy is kept as well as momentum."}]},
   /* 1 · formulas */
   {p:[{t:"p",x:"In an **elastic** collision both momentum and KE are conserved. For a target at rest:"},
@@ -196,12 +196,12 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Momentum and collisio
   {p:[{t:"p",x:"A 1.0 kg cart at 3.0 m/s hits a 3.0 kg cart at rest:"},
       {t:"step",f:"u₁ = (1 − 3) × 3.0 / 4",v:"−1.5",u:"m/s"},
       {t:"step",f:"u₂ = 2 × 1 × 3.0 / 4",v:"1.5",u:"m/s",fin:1},
-      {t:"take",x:"The light cart bounces back. Check KE: 4.5 J before, 1.125 + 3.375 = 4.5 J after."}]},
+      {t:"take",x:"The light cart [[bounces back]]. Check KE: 4.5 J before, 1.125 + 3.375 = 4.5 J after."}]},
   /* 4 · heavy hits light · Fill "faster". 3 kg at 2 hits 1 kg: u1 = 1.0, u2 = 3.0 */
   {p:[{t:"p",x:"Swap them: a 3.0 kg cart at 2.0 m/s hits a 1.0 kg cart at rest. It slows to 1.0 m/s, and the light cart shoots off at 3.0 m/s, [[faster]] than the cart that hit it."},
       {t:"take",x:"A bowling ball barely slows while the pins fly."}]},
   /* 5 · real collisions */
-  {p:[{t:"p",x:"In an elastic collision the objects separate as fast as they approached. Real collisions fall in between:"},
+  {p:[{t:"p",x:"In an elastic collision the objects separate [[as fast as]] they approached. Real collisions fall in between:"},
       [{t:"pc",l:"Nearly elastic",c:"billiard balls, steel spheres",v:"KE ≈ kept"},{t:"pc",l:"Very inelastic",c:"clay, car crashes",v:"KE lost"}]]}
  ],
  figs:{3:{cap:"Elastic: a 1 kg cart at 3 m/s hits a 3 kg cart at rest. Both bars match before and after.",demo:"ph-carts",v:{ty:1,m1:1,m2:3,v1:3,v2:0,t:.8}}},
@@ -234,7 +234,7 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Momentum and collisio
 {id:"p1-mom-5",lv:3,title:"Centre of mass and 2D collisions",demo:"ph-com",eqs:["p1-mom"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"Throw a hammer spinning through the air. Its head and handle trace wild loops, but one point follows a smooth parabola."},
+  {p:[{t:"p",x:"Throw a hammer spinning through the air. Its head and handle trace wild loops, but one point follows a [[smooth]] parabola."},
       {t:"p",x:"That point is the centre of mass."}]},
   /* 1 · formula · Fill "heavier". (2 × 0 + 6 × 4)/8 = 3.0 */
   {p:[{t:"eq",eq:"x_{cm} = Σ m x / M",cap:"M total mass · a mass-weighted average position"},
@@ -247,16 +247,16 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Momentum and collisio
     ["The same parabola the shell was on",1,"The explosion's forces are internal. Only gravity acts from outside, so the centre of mass carries on as before (until pieces land)."],
     ["It stops and falls straight down",0,"The explosion can't change the total momentum, so the centre of mass keeps its sideways velocity."]]}},
   /* 3 · 2D */
-  {p:[{t:"p",x:"Momentum is a vector, so in two dimensions it's conserved in each direction separately:"},
+  {p:[{t:"p",x:"Momentum is a vector, so in two dimensions it's conserved in each direction [[separately]]:"},
       {t:"eq",eq:"Σp_x before = Σp_x after",cap:"and the same for y"}]},
   /* 4 · glancing worked. A 0.50 kg at 4.0 east; after A 2.0 m/s at 60° left → B 3.46 m/s at 30° right */
-  {p:[{t:"p",x:"Puck A (0.50 kg, 4.0 m/s east) glances off identical puck B at rest. A leaves at 2.0 m/s, 60° north of east. Per kilogram, momentum is just velocity:"},
+  {p:[{t:"p",x:"Puck A (0.50 kg, 4.0 m/s east) glances off identical puck B at rest. Afterward, puck A moves at 2.0 m/s, 60° north of east. The masses are equal, so the velocities alone must balance:"},
       {t:"step",f:"B east: 4.0 − 2.0 cos 60°",v:"3.0",u:"m/s"},
       {t:"step",f:"B north: 0 − 2.0 sin 60°",v:"−1.73",u:"m/s"},
       {t:"take",x:"So B moves at 3.46 m/s, 30° south of east."}]},
   /* 5 · 90° rule */
   {p:[{t:"p",x:"A's path and B's path are 60° + 30° = 90° apart. That's no accident."},
-      {t:"take",x:"When equal masses collide elastically and one starts at rest, they always leave at right angles, as long as the hit is glancing, not head-on. Pool players use it every game."}]}
+      {t:"take",x:"When equal masses collide elastically and one starts at rest, they leave at right angles. That holds for any glancing hit, not a head-on one. Pool players use it every game."}]}
  ],
  qs:[
   {t:"fill",q:"A 3.0 kg mass sits at x = 1.0 m and a 1.0 kg mass at x = 5.0 m. Where is their centre of mass?",a:2,tol:0.02,unit:"m",

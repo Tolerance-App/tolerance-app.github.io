@@ -19,18 +19,18 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Work and energy",read
 {id:"p1-en-1",lv:1,title:"Work",demo:"ph-work",eqs:["p1-en"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"Hold a heavy bag still for a minute and your arms ache. In physics, though, you've done no work on the bag."},
+  {p:[{t:"p",x:"Hold a heavy bag still for a minute and your arms ache. In physics, though, you've done [[no work]] on the bag."},
       {t:"p",x:"Work means a force moving something along the direction it acts."}]},
   /* 1 · definition */
   {p:[{t:"eq",eq:"W = F d cos θ",cap:"constant force · θ between the force and the motion"},
-      {t:"p",x:"Only the part of the force along the motion, $F$ cos θ, counts. Work is measured in **joules**: 1 J = 1 N·m."}]},
+      {t:"p",x:"Only the part of the force [[along the motion]], $F$ cos θ, counts. Work is measured in **joules**: 1 J = 1 N·m."}]},
   /* 2 · worked. 40 × 15 × cos30° = 520 J */
   {p:[{t:"p",x:"You pull a suitcase 15 m with 40 N along a strap tilted 30° above the floor."},
       {t:"step",f:"W = 40 × 15 × cos 30°",v:"520",u:"J",fin:1},
-      {t:"take",x:"Less than 40 × 15 = 600 J: part of your pull lifts on the handle instead of moving it along."}]},
+      {t:"take",x:"The work is [[less than]] 40 × 15 = 600 J: part of your pull lifts on the handle instead of moving it along."}]},
   /* 3 · sign table · Fill "zero" */
   {p:[{t:"tbl",head:["Angle θ","Work"],rows:[["0° to 90°","positive"],["90°","zero"],["90° to 180°","negative"]],hi:[1,1]},
-      {t:"p",x:"A force at right angles to the motion does [[zero]] work. Friction, pointing backward, does negative work."}]},
+      {t:"p",x:"A force at right angles to the motion does no work. Friction, pointing backward, does negative work."}]},
   /* 4 · carrying · Guess */
   {p:[{t:"p",x:"A waiter carries a tray across a room at a steady speed. They push up on it; it moves sideways."},
       {t:"take",x:"Up is at 90° to sideways, so the waiter's hold does no work on the tray."}],
@@ -40,7 +40,7 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Work and energy",read
   /* 5 · lifting. 2.0 × 9.8 × 1.5 = 29.4 J */
   {p:[{t:"p",x:"Lift a 2.0 kg bag 1.5 m at a steady speed. You push up with 19.6 N, the way it moves:"},
       {t:"step",f:"W = 19.6 × 1.5",v:"29.4",u:"J",fin:1},
-      {t:"take",x:"Gravity points the other way and does −29.4 J. The net work is zero, and the speed doesn't change."}]}
+      {t:"take",x:"Gravity points the other way and does −29.4 J. The net work is zero, and the speed [[doesn't change]]."}]}
  ],
  qs:[
   {t:"fill",q:"You push a cart 8.0 m along the floor with a steady 50 N horizontal force. How much work do you do?",a:400,tol:0.02,unit:"J",
@@ -91,7 +91,7 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Work and energy",read
     ["doubles",0,"There's 4 times the kinetic energy to remove, and the friction force is the same, so 4 times the distance."]]}},
   /* 5 · reaction distance */
   {p:[{t:"p",x:"Real stopping also includes your reaction time, about 1 s. At 20 m/s that's 20 m travelled before braking even starts."},
-      {t:"take",x:"Reaction distance grows as v, braking distance as v². At motorway speeds, braking dominates."}]}
+      {t:"take",x:"Reaction distance grows as v, braking distance as v². At motorway speeds, braking [[dominates]]."}]}
  ],
  qs:[
   /* ½ × 0.145 × 40² = 116 */
@@ -125,11 +125,11 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Work and energy",read
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"After the first hill, a roller coaster has no engine. Every bit of its speed comes from the height it started at."},
-      {t:"p",x:"Height is stored energy."}]},
+      {t:"p",x:"Height is [[stored]] energy."}]},
   /* 1 · mgh. 50 × 9.8 × 4.0 = 1960 J */
   {p:[{t:"eq",eq:"PE = m g h",cap:"near Earth's surface · h from any level you choose"},
       {t:"step",f:"50 kg skater 4.0 m up: 50 × 9.8 × 4.0",v:"1960",u:"J",fin:1},
-      {t:"p",x:"Only changes in height matter, so pick whatever zero level makes the sums easy."}]},
+      {t:"p",x:"Only [[changes]] in height matter, so pick whatever zero level makes the sums easy."}]},
   /* 2 · conservation · Fill "mass". √(2 × 9.8 × 5) = 9.90 */
   {p:[{t:"p",x:"With no friction or drag, KE + PE stays constant. Drop from height $h$: $mgh = ½mv^2$, and the [[mass]] cancels."},
       {t:"eq",eq:"v = √{2 g h}",cap:"from rest · no friction"},
@@ -143,7 +143,7 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Work and energy",read
   /* 4 · spring PE. ½ × 200 × 0.10² = 1.00 J */
   {p:[{t:"eq",eq:"PE = ½ k x^2",cap:"ideal spring, stretched or squeezed by x"},
       {t:"step",f:"k = 200 N/m, x = 0.10 m: ½ × 200 × 0.10²",v:"1.00",u:"J",fin:1},
-      {t:"take",x:"A squeezed spring in a toy launcher stores energy the same way a raised ball does."}]},
+      {t:"take",x:"A squeezed spring in a toy launcher stores energy [[the same way]] a raised ball does."}]},
   /* 5 · bar chart. 50 kg from 5.0 m: 2450 J total */
   {p:[{t:"p",x:"Energy bar chart for a 50 kg skater released from 5.0 m:"},
       {t:"tbl",head:["Where","PE","KE"],rows:[["top","2450 J","0"],["halfway down","1225 J","1225 J"],["bottom","0","2450 J"]],hi:[2,2]}]}
@@ -180,7 +180,7 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Work and energy",read
 {id:"p1-en-4",lv:3,title:"Friction and lost energy",demo:"ph-skate",eqs:["p1-en"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"A dropped ball bounces lower every time, then stops. Where did its energy go?"},
+  {p:[{t:"p",x:"A dropped ball bounces [[lower]] every time, then stops. Where did its energy go?"},
       {t:"p",x:"Not away. It warmed the ball, the floor and the air a tiny bit."}]},
   /* 1 · thermal energy · Guess */
   {p:[{t:"p",x:"Friction turns kinetic energy into **thermal energy**: the random jiggling of atoms that we feel as warmth."},
@@ -203,7 +203,7 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Work and energy",read
   /* 5 · bar chart */
   {p:[{t:"p",x:"The slide's energy bar chart:"},
       {t:"tbl",head:["Where","PE","KE","Thermal"],rows:[["top","1176 J","0","0"],["bottom","0","720 J","456 J"]]},
-      {t:"take",x:"The total stays 1176 J. Friction moves energy into a bar we can't easily get back."}]}
+      {t:"take",x:"The total [[stays]] 1176 J. Friction moves energy into a bar we can't easily get back."}]}
  ],
  figs:{2:{cap:"Friction on: KE and PE shrink each swing while the heat bar grows. The total bar never moves.",demo:"ph-skate",v:{sh:0,fr:1,h:6,t:5}}},
  qs:[
@@ -237,7 +237,7 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Work and energy",read
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"Walk up a flight of stairs, then run up it. Same height, same you, same energy."},
-      {t:"p",x:"So why is running so much harder? It's the rate."}]},
+      {t:"p",x:"So why is running so much [[harder]]? It's the rate."}]},
   /* 1 · definition · Fill "rate" */
   {p:[{t:"eq",eq:"P = W / t",cap:"power: energy per second"},
       {t:"p",x:"Power is the [[rate]] of doing work, measured in **watts**: 1 W = 1 J/s."}]},
@@ -259,7 +259,7 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Work and energy",read
   /* 5 · kWh */
   {p:[{t:"p",x:"Energy = power × time. Electricity bills use the **kilowatt-hour**: 1 kW for 1 hour."},
       {t:"step",f:"1 kWh = 1000 W × 3600 s",v:"3.6",u:"MJ"},
-      {t:"take",x:"A 10 W LED bulb takes 100 hours to use 1 kWh. Power is how fast; energy is how much."}]}
+      {t:"take",x:"A 10 W LED bulb takes 100 hours to use 1 kWh. Power is [[how fast]]; energy is how much."}]}
  ],
  qs:[
   /* 200 × 9.8 × 15/20 = 1470 */

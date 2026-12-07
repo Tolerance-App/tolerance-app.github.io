@@ -14,11 +14,11 @@ PH.unit({course:"p1",section:"Forces",branch:"Newton's laws",ready:true,
 {id:"p1-nl-1",lv:1,title:"Force and the first law",demo:"ph-puck",eqs:["p1-nl"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"Slide a puck across ice and it glides almost forever. Slide your phone across carpet and it stops in a hand's width."},
+  {p:[{t:"p",x:"Slide a puck across ice and it glides almost forever. Slide your phone across carpet and it [[stops]] in a hand's width."},
       {t:"p",x:"For 2000 years people thought moving things need a push to keep going. They don't."}]},
   /* 1 · force · no interaction */
   {p:[{t:"p",x:"A **force** is a push or a pull. It's measured in **newtons**, N, and it's a vector: it has a size and a direction."},
-      {t:"p",x:"Contact forces need touching: a push, friction, a rope's pull. Gravity acts from a distance."},
+      {t:"p",x:"Contact forces need touching: a push, friction, a rope's pull. Gravity acts [[from a distance]]."},
       {t:"vt",l:"holding up an apple takes about",v:"1",u:"N"}]},
   /* 2 · first law · Fill "the same" */
   {p:[{t:"p",x:"**Newton's first law:** with no net force, an object keeps [[the same]] velocity."},
@@ -34,10 +34,10 @@ PH.unit({course:"p1",section:"Forces",branch:"Newton's laws",ready:true,
   /* 4 · net force, balanced · no interaction */
   {p:[{t:"p",x:"The **net force** is the vector sum of every force on the object."},
       [{t:"pc",l:"Engine and road push",c:"forward",v:"600 N"},{t:"pc",l:"Air and rolling drag",c:"backward",v:"600 N"}],
-      {t:"take",x:"Net force zero: the car cruises at a steady 100 km/h. Constant velocity doesn't need a net force, however fast."}]},
+      {t:"take",x:"Net force zero: the car cruises at a [[steady]] 100 km/h. Constant velocity doesn't need a net force, however fast."}]},
   /* 5 · why things stop · no interaction */
   {p:[{t:"p",x:"So why does the phone stop on carpet? A force acts on it: **friction**, pointing backward."},
-      {t:"p",x:"On ice, friction is tiny, so the puck hardly slows."},
+      {t:"p",x:"On ice, friction is tiny, so the puck [[hardly slows]]."},
       {t:"take",x:"Things slow down because a force acts against the motion, not because a push runs out."}]}
  ],
  qs:[
@@ -69,14 +69,14 @@ PH.unit({course:"p1",section:"Forces",branch:"Newton's laws",ready:true,
 {id:"p1-nl-2",lv:1,title:"Second law: F = ma",demo:"ph-push",eqs:["p1-nl"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"Push an empty shopping cart and a full one equally hard. The empty one speeds up much faster."},
+  {p:[{t:"p",x:"Push an empty shopping cart and a full one equally hard. The empty one speeds up [[much faster]]."},
       {t:"p",x:"Newton's second law says exactly how much faster."}]},
   /* 1 · legend → formula · Fill "half the" */
   {p:[{t:"vars",lab:"First, the symbols",vars:[["F_{net}","net force: the vector sum of all forces, in N"],["m","mass, in kg"],["a","acceleration, in m/s²"]]},
       {t:"eq",eq:"F_{net} = m a",cap:"constant mass · a points the same way as F_net"},
       {t:"p",x:"Same force on twice the mass gives [[half the]] acceleration."}]},
   /* 2 · newton · no interaction. 0.10 kg × 9.8 = 0.98 N */
-  {p:[{t:"p",x:"This defines the newton: 1 N gives 1 kg an acceleration of 1 m/s²."},
+  {p:[{t:"p",x:"The second law defines the newton: 1 N gives 1 kg an acceleration of 1 m/s²."},
       {t:"eq",eq:"1 N = 1 kg·m/s^2",cap:""},
       {t:"vt",l:"gravity on a 100 g apple",v:"0.98",u:"N"}]},
   /* 3 · scaling table · Guess. a = F/m */
@@ -102,7 +102,7 @@ PH.unit({course:"p1",section:"Forces",branch:"Newton's laws",ready:true,
   {p:[{t:"p",x:"**Weight** is the force of gravity. In free fall it gives $a = g$, so by the second law:"},
       {t:"eq",eq:"W = m g",cap:"near Earth's surface, g = 9.8 m/s²"},
       [{t:"pc",l:"70 kg on Earth",c:"g = 9.8 m/s²",v:"686 N"},{t:"pc",l:"70 kg on the Moon",c:"g = 1.62 m/s²",v:"113 N"}],
-      {t:"take",x:"Mass (kg) is the same everywhere; weight (N) depends on where you are."}]}
+      {t:"take",x:"Mass (kg) is [[the same]] everywhere; weight (N) depends on where you are."}]}
  ],
  qs:[
   {t:"fill",q:"A net force of 24 N acts on a 6.0 kg box. What is its acceleration?",a:4,tol:0.02,unit:"m/s²",
@@ -139,10 +139,10 @@ PH.unit({course:"p1",section:"Forces",branch:"Newton's laws",ready:true,
   /* 1 · the routine · no interaction */
   {p:[{t:"p",x:"The routine:"},
       {t:"chain",items:["pick one object","draw it as a dot","every force on it","choose axes","sum each axis"],hl:2},
-      {t:"take",x:"Only forces acting ON the object go in. Forces it exerts on other things don't."}]},
+      {t:"take",x:"Only forces acting on the object go in. Forces it exerts on other things don't."}]},
   /* 2 · common forces · no interaction */
   {p:[{t:"tbl",head:["Force","Direction"],rows:[["weight  mg","straight down"],["normal  N","perpendicular to the surface, pushing out"],["tension  T","along the rope, pulling"],["friction  f","along the surface, against sliding"]]},
-      {t:"p",x:"Each one comes from something: Earth, a surface, a rope. If nothing touches the object, only gravity acts."}]},
+      {t:"p",x:"Each one comes from something: Earth, a surface, a rope. If nothing touches the object, [[only gravity]] acts."}]},
   /* 3 · "force of motion" · Guess */
   {p:[{t:"p",x:"A ball flies through the air after a throw. Ignore air resistance."},
       {t:"take",x:"Only gravity acts. There's no \"force of motion\": the ball keeps moving forward because nothing stops it."}],
@@ -194,10 +194,10 @@ PH.unit({course:"p1",section:"Forces",branch:"Newton's laws",ready:true,
 {id:"p1-nl-4",lv:2,title:"Third-law pairs",demo:"ph-pair",eqs:["p1-nl"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"Sit on a rolling chair and push off a wall. You roll backward."},
+  {p:[{t:"p",x:"Sit on a rolling chair and push off a wall. You roll [[backward]]."},
       {t:"p",x:"You pushed the wall, but something pushed you. The wall did."}]},
   /* 1 · third law · no interaction */
-  {p:[{t:"p",x:"**Newton's third law:** if A pushes on B, then B pushes on A with a force of the same size, in the opposite direction."},
+  {p:[{t:"p",x:"**Newton's third law:** if A pushes on B, then B pushes on A with a force of the same size, in the [[opposite]] direction."},
       {t:"eq",eq:"F_{A on B} = −F_{B on A}",cap:"always: any objects, moving or not, touching or not"}]},
   /* 2 · different objects · Fill "different" */
   {p:[{t:"p",x:"The two forces of a pair act on [[different]] objects."},
@@ -218,7 +218,7 @@ PH.unit({course:"p1",section:"Forces",branch:"Newton's laws",ready:true,
   /* 5 · pairs vs balanced forces · no interaction */
   {p:[{t:"p",x:"A book on a table. Each force on the book has its own partner on something else:"},
       [{t:"pc",l:"Earth pulls book down",c:"partner",v:"book pulls Earth up"},{t:"pc",l:"Table pushes book up",c:"partner",v:"book pushes table down"}],
-      {t:"take",x:"N and mg on the book are equal because the book doesn't accelerate (second law), not because of the third law."}]}
+      {t:"take",x:"N and mg on the book are [[equal]] because the book doesn't accelerate (second law), not because of the third law."}]}
  ],
  qs:[
   {t:"mc",q:"A truck collides head-on with a small car. How do the forces they exert on each other compare?",ans:"They're equal in size",wrong:["The truck's force on the car is bigger","The car's force on the truck is bigger","It depends on which is moving faster"],
@@ -249,10 +249,10 @@ PH.unit({course:"p1",section:"Forces",branch:"Newton's laws",ready:true,
 {id:"p1-nl-5",lv:3,title:"Apparent weight and elevators",demo:"ph-elevator",eqs:["p1-nl"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"In a fast elevator you feel heavier as it starts up, and lighter as it slows at the top."},
+  {p:[{t:"p",x:"In a fast elevator you feel [[heavier]] as it starts up, and lighter as it slows at the top."},
       {t:"p",x:"Your mass didn't change and neither did gravity. So what did?"}]},
   /* 1 · scale reads N · no interaction */
-  {p:[{t:"p",x:"A bathroom scale doesn't measure gravity. It measures how hard it pushes up on you: the normal force $N$."},
+  {p:[{t:"p",x:"A bathroom scale doesn't measure gravity. It measures how hard it [[pushes up]] on you: the normal force $N$."},
       {t:"p",x:"That push is what you feel as your weight. Call it your **apparent weight**."}]},
   /* 2 · constant velocity · Guess */
   {p:[{t:"p",x:"The elevator moves down at a steady 3 m/s."},
@@ -264,13 +264,13 @@ PH.unit({course:"p1",section:"Forces",branch:"Newton's laws",ready:true,
   {p:[{t:"p",x:"Take up as positive. The second law on you: $N − mg = ma$."},
       {t:"eq",eq:"N = m (g + a)",cap:"a is the elevator's acceleration, up positive"},
       {t:"vt",l:"60 kg, a = +2.0 m/s²",v:"N = 708",u:"N"},
-      {t:"rel",x:"That's 120 N more than at rest (588 N)."}]},
+      {t:"rel",x:"That's 120 N [[more]] than at rest (588 N)."}]},
   /* 4 · cases · Fill "heavier" */
   {p:[{t:"p",x:"Slowing down on the way down needs an upward acceleration, so it feels [[heavier]]."},
       {t:"tbl",head:["Elevator","$a$","Scale"],rows:[["starting up","up","more"],["slowing at the top","down","less"],["starting down","down","less"],["slowing at the bottom","up","more"]]},
       {t:"take",x:"Only the acceleration matters, never the direction of motion."}]},
   /* 5 · free fall · no interaction */
-  {p:[{t:"p",x:"If the cable snapped, the elevator and you would fall together with $a = −g$."},
+  {p:[{t:"p",x:"If the cable snapped, the elevator and you would fall [[together]] with $a = −g$."},
       {t:"step",f:"N = m (g − g)",v:"0",u:"N"},
       {t:"take",x:"The scale reads zero: you feel weightless. Astronauts in orbit float for the same reason: they're falling too."}]}
  ],

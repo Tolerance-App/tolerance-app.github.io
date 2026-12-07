@@ -17,7 +17,7 @@ PH.unit({course:"p1",section:"Fluids and heat",branch:"Fluids",ready:true,
 {id:"p1-fl-1",lv:1,title:"Density and pressure",demo:"ph-tank",eqs:["p1-fl"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"Swim to the bottom of a deep pool and your ears start to hurt. The water above is pressing on you, harder the deeper you go."},
+  {p:[{t:"p",x:"Swim to the bottom of a deep pool and your ears start to hurt. The water above is pressing on you, harder the [[deeper]] you go."},
       {t:"p",x:"Two ideas explain it: density and pressure."}]},
   /* 1 · density */
   {p:[{t:"eq",eq:"ρ = m / V",cap:"density, in kg/m³"},
@@ -25,7 +25,7 @@ PH.unit({course:"p1",section:"Fluids and heat",branch:"Fluids",ready:true,
   /* 2 · pressure · Fill "pressure". 600/0.040 = 15 000 Pa */
   {p:[{t:"eq",eq:"p = F / A",cap:"pascal: 1 Pa = 1 N/m²"},
       {t:"step",f:"600 N person on 0.040 m² of shoe: p = 600/0.040",v:"15",u:"kPa",fin:1},
-      {t:"p",x:"The same force on a smaller area gives more [[pressure]]. That's why knives are sharp and snowshoes are wide."}]},
+      {t:"p",x:"The same force on a smaller area gives [[more pressure]]. That's why knives are sharp and snowshoes are wide."}]},
   /* 3 · depth. 1000 × 9.8 × 10 = 98 kPa; + 101.3 = 199.3 */
   {p:[{t:"eq",eq:"p = p_0 + ρ g h",cap:"still liquid · h below the surface"},
       {t:"p",x:"Each layer carries the weight of the liquid above it. 10 m down in water:"},
@@ -71,16 +71,16 @@ PH.unit({course:"p1",section:"Fluids and heat",branch:"Fluids",ready:true,
 {id:"p1-fl-2",lv:2,title:"Buoyancy",demo:"ph-buoy",eqs:["p1-fl"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"A steel nail sinks in a bucket of water. A steel ship weighing 100 000 tonnes floats."},
+  {p:[{t:"p",x:"A steel nail sinks in a bucket of water. A steel ship weighing 100 000 tonnes [[floats]]."},
       {t:"p",x:"The water pushes up on anything in it. The question is whether that push is enough."}]},
   /* 1 · why · 20 cm cube: 1000 × 9.8 × 0.0080 = 78.4 */
-  {p:[{t:"p",x:"Pressure grows with depth, so water pushes up on the bottom of an object harder than it pushes down on the top. The difference is the **buoyant force**."},
+  {p:[{t:"p",x:"Pressure [[grows]] with depth, so water pushes up on the bottom of an object harder than it pushes down on the top. The difference is the **buoyant force**."},
       {t:"step",f:"20 cm cube under water: B = 1000 × 9.8 × 0.0080",v:"78.4",u:"N",fin:1}]},
   /* 2 · Archimedes · Fill "displaced" */
   {p:[{t:"eq",eq:"B = ρ_{fluid} g V",cap:"V: volume of fluid pushed aside"},
       {t:"p",x:"Archimedes' principle: the buoyant force equals the weight of the fluid [[displaced]]."}]},
   /* 3 · floating fraction. 600/1000 = 60%; 917/1025 = 89.5% */
-  {p:[{t:"p",x:"A floating object sinks until B = W. The fraction under the surface is ρ_object/ρ_fluid."},
+  {p:[{t:"p",x:"A floating object sinks until the buoyant force [[equals]] its weight. The fraction under the surface is $ρ_{object} / ρ_{fluid}$."},
       {t:"tbl",head:["Object","Fraction under"],rows:[["pine (600 kg/m³) in water","60%"],["ice (917) in seawater (1025)","89.5%"]]},
       {t:"take",x:"Only about a tenth of an iceberg shows."}]},
   /* 4 · Guess: density not weight */
@@ -126,7 +126,7 @@ PH.unit({course:"p1",section:"Fluids and heat",branch:"Fluids",ready:true,
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"Put your thumb over the end of a garden hose and the water shoots out much faster. You didn't add any water."},
-      {t:"p",x:"The same water just had to squeeze through a smaller gap."}]},
+      {t:"p",x:"The same water just had to squeeze through a [[smaller]] gap."}]},
   /* 1 · Q. π × 0.010² × 1.5 = 4.71e-4 m³/s = 0.471 L/s */
   {p:[{t:"eq",eq:"Q = A v",cap:"volume flow rate, in m³/s · 1 L = 0.001 m³"},
       {t:"step",f:"2.0 cm hose, water at 1.5 m/s: Q = π × 0.010² × 1.5",v:"0.471",u:"L/s",fin:1}]},
@@ -144,7 +144,7 @@ PH.unit({course:"p1",section:"Fluids and heat",branch:"Fluids",ready:true,
       {t:"step",f:"v = 4.71 × 10⁻⁴ / 5.0 × 10⁻⁵",v:"9.4",u:"m/s",fin:1}]},
   /* 5 · world */
   {p:[{t:"p",x:"Rivers race through narrow gorges and slow down where they widen. Blood speeds up through a narrowed artery."},
-      {t:"take",x:"Same flow rate, smaller area, faster flow."}]}
+      {t:"take",x:"Same flow rate, smaller area, [[faster]] flow."}]}
  ],
  qs:[
   {t:"fill",q:"Water flows at 2.0 m/s through a pipe with an area of 0.0050 m². What is the flow rate, in litres per second?",a:10,tol:0.02,unit:"L/s",
@@ -174,7 +174,7 @@ PH.unit({course:"p1",section:"Fluids and heat",branch:"Fluids",ready:true,
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"Hold two sheets of paper a few centimetres apart and blow between them. They don't fly apart. They swing together."},
-      {t:"p",x:"Along a flow, faster air has lower pressure."}]},
+      {t:"p",x:"Along a flow, faster air has [[lower]] pressure."}]},
   /* 1 · equation */
   {p:[{t:"eq",eq:"p + ½ρv^2 + ρgh = const",cap:"the same all along the flow"},
       {t:"p",x:"For steady flow with no friction, of a fluid that isn't squashed."},
@@ -194,7 +194,7 @@ PH.unit({course:"p1",section:"Fluids and heat",branch:"Fluids",ready:true,
       {t:"vt",l:"hole 1.8 m down",v:"v = 5.94",u:"m/s"}]},
   /* 5 · uses */
   {p:[{t:"p",x:"Perfume atomisers, Venturi flow meters and the shower curtain that drifts in toward the spray all use the same effect."},
-      {t:"take",x:"Faster flow, lower pressure, as long as friction is small."}]}
+      {t:"take",x:"Faster flow, [[lower]] pressure, as long as friction is small."}]}
  ],
  qs:[
   {t:"mc",q:"Water speeds up through a narrow section of a level pipe. What happens to its pressure there?",ans:"It's lower than in the wide part",wrong:["It's higher than in the wide part","It's the same as in the wide part","It drops to zero"],

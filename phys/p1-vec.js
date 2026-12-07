@@ -18,7 +18,7 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Units, estimates and ve
   /* 1 · terms / table · no interaction */
   {p:[{t:"p",x:"Science uses one system, **SI**. Physics 1 needs three of its base units:"},
       {t:"tbl",head:["Quantity","Unit","Symbol"],rows:[["length","metre","m"],["mass","kilogram","kg"],["time","second","s"]]},
-      {t:"p",x:"Every other unit is built from these. A newton is $1 kg·m/s^2$, the force that speeds 1 kg up by 1 m/s every second."}]},
+      {t:"p",x:"Every other unit is [[built from]] these. A newton is $1 kg·m/s^2$, the force that speeds 1 kg up by 1 m/s every second."}]},
   /* 2 · prefixes · Guess. 1 km = 10^3 m = 10^3 × 10^3 mm = 10^6 mm */
   {p:[{t:"p",x:"A **prefix** multiplies a unit by a power of ten."},
       {t:"tbl",head:["Prefix","Means","Example"],rows:[["k  kilo","10^3","1 km = 1000 m"],["c  centi","10^{-2}","1 cm = 0.01 m"],["m  milli","10^{-3}","1 mm = 0.001 m"],["µ  micro","10^{-6}","1 µm = 10^{-6} m"],["n  nano","10^{-9}","1 nm = 10^{-9} m"]]},
@@ -28,7 +28,7 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Units, estimates and ve
     ["10^3",0,"That's metres in a kilometre. Each of those metres still holds 1000 mm."],
     ["10^9",0,"That's three factors of 1000. A kilometre to a millimetre is only two."]]}},
   /* 3 · worked example, conversion as multiplying by 1. 72 × 1000 / 3600 = 20.0 m/s */
-  {p:[{t:"p",x:"To convert, multiply by fractions that equal 1, like $1000 m / 1 km$. The size stays; only the unit changes."},
+  {p:[{t:"p",x:"To convert, multiply by fractions that equal 1, like $1000 m / 1 km$. The quantity [[stays the same]]; only the unit changes."},
       {t:"giv",rows:[["speed","72","km/h"]]},
       {t:"step",f:"72 km/h × 1000 m/km",v:"72 000",u:"m/h"},
       {t:"step",f:"72 000 m/h ÷ 3600 s/h",v:"20.0",u:"m/s",fin:1},
@@ -43,7 +43,7 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Units, estimates and ve
   /* 5 · sig figs, counting · no interaction. 0.0045 → 2; 2.50 → 3; 3.0 × 10^3 → 2 */
   {p:[{t:"p",x:"**Significant figures** are the digits a measurement actually knows. A ruler with millimetre marks reads 12.3 cm: three of them."},
       {t:"tbl",head:["Written","Sig figs","Why"],rows:[["0.0045 m","2","leading zeros only place the point"],["2.50 m","3","the last zero was measured"],["3.0 × 10^3 m","2","the power of ten shows it"]]},
-      {t:"take",x:"More digits claim more precision. Write only what you measured."}]},
+      {t:"take",x:"More digits claim [[more precision]]. Write only what you measured."}]},
   /* 6 · sig figs in arithmetic · Guess. 3.0/7.0 = 0.428571… → 0.43 (2 s.f.); 12.1 + 0.37 = 12.47 → 12.5 (1 decimal place) */
   {p:[{t:"p",x:"A calculator gives $3.0 m ÷ 7.0 s$ = 0.428571 m/s."},
       [{t:"pc",l:"× and ÷",c:"keep the fewest sig figs",v:"0.43 m/s"},{t:"pc",l:"+ and −",c:"keep the fewest decimal places",v:"12.1 + 0.37 = 12.5"}],
@@ -97,7 +97,7 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Units, estimates and ve
       {t:"step",f:"70 beats/min ÷ 60",v:"1.2",u:"beats/s"},
       {t:"step",f:"80 yr × 3.15 × 10^7 s/yr",v:"2.5 × 10^9",u:"s"},
       {t:"step",f:"1.2 × 2.5 × 10^9",v:"3 × 10^9",u:"beats",fin:1},
-      {t:"take",x:"Each guess can be off a little; the power of ten barely moves."}]},
+      {t:"take",x:"Each guess can be off a little; the power of ten [[barely moves]]."}]},
   /* 3 · dimensions · Fill "the same". [v] = L/T, [a] = L/T² */
   {p:[{t:"vars",lab:"Every quantity is built from",vars:[["L","length (m)"],["M","mass (kg)"],["T","time (s)"]]},
       {t:"p",x:"Speed is length per time, $L/T$. Acceleration is speed per time, $L/T^2$."},
@@ -114,7 +114,7 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Units, estimates and ve
   {p:[{t:"eq",eq:"x = x_0 + v_0 t + ½ a t^2",cap:"constant a · every term is in metres"},
       {t:"p",x:"Each term passes: m, (m/s)(s) = m, (m/s²)(s²) = m."},
       [{t:"pc",l:"Catches",c:"a wrong power or a missing quantity",v:"v t² ✗"},{t:"pc",l:"Can't catch",c:"a missing pure number",v:"½ ?",warn:1}],
-      {t:"take",x:"Passing the unit check means a formula might be right. Failing means it's wrong."}]}
+      {t:"take",x:"Passing the unit check means a formula [[might]] be right. Failing means it's wrong."}]}
  ],
  qs:[
   {t:"mc",q:"What is the order of magnitude of 8000 m?",ans:"10⁴ m",wrong:["10³ m","10⁸ m","10⁵ m"],
@@ -143,7 +143,7 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Units, estimates and ve
 {id:"p1-vec-3",lv:2,title:"Vectors and components",demo:"ph-vec",eqs:["p1-vec"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"\"The café is 500 m away\" isn't enough to find it. You need which way, too."},
+  {p:[{t:"p",x:"\"The café is 500 m away\" isn't enough to find it. You also need the direction."},
       {t:"p",x:"A quantity with a size **and** a direction is a **vector**. Most of Physics 1 is vectors: displacement, velocity, force."}]},
   /* 1 · terms · Guess T/F: speed is a vector → false */
   {p:[{t:"p",x:"A **scalar** has only a size: mass, time, temperature, speed."},
@@ -176,7 +176,7 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Units, estimates and ve
   /* 6 · back from components. √(3²+4²) = 5.00; atan(4/3) = 53.1°; atan(8/−6) = −53.1° + 180° = 126.9° */
   {p:[{t:"eq",eq:"A = √{A_x^2 + A_y^2}",cap:"Pythagoras: the components are at right angles"},
       {t:"vt",l:"A_x = 3.0, A_y = 4.0",v:"A = 5.0",u:""},
-      {t:"p",x:"For the angle, $tan θ = A_y / A_x$. A calculator's tan⁻¹ answers between −90° and 90°: if $A_x$ is negative, add 180°."}]}
+      {t:"p",x:"For the angle, $tan θ = A_y / A_x$. A calculator's tan⁻¹ answers between −90° and 90°: if $A_x$ is [[negative]], add 180°."}]}
  ],
  figs:{4:{cap:"A 10.0 m vector at 30°. The dashed components are 8.66 m along x and 5.00 m along y.",demo:"ph-vec",v:{A:10,th:30}}},
  qs:[
@@ -225,10 +225,10 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Units, estimates and ve
     ["1 block",0,"That would be true only if the second leg pointed back against the first."]]}},
   /* 2 · range · Fill "between". same: 3+4 = 7, opposite: 4−3 = 1 */
   {p:[[{t:"pc",l:"Same direction",c:"angle between them 0°",v:"7 blocks"},{t:"pc",l:"Opposite",c:"angle between them 180°",v:"1 block"}],
-      {t:"p",x:"Every other angle gives a sum somewhere [[between]] those two."},
-      {t:"rel",x:"The wider the angle between them, the smaller the sum: here 7 down to 1."}]},
+      {t:"p",x:"Every other angle gives a sum somewhere between those two."},
+      {t:"rel",x:"The [[wider]] the angle between them, the smaller the sum: here 7 down to 1."}]},
   /* 3 · by components · no interaction */
-  {p:[{t:"p",x:"Drawing works, but components are exact: add the x parts, then add the y parts, separately."},
+  {p:[{t:"p",x:"Drawing works, but components are exact: add the x parts, then add the y parts, [[separately]]."},
       {t:"eq",eq:"R_x = A_x + B_x",cap:"works for any angles and any number of vectors"},
       {t:"eq",eq:"R_y = A_y + B_y",cap:""},
       {t:"p",x:"Then rebuild the magnitude and angle from $R_x$ and $R_y$."}]},

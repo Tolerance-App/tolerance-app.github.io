@@ -18,7 +18,7 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Motion in two dimension
 {id:"p1-2d-1",lv:1,title:"Motion in a plane",demo:"ph-shadows",eqs:["p1-2d"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"A basketball shot, a phone tossed onto a bed, water from a hose: they all curve the same way."},
+  {p:[{t:"p",x:"A basketball shot, a phone tossed onto a bed, water from a hose: they all curve [[the same way]]."},
       {t:"p",x:"The trick that solves all of them: treat the sideways motion and the up-down motion **separately**."}]},
   /* 1 · position and velocity vectors · no interaction */
   {p:[{t:"vars",lab:"In two dimensions",vars:[["x, y","position: across and up, in m"],["v_x, v_y","velocity components, in m/s"]]},
@@ -44,7 +44,7 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Motion in two dimension
   {p:[{t:"p",x:"At some instant a ball has $v_x$ = 6.0 m/s and $v_y$ = −8.0 m/s (falling). Put them back together:"},
       {t:"step",f:"speed = √{6.0^2 + 8.0^2}",v:"10.0",u:"m/s"},
       {t:"step",f:"angle = tan^{-1}(8.0 / 6.0)",v:"53.1°",u:"below horizontal",fin:1},
-      {t:"take",x:"Split into components to solve, then combine for the speed and direction."}]}
+      {t:"take",x:"Split into components to solve, then [[combine]] for the speed and direction."}]}
  ],
  qs:[
   {t:"mc",q:"A ball rolls off a table at 3 m/s while a second ball is dropped from the same height at the same instant. No air resistance. What happens?",ans:"They hit the floor at the same time",wrong:["The dropped ball lands first","The rolling ball lands first","It depends on the masses"],
@@ -76,12 +76,12 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Motion in two dimension
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"Kick a ball at 30°, 45° and 60° with the same speed. Which goes furthest?"},
-      {t:"p",x:"On level ground with no air resistance, physics answers exactly, and two of them tie."}]},
+      {t:"p",x:"On level ground with no air resistance, physics answers exactly, and two of them [[tie]]."}]},
   /* 1 · launch components · worked. 20.0 cos30 = 17.3; 20.0 sin30 = 10.0 */
   {p:[{t:"p",x:"Start by splitting the launch velocity: $v_0$ = 20.0 m/s at 30.0° above the horizontal."},
       {t:"step",f:"v_x = 20.0 cos 30.0°",v:"17.3",u:"m/s"},
       {t:"step",f:"v_{0y} = 20.0 sin 30.0°",v:"10.0",u:"m/s",fin:1},
-      {t:"take",x:"vₓ stays 17.3 m/s all flight. vᵧ starts at 10.0 m/s and falls by 9.8 m/s each second."}]},
+      {t:"take",x:"vₓ stays 17.3 m/s all flight. vᵧ starts at 10.0 m/s and [[falls]] by 9.8 m/s each second."}]},
   /* 2 · at the top · Guess */
   {p:[{t:"p",x:"At the top of the path the ball stops rising: $v_y = 0$."},
       {t:"take",x:"Only vᵧ is zero at the top. The ball is still moving sideways at vₓ = 17.3 m/s."}],
@@ -160,7 +160,7 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Motion in two dimension
   {p:[{t:"p",x:"Thrown at 15.0 m/s, 30° up, from a 10.0 m roof: $v_{0y}$ = 7.50 m/s. Set $y = 0$ at the ground:"},
       {t:"eq",eq:"0 = 10.0 + 7.50 t − 4.90 t^2",cap:"y = y₀ + v₀ᵧt − ½gt² with y = 0"},
       {t:"step",f:"t = (7.50 + √{252}) / 9.80",v:"2.39",u:"s",fin:1},
-      {t:"take",x:"Keep the positive root. The negative one is a time before the throw."}]},
+      {t:"take",x:"Keep the [[positive]] root. The negative one is a time before the throw."}]},
   /* 5 · range from height · Fill "less than". x = 15.0 cos30 × 2.39 = 13.0 × 2.39 = 31.0 m */
   {p:[{t:"vt",l:"x = 13.0 m/s × 2.39 s",v:"x = 31.0",u:"m"},
       {t:"p",x:"From a height, the angle with the longest range is [[less than]] 45°."},
@@ -198,7 +198,7 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Motion in two dimension
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"On an airport moving walkway you stroll past people standing still beside it."},
-      {t:"p",x:"How fast are you going? It depends on who's measuring."}]},
+      {t:"p",x:"How fast are you going? It [[depends on]] who's measuring."}]},
   /* 1 · rule · Fill "subtract". 1.5 + 1.0 = 2.5 */
   {p:[{t:"vars",lab:"First, the symbols",vars:[["v_{YG}","your velocity relative to the ground"],["v_{YW}","your velocity relative to the walkway"],["v_{WG}","the walkway's velocity relative to the ground"]]},
       {t:"eq",eq:"v_{YG} = v_{YW} + v_{WG}",cap:"velocities add as vectors"},
@@ -216,7 +216,7 @@ PH.unit({course:"p1",section:"Describing motion",branch:"Motion in two dimension
   {p:[{t:"p",x:"The river is 60 m wide. Only the across part of the velocity gets the boat over."},
       {t:"step",f:"t = 60 / 3.0",v:"20.0",u:"s"},
       {t:"step",f:"drift = 2.0 × 20.0",v:"40.0",u:"m",fin:1},
-      {t:"take",x:"Heading straight across, the current changes where you land, not how long it takes."}]},
+      {t:"take",x:"Heading straight across, the current changes [[where you land]], not how long it takes."}]},
   /* 4 · landing opposite · Guess. sin φ = 2.0/3.0 → φ = 41.8°; across √(9 − 4) = 2.24 m/s; 60/2.24 = 26.8 s */
   {p:[{t:"p",x:"To land straight opposite, point upstream so the current's push is cancelled."},
       {t:"step",f:"across = √{3.0^2 − 2.0^2}",v:"2.24",u:"m/s"},

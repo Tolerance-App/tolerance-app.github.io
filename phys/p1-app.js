@@ -18,7 +18,7 @@ PH.unit({course:"p1",section:"Forces",branch:"Friction, inclines and pulleys",re
 {id:"p1-app-1",lv:1,title:"Static and kinetic friction",demo:"ph-friction",eqs:["p1-app"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"Pushing a heavy couch, the hardest part is getting it to start. Once it slides, it's easier to keep it going."},
+  {p:[{t:"p",x:"Pushing a heavy couch, the hardest part is getting it to start. Once it slides, it's [[easier]] to keep it going."},
       {t:"p",x:"That's two kinds of friction, with two different rules."}]},
   /* 1 · static friction · Guess. 5.0 kg, μs = 0.60: max 0.60 × 49 = 29.4 N; push 10 N → friction 10 N */
   {p:[{t:"p",x:"A 5.0 kg box sits on the floor. Its static friction can reach at most 29.4 N. You push it sideways with 10 N and it doesn't move."},
@@ -30,7 +30,7 @@ PH.unit({course:"p1",section:"Forces",branch:"Friction, inclines and pulleys",re
   /* 2 · μ table · no interaction. typical values (OpenStax table 6.1) */
   {p:[{t:"p",x:"The **coefficient of friction** $μ$ has no units and depends on the two surfaces. Typical values:"},
       {t:"tbl",head:["Surfaces","$μ_s$","$μ_k$"],rows:[["rubber on dry concrete","1.0","0.7"],["wood on wood","0.5","0.3"],["ice on ice","0.1","0.03"]]},
-      {t:"p",x:"$N$ is the normal force pressing the surfaces together, not always mg."}]},
+      {t:"p",x:"$N$ is the normal force pressing the surfaces together, [[not always]] mg."}]},
   /* 3 · kinetic friction · Fill "smaller than" */
   {p:[{t:"eq",eq:"f_k = μ_k N",cap:"while sliding · taken as the same at any speed"},
       {t:"p",x:"The kinetic coefficient is usually [[smaller than]] the static one."},
@@ -44,7 +44,7 @@ PH.unit({course:"p1",section:"Forces",branch:"Friction, inclines and pulleys",re
   /* 5 · ABS · no interaction */
   {p:[{t:"p",x:"A rolling tyre doesn't slide on the road, so the grip is static friction. A locked, skidding tyre slides: kinetic."},
       [{t:"pc",l:"Rolling",c:"static, μ_s ≈ 1.0",v:"more grip"},{t:"pc",l:"Skidding",c:"kinetic, μ_k ≈ 0.7",v:"less grip",warn:1}],
-      {t:"take",x:"That's why anti-lock brakes keep the wheels turning: the car stops in a shorter distance."}]}
+      {t:"take",x:"That's why anti-lock brakes keep the wheels turning: the car stops in a [[shorter]] distance."}]}
  ],
  qs:[
   /* 10 kg, μs 0.50: max 49 N; push 30 N → 30 N */
@@ -78,9 +78,9 @@ PH.unit({course:"p1",section:"Forces",branch:"Friction, inclines and pulleys",re
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"A car parked on a steep street, a skier, a box on a loading ramp: all the same problem."},
-      {t:"p",x:"The trick is to tilt your axes along with the slope."}]},
+      {t:"p",x:"The trick is to tilt your axes [[along with]] the slope."}]},
   /* 1 · tilted axes · no interaction */
-  {p:[{t:"p",x:"Choose $x$ along the slope and $y$ perpendicular to it."},
+  {p:[{t:"p",x:"Choose $x$ along the slope and $y$ [[perpendicular]] to it."},
       {t:"p",x:"Then the normal force and friction already lie on the axes. Only the weight, straight down, needs splitting."}]},
   /* 2 · components · Fill "bigger", figure ph-incline 30° */
   {p:[{t:"eq",eq:"along the slope:  m g sin θ",cap:"θ is the ramp angle"},
@@ -102,7 +102,7 @@ PH.unit({course:"p1",section:"Forces",branch:"Friction, inclines and pulleys",re
       {t:"eq",eq:"tan θ_{max} = μ_s",cap:"block at rest, just about to slip"},
       {t:"vt",l:"μₛ = 0.60",v:"θ_{max} = 31.0°",u:""}]},
   /* 6 · sliding with friction, worked. 40°, μk 0.40: a = 9.8(0.643 − 0.400 × 0.766) = 3.30 m/s² */
-  {p:[{t:"p",x:"Steeper than that, it slides. Kinetic friction μₖN acts up the slope:"},
+  {p:[{t:"p",x:"Steeper than that, it [[slides]]. Kinetic friction μₖN acts up the slope:"},
       {t:"eq",eq:"a = g (sin θ − μ_k cos θ)",cap:"sliding down · μ_k constant"},
       {t:"step",f:"9.8 (sin 40° − 0.40 cos 40°)",v:"3.30",u:"m/s²",fin:1}]}
  ],
@@ -141,7 +141,7 @@ PH.unit({course:"p1",section:"Forces",branch:"Friction, inclines and pulleys",re
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"An elevator car hangs from a cable that runs over a wheel to a heavy counterweight."},
-      {t:"p",x:"Objects tied together move together, and that makes them easier to solve than they look."}]},
+      {t:"p",x:"Objects tied together share one acceleration, and that makes them [[easier]] to solve than they look."}]},
   /* 1 · rules · no interaction */
   {p:[{t:"p",x:"Two rules, for a taut string that doesn't stretch:"},
       [{t:"pc",l:"Same acceleration",c:"both ends move together",v:"one a"},{t:"pc",l:"Same tension",c:"light string, frictionless pulley",v:"one T"}],
@@ -164,7 +164,7 @@ PH.unit({course:"p1",section:"Forces",branch:"Friction, inclines and pulleys",re
       {t:"step",f:"T = 4.0 × 1.96",v:"7.84",u:"N",fin:1}]},
   /* 5 · limits · no interaction */
   {p:[[{t:"pc",l:"Equal masses",c:"weights balance",v:"a = 0, T = mg"},{t:"pc",l:"m₂ much heavier",c:"m₁ hardly matters",v:"a close to g"}],
-      {t:"take",x:"Equal masses can still be moving, at a constant speed. The net force is zero, not the velocity."}]}
+      {t:"take",x:"Equal masses can still be moving, at a [[constant]] speed. The net force is zero, not the velocity."}]}
  ],
  qs:[
   /* 9.8/5 = 1.96 */
@@ -197,17 +197,17 @@ PH.unit({course:"p1",section:"Forces",branch:"Friction, inclines and pulleys",re
 {id:"p1-app-4",lv:3,title:"Springs and drag",demo:"ph-drag",eqs:["p1-app"],
  rc:[
   /* 0 · hook. 80 kg, c = 0.25 kg/m → √(784/0.25) = 56 m/s ≈ 200 km/h */
-  {p:[{t:"p",x:"A skydiver jumps and speeds up, but within about 15 seconds the speed levels off near 56 m/s (about 200 km/h) and stays there all the way down."},
+  {p:[{t:"p",x:"A skydiver jumps and speeds up. Within about 15 seconds the speed [[levels off]] near 56 m/s (about 200 km/h) and stays there all the way down."},
       {t:"p",x:"Two forces that change as things move explain it: springs and air drag."}]},
   /* 1 · Hooke's law · Fill "twice the" */
   {p:[{t:"vars",lab:"First, the symbols",vars:[["k","spring constant: stiffness, in N/m"],["x","stretch or squeeze from the natural length, in m"]]},
       {t:"eq",eq:"F = −k x",cap:"ideal spring, not stretched past its limit · minus: it pulls back"},
-      {t:"p",x:"Twice the stretch takes [[twice the]] force."}]},
+      {t:"p",x:"Stretch it twice as far and the force [[doubles]]."}]},
   /* 2 · worked. 0.50 × 9.8 = 4.90 N; 4.90/40 = 0.1225 m = 12.3 cm */
   {p:[{t:"p",x:"Hang a 0.50 kg mass from a spring with $k$ = 40 N/m. It stops where the spring force equals the weight."},
       {t:"step",f:"k x = m g = 0.50 × 9.8",v:"4.90",u:"N"},
       {t:"step",f:"x = 4.90 / 40",v:"0.123",u:"m",fin:1},
-      {t:"rel",x:"About 12 cm. A 1.0 kg mass would stretch it twice as far."}]},
+      {t:"rel",x:"About 12 cm. A 1.0 kg mass would stretch it [[twice as far]]."}]},
   /* 3 · drag ∝ v² · Guess */
   {p:[{t:"p",x:"Air pushes back on anything moving through it, and harder the faster it goes. At everyday speeds, drag ≈ $c v^2$."},
       {t:"tbl",head:["Speed","Drag"],rows:[["× 2","× 4"],["× 3","× 9"]],hi:[0,1]},
@@ -224,7 +224,7 @@ PH.unit({course:"p1",section:"Forces",branch:"Friction, inclines and pulleys",re
     ["Their weight, downward",0,"Gravity still acts, but drag now cancels it. The skydiver is still falling, at a constant speed."]]}},
   /* 5 · body position. c = 0.06: √(784/0.06) = 114 m/s */
   {p:[[{t:"pc",l:"Spread out",c:"c = 0.25 kg/m",v:"56 m/s"},{t:"pc",l:"Head down",c:"c = 0.06 kg/m",v:"114 m/s"}],
-      {t:"take",x:"Less drag for each speed means a higher terminal speed. A parachute does the opposite: a huge c, a gentle landing."}]}
+      {t:"take",x:"Less drag for each speed means a [[higher]] terminal speed. A parachute does the opposite: a huge c, a gentle landing."}]}
  ],
  qs:[
   /* 200 × 0.15 = 30 */

@@ -23,7 +23,7 @@ PH.unit({course:"p1",section:"Rotation",branch:"Rotational motion",ready:true,
       {t:"p",x:"Yet both take exactly the same time to go round once."}]},
   /* 1 · radians · Fill "2π" */
   {p:[{t:"eq",eq:"θ = s / r",cap:"angle in radians: arc length ÷ radius"},
-      {t:"p",x:"One full turn is an arc of 2πr, so one turn is 2π radians (360°). One radian is the angle whose arc is as long as the [[radius]]: about 57.3°."}]},
+      {t:"p",x:"One full turn is an arc of 2πr, so one turn is 2π radians (360°). One radian is the angle whose arc is as long as the radius: about 57.3°."}]},
   /* 2 · ω. 120 rpm = 12.6 rad/s */
   {p:[{t:"p",x:"**Angular speed** $ω$ is the angle turned per second, in rad/s. A wheel turning at 120 revolutions per minute:"},
       {t:"step",f:"ω = 120 × 2π / 60",v:"12.6",u:"rad/s",fin:1}]},
@@ -36,11 +36,11 @@ PH.unit({course:"p1",section:"Rotation",branch:"Rotational motion",ready:true,
   /* 4 · v = rω. 0.35 × 12.57 = 4.40 */
   {p:[{t:"eq",eq:"v = r ω",cap:"speed of a point at radius r · ω in rad/s"},
       {t:"step",f:"bike wheel, r = 0.35 m, ω = 12.57 rad/s: v = 0.35 × 12.57",v:"4.40",u:"m/s",fin:1},
-      {t:"take",x:"Same ω, but farther out means more distance per turn, so more speed."}]},
+      {t:"take",x:"Same ω, but farther out means [[more distance]] per turn, so more speed."}]},
   /* 5 · Earth. 2π/86,400 = 7.27e-5; 463 m/s */
   {p:[{t:"p",x:"Earth spins once a day:"},
       {t:"tbl",head:["","Value"],rows:[["ω","7.27×10⁻⁵ rad/s"],["speed at the equator (r = 6.37×10⁶ m)","463 m/s"],["speed at the poles","0"]]},
-      {t:"take",x:"Everywhere on Earth has the same tiny ω; your speed depends on how far you are from the axis."}]}
+      {t:"take",x:"Everywhere on Earth has the same tiny ω; your speed [[depends on]] how far you are from the axis."}]}
  ],
  qs:[
   {t:"fill",q:"What is 90° in radians?",a:1.571,tol:0.02,unit:"rad",
@@ -70,7 +70,7 @@ PH.unit({course:"p1",section:"Rotation",branch:"Rotational motion",ready:true,
 {id:"p1-rot-2",lv:2,title:"Constant angular acceleration",demo:"ph-wheel",eqs:["p1-rot"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"Switch off a ceiling fan and it slows steadily to a stop."},
+  {p:[{t:"p",x:"Switch off a ceiling fan and it slows [[steadily]] to a stop."},
       {t:"p",x:"It's the same maths as a braking car, with angles in place of distances."}]},
   /* 1 · analogy */
   {p:[{t:"tbl",head:["Straight line","Rotation"],rows:[["position x (m)","angle θ (rad)"],["velocity v (m/s)","angular speed ω (rad/s)"],["acceleration a (m/s²)","angular acceleration α (rad/s²)"]]},
@@ -78,7 +78,7 @@ PH.unit({course:"p1",section:"Rotation",branch:"Rotational motion",ready:true,
   /* 2 · equations · Fill "constant" */
   {p:[{t:"eq",eq:"ω = ω_0 + α t",cap:"constant α"},
       {t:"eq",eq:"θ = ω_0 t + ½ α t^2",cap:"constant α"},
-      {t:"p",x:"They only work while α stays [[constant]], just like the straight-line versions."}]},
+      {t:"p",x:"They only work while α stays constant, just like the straight-line versions."}]},
   /* 3 · fan worked. 20/2 = 10 s; θ = 20 × 10 − ½ × 2 × 100 = 100 rad = 15.9 rev */
   {p:[{t:"p",x:"A fan at 20 rad/s slows at 2.0 rad/s² (so α = −2.0)."},
       {t:"step",f:"stops when 0 = 20 − 2.0t",v:"10",u:"s"},
@@ -122,7 +122,7 @@ PH.unit({course:"p1",section:"Rotation",branch:"Rotational motion",ready:true,
 {id:"p1-rot-3",lv:2,title:"Moment of inertia and rotational KE",demo:"ph-inertia",eqs:["p1-rot"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"A tightrope walker carries a long, heavy pole. It makes them harder to tip over, because mass far from the axis resists turning."},
+  {p:[{t:"p",x:"A tightrope walker carries a long, heavy pole. It makes them [[harder]] to tip over, because mass far from the axis resists turning."},
       {t:"p",x:"For rotation, where the mass is matters as much as how much there is."}]},
   /* 1 · I = Σmr² · Fill "squared". 2 × 2.0 × 0.50² = 1.0 */
   {p:[{t:"eq",eq:"I = Σ m r^2",cap:"moment of inertia · r from the axis"},
@@ -136,7 +136,7 @@ PH.unit({course:"p1",section:"Rotation",branch:"Rotational motion",ready:true,
     ["Neither: same mass, same I",0,"I depends on where the mass is, not only how much. The hoop's mass sits farther out."]]}},
   /* 3 · shapes */
   {p:[{t:"tbl",head:["Shape (about its centre)","I"],rows:[["hoop or ring","MR²"],["solid disk or cylinder","½MR²"],["solid sphere","⅖MR²"],["rod of length L","(1/12)ML²"]]},
-      {t:"p",x:"The more mass near the axis, the smaller the number in front."}]},
+      {t:"p",x:"The [[more mass]] near the axis, the smaller the number in front."}]},
   /* 4 · rot KE. disk 20 kg, r 0.30: I 0.90; ½ × 0.90 × 100² = 4500 J */
   {p:[{t:"eq",eq:"KE = ½ I ω^2",cap:"rotational kinetic energy"},
       {t:"step",f:"20 kg flywheel disk, r = 0.30 m: I = ½ × 20 × 0.30²",v:"0.90",u:"kg·m²"},
@@ -173,11 +173,11 @@ PH.unit({course:"p1",section:"Rotation",branch:"Rotational motion",ready:true,
 {id:"p1-rot-4",lv:3,title:"Rolling",demo:"ph-race",eqs:["p1-rot"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"Race a solid ball against a hoop down a ramp. The ball wins every time, whatever they weigh and however big they are."},
+  {p:[{t:"p",x:"Race a solid ball against a hoop down a ramp. The ball [[wins]] every time, whatever they weigh and however big they are."},
       {t:"p",x:"The hoop isn't slower because of friction. It's spending its energy on spinning."}]},
   /* 1 · v = Rω */
   {p:[{t:"eq",eq:"v = R ω",cap:"rolling without slipping"},
-      {t:"p",x:"The point touching the ground is momentarily at rest, so static friction does no work. The rolling object loses no energy to it."}]},
+      {t:"p",x:"The point touching the ground is momentarily at rest, so static friction does [[no work]]. The rolling object loses no energy to it."}]},
   /* 2 · energy split */
   {p:[{t:"p",x:"Rolling energy comes in two parts, moving along and spinning. With $I = kmR^2$ and $ω = v/R$:"},
       {t:"eq",eq:"m g h = ½ m v^2 (1 + k)",cap:"k = 1 hoop, ½ disk, ⅖ sphere"},

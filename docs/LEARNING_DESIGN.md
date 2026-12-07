@@ -139,6 +139,9 @@ swaps ~2 in 3, so read each one):
   their quote cards ("how it sounds at work") stay without blanks, and the rest are term definitions or scene openers.
 - Calc 1, Calc 2, Calc 3, b197: 100 cards; Fill 31/19/25% → 53/52/51%. Eight new blanks were dropped on the rerun
   because the rest of their sentence gave them away (p > 0.85, e.g. "negative on the left … positive on the right").
+- Physics 1 (algebra), b198: 160 cards, edited in place in `phys/p1-*.js`; Fill 16% → 51% (194 of 383; 80 Guess).
+  Hooks took Fills where a contrast exists ("you roll [[backward]]"); worked-example cards (givens and steps only) and
+  number-only lines stay without blanks. Seven giveaway blanks dropped (word already in a table or the sentence).
 
 - `python tools/fluency.py …` ranks cards that read badly: odd word order (GPT-2 surprised by a common word,
   given everything already on the card), dense sentences, grammar (LanguageTool, local; spelling and style off),

@@ -22,7 +22,7 @@ PH.unit({course:"p1",section:"Forces",branch:"Circular motion and gravity",ready
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"A car circles a roundabout with the speedometer steady on 30 km/h. It's accelerating the whole time."},
-      {t:"p",x:"Not speeding up or slowing down: turning."}]},
+      {t:"p",x:"Not speeding up or slowing down: [[turning]]."}]},
   /* 1 · velocity changes direction · Guess */
   {p:[{t:"p",x:"Velocity has a size and a direction. On a circle the size stays the same, but the direction keeps changing."},
       {t:"take",x:"A change in velocity is an acceleration, even when the speed is constant."}],
@@ -46,7 +46,7 @@ PH.unit({course:"p1",section:"Forces",branch:"Circular motion and gravity",ready
     ["Straight outward, away from the centre",0,"That would need an outward force. 'Centrifugal force' is just the feeling of your body carrying on straight."]]}},
   /* 5 · scaling · no interaction */
   {p:[{t:"tbl",head:["Change","Acceleration"],rows:[["speed × 2","× 4"],["radius × 2","÷ 2"]],hi:[0,1]},
-      {t:"take",x:"Speed counts twice over: going faster means turning more often and changing more velocity each time. Tight, fast turns need the biggest pull."}]}
+      {t:"take",x:"Speed counts twice over: going faster means turning [[more often]] and changing more velocity each time. Tight, fast turns need the biggest pull."}]}
  ],
  qs:[
   {t:"fill",q:"A runner rounds a curve of radius 36 m at 12 m/s. What is the runner's centripetal acceleration?",a:4,tol:0.02,unit:"m/s²",
@@ -76,10 +76,10 @@ PH.unit({course:"p1",section:"Forces",branch:"Circular motion and gravity",ready
 {id:"p1-circ-2",lv:2,title:"What makes things turn",demo:"ph-curve",eqs:["p1-circ"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"On sheet ice you can turn the steering wheel all you like and the car carries straight on."},
+  {p:[{t:"p",x:"On sheet ice you can turn the steering wheel all you like and the car carries [[straight on]]."},
       {t:"p",x:"Turning needs a force pulling toward the centre. On ice there's nothing to provide it."}]},
   /* 1 · centripetal is a role · no interaction */
-  {p:[{t:"p",x:"**Centripetal force** isn't a new kind of force. It's a job, done by whatever real force points to the centre:"},
+  {p:[{t:"p",x:"**Centripetal force** isn't a new kind of force. It's a job, done by whatever real force points [[to the centre]]:"},
       {t:"tbl",head:["Turning object","Pulled in by"],rows:[["ball on a string","tension"],["car on a flat curve","friction"],["the Moon","Earth's gravity"]]}]},
   /* 2 · FBD · Guess */
   {p:[{t:"p",x:"Draw the free-body diagram for a car on a flat curve."},
@@ -97,7 +97,7 @@ PH.unit({course:"p1",section:"Forces",branch:"Circular motion and gravity",ready
       {t:"eq",eq:"v_{max} = √{μ_s g r}",cap:"flat curve · mass cancels"},
       {t:"vt",l:"μₛ = 0.70, r = 50 m",v:"v_{max} = 18.5",u:"m/s"}]},
   /* 5 · banked. √(80 × 9.8 × tan20°) = 16.9 */
-  {p:[{t:"p",x:"Tilt the road inward and the normal force tips toward the centre too. At one speed it does the whole job, with no friction needed:"},
+  {p:[{t:"p",x:"Tilt the road inward and the normal force tips [[toward the centre]] too. At one speed it does the whole job, with no friction needed:"},
       {t:"eq",eq:"tan θ = v^2 / (r g)",cap:"banked at θ, no friction"},
       {t:"vt",l:"θ = 20°, r = 80 m",v:"v = 16.9",u:"m/s"}]}
  ],
@@ -131,7 +131,7 @@ PH.unit({course:"p1",section:"Forces",branch:"Circular motion and gravity",ready
 {id:"p1-circ-3",lv:3,title:"Vertical circles",demo:"ph-loop",eqs:["p1-circ"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"On a roller coaster you're pressed into the seat at the bottom of a dip and float up at the top of a hill."},
+  {p:[{t:"p",x:"On a roller coaster you're pressed into the seat at the bottom of a dip and [[float up]] at the top of a hill."},
       {t:"p",x:"Your weight hasn't changed. How hard the seat pushes on you has."}]},
   /* 1 · bottom. 60(9.8 + 22.5) = 1938 N = 3.30 × weight */
   {p:[{t:"p",x:"At the bottom of a loop the centre is above you. N pushes up, mg pulls down, and the net force must point up:"},
@@ -152,11 +152,11 @@ PH.unit({course:"p1",section:"Forces",branch:"Circular motion and gravity",ready
   /* 4 · top worked. 60(14.4 − 9.8) = 276 N = 0.47 weight */
   {p:[{t:"p",x:"The same rider at the top at 12 m/s:"},
       {t:"step",f:"N = 60 (12²/10 − 9.8)",v:"276",u:"N",fin:1},
-      {t:"take",x:"Less than half their weight: they feel light. Any slower than 9.90 m/s and the car would fall away from the track."}]},
+      {t:"take",x:"Less than half their weight, so the rider feels light. Any [[slower]] than 9.90 m/s and the car would fall away from the track."}]},
   /* 5 · hump. N = m(g − v²/r); √(9.8 × 20) = 14.0 */
   {p:[{t:"p",x:"Driving over a hump, the centre is below the road. Now the road pushes up while you curve down:"},
       {t:"eq",eq:"N = m (g − v^2 / r)",cap:"top of a hump, on the outside"},
-      {t:"take",x:"Over a 20 m radius hump at 14 m/s, N drops to zero: that floating feeling is 'airtime'."}]}
+      {t:"take",x:"Over a 20 m radius hump at 14 m/s, N [[drops]] to zero: that floating feeling is 'airtime'."}]}
  ],
  qs:[
   /* 50(9.8 + 18) = 1390 */
@@ -189,12 +189,12 @@ PH.unit({course:"p1",section:"Forces",branch:"Circular motion and gravity",ready
 {id:"p1-circ-4",lv:2,title:"Universal gravitation",demo:"ph-gravity",eqs:["p1-circ"],
  rc:[
   /* 0 · hook */
-  {p:[{t:"p",x:"Newton's big idea: the force that drops an apple is the same force that holds the Moon in its orbit."},
+  {p:[{t:"p",x:"Newton's big idea: the force that drops an apple is [[the same]] force that holds the Moon in its orbit."},
       {t:"p",x:"Every mass pulls on every other mass."}]},
   /* 1 · law */
   {p:[{t:"eq",eq:"F = G m_1 m_2 / r^2",cap:"r measured centre to centre"},
       {t:"vars",lab:"The symbols",vars:[["G","6.67×10⁻¹¹ N·m²/kg², a tiny constant"],["m₁, m₂","the two masses, in kg"]]},
-      {t:"take",x:"Both masses feel the same size of pull, in opposite directions: Newton's third law."}]},
+      {t:"take",x:"Both masses feel [[the same]] size of pull, in opposite directions: Newton's third law."}]},
   /* 2 · tiny for people · Guess. 6.67e-11 × 4900 = 3.27e-7 N */
   {p:[{t:"p",x:"Two 70 kg people stand 1.0 m apart:"},
       {t:"step",f:"F = 6.67×10⁻¹¹ × 70 × 70 / 1.0²",v:"3.3×10⁻⁷",u:"N",fin:1},
@@ -204,7 +204,7 @@ PH.unit({course:"p1",section:"Forces",branch:"Circular motion and gravity",ready
     ["Almost nothing",0,"The force is the same 700 N. It's Earth's acceleration that's tiny, not the force."]]}},
   /* 3 · inverse square · Fill "4" */
   {p:[{t:"tbl",head:["Distance","Force"],rows:[["× 2","÷ 4"],["× 3","÷ 9"],["× 10","÷ 100"]],hi:[0,1]},
-      {t:"p",x:"Move twice as far away and the pull is [[four]] times weaker."}]},
+      {t:"p",x:"Move twice as far away and the pull is four times [[weaker]]."}]},
   /* 4 · g at height · Guess. 9.8(6371/6771)² = 8.68 */
   {p:[{t:"p",x:"At Earth's surface you're 6371 km from the centre and g = 9.8 m/s². The ISS orbits 400 km higher, at 6771 km:"},
       {t:"step",f:"g = 9.8 × (6371 / 6771)²",v:"8.68",u:"m/s²",fin:1},
@@ -213,7 +213,7 @@ PH.unit({course:"p1",section:"Forces",branch:"Circular motion and gravity",ready
     ["Most of its strength on the ground",1,"400 km is small next to 6371 km, so gravity has barely weakened."],
     ["About zero",0,"Astronauts float, but not because gravity is gone. 400 km up, it's still 89% as strong."]]}},
   /* 5 · free fall */
-  {p:[{t:"p",x:"Astronauts float because they and the station are falling together, all the time. Nothing presses on them, so they feel weightless."},
+  {p:[{t:"p",x:"Astronauts float because they and the station are falling [[together]], all the time. Nothing presses on them, so they feel weightless."},
       {t:"take",x:"They never hit the ground because they're also moving sideways at 7.7 km/s. More on that in the next lesson."}]}
  ],
  qs:[
@@ -246,7 +246,7 @@ PH.unit({course:"p1",section:"Forces",branch:"Circular motion and gravity",ready
 {id:"p1-circ-5",lv:3,title:"Orbits",demo:"ph-orbit",eqs:["p1-circ"],
  rc:[
   /* 0 · hook (Newton's cannon) */
-  {p:[{t:"p",x:"Fire a cannonball sideways from a very tall mountain. The faster you fire it, the farther it lands."},
+  {p:[{t:"p",x:"Fire a cannonball sideways from a very tall mountain. The [[faster]] you fire it, the farther it lands."},
       {t:"p",x:"Fast enough, and the ground curves away as quickly as the ball falls. It never lands: it's in orbit."}]},
   /* 1 · orbit speed · Guess */
   {p:[{t:"p",x:"For a circular orbit, gravity provides the centripetal force:"},
@@ -266,7 +266,7 @@ PH.unit({course:"p1",section:"Forces",branch:"Circular motion and gravity",ready
   /* 4 · geostationary. T = 86,164 s → r = 42,164 km, h ≈ 35,800 km, v = 3.07 km/s */
   {p:[{t:"p",x:"Raise the orbit until one lap takes 23.9 h, the time Earth takes to spin once:"},
       {t:"vt",l:"r from Earth's centre",v:"42,164",u:"km"},
-      {t:"take",x:"About 35,800 km up. Over the equator, such a satellite stays above one spot: geostationary. Satellite TV dishes point at it and never move."}]},
+      {t:"take",x:"About 35,800 km up. Over the equator, such a satellite [[stays above]] one spot: geostationary. Satellite TV dishes point at it and never move."}]},
   /* 5 · Moon. r = 384,400 km → T ≈ 27 days */
   {p:[{t:"p",x:"The same law reaches the Moon, 384,400 km away:"},
       {t:"tbl",head:["Orbit","Speed","One lap"],rows:[["ISS","7.67 km/s","92 min"],["Geostationary","3.07 km/s","1 day"],["Moon","1.02 km/s","27 days"]]}]}
