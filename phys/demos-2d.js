@@ -29,6 +29,8 @@ function proj(cfg){
    let xm=Math.max(R,8),ym=Math.max(H,5);
    const gv=cfg.gh&&+v.gh?{vx:v.v0*Math.cos((90-th)*deg),vy:v.v0*Math.sin((90-th)*deg)}:null;
    if(gv){const tg=2*gv.vy/g;xm=Math.max(xm,gv.vx*tg);ym=Math.max(ym,gv.vy*gv.vy/(2*g))}
+   /* shadows demo: axes depend on v₀ only (longest range, highest point), so turning θ visibly changes the path */
+   if(cfg.sh){xm=Math.max(v.v0*v.v0/g,8);ym=Math.max(v.v0*v.v0/(2*g),5)}
    ym=Math.max(ym,xm*.42);const L=38,B=204,sc=Math.min(248/xm,168/ym),Xp=x=>L+x*sc,Yp=y=>B-y*sc;
    let s="";const xs=step(xm,4),ys=step(ym,3);
    for(let k=xs;k<=xm*1.02+1e-9&&Xp(k)<294;k+=xs)s+=Ln(Xp(k),B,Xp(k),Yp(ym),"var(--line)",.8)+(Xp(k)<262?T(Xp(k),B+13,num(k),{fs:9.5,mono:1,c:"var(--mu)"}):"");
@@ -40,6 +42,7 @@ function proj(cfg){
     const tm=tg*.5;s+=T(Xp(gv.vx*tm)+6,Yp(gv.vy*tm-g*tm*tm/2)-6,(90-th)+"°",{a:"start",fs:10.5,w:700,c:"var(--orange)"})}
    s+=`<path d="${path(0,tf,60,X,Y)}" style="stroke:var(--mu);stroke-width:1.5;fill:none;opacity:.6" stroke-dasharray="4 4"/>`;
    if(t>0)s+=`<path d="${path(0,t,40,X,Y)}" style="stroke:var(--blue);stroke-width:2.4;fill:none"/>`;
+   if(cfg.sh&&th>0){const r=th<35?46:26,a=th*deg;s+=`<path d="M${L+r} ${B}A${r} ${r} 0 0 0 ${f1(L+r*Math.cos(a))} ${f1(B-r*Math.sin(a))}" style="stroke:currentColor;stroke-width:1.5;fill:none"/>`+(th<10?"":T(L+(r+13)*Math.cos(a/2),B-(r+13)*Math.sin(a/2)+4,"θ",{fs:12,w:700,cls:"h52"}))}
    const dt=tf/12,sh=cfg.sh&&+v.sh;
    for(let k=0;k<t-1e-9;k+=dt){s+=`<circle cx="${f1(Xp(X(k)))}" cy="${f1(Yp(Y(k)))}" r="2.4" style="fill:var(--mu);opacity:.55;stroke:none"/>`;
     if(sh)s+=`<circle cx="${f1(Xp(X(k)))}" cy="${B}" r="2.4" style="fill:var(--orange);opacity:.6;stroke:none"/><circle cx="${L}" cy="${f1(Yp(Y(k)))}" r="2.4" style="fill:var(--orange);opacity:.6;stroke:none"/>`}
