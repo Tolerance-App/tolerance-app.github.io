@@ -470,6 +470,19 @@ Plan, decisions and status: `docs/REDESIGN_PLAN.md`.
 - **b205 gentler Gears cards** (docs/GEARS_PLAN.md). Targets for Gears: ≤2 new terms and ≤1 equation per card, bold = a
   defined term with a `gl89` entry. Figures `tooth205`/`invol205` (`FIG205` by card index); short screens (≤720 px) shrink them.
 
+## Motion (b234, 2026-12-07)
+Plan, audit, before/after list and the Phase 2 Sonnet prompt: `docs/MOTION_PLAN.md`.
+- **One spring.** CSS tokens in pairs: `var(--sp-t) var(--sp)` (170/21, default), `--sp-snap` (300/25, frequent and
+  small), `--sp-soft` (140/21, sheets). They're `linear()` curves made by `python tools/spring.py`; browsers without
+  `linear()` get the old curve and durations. Never paste a bare bezier for UI motion; add a token instead.
+- 170/21 overshoots 1.4 %, not the reel doc's 5 % (that needs damping ≈ 18); kept on purpose (calm rule).
+- Presses go down instantly and come back on snap; scrollable rows keep v172's .15 s press-in (instant flickers
+  while scrolling). Sheet close stays on the old faster curve: closing is never slower than opening.
+- `stag234(els,key)`: i × 70 ms capped at 7, once per key per app run, nothing under reduced motion. First
+  appearances only, never the learn path, settings or sheets.
+- No motion blur and no sound (text-heavy app; iPhone web can't detect silent mode). Haptic timing rule for Phase 8:
+  fire on landing (~45 % of the spring's duration), not on start.
+
 ## Testing
 
 - No test suite is checked in. What has worked: Playwright with Chrome (`/usr/bin/google-chrome` or the local
