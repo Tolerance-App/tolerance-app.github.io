@@ -67,7 +67,7 @@ def start(name, args):
         except OSError: pass
     log = open(os.path.join(d, "driver.log"), "w")
     flags = 0
-    if os.name == "nt": flags = subprocess.CREATE_NEW_PROCESS_GROUP | 0x00000008  # DETACHED_PROCESS
+    if os.name == "nt": flags = subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW  # hidden console its children share (DETACHED_PROCESS popped a window for each)
     subprocess.Popen([sys.executable, os.path.abspath(__file__), "_run", name] + args, stdout=log, stderr=log,
                      stdin=subprocess.DEVNULL, creationflags=flags, close_fds=True)
     for _ in range(120):
