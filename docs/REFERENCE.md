@@ -20,6 +20,12 @@ don't rename anything in code or UI unless Seth asks.
     Since 2026-11-21 it is a forwarding page that carries progress over (see "Open items").
   - The old claude.ai artifact (`cdd7542b-…`) shows a "Tolerance has moved" card whose button points at that
     address, so it reaches the new site again through the forwarding page.
+- **iOS app (2026-12-06, LAUNCH_PLAN Phase 7):** Capacitor 9 project in `app/`, bundle id `io.github.toleranceapp`
+  (permanent once registered). `python tools/build_app.py` copies the app's files into `app/www` (gitignored), using
+  an allowlist built from index.html's `<script src>` tags plus the legal pages and icons. Admin pages, docs, tools,
+  rules and `sw.js` never ship. Build and TestFlight upload run in `.github/workflows/ios.yml` (run by hand; it uploads
+  only when the `ASC_*` + `APPLE_TEAM_ID` secrets exist). A push to `main` updates the website only: app users get
+  changes through a new build plus review. Store text draft: `docs/STORE_LISTING.md`.
 - **Backend:** Firebase project `tolerance-fe244` (free Spark plan). Anonymous auth only, plus Firestore.
 - **Security rules:** `firestore.rules` in the repo is the source of truth, but it is **published by hand** in
   Firebase console → Firestore → Rules. There's no `firebase.json` yet. If the Firebase CLI is set up, deploy

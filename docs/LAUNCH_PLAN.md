@@ -50,7 +50,7 @@ Dec 14–18**, before Apple's holiday slowdown (reviews have run slow around Dec
 
 | Day | Claude | Seth |
 |---|---|---|
-| **Sun Dec 6** | This plan. | App Store Connect: register the **bundle ID** (permanent; suggested `io.github.tolerance-app`), create the app record with the **store name** (30 chars; can change later, the bundle ID can't). Make an **App Store Connect API key** (App Manager role) and put the key id, issuer id and `.p8` text into GitHub repo secrets (never in chat). Install TestFlight on your iPhone. Start the **Paid Apps agreement + bank + tax** now (only v1.1 needs it, but it can take days). |
+| **Sun Dec 6** | This plan. | App Store Connect: register the **bundle ID** `io.github.toleranceapp` (permanent; no dash, so Android can use the same id; the app project already uses it), create the app record with the **store name** (30 chars; can change later, the bundle ID can't). Make an **App Store Connect API key** (Admin role, or App Manager with "Access to Cloud Managed Distribution Certificate", which CI signing needs) and put it into GitHub repo secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (the `.p8` text) plus `APPLE_TEAM_ID` (never in chat). Install TestFlight on your iPhone. Start the **Paid Apps agreement + bank + tax** now (only v1.1 needs it, but it can take days). |
 | **Mon Dec 7** | Capacitor project in `app/` (kept out of the site), copy script → `app/www` (Phase 7 list, no admin pages), GitHub Actions `ios.yml` on a macOS runner with **Xcode 26** (required for uploads since 2026-04-28): build, sign with the API key, upload to TestFlight. Goal: first build on Seth's phone Mon night. | Open the first build. Does it start, keep progress, work offline? |
 | **Tue Dec 8** | App layer: `APP.native`, the cleanup list, paywall hard-off, haptics, daily reminder, launch screen (b95 icon on dark), self-hosted fonts (Google Fonts fail offline in the app), `ITSAppUsesNonExemptEncryption=false`. | Phone pass on build 2. |
 | **Wed Dec 9** | Screenshots at 1320×2868 (`APP_STORE_ASSETS.md`), store text, keywords, privacy labels matching `privacy.html`, age rating, review notes (offline lessons, haptics, reminders, why there's no login). | Approve name, text and screenshots. Support URL (`about.html` + email). EU decision (below). |
@@ -374,6 +374,14 @@ keep it to one, and say it in a way that's true in every region.
       bypass it. Normal for this kind of app.
 
 ## Phase 7 — iOS wrapper (Capacitor) — starts when Apple enrollment is approved
+
+**Status (2026-12-06):** wrapper groundwork on main, built ahead of the Monday slot: Capacitor 9 project in `app/`
+(`io.github.toleranceapp`, iPhone only, portrait, b95 icon at 1024 with no alpha, dark launch screen with the icon,
+`ITSAppUsesNonExemptEncryption=false`), copy script `tools/build_app.py` (allowlist from index.html's script tags,
+never admin pages) and `.github/workflows/ios.yml` (macOS 26 runner, newest Xcode 26, simulator compile always,
+archive + TestFlight upload once the four ASC secrets exist). Not run on a Mac yet: the first `ios` run is the real
+test. Store text draft: `docs/STORE_LISTING.md`. Next: the app layer (`APP.native`, cleanup, paywall hard-off,
+haptics, reminder, bundled fonts/libs, privacy.html app edits).
 
 **v1.0 (fast track):** wrapper, cleanup, haptics, one daily reminder, anonymous only. Native Google + Sign in
 with Apple move to v1.1 together with the paywall.

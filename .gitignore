@@ -14,3 +14,12 @@ design/taste/like/*.jpg
 design/taste/dislike/*.png
 design/taste/dislike/*.jpg
 tools/out/
+
+# iOS wrapper (Capacitor): built and installed files
+app/node_modules/
+app/www/
+app/ios/App/App/public/
+app/ios/App/App/capacitor.config.json
+app/ios/App/App/config.xml
+app/ios/DerivedData/
+app/ios/build/
