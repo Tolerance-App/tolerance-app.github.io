@@ -1,5 +1,6 @@
 # App Store screenshots of the real UI in app mode (docs/APP_STORE_ASSETS.md). Dev tool.
 #   python tools/storeshots.py            -> design/store/shots/NN-name.png at 1320x2868 (440x956 at 3x)
+#   python tools/storeshots.py 6.3        -> design/store/shots/6.3/ at 1206x2622 (402x874 at 3x), same frame scaled
 # Builds app/www, serves it with the mock Firebase and the fake Capacitor, seeds a demo learner, captures each screen,
 # then puts a short caption band above it. No prices, no paywall, no other platforms in any shot.
 import base64, os, re, socket, subprocess, sys, time
@@ -9,6 +10,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "design", "store", "shots")
 W, H = 440, 956
+if sys.argv[1:] == ["6.3"]:
+    W, H, OUT = 402, 874, os.path.join(OUT, "6.3")
 
 SEED = r"""()=>{closeSheet(true);const now=Date.now(),day=864e5;
  st.subj=['mech','aero','elec','calc1'];st.cur=st.focus='mech';st.placed=1;st.welcomed=WLLOC;st.ob176='done';st.who='stu';
@@ -99,8 +102,8 @@ def main():
                 pg.evaluate(SEED); steps(pg)
                 pg.evaluate("()=>document.querySelectorAll('.toast,.fbtip,#coach,#bn32').forEach(x=>x.remove())")
                 raw = pg.screenshot()
-                fr = ctx.new_page(); fr.goto(base + "/privacy.html")  # same origin, so the bundled fonts load
-                fr.set_content(FRAME.replace("BASE", base).replace("CAP", cap).replace("IMG", base64.b64encode(raw).decode()), wait_until="load")
+                fr = ctx.new_page(); fr.set_viewport_size({"width": W, "height": H}); fr.goto(base + "/privacy.html")  # same origin, so the bundled fonts load
+                fr.set_content(FRAME.replace("height:956px;overflow:hidden", f"height:956px;overflow:hidden;zoom:{W / 440}").replace("BASE", base).replace("CAP", cap).replace("IMG", base64.b64encode(raw).decode()), wait_until="load")
                 fr.evaluate("()=>document.fonts.ready"); fr.wait_for_timeout(300)
                 fr.screenshot(path=os.path.join(OUT, name + ".png"))
                 print(name, "errors:" if errs else "ok", errs[:3] if errs else "")
