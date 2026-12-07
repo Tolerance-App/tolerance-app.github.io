@@ -123,6 +123,7 @@ how to reach the 50–60% target.
 Course passes (every change judged by hand; picker precision on a random sample: adds and drops ~8 in 10,
 swaps ~2 in 3, so read each one):
 - Machine elements, b185: 36 cards; Fill 30% → 49% (78 of 158; 47 cards have a Guess). Fluency fixes on 4 cards.
+- Electrical, b186: 14 cards; Fill 27% → 46% (32 of 70; 23 cards have a Guess). Fluency fixes on 3 cards.
 
 - `python tools/fluency.py …` ranks cards that read badly: odd word order (GPT-2 surprised by a common word,
   given everything already on the card), dense sentences, grammar (LanguageTool, local; spelling and style off),
