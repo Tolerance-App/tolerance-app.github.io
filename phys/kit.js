@@ -169,6 +169,7 @@ return {unit,eqb,mode,play,reset,ctl,plot,frame,txt,T,Ln,Ar,f1,step,num,COL,DEV,
 /* field, colours, course picker order */
 try{if(!FIELD_ORDER.includes("Physics"))FIELD_ORDER.splice(Math.max(0,FIELD_ORDER.indexOf("Math")),0,"Physics")}catch(e){}
 try{Object.assign(SC,{phys1a:"#22D3EE",phys1c:"#A78BFA",phys2a:"#2DD4BF",phys2c:"#FB7185",statics:"#F59E0B"})}catch(e){}
+try{Object.assign(SICON,{statics:"beam"})}catch(e){}
 try{document.head.insertAdjacentHTML("beforeend",`<style>
 .ph-ctl{display:flex;gap:8px;margin-top:2px}.ph-ctl .pill{color:var(--tx)}.ph-ctl .ph-play{min-width:78px}.ph-ctl .ph-play.on{background:var(--blue);border-color:var(--blue);color:#fff}
 </style>`)}catch(e){}

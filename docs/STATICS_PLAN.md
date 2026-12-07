@@ -1,6 +1,6 @@
 # Statics course: plan for Sonnet
 
-**Status (2026-12-06):** plan written by Opus; loader ready (b182 prep, `phys/kit.js` carries course `st`). Chunks 1–6
+**Status (2026-12-06):** plan written by Opus; loader ready (b182 prep, `phys/kit.js` carries course `st`). Chunk 1 shipped; chunks 2–6
 not started. Each chunk, when shipped, gets `✓ bNNN (date)` on its line in "Chunks" below.
 
 Why this course: `docs/NEW_CONTENT.md` item 1 (P0, score 9). Statics is the course sophomores fail most
@@ -127,7 +127,7 @@ Every chunk ends the same way: content-checker clean, `check.py` clean, 2× scre
 `PH.needs` empty for the unit, unit flipped to `ready:true`, new `vNN.js` build (new-build skill: FB.ver,
 version.json, NEWS line for testers, TF48, codemap), commit and push, then this file's chunk line marked `✓ bNNN`.
 
-1. **Course setup + unit fm.** Create `statics/`, `statics/demos-forces.js` (st-resultant, st-moment, st-couple,
+1. ✓ b191 (2026-12-06) **Course setup + unit fm.** Create `statics/`, `statics/demos-forces.js` (st-resultant, st-moment, st-couple,
    st-equiv) and `statics/st-fm.js`. Add the script tags. Confirm Statics shows in the course list under Mechanical,
    in the Pick 3 grid and on Home with its colour and a sensible course icon (find how other courses get theirs; the
    Engineering Basics course in `v181.js` is the newest example), and that the Eqns tab lists `st-fm`.
