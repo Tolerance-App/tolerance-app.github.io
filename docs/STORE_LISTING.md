@@ -15,7 +15,7 @@ changes without review. Must stay accurate (guideline 2.3): no prices, no "#1", 
 | Primary category | Education | |
 | Secondary category | Reference | |
 | Price | Free | v1.1 adds the subscription as an in-app purchase. The app stays free to download. |
-| Availability | All storefronts **except the EU** (recommended option (a) in the plan) | Add the EU later with an LLC or P.O. box (trader rule). Seth decides by Wed. |
+| Availability | All storefronts **except the EU and China mainland** | **Decided 2026-12-07:** no EU for v1.0; Seth wants it eventually (add with an LLC or P.O. box for the trader rule). China mainland needs an ICP filing number, so leave it off too. |
 
 ## Promotional text (170, editable anytime)
 

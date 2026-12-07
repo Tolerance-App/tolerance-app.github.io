@@ -61,7 +61,7 @@ Dec 14–18**, before Apple's holiday slowdown (reviews have run slow around Dec
 | **Jan 4–6** | **Submit v1.1** with the purchase products attached for review. | Phone pass with a sandbox purchase. |
 | ~Jan 12 | v1.1 live before spring semester. Website plan (move screen) decided by then, or the free website undercuts the paywall. | Website decision. |
 
-**EU (decide by Wed).** Apps that will make money must show the developer's **address, phone and email** on EU store
+**EU: decided 2026-12-07, off for v1.0, added later.** Seth wants the EU eventually. Background: Apps that will make money must show the developer's **address, phone and email** on EU store
 pages (Digital Services Act "trader" rule). As an Individual, that's your personal details. Options: (a) leave EU
 storefronts off for now and add them later with an LLC or a P.O. box and a separate number (recommended); (b) declare
 yourself a trader now with a P.O. box and a separate number. Claiming non-trader for v1.0 and switching at v1.1 isn't
@@ -73,6 +73,10 @@ Claude). Firebase in the app's new origin: the web API key isn't origin-locked y
 to both origins only with App Check (Phase 3).
 
 **Money:** $0 more for v1.0. RevenueCat is free under $2.5k/month.
+
+**Idea (Seth, 2026-12-07):** non-native English speakers learning engineering English is a real audience
+(the app already teaches the vocabulary). Later: translated store pages, a glossary/terms focus, maybe UI translations.
+The EU storefronts come back with this.
 
 **Still deferred:** redesign beyond what's shipped, `tolerance-staging`, iPad, preview video, haptics lab sheet,
 Android (Feb), paid ads.
