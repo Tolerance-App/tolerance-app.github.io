@@ -78,6 +78,12 @@ Every Lab demo (463) was mounted at 375 px and its SVG measured: gradients, CSS/
 Total 16 demos. Before shots come from a clean `origin/main` copy; after shots from the new build. Not shot: several demos
 were also looked at in other slider states (light/dark and slider min/max are covered by `check.py demos`, which is empty).
 
+- b249: ph-pair, ph-standing, ph-proj (and ph-proj-h), ph-inertia, piston; also the `lift` slider smoothness (see docs/REFERENCE.md, b249)
+- b250: mo-indet, mo-section, st-couple, delay
+- b251: ph-race, ph-spring, mo-power, st-beam
+Total 29 demos tonight (16 + 13). Shots: `<demoId>-before.png` / `-after.png` (before shots come from a build without the new layer).
+
 ## Next candidates (same ranking, not done)
-ph-pair, ph-standing, ph-superpose, ph-proj, ph-inertia, mo-section, mo-indet, st-couple, st-vm, delay, read210h, power208r,
-calib, lumped, piston, layers; maths demos (linmap, riemann, newton, taylor, proj) only if a real object fits.
+ph-superpose (a plot of waves; a pair of ripple sources would fit), st-vm and st-cut (their beam drawing is separate from the
+st-beam one), lumped (a block cooling in air sits above a plot), read210h and power208r (already technical drawings; power208r
+is a plot), layers, calib (plot); maths demos (linmap, riemann, newton, taylor, proj) only if a real object fits.
