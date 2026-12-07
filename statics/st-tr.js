@@ -12,14 +12,15 @@ PH.unit({course:"st",section:"Structures",branch:"Trusses, frames and machines",
  ["Mechanical advantage","MA = b/a","MA output force over input force, b input moment arm (m), a output moment arm (m)"]]]}},[
 
 {id:"st-tr-1",lv:1,title:"Method of joints",demo:"st-truss",eqs:["st-tr"],
+ figs:{1:{cap:"Pinned joints, loaded at a joint",demo:"st-truss",v:{q:1,tri:1,w:4,h:1.5,P:900,j:1}},4:{cap:"The worked truss",demo:"st-truss",v:{q:1,tri:1,w:4,h:1.5,P:900,j:1}}},
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"A steel bridge or a roof is often a web of thin straight bars in triangles. That's a **truss**."},
       {t:"p",x:"A triangle holds its shape even with pinned corners. A square of pinned bars [[folds]]."}]},
   /* 1 · assumptions · Guess */
-  {p:[{t:"p",x:"Ideal truss: straight members, joined by frictionless pins, **loads only at the joints**, member weight neglected."},
-      {t:"p",x:"So each member is touched only at its two ends."},
-      {t:"take",x:"Each member is a two-force member: it carries only pull or push along itself, with no bending."}],
+  {p:[{t:"p",x:"Ideal truss: straight, weightless members, frictionless pins, **loads only at joints**."},
+      {t:"p",x:"Two pin forces balance only if equal, opposite and in line."},
+      {t:"take",x:"So each member only pulls or pushes along itself: no bending."}],
    g:{at:2,q:"What can an ideal truss member carry?",o:[
     ["Only pull or push along itself",1,"Forces only at two pins must lie on the line between them."],
     ["Pull, push and bending",0,"Bending needs a load or couple between the ends, which the model excludes."]]}},
@@ -32,10 +33,11 @@ PH.unit({course:"st",section:"Structures",branch:"Trusses, frames and machines",
       {t:"chain",items:["support reactions","pick a joint with ≤ 2 unknowns","ΣF_x, ΣF_y = 0","next joint"],hl:1},
       {t:"p",x:"With only two equations per joint, start where there are [[at most two]] unknown members."}]},
   /* 4 · worked triangle. span 4, h 1.5, 900 at C: R = 450; AC: sin = 0.6, F = −750; AB = +600 */
-  {p:[{t:"p",x:"Triangle ABC, 4.0 m span, 1.5 m high, 900 N down at the top C. Reactions: 450 N each. Member AC is 2.5 m long."},
-      {t:"step",f:"joint A, y: 450 + 0.6 F_AC = 0",v:"F_AC = −750",u:"N"},
-      {t:"step",f:"joint A, x: F_AB + 0.8 F_AC = 0",v:"F_AB = 600",u:"N",fin:1},
-      {t:"take",x:"AC is pushed (750 N compression). AB is pulled (600 N tension)."}]},
+  {p:[{t:"p",x:"900 N at C, so each reaction is 450 N."},
+      {t:"p",x:"AC: 2.0 m across, 1.5 m up, 2.5 m long. So sine = 0.6, cosine = 0.8."},
+      {t:"step",f:"A, y: 450 + 0.6 F_{AC} = 0",v:"−750",u:"N"},
+      {t:"step",f:"A, x: F_{AB} + 0.8 F_{AC} = 0",v:"600",u:"N",fin:1},
+      {t:"take",x:"AC: 750 N compression. AB: 600 N tension."}]},
   /* 5 · check */
   {p:[{t:"p",x:"By symmetry BC carries the same as AC."},
       {t:"p",x:"Check joint C: both sloped members push it up with 0.6 × 750 = 450 N each, [[matching]] the 900 N load."}]}
@@ -47,27 +49,28 @@ PH.unit({course:"st",section:"Structures",branch:"Trusses, frames and machines",
    why:"Negative means it pushes on its joints, the opposite of the tension you drew."},
   {t:"mc",q:"A member in tension pulls on the joint at its end in which direction?",ans:"Away from the joint, along the member",wrong:["Toward the joint, along the member","Perpendicular to the member","Straight down"],
    why:"A stretched member wants to shorten, so it pulls each joint toward the other end, away from the joint."},
-  /* AC = −750 */
-  {t:"fill",q:"The truss shown carries 900 N at C. What is the size of the force in AC?",a:750,tol:0.02,unit:"N",
-   why:"Reaction at A is 450 N. AC has sine 1.5/2.5 = 0.6, so 0.6 F = 450 and F = 750 N, compression.",
-   fig:{cap:"Triangular truss",demo:"st-truss",v:{q:1,tri:1,w:4,h:1.5,P:900,j:1}}},
+  /* AC = −600/0.6 = −1000 */
+  {t:"fill",q:"The truss shown carries 1200 N at C. What is the size of the force in AC?",a:1000,tol:0.02,unit:"N",
+   why:"Reaction at A is 600 N. AC has sine 1.5/2.5 = 0.6, so 0.6 F = 600 and F = 1000 N, compression.",
+   fig:{cap:"Triangular truss",demo:"st-truss",v:{q:1,tri:1,w:4,h:1.5,P:1200,j:1}}},
   /* span 6, h 4, 1200: R 600; AC length 5, sin .8: −750; AB = 750 × .6 = 450 */
   {t:"fill",q:"The truss shown carries 1200 N at C. What is the force in the bottom member AB?",a:450,tol:0.02,unit:"N",
-   why:"R_A = 600 N, AC = 600/0.8 = 750 N compression, so AB = 750 × 0.6 = 450 N tension. 800 N swaps sine and cosine.",
+   why:"RA = 600 N, AC = 600/0.8 = 750 N compression, so AB = 750 × 0.6 = 450 N tension. 800 N swaps sine and cosine.",
    fig:{cap:"A taller truss",demo:"st-truss",v:{q:1,tri:1,w:6,h:4,P:1200,j:1}}},
   {t:"mc",q:"Which joint should you solve first?",ans:"One with at most two unknown members",wrong:["The one carrying the largest load","The one with the most members","Always the top joint"],
    why:"Two equations solve at most two unknowns."},
-  {t:"order",q:"Put the method of joints in order.",items:["Find the support reactions","Pick a joint with at most two unknowns","Draw that joint's forces as tension","Solve ΣF_x = 0 and ΣF_y = 0","Move to the next joint"],
+  {t:"order",q:"Put the method of joints in order.",items:["Find the support reactions","Pick a joint with at most two unknowns","Draw that joint's forces as tension","Solve ΣFx = 0 and ΣFy = 0","Move to the next joint"],
    why:"Each step feeds the next: known reactions unlock the first joint."},
-  {t:"match",q:"Match each idea to its meaning.",pairs:[["tension","member pulls the joint"],["compression","member pushes the joint"],["positive result","tension, as drawn"],["negative result","compression"]],
+  {t:"match",q:"Match each idea to its meaning.",pairs:[["tension","pulls on its joints"],["compression","pushes on its joints"],["positive result","stretched, as drawn"],["negative result","squeezed, opposite of drawn"]],
    why:"Assume tension, then let the sign decide."},
-  {t:"spot",q:"A student solves joint A of the triangle (450 N reaction, AC at sine 0.6). Which line first goes wrong?",lines:["Draw F_AC and F_AB as tension.","ΣF_y: 450 + 0.6 F_AC = 0, so F_AC = −750 N.","Negative, so AC is in tension."],bad:2,
+  {t:"spot",q:"A student solves joint A of the triangle (450 N reaction, AC at sine 0.6). Which line first goes wrong?",lines:["Draw F(AC) and F(AB) as tension.","ΣFy: 450 + 0.6 F(AC) = 0, so F(AC) = −750 N.","Negative, so AC is in tension."],bad:2,
    why:"Tension was drawn as positive, so a negative answer means compression."},
   {t:"mc",q:"Four straight bars are pinned into a square with no diagonal. What happens under a sideways push?",ans:"It collapses into a rhombus",wrong:["It holds like a triangle","The bars go into tension only","Only the top bar bends"],
    why:"Pins give no turning resistance and a quadrilateral can change angles. A diagonal makes two triangles."}
  ]},
 
 {id:"st-tr-2",lv:2,title:"Zero-force members and the method of sections",demo:"st-truss-cut",eqs:["st-tr"],
+ figs:{1:{cap:"Dashed members carry nothing",demo:"st-truss",v:{q:1,zf:1}},4:{cap:"Cut DF, CF and CE",demo:"st-truss-cut",v:{q:1,c:2,j:1}}},
  rc:[
   /* 0 · hook */
   {p:[{t:"p",x:"In some trusses a few members carry nothing at all under a given load. Engineers keep them anyway."},
@@ -87,10 +90,10 @@ PH.unit({course:"st",section:"Structures",branch:"Trusses, frames and machines",
       {t:"p",x:"Three unknowns, three equations, if the cut members don't all meet at one point or run parallel."},
       {t:"take",x:"Take moments where two of the cut lines cross: one equation, one unknown."}]},
   /* 4 · worked: PRATT, 900 at C. cut DF, CF, CE. About C: −2·600 − 1.5 DF = 0 → −800. About F: −4·600 + 2·900 + 1.5 CE = 0 → 400 */
-  {p:[{t:"p",x:"A 6.0 m truss, 1.5 m high, has 900 N at bottom joint C. R_A = 600 N. Cut DF, CF and CE and keep the left side."},
-      {t:"step",f:"about C: −600(2.0) − 1.5 F_DF = 0",v:"F_DF = −800",u:"N"},
-      {t:"step",f:"about F: −600(4.0) + 900(2.0) + 1.5 F_CE = 0",v:"F_CE = 400",u:"N",fin:1},
-      {t:"p",x:"CF and CE pass through C, so they [[drop out]] of the first equation."}]},
+  {p:[{t:"p",x:"900 N at C, R_A = 600 N, 2 m panels, 1.5 m high. Keep the left."},
+      {t:"step",f:"ΣM_C: −1200 − 1.5 F_{DF} = 0",v:"−800",u:"N"},
+      {t:"step",f:"ΣM_F: −600 + 1.5 F_{CE} = 0",v:"400",u:"N",fin:1},
+      {t:"p",x:"CF and CE pass through C: they [[drop out]] about C."}]},
   /* 5 */
   {p:[{t:"p",x:"Two tools, two jobs."},
       {t:"take",x:"Joints are best for **every** member; sections for **one or two** members in the middle."}]}
@@ -105,12 +108,12 @@ PH.unit({course:"st",section:"Structures",branch:"Trusses, frames and machines",
   {t:"mc",q:"How many unknown members can one section cut usefully solve?",ans:"Three",wrong:["Two","Four","Any number"],
    why:"A rigid piece in a plane gives three equations."},
   /* 1200 at E: RA = 400; CE = 1066.7 */
-  {t:"fill",q:"The truss shown carries 1200 N at bottom joint E, so R_A = 400 N. Cut DF, CF and CE. What is the force in CE?",a:1066.7,tol:0.02,unit:"N",
-   why:"Moments about F on the left piece: −400(4.0) + 1.5 F_CE = 0, so F_CE = 1070 N tension.",
+  {t:"fill",q:"The truss shown carries 1200 N at bottom joint E, so RA = 400 N. Cut DF, CF and CE. What is the force in CE?",a:1066.7,tol:0.02,unit:"N",
+   why:"Moments about F on the left piece: −400(4.0) + 1.5 F(CE) = 0, so F(CE) = 1070 N tension.",
    fig:{cap:"Pratt truss",demo:"st-truss",v:{q:1,P:1200,j:2}}},
   /* DF: about C: −400·2 − 1.5 DF = 0 → −533 */
   {t:"fill",q:"For the same truss and load, what is the size of the force in the top chord DF?",a:533.3,tol:0.02,unit:"N",
-   why:"Moments about C: −400(2.0) − 1.5 F_DF = 0, so F_DF = −533 N: 533 N compression.",
+   why:"Moments about C: −400(2.0) − 1.5 F(DF) = 0, so F(DF) = −533 N: 533 N compression.",
    fig:{cap:"Pratt truss",demo:"st-truss",v:{q:1,P:1200,j:2}}},
   {t:"order",q:"Put the method of sections in order.",items:["Find the support reactions","Cut through at most three members","Keep one side and draw its forces","Take moments where two cut lines cross","Solve for the member you want"],
    why:"The cut comes after the reactions and before the equations."},
@@ -119,8 +122,8 @@ PH.unit({course:"st",section:"Structures",branch:"Trusses, frames and machines",
   {t:"spot",q:"A student finds the zero-force members at a joint with a load on it. Which line first goes wrong?",lines:["The joint has two members not in line.","The joint also carries a 500 N downward load.","So both members are zero-force."],bad:2,
    why:"The zero-force rule needs no load. Here the members must balance the 500 N."},
   /* 900 at C: CF from vertical: 600 − 900 + 0.6 CF = 0 → CF = 500 */
-  {t:"fill",q:"The truss shown carries 900 N at C, so R_A = 600 N. Cut DF, CF and CE and keep the left side. What is the force in the diagonal CF? (CF has sine 0.6.)",a:500,tol:0.02,unit:"N",
-   why:"ΣF_y: 600 − 900 + 0.6 F_CF = 0, so F_CF = 500 N tension. The chords are horizontal, so only the diagonal can balance the vertical.",
+  {t:"fill",q:"The truss shown carries 900 N at C, so RA = 600 N. Cut DF, CF and CE and keep the left side. What is the force in the diagonal CF? (CF has sine 0.6.)",a:500,tol:0.02,unit:"N",
+   why:"ΣFy: 600 − 900 + 0.6 F(CF) = 0, so F(CF) = 500 N tension. The chords are horizontal, so only the diagonal can balance the vertical.",
    fig:{cap:"Pratt truss",demo:"st-truss",v:{q:1,P:900,j:1}}}
  ]},
 
@@ -159,11 +162,11 @@ PH.unit({course:"st",section:"Structures",branch:"Trusses, frames and machines",
    why:"Only by separating the members do the pin forces appear on a diagram."},
   /* P=600, s=.25: NA = 600·1.25/2 = 375 */
   {t:"fill",q:"The A-frame shown carries 600 N on its bar, 0.25 m from D. What is the floor force at A?",a:375,tol:0.02,unit:"N",
-   why:"Load is 1.25 m left of B: N_A = 600 × 1.25 / 2.0 = 375 N. 225 N is the force at B.",
+   why:"Load is 1.25 m left of B: NA = 600 × 1.25 / 2.0 = 375 N. 225 N is the force at B.",
    fig:{cap:"A-frame on a smooth floor",demo:"st-frame",v:{q:1,P:600,s:.25}}},
   /* Dy = 450 */
   {t:"fill",q:"For the same bar (1.0 m long, 600 N at 0.25 m from D), what upward force does pin D give the bar?",a:450,tol:0.02,unit:"N",
-   why:"Moments about E on the bar: D_y(1.0) = 600(0.75), so D_y = 450 N.",
+   why:"Moments about E on the bar: Dy(1.0) = 600(0.75), so Dy = 450 N.",
    fig:{cap:"A-frame on a smooth floor",demo:"st-frame",v:{q:1,P:600,s:.25}}},
   {t:"mc",q:"In the A-frame with a load on the bar, the floor is smooth. What stops the legs from spreading?",ans:"Tension in the crossbar",wrong:["Friction at the feet","The apex pin alone","The load's weight"],
    why:"The smooth floor gives only upward forces, so the bar must hold the legs together."},
@@ -175,7 +178,7 @@ PH.unit({course:"st",section:"Structures",branch:"Trusses, frames and machines",
    why:"The load between the pins means the bar is multi-force: its pins can push vertically too."},
   /* P=1000 centre: N = 500, Dy = 500, H = 500·1 − 0.5·500 = 250 */
   {t:"fill",q:"The A-frame shown carries 1000 N at mid-bar. What is the tension in the bar DE?",a:250,tol:0.02,unit:"N",
-   why:"Floor 500 N each, D_y = 500 N. About C on the left leg: 500(1.0) = 500(0.5) + H(1.0), so H = 250 N.",
+   why:"Floor 500 N each, Dy = 500 N. About C on the left leg: 500(1.0) = 500(0.5) + H(1.0), so H = 250 N.",
    fig:{cap:"A-frame, load at mid-bar",demo:"st-frame",v:{q:1,P:1000,s:.5}}}
  ]},
 
@@ -211,7 +214,7 @@ PH.unit({course:"st",section:"Structures",branch:"Trusses, frames and machines",
   {t:"mc",q:"What does a longer handle on pliers do, for the same hand force?",ans:"Increases the grip force",wrong:["Decreases it","Leaves it unchanged","Only changes the pin's direction"],
    why:"Q = F b / a grows with b."},
   {t:"mc",q:"If a machine has a mechanical advantage of 8, how does the hand move compared with the jaw?",ans:"8 times farther",wrong:["8 times less","The same distance","64 times farther"],
-   why:"Work in equals work out: F d_in = Q d_out, with Q = 8F."},
+   why:"Work in equals work out: F din = Q dout, with Q = 8F."},
   {t:"mc",q:"On one half of the pliers, how do the pin force, hand force F and jaw reaction Q relate?",ans:"The pin force equals F + Q",wrong:["The pin force equals Q − F","The pin force equals F","The pin force is zero"],
    why:"F and Q push the half the same way, so the pin pushes back with their sum."},
   {t:"fill",q:"Pliers have the hand 160 mm from the pin and the nut 40 mm from it. A hand force of 60 N is applied. What force grips the nut (one half)?",a:240,tol:0.02,unit:"N",

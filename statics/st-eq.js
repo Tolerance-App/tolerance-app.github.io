@@ -50,7 +50,7 @@ PH.unit({course:"st",section:"Forces and equilibrium",branch:"Rigid-body equilib
    why:"A cable is limp: it carries tension along its length and nothing else."},
   /* fixed end: 2 forces + 1 couple = 3 */
   {t:"fill",q:"How many unknown reaction components does a fixed support give in a 2D problem?",a:3,tol:0.01,unit:"unknowns",
-   why:"F_x, F_y and a couple M. Two is the count for a pin."},
+   why:"Fx, Fy and a couple M. Two is the count for a pin."},
   /* 200 sin30 = 100 */
   {t:"fill",q:"The roller shown rests on a surface tilted 30° to the horizontal and pushes on the beam with 200 N. What is the size of the horizontal part of that force?",a:100,tol:0.02,unit:"N",
    why:"The force is normal to the surface, 30° from vertical, so its horizontal part is 200 sin 30° = 100 N. 173 N is the vertical part.",
@@ -62,8 +62,8 @@ PH.unit({course:"st",section:"Forces and equilibrium",branch:"Rigid-body equilib
    why:"1, 2 and 3: each extra motion stopped adds one unknown."},
   {t:"match",q:"Match each support to its reactions.",pairs:[["smooth contact","one push, normal to the surface"],["cable","one pull along its length"],["pin","two force components"],["fixed end","two forces and a couple"]],
    why:"A reaction exists only for a motion the support prevents."},
-  {t:"spot",q:"A student lists the reactions of a beam with a pin at A and a roller on a level floor at B. Which line first goes wrong?",lines:["The pin at A gives A_x and A_y.","The roller at B gives B_x and B_y.","So there are 4 unknowns."],bad:1,
-   why:"A roller on a level floor can't hold the end sideways, so it gives only B_y. The count is 3."},
+  {t:"spot",q:"A student lists the reactions of a beam with a pin at A and a roller on a level floor at B. Which line first goes wrong?",lines:["The pin at A gives Ax and Ay.","The roller at B gives Bx and By.","So there are 4 unknowns."],bad:1,
+   why:"A roller on a level floor can't hold the end sideways, so it gives only By. The count is 3."},
   {t:"mc",q:"A ladder's top leans on a smooth wall. What does the wall do to the ladder there?",ans:"Pushes horizontally, away from the wall",wrong:["Pushes up and out","Pulls the ladder toward the wall","Pushes up only"],
    why:"A smooth contact gives only a force normal to the surface, a push. Upward force there would need friction."}
  ]},
@@ -114,7 +114,7 @@ PH.unit({course:"st",section:"Forces and equilibrium",branch:"Rigid-body equilib
    why:"You can only write equations for what is on the diagram, and checking comes last."},
   {t:"match",q:"Match each item to whether it goes on the beam's FBD.",pairs:[["weight of the beam","yes, down at its centre of gravity"],["beam's push on the roller","no, it acts on the roller"],["roller's push on the beam","yes, it replaces the support"],["force inside the beam","no, it cancels"]],
    why:"Outside forces on the body go in; forces by the body, or inside it, stay out."},
-  {t:"spot",q:"A student draws the FBD of the beam shown. Which line first goes wrong?",lines:["Draw the load down on the beam.","At pin A draw A_x and A_y.","At roller B draw the beam's downward push on the roller."],bad:2,
+  {t:"spot",q:"A student draws the FBD of the beam shown. Which line first goes wrong?",lines:["Draw the load down on the beam.","At pin A draw Ax and Ay.","At roller B draw the beam's downward push on the roller."],bad:2,
    why:"The FBD shows the roller's force on the beam, upward. The beam's push on the roller belongs to the roller's diagram.",
    fig:{cap:"A beam with a box on it",demo:"st-fbd",v:{q:1}}},
   {t:"mc",q:"A 30 kg crate rests on a level floor. Which two forces make its complete FBD?",ans:"Its weight down and the floor's push up",wrong:["Its weight down and its push on the floor","The floor's push up only","Its weight down and the Earth's reaction on the floor"],
@@ -156,28 +156,28 @@ PH.unit({course:"st",section:"Forces and equilibrium",branch:"Rigid-body equilib
  qs:[
   /* RB = 900·2/6 = 300 */
   {t:"fill",q:"The light beam shown spans 6.0 m with a 900 N load 2.0 m from A. What is the reaction at B?",a:300,tol:0.02,unit:"N",
-   why:"ΣM_A: R_B(6.0) = 900(2.0), so R_B = 300 N. 600 N is the reaction at A, the nearer support.",
+   why:"ΣMA: RB(6.0) = 900(2.0), so RB = 300 N. 600 N is the reaction at A, the nearer support.",
    fig:{cap:"A simply supported beam",demo:"st-beam",v:{q:1,L:6,P:900,a:2}}},
   /* RA = 600 */
   {t:"fill",q:"For the same 6.0 m beam with 900 N at 2.0 m from A, what is the reaction at A?",a:600,tol:0.02,unit:"N",
-   why:"R_A = 900 − 300 = 600 N. The support nearer the load takes more.",
+   why:"RA = 900 − 300 = 600 N. The support nearer the load takes more.",
    fig:{cap:"A simply supported beam",demo:"st-beam",v:{q:1,L:6,P:900,a:2}}},
-  {t:"mc",q:"A beam has unknowns A_x, A_y and B_y. Where is the best point for the first moment equation?",ans:"At A, where A_x and A_y both act",wrong:["At the middle of the beam","Only at B","Far to the left of the beam"],
-   why:"A removes two unknowns at once, leaving B_y. B also works (it gives A_y), so it is not the only choice; mid-span or off to the left mixes A_y and B_y."},
+  {t:"mc",q:"A beam has unknowns Ax, Ay and By. Where is the best point for the first moment equation?",ans:"At A, where Ax and Ay both act",wrong:["At the middle of the beam","Only at B","Far to the left of the beam"],
+   why:"A removes two unknowns at once, leaving By. B also works (it gives Ay), so it is not the only choice; mid-span or off to the left mixes Ay and By."},
   {t:"mc",q:"A body in a plane has 4 unknown reaction components and no other information. What is true?",ans:"Statics alone can't solve it",wrong:["Take two moment points to get a 4th equation","It must be unstable","One unknown is always zero"],
    why:"There are only three independent equations. This is statically indeterminate."},
   {t:"mc",q:"A point load on a simply supported beam moves from A toward B. What happens to the reaction at A?",ans:"It falls steadily to zero",wrong:["It rises","It stays the same","It falls to half, then rises"],
-   why:"R_A = P(L − a)/L shrinks in a straight line as a grows."},
+   why:"RA = P(L − a)/L shrinks in a straight line as a grows."},
   /* RB = (500·2 + 700·6)/8 = 650 */
   {t:"fill",q:"On the beam shown, 500 N acts at 2.0 m and 700 N at 6.0 m from A, on an 8.0 m span. What is the reaction at B?",a:650,tol:0.02,unit:"N",
-   why:"R_B = [500(2.0) + 700(6.0)]/8.0 = 650 N. 550 N is R_A.",
+   why:"RB = [500(2.0) + 700(6.0)]/8.0 = 650 N. 550 N is RA.",
    fig:{cap:"Two loads",demo:"st-beam",v:{q:1,L:8,P:500,a:2,P2:700,a2:6}}},
   {t:"order",q:"A point load sits on a beam with supports A (left) and B (right). Rank these positions by the reaction at A, smallest first.",items:["right next to B","three quarters from A","at mid-span","right next to A"],
-   why:"R_A = P(L − a)/L: nearly 0, then P/4, P/2 and nearly P."},
-  {t:"match",q:"Match each statement to what it does.",pairs:[["ΣF_x = 0","balances left and right pushes"],["ΣF_y = 0","balances up and down pushes"],["ΣM = 0","balances turning"],["moment about A","removes forces through A"]],
+   why:"RA = P(L − a)/L: nearly 0, then P/4, P/2 and nearly P."},
+  {t:"match",q:"Match each statement to what it does.",pairs:[["ΣFx = 0","balances left and right pushes"],["ΣFy = 0","balances up and down pushes"],["ΣM = 0","balances turning"],["moment about A","removes forces through A"]],
    why:"Each equation answers one question about balance."},
-  {t:"spot",q:"A student finds the reaction at B for the 4.0 m beam with 600 N at 1.0 m from A. Which line first goes wrong?",lines:["Take moments about A, counterclockwise positive.","R_B(4.0) + 600(1.0) = 0","R_B = −150 N"],bad:1,
-   why:"The load turns clockwise about A, so it is negative: R_B(4.0) − 600(1.0) = 0, giving +150 N."},
+  {t:"spot",q:"A student finds the reaction at B for the 4.0 m beam with 600 N at 1.0 m from A. Which line first goes wrong?",lines:["Take moments about A, counterclockwise positive.","RB(4.0) + 600(1.0) = 0","RB = −150 N"],bad:1,
+   why:"The load turns clockwise about A, so it is negative: RB(4.0) − 600(1.0) = 0, giving +150 N."},
   {t:"mc",q:"You may take moments about a point that is not a support. True or false, and why?",ans:"True: equilibrium holds about every point",wrong:["False: only supports are allowed","True, but only on the beam itself","False: it must be the centre of gravity"],
    why:"A body at rest has zero net moment about any point in the plane, on or off the body."},
   {t:"mc",q:"A beam is fixed at both ends. What do you need, besides the equilibrium equations, to find all its reactions?",ans:"How the beam deforms",wrong:["A fourth moment point","A more accurate value of g","Nothing: three equations are enough"],
@@ -241,7 +241,7 @@ PH.unit({course:"st",section:"Forces and equilibrium",branch:"Rigid-body equilib
    why:"The force points along the line joining the two pins, not along the shape of the link."},
   /* beam 2.4 m, 450 N at tip, strut at 1.6 m, 35°: F = 450·2.4/(1.6 sin35) = 1176.8 */
   {t:"fill",q:"Exam style: the light beam shown is 2.4 m long, pinned at A, with a straight strut at 35° meeting it 1.6 m from A. A 450 N load hangs at the tip. What is the force in the strut?",a:1176.8,tol:0.02,unit:"N",
-   why:"The strut is a two-force member. ΣM_A: F sin 35° (1.6) = 450 (2.4), so F = 1180 N. 675 N forgets the sine.",
+   why:"The strut is a two-force member. ΣMA: F sin 35° (1.6) = 450 (2.4), so F = 1180 N. 675 N forgets the sine.",
    fig:{cap:"Beam on a strut",demo:"st-strut",v:{q:1,L:2.4,P:450,d:1.6,th:35}}}
  ]}
 ]);

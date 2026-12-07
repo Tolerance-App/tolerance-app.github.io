@@ -60,7 +60,11 @@ const JN=[[1,"C (bottom)"],[2,"E (bottom)"],[4,"D (top)"],[5,"F (top)"]];
 function truss(cfg){return {t:cfg.title,hint:cfg.hint,
  ui:()=>slider("P","Load P (down)",300,1500,100,cfg.P)+pickc("j","Load at joint",JN,cfg.j),
  ro:()=>rof([["Reaction at A","a"],["Reaction at G","g"],["Largest tension","t"],["Largest compression","c"]]),
- run(v){let o,tri=!!v.tri;
+ run(v){if(v.zf){ /* the two zero-force joint rules */
+   const z=(a,b,c,d)=>Ln(a,b,c,d,"var(--mu)",3,"7 5"),m=(a,b,c,d)=>Ln(a,b,c,d,"var(--blue)",4),t=(x,y,l)=>T(x,y,l,{fs:11,w:700});
+   return {svg:`<svg viewBox="0 0 300 130">${z(70,70,20,70)+z(70,70,110,24)+dot(70,70,5,"var(--mu)")+t(70,112,"2 not in line: both 0")
+    +m(175,70,285,70)+z(230,70,230,18)+dot(230,70,5,"var(--mu)")+t(225,112,"2 in line: third is 0")}</svg>`,lab:{},out:{}}}
+  let o,tri=!!v.tri;
   const k=v.w>5?33:50,y0=v.w>5?196:150;
   if(tri)o=drawTruss({G:TRI(v.w||4,v.h||1.5),loads:{2:[0,-v.P]},S:k,x0:30,y0,q:v.q});
   else o=drawTruss({G:PRATT,loads:{[+v.j]:[0,-v.P]},S:40,x0:30,y0:132,q:v.q,off:PO,at:{8:.42}});

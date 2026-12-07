@@ -50,7 +50,7 @@ PH.unit({course:"st",section:"Forces and equilibrium",branch:"Forces and moments
  qs:[
   /* 500 cos35 = 409.6 */
   {t:"fill",q:"A cable pulls on an anchor with 500 N at 35° above the horizontal. What is the horizontal component?",a:409.6,tol:0.02,unit:"N",
-   why:"F_x = 500 cos 35° = 410 N. 287 N is the vertical component: sine and cosine swapped."},
+   why:"Fx = 500 cos 35° = 410 N. 287 N is the vertical component: sine and cosine swapped."},
   /* 120 cos25 = 108.76 */
   {t:"fill",q:"A rope pulls with 120 N at 25° from the vertical. What is its vertical component?",a:108.8,tol:0.02,unit:"N",
    why:"The angle is measured from vertical, so vertical gets the cosine: 120 cos 25° = 109 N. 50.7 N is the horizontal part."},
@@ -62,17 +62,17 @@ PH.unit({course:"st",section:"Forces and equilibrium",branch:"Forces and moments
    why:"Their components cancel. 120 N adds sizes, 85 N is what you'd get at right angles."},
   /* 400@30 + 250@135: Rx = 346.41 − 176.78 = 169.63; Ry = 200 + 176.78 = 376.78; R = 413.2 */
   {t:"fill",q:"The pin shown is pulled by 400 N at 30° and 250 N at 135°, both from +x. What is the size of the resultant?",a:413.2,tol:0.02,unit:"N",
-   why:"R_x = 346 − 177 = 170 N and R_y = 200 + 177 = 377 N, so R = √(170² + 377²) = 413 N. 650 N adds the sizes.",
+   why:"Rx = 346 − 177 = 170 N and Ry = 200 + 177 = 377 N, so R = √(170² + 377²) = 413 N. 650 N adds the sizes.",
    fig:{cap:"Two pulls on one pin",demo:"st-resultant",v:{q:1,F1:400,a1:30,F2:250,a2:135,F3:0,a3:0}}},
   {t:"order",q:"Two forces of 50 N act on a point. Rank the angle between them by the size of the resultant, smallest first.",items:["180° apart","120° apart","90° apart","0° apart"],
    why:"R is 0, 50, 71 and 100 N. The closer the directions, the bigger the sum."},
   {t:"match",q:"Match each 10 N force to its (x, y) components in newtons.",pairs:[["10 N at 0°","(10, 0)"],["10 N at 90°","(0, 10)"],["10 N at 180°","(−10, 0)"],["10 N at 270°","(0, −10)"]],
    why:"Angles run counterclockwise from +x: right, up, left, down."},
-  {t:"spot",q:"A student adds a 60 N force at 0° and an 80 N force at 90°. Which line first goes wrong?",lines:["R_x = 60 N and R_y = 80 N.","R = 60 + 80 = 140 N.","θ = tan⁻¹(80/60) = 53°."],bad:1,
+  {t:"spot",q:"A student adds a 60 N force at 0° and an 80 N force at 90°. Which line first goes wrong?",lines:["Rx = 60 N and Ry = 80 N.","R = 60 + 80 = 140 N.","θ = tan⁻¹(80/60) = 53°."],bad:1,
    why:"Perpendicular components combine by Pythagoras: R = √(60² + 80²) = 100 N."},
   /* 100² − 60² = 6400 → 80 */
   {t:"fill",q:"A 100 N force lies in the x–y plane. Its x component is 60 N and its y component is positive. What is the y component?",a:80,tol:0.02,unit:"N",
-   why:"F_y = √(100² − 60²) = 80 N. 40 N subtracts the sizes directly."}
+   why:"Fy = √(100² − 60²) = 80 N. 40 N subtracts the sizes directly."}
  ]},
 
 {id:"st-fm-2",lv:1,title:"Moment of a force",demo:"st-moment",eqs:["st-fm"],
@@ -113,18 +113,18 @@ PH.unit({course:"st",section:"Forces and equilibrium",branch:"Forces and moments
   {t:"mc",q:"A force's line of action passes straight through point P. What is its moment about P?",ans:"Zero",wrong:["F times the distance to where it acts","Half of its largest value","It depends on the force's size"],
    why:"The perpendicular distance from P to the line is zero, so M = F × 0."},
   {t:"mc",q:"With x right, y up and counterclockwise positive, a force pushes straight down at a point to the right of O. Its moment about O is…",ans:"negative (clockwise)",wrong:["positive (counterclockwise)","zero","impossible to tell"],
-   why:"x > 0 and F_y < 0, so M = xF_y is negative: pushing down on the right turns clockwise."},
+   why:"x > 0 and Fy < 0, so M = xFy is negative: pushing down on the right turns clockwise."},
   {t:"mc",q:"You may slide a force along its line of action. What happens to its moment about a point O?",ans:"Nothing: d is unchanged",wrong:["It grows as the force moves away","It shrinks to zero","It flips sign"],
    why:"The perpendicular distance from O to the line is the same wherever on the line the force sits."},
   /* Fx = 300cos(−25) = 271.9, Fy = −126.8; M = 0.50×(−126.8) − 0.25×271.9 = −63.39 − 67.97 = −131.4 */
   {t:"fill",q:"A 300 N force at −25° from +x acts at the end of the bracket shown. What is the size of its moment about O?",a:131.4,tol:0.02,unit:"N·m",
-   why:"F_x = 272 N, F_y = −127 N. M = 0.50 × (−127) − 0.25 × 272 = −131 N·m (clockwise). 4.6 N·m comes from letting the two parts cancel with a sign slip.",
+   why:"Fx = 272 N, Fy = −127 N. M = 0.50 × (−127) − 0.25 × 272 = −131 N·m (clockwise). 4.6 N·m comes from letting the two parts cancel with a sign slip.",
    fig:{cap:"Bracket, wall at O",demo:"st-moment",v:{q:1,F:300,th:-25,x:.5,y:.25}}},
   {t:"order",q:"Each force is 100 N. Rank by the size of its moment about the pivot, smallest first.",items:["0.80 m away, along the line to the pivot","0.20 m away, at right angles","0.60 m away, at 30° to that line","0.50 m away, at right angles"],
    why:"0, 20, 30 and 50 N·m. The 0.80 m force has no moment because its line passes through the pivot."},
-  {t:"match",q:"Match each idea to what it is.",pairs:[["M = Fd","d is perpendicular to the force's line"],["M = xF_y − yF_x","moment from components"],["Varignon","moments of components add up"],["sign +","counterclockwise"]],
+  {t:"match",q:"Match each idea to what it is.",pairs:[["M = Fd","d is perpendicular to the force's line"],["M = xFy − yFx","moment from components"],["Varignon","moments of components add up"],["sign +","counterclockwise"]],
    why:"These are the two routes to the same number, and the course's sign convention."},
-  {t:"spot",q:"Find the moment about O of a 100 N downward force at (0.40, 0.30) m. Which line first goes wrong?",lines:["F_x = 0 and F_y = −100 N.","The moment arm is the straight distance to the point, √(0.40² + 0.30²) = 0.50 m.","M = 100 × 0.50 = 50 N·m clockwise."],bad:1,
+  {t:"spot",q:"Find the moment about O of a 100 N downward force at (0.40, 0.30) m. Which line first goes wrong?",lines:["Fx = 0 and Fy = −100 N.","The moment arm is the straight distance to the point, √(0.40² + 0.30²) = 0.50 m.","M = 100 × 0.50 = 50 N·m clockwise."],bad:1,
    why:"The arm is perpendicular to the force's line. The force is vertical, so d is the horizontal 0.40 m, giving 40 N·m clockwise."},
   /* 90 / 0.45 = 200 */
   {t:"fill",q:"A bolt needs 90 N·m. You push at right angles at 0.45 m from it. What force do you need?",a:200,tol:0.02,unit:"N",
@@ -234,13 +234,13 @@ PH.unit({course:"st",section:"Forces and equilibrium",branch:"Forces and moments
    why:"d = M/F = 100/250 = 0.40 m. A downward force to the right of A turns clockwise, as needed."},
   {t:"order",q:"Rank these loads by the couple needed to move each to point A, smallest first.",items:["500 N at 0.05 m","100 N at 0.40 m","200 N at 0.30 m","150 N at 0.60 m"],
    why:"Couple = F × d: 25, 40, 60 and 90 N·m."},
-  {t:"match",q:"Match each step of reducing loads to a resultant.",pairs:[["R","sum of the forces"],["M_A","sum of moments about A"],["x = M_A/R","where the single force acts"],["sliding along the line","costs no couple"]],
+  {t:"match",q:"Match each step of reducing loads to a resultant.",pairs:[["R","sum of the forces"],["MA","sum of moments about A"],["x = MA/R","where the single force acts"],["sliding along the line","costs no couple"]],
    why:"Add forces, add moments, then place the resultant."},
-  {t:"spot",q:"A student reduces loads of 100 N at 1 m and 300 N at 3 m from A. Which line first goes wrong?",lines:["R = 400 N down.","M_A = 100(1) + 300(3) = 1000 N·m clockwise.","The resultant acts midway, at 2.0 m."],bad:2,
-   why:"x = M_A/R = 1000/400 = 2.5 m, nearer the bigger load."},
+  {t:"spot",q:"A student reduces loads of 100 N at 1 m and 300 N at 3 m from A. Which line first goes wrong?",lines:["R = 400 N down.","MA = 100(1) + 300(3) = 1000 N·m clockwise.","The resultant acts midway, at 2.0 m."],bad:2,
+   why:"x = MA/R = 1000/400 = 2.5 m, nearer the bigger load."},
   /* R = 500, M = 75 + 300 + 200 = 575, x = 1.15 */
   {t:"fill",q:"Exam style: loads of 150 N, 250 N and 100 N push down at 0.50 m, 1.20 m and 2.00 m from end A. Reduce them to a single force: how far from A is it?",a:1.15,tol:0.02,unit:"m",
-   why:"R = 500 N; M_A = 150(0.50) + 250(1.20) + 100(2.00) = 575 N·m; x = 575/500 = 1.15 m. 1.23 m averages the positions.",
+   why:"R = 500 N; MA = 150(0.50) + 250(1.20) + 100(2.00) = 575 N·m; x = 575/500 = 1.15 m. 1.23 m averages the positions.",
    fig:{cap:"Loads measured from A",demo:"st-equiv",v:{q:1,F1:150,F2:250,F3:100,x1:.5,x2:1.2,x3:2}}}
  ]}
 ]);

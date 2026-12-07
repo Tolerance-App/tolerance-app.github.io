@@ -52,7 +52,7 @@ PH.unit({course:"st",section:"Structures",branch:"Internal forces and beam diagr
    why:"Different pieces carry different loads and reactions."},
   /* x=0.5: V = 450 */
   {t:"fill",q:"For the beam shown (600 N at 1.0 m on a 4.0 m span), what is V at a cut 0.6 m from A?",a:450,tol:0.02,unit:"N",
-   why:"R_A = 450 N and no load lies between A and the cut, so V = +450 N. 600 N is the applied load.",
+   why:"RA = 450 N and no load lies between A and the cut, so V = +450 N. 600 N is the applied load.",
    fig:{cap:"Cut at 0.6 m",demo:"st-cut",v:{q:1,x:.6,H:0}}},
   /* M(2) = 300 */
   {t:"fill",q:"For the beam shown, what is the bending moment at the cut 2.0 m from A?",a:300,tol:0.02,unit:"N·m",
@@ -65,7 +65,7 @@ PH.unit({course:"st",section:"Structures",branch:"Internal forces and beam diagr
    why:"You need the reactions before a piece can balance."},
   {t:"match",q:"Match each term to its meaning.",pairs:[["N","pulling apart or crushing along the axis"],["V","sliding across the cut"],["M","bending"],["either side","same values, opposite arrows"]],
    why:"Each is one of the three ways the two pieces could move apart."},
-  {t:"spot",q:"A student finds M at 2.0 m (R_A = 450 N, 600 N at 1.0 m). Which line first goes wrong?",lines:["Keep the left piece.","M = 450(2.0) − 600(2.0)","M = −300 N·m"],bad:1,
+  {t:"spot",q:"A student finds M at 2.0 m (RA = 450 N, 600 N at 1.0 m). Which line first goes wrong?",lines:["Keep the left piece.","M = 450(2.0) − 600(2.0)","M = −300 N·m"],bad:1,
    why:"The 600 N load is 1.0 m from the cut, not 2.0 m."},
   {t:"mc",q:"A horizontal beam carries only vertical loads on a pin and roller. What is N along it?",ans:"Zero",wrong:["Equal to the total load","Equal to V","Equal to M divided by length"],
    why:"No force acts along the axis, so no axial force is needed."}
@@ -81,7 +81,7 @@ PH.unit({course:"st",section:"Structures",branch:"Internal forces and beam diagr
       {t:"p",x:"Between point forces, with no spread load, V stays [[constant]]."}]},
   /* 2 · worked: 6 m, 900@2, 300@4: RB 500, RA 700 */
   {p:[{t:"p",x:"6.0 m span, 900 N at 2.0 m, 300 N at 4.0 m. R_A = 700 N, R_B = 500 N."},
-      {t:"tbl",head:["x (m)","V (N)"],rows:[["0 to 2","+700"],["2 to 4","−200"],["4 to 6","−500"]]},
+      {t:"tbl",head:["$x (m)$","$V (N)$"],rows:[["0 to 2","+700"],["2 to 4","−200"],["4 to 6","−500"]]},
       {t:"take",x:"At B, R_B = 500 brings V back to zero: a built-in check."}]},
   /* 3 · M */
   {p:[{t:"p",x:"For the same beam, M changes by the area under V."},
@@ -108,7 +108,7 @@ PH.unit({course:"st",section:"Structures",branch:"Internal forces and beam diagr
    why:"M rises while V is positive. At the supports of a simply supported beam M is zero."},
   /* RA = 700 */
   {t:"fill",q:"The beam shown spans 6.0 m with 900 N at 2.0 m and 300 N at 4.0 m. What is V between the two loads, with its sign?",a:-200,tol:0.02,unit:"N",
-   why:"R_A = 700 N, so V = 700 − 900 = −200 N.",fig:{cap:"Two point loads",demo:"st-vm",v:{q:1,b:{L:6,pts:[[2,900],[4,300]]}}}},
+   why:"RA = 700 N, so V = 700 − 900 = −200 N.",fig:{cap:"Two point loads",demo:"st-vm",v:{q:1,b:{L:6,pts:[[2,900],[4,300]]}}}},
   /* 1400 */
   {t:"fill",q:"For the beam shown, what is the largest bending moment?",a:1400,tol:0.02,unit:"N·m",
    why:"V changes sign at 2.0 m: M = 700 × 2.0 = 1400 N·m.",fig:{cap:"Two point loads",demo:"st-vm",v:{q:1,b:{L:6,pts:[[2,900],[4,300]]}}}},
@@ -116,13 +116,13 @@ PH.unit({course:"st",section:"Structures",branch:"Internal forces and beam diagr
    why:"V comes from the forces, M from V, and the end value checks both."},
   {t:"match",q:"Match each feature.",pairs:[["point load","jump in V"],["V positive","M rising"],["V zero crossing","peak in M"],["pin or roller end","M = 0"]],
    why:"These four rules let you sketch most diagrams."},
-  {t:"spot",q:"A student draws V for 600 N at mid-span of a 4 m beam. Which line first goes wrong?",lines:["R_A = R_B = 300 N.","V starts at +300 N.","At mid-span V jumps up to +900 N."],bad:2,
+  {t:"spot",q:"A student draws V for 600 N at mid-span of a 4 m beam. Which line first goes wrong?",lines:["RA = RB = 300 N.","V starts at +300 N.","At mid-span V jumps up to +900 N."],bad:2,
    why:"A downward load makes V jump down: 300 − 600 = −300 N."},
   {t:"mc",q:"V is positive on a stretch of beam. What is M doing there?",ans:"Increasing",wrong:["Decreasing","Staying zero","Jumping"],
    why:"The change in M equals the area under V, which is positive."},
   /* 6 m, 600@2: RA 400, M(2) = 800 */
   {t:"fill",q:"A 600 N load sits 2.0 m from A on a 6.0 m simply supported beam. What is the largest bending moment?",a:800,tol:0.02,unit:"N·m",
-   why:"R_A = 600 × 4/6 = 400 N, so M = 400 × 2.0 = 800 N·m.",fig:{cap:"One point load",demo:"st-vm",v:{q:1,b:{L:6,pts:[[2,600]]}}}}
+   why:"RA = 600 × 4/6 = 400 N, so M = 400 × 2.0 = 800 N·m.",fig:{cap:"One point load",demo:"st-vm",v:{q:1,b:{L:6,pts:[[2,600]]}}}}
  ]},
 
 {id:"st-vm-3",lv:3,title:"Load, shear and moment relations",demo:"st-vm-u",eqs:["st-vm"],
@@ -164,7 +164,7 @@ PH.unit({course:"st",section:"Structures",branch:"Internal forces and beam diagr
    why:"M = wL²/8 = 400 × 36 / 8 = 1800 N·m. 3600 uses wL²/4.",fig:{cap:"Uniform load",demo:"st-vm",v:{q:1,b:{L:6,udl:[[0,6,400]]}}}},
   /* partial: RA = 900 */
   {t:"fill",q:"On a 6.0 m beam, 400 N/m covers the first 3.0 m from A. What is the reaction at A?",a:900,tol:0.02,unit:"N",
-   why:"R = 1200 N at 1.5 m from A: R_A = 1200 × 4.5/6 = 900 N.",fig:{cap:"Load on the left half",demo:"st-vm",v:{q:1,b:{L:6,udl:[[0,3,400]]}}}},
+   why:"R = 1200 N at 1.5 m from A: RA = 1200 × 4.5/6 = 900 N.",fig:{cap:"Load on the left half",demo:"st-vm",v:{q:1,b:{L:6,udl:[[0,3,400]]}}}},
   /* V zero at 900/400 = 2.25 */
   {t:"fill",q:"For the beam shown, how far from A does the shear cross zero?",a:2.25,tol:0.02,unit:"m",
    why:"V = 900 − 400x = 0 gives x = 2.25 m. 1.5 m is where the load's resultant sits.",fig:{cap:"Load on the left half",demo:"st-vm",v:{q:1,b:{L:6,udl:[[0,3,400]]}}}},
@@ -176,7 +176,7 @@ PH.unit({course:"st",section:"Structures",branch:"Internal forces and beam diagr
    why:"A changing slope means a curve. M is a parabola."},
   /* Mmax = 900·2.25/2 = 1012.5 */
   {t:"fill",q:"Exam style: a 6.0 m simply supported beam carries 400 N/m on its first 3.0 m from A. What is the largest bending moment?",a:1012.5,tol:0.02,unit:"N·m",
-   why:"R_A = 900 N and V reaches zero at 2.25 m. M = area of the V triangle = 900 × 2.25 / 2 = 1010 N·m.",fig:{cap:"Load on the left half",demo:"st-vm",v:{q:1,b:{L:6,udl:[[0,3,400]]}}}}
+   why:"RA = 900 N and V reaches zero at 2.25 m. M = area of the V triangle = 900 × 2.25 / 2 = 1010 N·m.",fig:{cap:"Load on the left half",demo:"st-vm",v:{q:1,b:{L:6,udl:[[0,3,400]]}}}}
  ]},
 
 {id:"st-vm-4",lv:3,title:"Cantilevers and overhangs",demo:"st-vm-c",eqs:["st-vm"],

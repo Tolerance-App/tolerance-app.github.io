@@ -60,8 +60,8 @@ PH.unit({course:"st",section:"Structures",branch:"Distributed loads and centroid
    why:"400, 600, 750 and 1200 N."},
   {t:"match",q:"Match each load to where its resultant acts.",pairs:[["uniform","middle of the loaded length"],["triangle","a third from the heavy end"],["trapezoid","split into rectangle and triangle"],["total force","area of the load diagram"]],
    why:"The size is the area; the location is that area's centroid."},
-  {t:"spot",q:"A student finds the reaction at B for 600 N/m at B falling to zero at A over 3.0 m. Which line first goes wrong?",lines:["R = 600 × 3.0 / 2 = 900 N.","It acts at the middle, 1.5 m from A.","So R_B = 900 × 1.5 / 3.0 = 450 N."],bad:1,
-   why:"A triangle's resultant is 2.0 m from the zero end A, so R_B = 900 × 2/3 = 600 N."},
+  {t:"spot",q:"A student finds the reaction at B for 600 N/m at B falling to zero at A over 3.0 m. Which line first goes wrong?",lines:["R = 600 × 3.0 / 2 = 900 N.","It acts at the middle, 1.5 m from A.","So RB = 900 × 1.5 / 3.0 = 450 N."],bad:1,
+   why:"A triangle's resultant is 2.0 m from the zero end A, so RB = 900 × 2/3 = 600 N."},
   {t:"mc",q:"A 2.0 m shelf is evenly loaded with books. Where does the resultant act?",ans:"At the middle, 1.0 m from either end",wrong:["At the left support","A third from the wall","At the far end"],
    why:"A uniform load's centroid is the middle of its length."}
  ]},
@@ -82,7 +82,7 @@ PH.unit({course:"st",section:"Structures",branch:"Distributed loads and centroid
       {t:"p",x:"Pick one origin and measure every part from [[it]]."}]},
   /* 3 · L shape. A1 2400 at (10,60), A2 1600 at (60,10): x 30, y 40 */
   {p:[{t:"p",x:"An L: upright 20 × 120 mm, plus a foot 80 × 20 mm on its right. Origin at the bottom left."},
-      {t:"tbl",head:["Part","A (mm²)","x, y (mm)"],rows:[["upright","2400","10, 60"],["foot","1600","60, 10"]]},
+      {t:"tbl",head:["Part","$A (mm²)$","$x, y (mm)$"],rows:[["upright","2400","10, 60"],["foot","1600","60, 10"]]},
       {t:"step",f:"x̄ = (2400·10 + 1600·60) / 4000",v:"30",u:"mm"},
       {t:"step",f:"ȳ = (2400·60 + 1600·10) / 4000",v:"40",u:"mm",fin:1}]},
   /* 4 · hole: (20000·100 − 1256.6·150) / 18743 = 96.65 */

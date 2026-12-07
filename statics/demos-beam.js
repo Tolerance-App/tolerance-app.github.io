@@ -102,9 +102,9 @@ function build(v){if(v.b)return v.b;const k=+v.k||0,P=v.P,a=v.a;
  if(k==2)return {L:4,fixed:true,pts:[[a>0?a:4,P]]};
  return {L:6,xa:0,xb:4,pts:[[6,P]]}}
 function vmd(cfg){return {t:cfg.title,hint:cfg.hint,
- ui:()=>pickc("k","Beam",PRE.map((n,i)=>[i,n]),cfg.k)+slider("P","Load P (point, cantilever, overhang)",100,900,100,cfg.P)+slider("a","P's position (point loads, cantilever)",.5,4,.5,cfg.a)+slider("w","Uniform load per metre",100,600,50,cfg.w),
+ ui:()=>pickc("k","Beam",PRE.map((n,i)=>[i,n]),cfg.k)+slider("P","Load P (point, cantilever, overhang)",100,900,100,cfg.P)+slider("a","P's position (point loads, cantilever)",.5,4,.5,cfg.a)+slider("w","Load per metre (uniform beam)",100,600,50,cfg.w),
  ro:()=>rof([["Reaction at the left","ra"],["Largest |V|","v"],["Largest moment","m"]]),
- run(v){const b=build(v),R=STB.vm(b),pic=picture(b,58);let s=note(v.q?"loads and supports":"V + turns a piece clockwise · M + sags")+pic.svg;
+ run(v){const b=build(v),R=STB.vm(b),pic=picture(b,58);let s=(v.q?"":note("V + turns a piece clockwise · M + sags"))+pic.svg;
   if(v.q){s+=dim(X0,X1,112,fx(b.L,b.L%1?1:0)+" m");const marks=[...new Set([...(b.pts||[]).map(p=>p[0]),...(b.udl||[]).flatMap(u=>[u[0],u[1]]),...(b.xb!=null?[b.xb]:[])])].filter(x=>x>0&&x<b.L).sort((p,q)=>p-q);
    marks.forEach((x,i)=>{s+=dim(X0,pic.X(x),132+i*20,fx(x,x%1?1:0)+" m")});
    return {svg:`<svg viewBox="0 0 300 ${122+marks.length*20}">${s}</svg>`,lab:{},out:{}}}
@@ -119,7 +119,7 @@ function cut(cfg){return {t:cfg.title,hint:cfg.hint,
  ui:()=>slider("x","Cut position from A",.2,3.8,.2,cfg.x)+slider("H","Axial pull at the roller end",0,600,100,cfg.H),
  ro:()=>rof([["Normal force N","n"],["Shear force V","v"],["Bending moment M","m"]]),
  run(v){const b={L:4,pts:[[v.a||1,v.P||600]]},R=STB.vm(b),x=v.x,V=R.V(x),M=R.M(x),N=v.H||0,pic=picture(b,58),X=pic.X;
-  let s=note("pin at A, roller at B")+pic.svg+Ln(X(x),30,X(x),96,"var(--ok)",2,"5 3");
+  let s=(v.q?"":note("pin at A, roller at B"))+pic.svg+Ln(X(x),30,X(x),96,"var(--ok)",2,"5 3");
   if(N)s+=Ar(X1+2,62,X1+32,62,"var(--bad)",2.6)+T(X1+30,52,fx(N),{a:"end",fs:10,w:700,c:"var(--bad)"});
   if(v.q){s+=dim(X0,X(x),116,fx(x,1)+" m to cut")+dim(X0,X1,138,"4 m")+T(X0,156,"load at "+fx(v.a||1,1)+" m from A",{a:"start",fs:10,w:700});return {svg:`<svg viewBox="0 0 300 162">${s}</svg>`,lab:{},out:{}}}
   /* the left piece */
