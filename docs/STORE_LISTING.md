@@ -60,7 +60,15 @@ self-hosted fonts and libraries). Update the lesson and course counts if they ch
 
 ## Keywords (100, comma-separated, no spaces, no words already in the name)
 
-`statics,circuits,calculus,physics,mechanical,aerospace,electrical,STEM,study,exam,CAD,GD&T,controls`
+`study,flashcard,quiz,exam,prep,physics,calculus,math,STEM,mechanical,electrical,aerospace,student`
+
+Rewritten 2026-12-07 for reach (Seth: "study, flashcards, anything like that"). Apple searches the name, subtitle and
+keywords together and combines words, so single words win: "exam"+"prep" also matches "exam prep", "engineering"
+(name)+"flashcard" matches "engineering flashcards". Words already in the name or subtitle (engineering, daily,
+statics, circuits) are left out because they would be wasted. Singular forms (Apple matches plurals). "flashcard" is
+honest: missed questions come back for review until they stick. Left out: competitor names (not allowed), "free"
+(changes in v1.1), "homework" and "tutor" (the app doesn't do those). Watch which terms bring installs in App Store
+Connect Analytics and swap the weak ones each update.
 
 ## URLs
 
