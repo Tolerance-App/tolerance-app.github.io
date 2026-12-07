@@ -656,6 +656,9 @@ Plan, audit, before/after list and the Phase 2 Sonnet prompt: `docs/MOTION_PLAN.
   serve.py with keep-alive (HTTP/1.0 ran Windows out of ports after hundreds of loads and scripts failed at random).
   First run found: `ev` fields `sub br end v d` uncapped and `at lv n sc sec pass` untyped (quota abuse, capped in
   firestore.rules, published by hand) and a wrong-typed save crashing every start (boot222.js repairs types).
+  2026-12-07 audit: `ev` `ok`/`miss` entries were unchecked (one record could hold ~1 MB); now
+  `join('|').size() <= 6000`, which also forces strings (publish by hand). `fb` items and progress docs can still be
+  ~1 MB per account (rules can't look inside a list of maps); App Check is the fix.
 - Run `check.html` on the live site to test the real Firebase connection.
 - Report exactly what ran: mock tests, real Firebase, or a real phone. Never say something was tested or
   deployed unless it was.

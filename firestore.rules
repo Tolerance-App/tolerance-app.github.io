@@ -74,6 +74,10 @@ service cloud.firestore {
                     && (!('t' in request.resource.data) || (request.resource.data.t is string && request.resource.data.t.size() <= 120))
                     && (!('ok' in request.resource.data) || (request.resource.data.ok is list && request.resource.data.ok.size() <= 40))
                     && (!('miss' in request.resource.data) || (request.resource.data.miss is list && request.resource.data.miss.size() <= 40))
+                    // security audit (2026-12-07): the entries themselves were unchecked, so one record could hold ~1 MB.
+                    // join() only works on strings, so this also types every entry; 40 keys of "<lessonId>#<n>" fit in 6000.
+                    && (!('ok' in request.resource.data) || request.resource.data.ok.join('|').size() <= 6000)
+                    && (!('miss' in request.resource.data) || request.resource.data.miss.join('|').size() <= 6000)
                     && request.resource.data.ts is number
                     // breakit (b222): every other field typed and capped, so one script can't push ~1 MB per
                     // write and burn the free daily quota. The app clips strings to 120 chars (v34 evLog34).

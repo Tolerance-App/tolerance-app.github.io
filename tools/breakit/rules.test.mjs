@@ -98,6 +98,9 @@ deny("ev record without ts", () => { const e = EV(B); delete e.ts; return setDoc
 deny("ev k over 20 chars", () => setDoc(doc(db(B), `ev/${B}_abc5`), EV(B, { k: big(21) })));
 deny("ev id over 120 chars", () => setDoc(doc(db(B), `ev/${B}_abc6`), EV(B, { id: big(121) })));
 deny("ev ok list over 40", () => setDoc(doc(db(B), `ev/${B}_abc7`), EV(B, { ok: Array(41).fill("a#1") })));
+deny("ev ok entry ~900 KB (quota/storage abuse)", () => setDoc(doc(db(B), `ev/${B}_abc8`), EV(B, { ok: [big(900000)] })));
+deny("ev miss entry not a string", () => setDoc(doc(db(B), `ev/${B}_abc9`), EV(B, { miss: [{ x: big(1000) }] })));
+allow("ev with 40 long ok keys (app maximum)", () => setDoc(doc(db(B), `ev/${B}_abca`), EV(B, { ok: Array(40).fill(big(120) + "#99") })));
 deny("stranger reads one ev record", () => getDoc(doc(db(B), `ev/${A}_seed1`)));
 deny("stranger lists someone's ev records", () => getDocs(query(collection(db(B), "ev"), where("u", "==", A))));
 deny("stranger lists all ev records", () => getDocs(collection(db(B), "ev")));
