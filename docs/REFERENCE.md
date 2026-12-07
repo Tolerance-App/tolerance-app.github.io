@@ -195,6 +195,14 @@ Seth's top rule: **a new build must never reset anyone's progress.**
   sheet, coach or within 1.5 s of a tap; a tap on a PREDICT card with no answer pulses the options and toasts; Test out
   results say "Test out" and Continue goes to Learn; the Units figure has an L slider (`fs246`). Learn opening scrolled
   to the current lesson on the bottom-up path is by design. `tools/playtest.py --home/--lesson` now mark first run done.
+- **Round 2 (b247, `v247.js`):** after the first-run nozzle answer only one slider ("How wide the bell opens") and a
+  plain line show; "Open the full model" reveals the rest (`mini247`/`full247`); the Lab keeps the full demo. Basics
+  "SI units and prefixes": prefix slider on idea 3 (`pf247`), newton in plain words, 10⁴/10⁶ explained. Revealed Fill
+  blanks lose the underline (it looked like a definition) and a tap on one means "go on". A Predict card says "Tap
+  anywhere to go on" after the answer. No app tips in a Test out; the Tools tip is one short line that leaves by
+  itself; a one-time keypad hint (`st.tips.kp247`). Test out questions read "Test out · N of 8" and the result drops the
+  safety-factor quip. A definition card moves off Continue. Lab first-visit tip is one step, on the first model of the
+  user's course. Not changed: browser back leaves the page (the app has no history entries; blank page is the browser's).
 
 - **Engineering Basics** (b181, `v181.js`): free starting course, sub `basics`, field "Start here" (first in
   FIELD_ORDER), 3 units × 4 lessons `basics-<units|force|how>-<n>`. Never counts as a pick (v176).
