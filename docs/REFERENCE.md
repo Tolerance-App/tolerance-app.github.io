@@ -566,6 +566,10 @@ Plan, research and mockups: `docs/NAV_PLAN.md`, `design/nav/`. Seth picked optio
   the four tiles (XP, streak, best, lessons done) are the stats. There is no XP level in the app, so none is shown.
   The account row is hidden in the native app.
 
+- **b256 (`v256.js`):** with the flag on, the unvisited "friends" dot sits on the avatar and the You sheet's Friends row,
+  not the flame; a Practice tab with a count shows no dot. The D2 icon sizes (28 px, v174/v252 rules) already reach the
+  island. The What's new line is added only when the flag is on, so testers never read about a bar they can't see.
+
 ## Motion (b234, 2026-12-07)
 Plan, audit, before/after list and the Phase 2 Sonnet prompt: `docs/MOTION_PLAN.md`.
 - **One spring.** CSS tokens in pairs: `var(--sp-t) var(--sp)` (170/21, default), `--sp-snap` (300/25, frequent and

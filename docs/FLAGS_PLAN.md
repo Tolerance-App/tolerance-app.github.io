@@ -2,7 +2,7 @@
 
 **Status (2026-12-06):** built and pushed: A1–A9, B2, B4, D1, D2, D4 (build numbers in docs/SCROLL_PLAN.md). D6 done by
 the day card; D7 replaced by b199. D3 shipped b235 (option A) and D5 b237 (option B): overnight guesses, not Seth's pick. B1 and B3 shipped dark in b239 (flags `chipfb`, `partial`; admin toggles in Settings), waiting for Seth to try
-and switch on. Left: Track C (needs Seth's mockup pick), content items. "Fixed in bNN" is set on flags.html for the shipped flags.
+and switch on. b256 (nav2 island): D2 sizes carry over to the floating bar; D6 unaffected (Today card retired in b252). Left: Track C (needs Seth's mockup pick), content items. "Fixed in bNN" is set on flags.html for the shipped flags.
 
 B4 leftovers (not changed): other Numerical methods cards whose variable list order differs from the equation:
 numm-opt-1 card 2, numm-opt-3 card 3, numm-opt-4 card 4, numm-reg-1 cards 2 and 3, numm-fin-3 card 2.
