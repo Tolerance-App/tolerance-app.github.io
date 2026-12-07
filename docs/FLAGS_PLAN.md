@@ -1,7 +1,8 @@
 # Flags round (pulled 2026-12-06 from flags.html)
 
-**Status:** planned. Nothing built yet. Track A (Sonnet) and Track B (Opus) can start now in worktrees; Tracks C and D
-wait for the redesign session (docs/REDESIGN_PLAN.md) to push O8.
+**Status:** the redesign has pushed (O1–O8, S1–S5), so every track is unblocked. Sonnet's order and worktree rules are
+in docs/SCROLL_PLAN.md (worktree `C:\Users\sethi\code\tol-scroll`, branch `scroll-day`); those rules replace rules 1–3
+below. D7 is replaced by SCROLL_PLAN build S1. B1, B3 and Track C stay with Opus. Nothing built yet (2026-12-06).
 
 ## Context
 flags.html had 25 open items: 23 of Seth's flags (b134–b177) and 2 old price-survey replies (ignored). About a third are
