@@ -11,6 +11,7 @@
 #   APPLE_TEAM_ID   10-character team id (Membership details)
 # Signing is Xcode's automatic cloud signing through the API key (-allowProvisioningUpdates). The key needs the Admin
 # role, or App Manager with "Access to Cloud Managed Distribution Certificate" turned on.
+# The archive signs with "Apple Distribution": the default development identity needs a registered device (2026-12-07).
 # Apple has required Xcode 26+ for uploads since 2026-04-28; the newest non-beta Xcode 26 on the runner is picked.
 name: ios
 on:
@@ -77,7 +78,7 @@ jobs:
           AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
           xcodebuild -project App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
-            DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic \
+            DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic CODE_SIGN_IDENTITY="Apple Distribution" \
             MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" \
             "${AUTH[@]}" archive | tail -30
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
