@@ -110,7 +110,7 @@ def run(name, args):
         pg.evaluate("""([course,lesson,done])=>{
           const L=lesson?LS.find(l=>l.id==lesson):null; if(lesson&&!L) throw new Error('no such lesson '+lesson);
           const sub=L?L.sub:(LS.find(l=>l.sub==course||l.subName==course)||{}).sub; if(!sub) throw new Error('no such course '+course);
-          st.welcomed=1; st.placed=1; st.subj=[sub];
+          st.welcomed=WLLOC; st.placed=1; st.subj=[sub]; st.picks=[sub]; st.ob176="done"; st.splash=today();
           const list=LS.filter(l=>l.sub==sub&&(!L||l.id!=L.id)); list.slice(0,done).forEach(l=>st.done[l.id]=1);
           save(); if(L) startId(L.id); else home();}""", [course if course is not True else None, lesson if lesson is not True else None, done])
         pg.wait_for_timeout(500)

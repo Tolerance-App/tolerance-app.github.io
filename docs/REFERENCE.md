@@ -190,6 +190,12 @@ Seth's top rule: **a new build must never reset anyone's progress.**
 
 ## Design decisions (don't undo without asking)
 
+- **Overnight tester round (b246, `v246.js`):** first-run nozzle feedback is under 60 words with Mach detail behind
+  "More"; Pick 3 says Basics is "Free · not counted"; the Home Screen sheet needs 1+ lesson done and never shows over a
+  sheet, coach or within 1.5 s of a tap; a tap on a PREDICT card with no answer pulses the options and toasts; Test out
+  results say "Test out" and Continue goes to Learn; the Units figure has an L slider (`fs246`). Learn opening scrolled
+  to the current lesson on the bottom-up path is by design. `tools/playtest.py --home/--lesson` now mark first run done.
+
 - **Engineering Basics** (b181, `v181.js`): free starting course, sub `basics`, field "Start here" (first in
   FIELD_ORDER), 3 units × 4 lessons `basics-<units|force|how>-<n>`. Never counts as a pick (v176).
 - **Survey sheets (b167, Seth):** "Which describes you?" and the price question open on Home only, never on the
