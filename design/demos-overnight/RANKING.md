@@ -69,3 +69,15 @@ Every Lab demo (463) was mounted at 375 px and its SVG measured: gradients, CSS/
 | 58 | layers | design | 1 | 2 | 0 | 0 | 1 | 56.3 | 3D print strength and layer angle |
 | 59 | c2between | calc2 | 1 | 1 | 0 | 0 | 3 | 56.3 | Area between two curves |
 | 60 | ph-curve | phys1a | 1 | 1 | 0 | 0 | 0 | 56.3 | A car on a curve |
+
+## Done overnight (before/after 2x shots: `<demoId>-before.png` / `-after.png` in this folder)
+- b241: ph-carts, ph-skate, gears, mmc, ph-power
+- b243: ph-incline, ph-buoy, ph-seesaw, ph-pendulum, ph-engine (b242 was the slider-haptics build from another session)
+- b244: mo-deflect, mo-thermal, mo-twist
+- b245: st-centroid, ph-curve, fold
+Total 16 demos. Before shots come from a clean `origin/main` copy; after shots from the new build. Not shot: several demos
+were also looked at in other slider states (light/dark and slider min/max are covered by `check.py demos`, which is empty).
+
+## Next candidates (same ranking, not done)
+ph-pair, ph-standing, ph-superpose, ph-proj, ph-inertia, mo-section, mo-indet, st-couple, st-vm, delay, read210h, power208r,
+calib, lumped, piston, layers; maths demos (linmap, riemann, newton, taylor, proj) only if a real object fits.
