@@ -3,7 +3,7 @@
                 as needed) up to μₛN; past that the box slides and kinetic friction is μₖN, smaller. Graph: friction
                 against push, with the current point.
    ph-incline   A block on a ramp at angle θ. Weight split along the slope (mg sinθ) and into it (mg cosθ); N = mg cosθ.
-                Friction On: it stays put while mg sinθ ≤ μₛN (θ up to tan⁻¹μₛ), then slides with a = g(sinθ − μₖcosθ).
+                With friction (μₖ = ⅔ μₛ): it stays put while mg sinθ ≤ μₛN (θ up to tan⁻¹μₛ), then slides with a = g(sinθ − μₖcosθ).
    ph-atwood    Two masses on a light string over a light, frictionless pulley (Atwood machine), or a cart on a
                 frictionless table pulled by a hanging mass. a = (driving weight)/(total mass); T from one mass's FBD.
    ph-drag      Spring: a mass hangs from a spring of stiffness k; it stretches x = mg/k (Hooke's law, F = kx).
@@ -40,14 +40,14 @@ function friction(cfg){return {t:cfg.title,hint:cfg.hint,
 
 /* ---------- ph-incline ---------- */
 function incline(cfg){return {t:cfg.title,hint:cfg.hint,
- ui:()=>pickc("fr","Friction",[[0,"Off"],[1,"On"]],cfg.fr||0)+slider("th","Ramp angle θ",0,60,1,cfg.th)+slider("m","Mass m",1,10,.5,cfg.m),
+ ui:()=>slider("th","Ramp angle θ",0,60,1,cfg.th)+slider("m","Mass m",1,10,.5,cfg.m)+slider("mu","Friction μₛ (0 = none)",0,1,.05,cfg.mu||0),
  ro:()=>rof([["Along the slope, mg sinθ","al"],["Normal force N = mg cosθ","n"],["Friction","f"],["Acceleration down the slope","a"]]),
- run(v){const th=v.th*deg,m=v.m,W=m*g,al=W*Math.sin(th),N=W*Math.cos(th),us=.6,uk=.4,fr=+v.fr;
+ run(v){const th=v.th*deg,m=v.m,W=m*g,al=W*Math.sin(th),N=W*Math.cos(th),us=+v.mu||0,uk=us*2/3,fr=us>0;
   let f=0,a=al/m,st="slides";if(fr){if(al<=us*N+1e-9){f=al;a=0;st="stays put"}else{f=uk*N;a=(al-f)/m}}else if(al<1e-9){a=0;st="stays put"}
   /* ramp from (30,190) rising to the right */
   const x0=34,y0=150,L=Math.min(230,(y0-22)/Math.max(Math.sin(th),.01)),x1=x0+L*Math.cos(th),y1=y0-L*Math.sin(th);
   let s=`<path d="M${x0} ${y0}L${f1(x1)} ${f1(y1)}L${f1(x1)} ${y0}Z" style="fill:var(--s2);stroke:var(--mu);stroke-width:1.5"/>`;
-  s+=T(4,12,fr?"μₛ = 0.6, μₖ = 0.4":"frictionless ramp",{a:"start",fs:10,c:"var(--mu)",w:700})+T(296,12,"θ = "+v.th+"°",{a:"end",fs:10,c:"var(--mu)",w:700});
+  s+=T(4,12,fr?"μₛ = "+fx(us,2)+", μₖ = "+fx(uk,2):"frictionless ramp",{a:"start",fs:10,c:"var(--mu)",w:700})+T(296,12,"θ = "+v.th+"°",{a:"end",fs:10,c:"var(--mu)",w:700});
   /* block centred 55% up the ramp, drawn in the ramp frame */
   const d=L*.55,ux=Math.cos(th),uy=-Math.sin(th),nx=-Math.sin(th),ny=-Math.cos(th),bw=40,bh=26;
   const bx=x0+d*ux,by=y0+d*uy,cx=bx+nx*bh/2,cy=by+ny*bh/2;
@@ -61,7 +61,7 @@ function incline(cfg){return {t:cfg.title,hint:cfg.hint,
   if(f>0){const sx=bx+bw/2*ux*.2,sy=by+bw/2*uy*.2;s+=Ar(sx,sy,sx+f*k*ux,sy+f*k*uy,"var(--orange)",2.6)+T(sx+f*k*ux+ux*8,sy+f*k*uy+uy*8+12,"f",{a:"start",fs:11,w:700,c:"var(--orange)"})}
   s+=`<path d="M${x0+30} ${y0}A30 30 0 0 0 ${f1(x0+30*ux)} ${f1(y0+30*uy)}" style="stroke:var(--mu);fill:none;stroke-width:1.3"/>`+T(x0+40,y0-5,"θ",{a:"start",fs:11,c:"var(--mu)",w:700});
   s+=T(296,y0-6,st,{a:"end",fs:11,w:700,c:st=="slides"?"var(--orange)":"var(--mu)"});
-  return {svg:`<svg viewBox="0 0 300 228">${s}</svg>`,lab:{th:v.th+"°",m:fx(m)+" kg"},out:{al:fx(al)+" N",n:fx(N)+" N",f:fx(f)+" N",a:fx(a,2)+" m/s²"}}}}}
+  return {svg:`<svg viewBox="0 0 300 228">${s}</svg>`,lab:{th:v.th+"°",m:fx(m)+" kg",mu:fx(us,2)},out:{al:fx(al)+" N",n:fx(N)+" N",f:fx(f)+" N",a:fx(a,2)+" m/s²"}}}}}
 
 /* ---------- ph-atwood ---------- */
 function atwood(cfg){const TT=3;
@@ -110,8 +110,8 @@ function drag(cfg){const TT=20;
 Object.assign(DEMOS,{
  "ph-friction":friction({title:"Static and kinetic friction",F:20,m:5,us:.6,uk:.4,
   hint:"Push gently: the box doesn't move, and friction is exactly as big as your push, not μₛN. Push past μₛN and the box breaks free; friction drops to μₖN, which is why it's easier to keep something sliding than to start it."}),
- "ph-incline":incline({title:"A block on a ramp",fr:0,th:25,m:5,
-  hint:"Tilt the ramp: the part of the weight along the slope (mg sinθ) grows and the normal force (mg cosθ) shrinks, so N is less than mg on any slope. With friction on, the block holds until about 31°, where tanθ = μₛ = 0.6."}),
+ "ph-incline":incline({title:"A block on a ramp",mu:0,th:25,m:5,
+  hint:"Tilt the ramp: the part of the weight along the slope (mg sinθ) grows and the normal force (mg cosθ) shrinks, so N is less than mg on any slope. Slide friction up to μₛ = 0.60 (then μₖ = 0.40): the block holds until about 31°, where tanθ = μₛ."}),
  "ph-atwood":atwood({title:"Masses on a pulley",su:0,m1:3,m2:5,
   hint:"Equal masses: no acceleration. Make one heavier: both move with the same acceleration, and the tension sits between the two weights. The hanging block's tension is less than its weight while it accelerates down."}),
  "ph-drag":drag({title:"Springs and drag",md:1,m:80,k:50,

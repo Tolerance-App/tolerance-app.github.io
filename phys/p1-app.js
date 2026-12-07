@@ -106,7 +106,7 @@ PH.unit({course:"p1",section:"Forces",branch:"Friction, inclines and pulleys",re
       {t:"eq",eq:"a = g (sin θ − μ_k cos θ)",cap:"sliding down · μ_k constant"},
       {t:"step",f:"9.8 (sin 40° − 0.40 cos 40°)",v:"3.30",u:"m/s²",fin:1}]}
  ],
- figs:{2:{cap:"A 5.0 kg block on a frictionless 30° ramp. Dashed: the part of the weight along the slope.",demo:"ph-incline",v:{fr:0,th:30,m:5}}},
+ figs:{2:{cap:"A 5.0 kg block on a frictionless 30° ramp. Dashed: the part of the weight along the slope.",demo:"ph-incline",v:{mu:0,th:30,m:5}}},
  qs:[
   /* 98 sin20 = 33.5 */
   {t:"fill",q:"A 10 kg box sits on a 20° ramp. What is the part of its weight that points down along the slope?",a:33.5,tol:0.02,unit:"N",
