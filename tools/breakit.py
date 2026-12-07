@@ -284,7 +284,7 @@ def scenario_fill(br, port, ename):
         try:
             inp.fill(j[:5000]); pg.keyboard.press("Enter"); pg.wait_for_timeout(120)
             b = pg.query_selector("#go")  # Check stays disabled for an empty answer: that's fine
-            if b and b.is_visible() and b.is_enabled(): b.click(timeout=2000)
+            if b and b.is_visible() and b.is_enabled(): b.evaluate("e=>e.click()")  # not b.click(): desktop WebKit reports a landscape screen, so v45's "Turn your phone upright" cover sits over it
             pg.wait_for_timeout(120)
         except Exception as e: probs.append(f"fill {j[:12]!r}: {str(e).splitlines()[0][:100]}")
         probs += [f"fill {j[:12]!r}: {x}" for x in errs]; errs.clear()
@@ -396,7 +396,7 @@ def monkey_worker(args):
                         # back online first: tools/serve.py turns the service worker off, so an offline reload can't load here
                         # (on the live site sw.js serves it); offline use without a reload is still tested
                         if offline: offline = False; ctx.set_offline(False)
-                        act = "reload"; pg.reload(wait_until="load"); pg.wait_for_function(BOOT, timeout=60000)
+                        act = "reload"; pg.reload(wait_until="load", timeout=60000); pg.wait_for_function(BOOT, timeout=60000)
                     elif r < 0.97:
                         ts = pg.evaluate(TARGETS, DANGER)
                         if ts:
@@ -416,7 +416,7 @@ def monkey_worker(args):
                         probs.append(f"left the app to {pg.url[:80]} · after step {i}: {act[:70]} · last steps: {' | '.join(log[-6:-1])}")
                     went_offline = False
                     if offline: offline = False; ctx.set_offline(False)
-                    pg.goto(f"http://127.0.0.1:{port}/?b=test"); pg.wait_for_function(BOOT, timeout=60000)
+                    pg.goto(f"http://127.0.0.1:{port}/?b=test", wait_until="load", timeout=60000); pg.wait_for_function(BOOT, timeout=60000)
                 for e in errs: probs.append(f"{e} · after step {i}: {act[:70]} · last steps: {' | '.join(log[-5:-1])}")
                 errs.clear()
                 if i % 10 == 9 or i == steps - 1:

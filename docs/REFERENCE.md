@@ -203,6 +203,12 @@ Seth's top rule: **a new build must never reset anyone's progress.**
   itself; a one-time keypad hint (`st.tips.kp247`). Test out questions read "Test out · N of 8" and the result drops the
   safety-factor quip. A definition card moves off Continue. Lab first-visit tip is one step, on the first model of the
   user's course. Not changed: browser back leaves the page (the app has no history entries; blank page is the browser's).
+- **CI fixes (b248, `v248.js`, run 47775588481):** v42's 3 s `check42` can fire mid-load on a slow start (FB.ver still old), so a
+  stale `UPD42.pend` later reloaded the app onto the same build (the 'Execution context was destroyed' breakit failures);
+  `apply42` now drops a pending version that is not newer than the running `FB.ver`. The b247 'Tap anywhere to go on' cue
+  hides itself when it would run under Continue. Units figure slider on one row with a one-line caption; two-character
+  term chips (`Ah`, `Wh`) use `.w248` (19 px). breakit harness: reload/goto timeouts 60 s, fill scenario clicks Continue
+  with `el.click()` (desktop WebKit reports a landscape screen, so v45's upright cover sits over it).
 
 - **Engineering Basics** (b181, `v181.js`): free starting course, sub `basics`, field "Start here" (first in
   FIELD_ORDER), 3 units × 4 lessons `basics-<units|force|how>-<n>`. Never counts as a pick (v176).

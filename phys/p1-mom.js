@@ -76,8 +76,8 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Momentum and collisio
   {p:[{t:"eq",eq:"Σp_{before} = Σp_{after}",cap:"Σp = m₁v₁ + m₂v₂ + …"},
       {t:"p",x:"The total momentum of a system stays the same as long as no net [[outside]] force acts on it. Forces between the objects cancel in pairs (third law)."}]},
   /* 2 · skaters · Guess. 50 kg and 75 kg */
-  {p:[{t:"p",x:"A 50 kg and a 75 kg skater push apart from rest. Total momentum before: zero. So after, 50 $v_A$ = 75 $v_B$ in opposite directions."},
-      {t:"take",x:"Equal and opposite momentum: the lighter skater moves 1.5 times faster."}],
+  {p:[{t:"p",x:"A 50 kg and a 75 kg skater push apart from rest. Total momentum starts at zero, so 50 $v_A$ = 75 $v_B$, in opposite directions."},
+      {t:"take",x:"The lighter skater moves 1.5 times faster."}],
    g:{at:1,q:"Who slides away faster?",o:[
     ["The 50 kg skater",1,"Equal momentum each way, so the smaller mass gets the bigger speed."],
     ["The 75 kg skater",0,"Their momenta are equal and opposite. For the same mv, the heavier one moves slower."]]}},
@@ -92,7 +92,7 @@ PH.unit({course:"p1",section:"Energy and momentum",branch:"Momentum and collisio
   {p:[{t:"p",x:"A rocket in space has nothing to push against. It throws hot gas backward at high speed. The gas carries backward momentum, so the rocket gains [[the same]] amount forward."},
       {t:"take",x:"Same physics as the rifle, done continuously."}]}
  ],
- figs:{2:{cap:"Spring apart: 1 kg and 3 kg carts. The total momentum stays zero, but each cart's changes.",demo:"ph-carts",v:{ty:2,m1:1,m2:3,v1:0,v2:0,t:.6}}},
+ figs:{2:{cap:"Spring apart: the total momentum stays zero.",demo:"ph-carts",v:{ty:2,m1:1,m2:3,v1:0,v2:0,t:.6}}},
  qs:[
   /* 40 × 3.0/60 = 2.0 */
   {t:"fill",q:"A 60 kg skater and a 40 kg skater push off each other from rest. The 40 kg skater moves off at 3.0 m/s. How fast does the 60 kg skater move?",a:2,tol:0.02,unit:"m/s",
