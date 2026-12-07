@@ -20,11 +20,11 @@ see REFERENCE → "Launch safety").
 | Return to Home | Away **15 min** or more → open Home, with an obvious "Pick up where you left off" card. Under 15 min → resume the lesson. |
 | Home redesign | **Mockups first.** Research award-winning apps, show 2–3 Home layouts, Seth picks, then build. |
 | Device testing | Our own ~40-device matrix (Playwright), not a plugin. The "mobile agent testers" plugin wasn't found; the GitHub plugin failed to connect (auth error). |
-| Apple account | **Enrolled (Individual), 2026-12-06.** Free v1.0 first, paywall in v1.1: see "Fast track" below. |
+| Apple account | **Enrolled (Individual) 2026-12-06, approved 2026-12-07.** Free v1.0 first, paywall in v1.1: see "Fast track" below. |
 
 ## Fast track: free v1.0 now, paywall in v1.1 (decided 2026-12-06, replaces the ~Jan 20 timeline)
 
-Seth is enrolled in the Apple Developer Program (Individual). Goal: **submit v1.0 by Fri Dec 11, live about
+Seth's Apple Developer Program membership (Individual) was approved on 2026-12-07. Goal: **submit v1.0 by Fri Dec 11, live about
 Dec 14–18**, before Apple's holiday slowdown (reviews have run slow around Dec 20–26 in past years). The paywall comes in
 **v1.1, live before spring semester (~Jan 12)**. Why: App Store presence and reviews a month earlier against Ohmie
 (`docs/MARKET.md`). The cost is a few weeks of no revenue.
@@ -377,7 +377,13 @@ keep it to one, and say it in a way that's true in every region.
 - [ ] Known limit, accepted: lessons ship inside the app, so the gate is client-side; a determined person could
       bypass it. Normal for this kind of app.
 
-## Phase 7 — iOS wrapper (Capacitor) — starts when Apple enrollment is approved
+## Phase 7 — iOS wrapper (Capacitor) — Apple enrollment approved 2026-12-07
+
+**Status (2026-12-07):** Apple approved the account. Not done yet: bundle ID, app record, API key and GitHub secrets.
+`gh secret list` is empty, so the last `ios` run (47751533222) compiled for the simulator and skipped the archive and
+upload, as designed. App layer done: shell (b219) plus haptics and the daily reminder (b228). Next: Seth does the
+App Store Connect setup, then Claude runs `gh workflow run ios -f version=1.0.0` and fixes the first signing run.
+That gets build 1 into TestFlight on Seth's phone.
 
 **Status (2026-12-06):** wrapper groundwork on main, built ahead of the Monday slot: Capacitor 9 project in `app/`
 (`io.github.toleranceapp`, iPhone only, portrait, b95 icon at 1024 with no alpha, dark launch screen with the icon,
@@ -488,7 +494,7 @@ Local notifications (`@capacitor/local-notifications`), scheduled on the phone: 
 8. Phase 10. Dates: see "Fast track" above (v1.0 submit by Dec 11, v1.1 with the paywall live ~Jan 12).
 
 **Seth's to-do list**
-- ~~Enroll in the Apple Developer Program~~ done 2026-12-06. Today: bundle ID, app record, API key → GitHub secrets, Paid Apps agreement (see "Fast track").
+- ~~Enroll in the Apple Developer Program~~ enrolled 2026-12-06, approved 2026-12-07. Now: bundle ID, app record, API key → GitHub secrets, Paid Apps agreement (see "Fast track").
 - Settle the App Store name before the App Store Connect record.
 - Create the `tolerance-staging` GitHub org and the `tolerance-staging` Firebase project (Claude gives exact steps). Deferred until after launch (2026-12-06).
 - Send 3–5 loved / 2 hated app screens (Mobbin or your phone).
