@@ -1,7 +1,7 @@
 # Navigation round: tab bar, top bar, "You" sheet
 
 **Status:** Seth picked **A, Glass island** (2026-12-07). N1 built by Opus as b254, behind `FLAG("nav2")` (off).
-Next: Sonnet N2–N3. Mockups in `design/nav/` (`nav_options.png`, taken on b184 with 3 tabs before b252 made Practice a
+N2 built as b255. Next: N3. Mockups in `design/nav/` (`nav_options.png`, taken on b184 with 3 tabs before b252 made Practice a
 tab again; `nav2_built.png` is the real b254 on 4 places). **Since b252 there are 4 places: the island holds
 Learn | Practice | Lab and Field calc is the round button.** The Today card is retired (b252), so ignore its rows below.
 

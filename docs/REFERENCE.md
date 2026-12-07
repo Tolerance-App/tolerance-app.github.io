@@ -560,6 +560,12 @@ Plan, research and mockups: `docs/NAV_PLAN.md`, `design/nav/`. Seth picked optio
 - Keyboard: `body.kb254` slides the bar away while a text input has focus on coarse pointers.
 - Turn on: Settings → admin "Try new features" → Floating tab bar (`tol_f239` list, v239; not in the native app), or cfg.
 
+- **Top bar and You sheet (b255, `v255.js`, same flag).** `body.n255` hides the XP chip and gear; the bar is course, flame,
+  feedback flag (stays while there are testers; Seth decides at launch) and an avatar (`.you255`: initials from
+  `st.nick`, friend name or Google name; Google photo when signed in). `youSheet255()` only links to existing sheets;
+  the four tiles (XP, streak, best, lessons done) are the stats. There is no XP level in the app, so none is shown.
+  The account row is hidden in the native app.
+
 ## Motion (b234, 2026-12-07)
 Plan, audit, before/after list and the Phase 2 Sonnet prompt: `docs/MOTION_PLAN.md`.
 - **One spring.** CSS tokens in pairs: `var(--sp-t) var(--sp)` (170/21, default), `--sp-snap` (300/25, frequent and
