@@ -267,6 +267,7 @@ Seth's top rule: **a new build must never reset anyone's progress.**
   because the explanation is where people learn.
 - **"Poke" hint:** using it rules out a perfect score but still lets you pass.
 - **Placement:** adaptive. Its progress bar never moves backward.
+- **Lesson progress bar (b262, `v262.js`):** one continuous bar over cards, demo and questions (no drop to 0 when questions start), drawn front-loaded: width = 1-(1-raw)^1.6 (`PP262.k`), so it reads "almost done" longer. Never moves backward; `aria-valuenow` keeps the honest raw percent. Placement untouched. Plan: `docs/PERCEIVED_PROGRESS_PLAN.md`.
 - **Learn path:** builds bottom-up, with levels climbing upward.
 - **Friends:** you add them one at a time by code and only see the people you added. There's no global
   leaderboard.
