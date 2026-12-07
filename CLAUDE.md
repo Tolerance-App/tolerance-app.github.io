@@ -1,4 +1,4 @@
-# Tolerance — notes for Claude Code
+# Tolerance â€” notes for Claude Code
 
 Duolingo-style app for engineers: short daily lessons across many engineering subjects. Owner: Seth (CU Boulder
 mechanical and aerospace student). Testers mostly on phones. Working name **Tolerance**; don't rename anything unless asked.
@@ -24,20 +24,20 @@ mechanical and aerospace student). Testers mostly on phones. Working name **Tole
 
 ## Hosting
 - Live: https://tolerance-app.github.io/ (GitHub Pages from `main`, repo `Tolerance-App/tolerance-app.github.io`).
-  **Every push to `main` deploys to testers in 1–2 minutes.** "Commit" means commit and push. When Seth's request is
+  **Every push to `main` deploys to testers in 1â€“2 minutes.** "Commit" means commit and push. When Seth's request is
   direct and assertive, commit and push at the end without being asked, once checks pass. Hold and ask only when he
   sounds unsure about a feature ("maybe", "try", "let me see it first") or checks failed.
 - Firebase `tolerance-fe244` (Spark): anonymous auth (plus optional Google link) and Firestore. `firestore.rules` is
   published by hand in the console; ask before any rules change that opens access.
 
 ## How the code is built
-- `index.html` (~1.6 MB) holds the CSS, the base script and all lesson content (`const BUNDLE=[…]`). **Never read it
+- `index.html` (~1.6 MB) holds the CSS, the base script and all lesson content (`const BUNDLE=[â€¦]`). **Never read it
   whole: grep with a narrow pattern, then read small line ranges.** Don't reformat or rewrite old layers inside it.
 - Builds are stacked layers. Each wraps earlier functions, and the last one loaded wins:
-  `const _x=fn; fn=function(){ … _x.apply(this,arguments) … }`. Functions get reassigned (`fn=function`), so check
+  `const _x=fn; fn=function(){ â€¦ _x.apply(this,arguments) â€¦ }`. Functions get reassigned (`fn=function`), so check
   `docs/CODEMAP.md` for which layer's version runs.
 - **A new build = a new `vNN.js` file plus a script tag before the boot line.** The checklist is in the `new-build` skill
-  (FB.ver, version.json bump, NEWS, TF48, codemap). Current latest: v231.
+  (FB.ver, version.json bump, NEWS, TF48, codemap). Current latest: v233.
 - Key globals: `st` (user state, localStorage `tol3`), `SS` (current session), `LS` (lessons after `build()`),
   `QX` (question by key), `view`, `NET`, `DEMOS`, `QD30`. Storage code goes through `NET.db.doc(path).set(...)`,
   the artifact-style API from `fbnet.js`.
@@ -54,33 +54,33 @@ mechanical and aerospace student). Testers mostly on phones. Working name **Tole
    Never reorder or insert questions mid-lesson; add new ones at the end.
 
 ## Lesson content (details in the `lesson-cards` skill and LEARNING_DESIGN.md)
-- v8 format: `{id, sub, subName, field, section, branch, lv(1–6), title, req, plain, cards, eqs, talk?, qs}`.
+- v8 format: `{id, sub, subName, field, section, branch, lv(1â€“6), title, req, plain, cards, eqs, talk?, qs}`.
 - Question types: `mc`/`say`/`decode` (`ans` + exactly 3 `wrong`), `fill` (numeric `a` + relative `tol` + `unit`,
-  or a list of text answers), `order`, `match` (3–5 pairs), `spot` (`lines`, 0-based `bad`). Every question has a `why`.
-- Re-derive every number. SI units, 3–4 significant figures. Formulas state what is held constant and assumed.
+  or a list of text answers), `order`, `match` (3â€“5 pairs), `spot` (`lines`, 0-based `bad`). Every question has a `why`.
+- Re-derive every number. SI units, 3â€“4 significant figures. Formulas state what is held constant and assumed.
   Stress is never a safety verdict. Every lesson should have a demo or visual; keep the ideas in existing demos.
 
-## Design (full list in REFERENCE → "Design decisions"; don't undo without asking)
+## Design (full list in REFERENCE â†’ "Design decisions"; don't undo without asking)
 Calm, not doomscrolling. Refresh the existing UI, don't replace it. Dark by default, blue `#3B8BFF` with an orange
 accent, monospace numbers. Never lock scrolling with `body{position:fixed}` (breaks the iOS Home Screen app).
 
 ## Testing: verify before saying done
-- `python tools/check.py lessons <id…>` / `course <Name>` / `all`: headless Chrome at 390 px with mock Firebase
+- `python tools/check.py lessons <idâ€¦>` / `course <Name>` / `all`: headless Chrome at 390 px with mock Firebase
   (`tools/serve.py` + `tools/mockfb.js`). Runs every card and question and reports errors and malformed questions.
-- `python tools/check.py demos <demoId…>` / `demolessons <lessonId…>`: demo layout check at 375 px. Ship demos with an
+- `python tools/check.py demos <demoIdâ€¦>` / `demolessons <lessonIdâ€¦>`: demo layout check at 375 px. Ship demos with an
   empty report.
 - `python tools/check.py shot <lessonId> out.png`: a screenshot to look at. `eval "<js>"` runs anything.
 - Saving tokens: use `look <lessonId> [cardIndex]` for mid-work checks (visible text + overflow/clipping, no image).
   It can't see canvas/SVG drawings, overlaps, colour or spacing, so **visual work always gets a real screenshot
-  before "done"** (2× when fine detail matters, e.g. small demo labels; `1x` otherwise, ~440 vs ~1,500 tokens).
-  Keep 2× for shots sent to Seth. Saving tokens must never mean missing bugs.
+  before "done"** (2Ã— when fine detail matters, e.g. small demo labels; `1x` otherwise, ~440 vs ~1,500 tokens).
+  Keep 2Ã— for shots sent to Seth. Saving tokens must never mean missing bugs.
 - Card reading audits (read-only, from `content-export/`): `python tools/fluency.py course <sub>` ranks cards that read
   badly in tap order; `python tools/fillpick.py course <sub>` picks the Fill word per card or says there's none
-  (LEARNING_DESIGN → "Auditing cards").
+  (LEARNING_DESIGN â†’ "Auditing cards").
 - Persona playtests: "playtest <persona>" runs the `playtester` agent (`design/playtest/README.md`).
 - `python tools/sanity.py` (static: secrets, wiring, version.json), `python tools/progress_test.py` (old saves never
   shrink), `python tools/devices.py [--full]` (device matrix, failures-only report in `tools/out/matrix/report.txt`).
-  `python tools/breakit.py [rules|inputs|monkey]` (security + crash attacks; REFERENCE → Testing).
+  `python tools/breakit.py [rules|inputs|monkey]` (security + crash attacks; REFERENCE â†’ Testing).
   CI runs them all on every push (`.github/workflows/check.yml`).
 - Exit code 1 means issues. Report exactly what ran (mock, real Firebase via `check.html`, or a real phone).
 

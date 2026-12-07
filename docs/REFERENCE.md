@@ -459,6 +459,9 @@ Plan, decisions and status: `docs/REDESIGN_PLAN.md`.
 - **b179 Test out.** `toutAsk179`/`toutGo179`; 8 questions, non-MC first, ≤2 MC, one from the unit's top level; 7/8
   marks every lesson in the unit done (`st.tout179`), a fail locks that unit's test for 24 h (`st.toutF179`). Runs as
   a practice session with `logged34` (no `ev` record, no rules change).
+  **b233:** the bare `.tout179` CSS also matched `body.tout179`, and its `::after` tap area covered the whole screen
+  (froze the test after Q1); the rules now target `button.tout179`. Never style `.tout179` without the `button` tag.
+  Skip (beta) is hidden and ignored during Test out; the body class is set on `showQ` and cleared on Home/Learn.
 - **b180 Gears.** `mech-gear-1…4` (branch "Gears") moved ahead of the first Mechanical lesson in `LS` by a build
   wrapper, so Gears is Mechanical's unit 1. Demos `gears180p/s/h/x` draw true involute teeth (`gp180`); `EQB.gears`.
   Existing Mechanical players see Gears as a new first unit (nothing of theirs changes; they can Test out).
