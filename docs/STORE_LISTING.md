@@ -67,13 +67,13 @@ self-hosted fonts and libraries). Update the lesson and course counts if they ch
 | Field | Value | Status |
 |---|---|---|
 | Privacy policy | https://tolerance-app.github.io/privacy.html | Needs an app edit before submit (below). |
-| Support URL | https://tolerance-app.github.io/about.html | **Needs a contact.** Apple wants a real way to reach you. Add a support email (a new address just for Tolerance, not your personal one) to `about.html` and `privacy.html`. Seth picks the address. |
+| Support URL | https://tolerance-app.github.io/about.html | Support email `tolerance.app.help@gmail.com` (made 2026-12-07) is on `about.html` (Support section), `privacy.html` and `terms.html`. |
 | Marketing URL | (blank) | Optional. |
 
 **privacy.html edits for the app** (with Tuesday's app layer, so it matches the build): drop "It is in beta"; say the app
 is also on the App Store and the iPhone app stores data on the phone; "GitHub Pages hosts the app" becomes "hosts the
 website"; Google Fonts / cdnjs apply to the website only once the app bundles its fonts and libraries; add "local
-notifications are scheduled on your phone, nothing is sent". Contact: the new support email.
+notifications are scheduled on your phone, nothing is sent". Contact: `tolerance.app.help@gmail.com` (done 2026-12-07).
 
 ## App Privacy ("nutrition label")
 

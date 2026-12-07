@@ -496,7 +496,7 @@ Local notifications (`@capacitor/local-notifications`), scheduled on the phone: 
 **Seth's to-do list**
 - ~~Enroll in the Apple Developer Program~~ enrolled 2026-12-06, approved 2026-12-07. Done 2026-12-07: bundle ID,
   app record, API key + the four GitHub secrets, TestFlight installed, Paid Apps agreement signed (Processing), bank
-  (Processing), W-9 (Active). EU trader status (DSA) left unanswered on purpose. Left: support email, EU decision,
+  (Processing), W-9 (Active). EU trader status (DSA) left unanswered on purpose. Support email tolerance.app.help@gmail.com (on about/privacy/terms). Left: EU decision,
   store text approval. Was: bundle ID, app record, API key → GitHub secrets, Paid Apps agreement (see "Fast track").
 - Settle the App Store name before the App Store Connect record.
 - Create the `tolerance-staging` GitHub org and the `tolerance-staging` Firebase project (Claude gives exact steps). Deferred until after launch (2026-12-06).
