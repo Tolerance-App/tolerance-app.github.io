@@ -236,6 +236,22 @@ L180("mech-gear-4",2,"Bevel, worm, rack and planetary",["mech-gear-3"],"Other ge
 try{XL180.forEach(l=>{if(!BUNDLE.some(b=>b&&b.id==l.id))BUNDLE.push(l)})}catch(e){}
 
 /* ---------- reveal cards (index 0 is the plain card) ---------- */
+/* card 0 of each lesson: the plain card (Fill on gear-1, -2, -4; plain on -3) */
+rc98("mech-gear-1",0,{p:[
+ {t:"p",x:"A gear is a wheel with [[teeth]]."},
+ {t:"take",x:"Gears pass turning from one shaft to another: turn one, and the gear meshed with it turns too."}]});
+rc98("mech-gear-2",0,{p:[
+ {t:"p",x:"Gears trade speed for torque, the twisting force on a shaft."},
+ {t:"take",x:"A small gear driving a big one turns it [[slower]], but with more torque."}]});
+rc98("mech-gear-3",0,{p:[
+ {t:"p",x:"**Helical** gears have slanted teeth, so they run quieter. The slant also pushes the gear along its shaft."},
+ {t:"take",x:"**Herringbone** gears put two opposite slants together, so the two pushes cancel."}]});
+rc98("mech-gear-4",0,{p:[
+ {t:"p",x:"Other gear types change what the motion does."},
+ {t:"term",s:"B",x:"**Bevel** gears turn the drive through a corner."},
+ {t:"term",s:"W",x:"A **worm** gives a big speed [[reduction]] in one step."},
+ {t:"term",s:"R",x:"A **rack** turns rotation into a straight line."},
+ {t:"term",s:"P",x:"A **planetary** set packs a big ratio into a small space."}]});
 rc98("mech-gear-1",1,{p:[
  {t:"term",s:"P",x:"**Pinion**: the smaller of two meshing gears."},
  {t:"term",s:"G",x:"**Gear**: the larger one. Their teeth fit together, so turning one turns the other."},

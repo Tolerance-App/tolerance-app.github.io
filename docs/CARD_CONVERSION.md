@@ -14,7 +14,7 @@ course code, e.g. `mech`, as `subName`); `cards course <Name>` covers them. Reco
 
 | Course | Code | Lessons | Cards | Converted | Status | Build |
 |---|---|---:|---:|---:|---|---|
-| Mechanical | mech | 31 | 138 | 138 | done (Codex) | b98, b118 |
+| Mechanical | mech | 35 | 158 | 158 | done (Codex; Gears unit by Claude) | b98, b118, b180 |
 | Aerospace | aero | 16 | 64 | 64 | done | b98, b113 |
 | Electrical | elec | 20 | 70 | 70 | done | b98, b109 |
 | Computer science | cs | 10 | 29 | 29 | done (Codex) | b98, b163 |
@@ -40,7 +40,7 @@ course code, e.g. `mech`, as `subName`); `cards course <Name>` covers them. Reco
 | Linear algebra | linalg | 24 | 96 | 96 | done (Codex) | b118 |
 | Numerical methods | numm | 19 | 114 | 114 | done (Codex; fin lessons by Claude) | b108, b118, b138–b140 |
 | Physics (all units) | phys1a | 63 | 383 | 383 | done | phys module |
-| **Total** | | **406** | **1,871** | **1,871** | | |
+| **Total** | | **410** | **1,891** | **1,891** | | |
 
 Rows marked **reserved: Codex** are converted by Codex (`codex/README.md`); Claude chats skip them. Claude ships
 them when Seth says "ship codex cards <code>".
