@@ -1,6 +1,6 @@
 # Mechanics of materials course: plan for Sonnet
 
-**Status (2026-12-06):** plan written by Opus. Chunks 1–5 not started. Each chunk, when shipped, gets `✓ bNNN (date)`
+**Status (2026-12-06):** plan written by Opus. Chunk 1 shipped (b213). Each chunk, when shipped, gets `✓ bNNN (date)`
 on its line in "Chunks" below.
 
 Why this course: `docs/NEW_CONTENT.md` item 2 (P0, score 9). It's the next core course after Statics (being built from
@@ -121,7 +121,7 @@ Every chunk ends the same way: content-checker clean, `check.py` clean, 2× scre
 `PH.needs` empty for the unit, unit flipped to `ready:true`, new `vNN.js` build (new-build skill: FB.ver,
 version.json, NEWS line for testers, TF48, codemap), commit and push, then this file's chunk line marked `✓ bNNN`.
 
-1. **Course setup + unit ax.** The `phys/kit.js` edit (Decisions), in its own commit. Create `mom/`,
+1. **Course setup + unit ax.** ✓ b213 (2026-12-06) The `phys/kit.js` edit (Decisions), in its own commit. Create `mom/`,
    `mom/demos-axial.js` (mo-axial, mo-stepped, mo-indet, mo-thermal) and `mom/mo-ax.js`. Script tags. Confirm the
    course shows under Mechanical in the course list, in the Pick 3 grid and on Home with its colour and a sensible
    course icon (see how b191 gave Statics its icon), and that the Eqns tab lists `mo-ax`. Physics and Statics
