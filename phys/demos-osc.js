@@ -20,8 +20,8 @@ function spring(cfg){const TT=6;return {t:cfg.title,hint:cfg.hint,
   const S=300,x0=140,fy=66;let s=T(4,12,"frictionless floor · x = 0 is where the spring is relaxed",{a:"start",fs:10,c:"var(--mu)",w:700});
   s+=Ln(14,fy-34,14,fy+2,"var(--mu)",3)+Ln(14,fy+2,286,fy+2,"var(--mu)",1.5)+Ln(x0,fy+6,x0,fy+12,"var(--mu)",1.2)+T(x0,fy+22,"0",{fs:9,c:"var(--mu)"});
   const bx=x0+x*S,coils=10;let d=`M14 ${fy-14}`;for(let i=1;i<=coils*2;i++)d+=`L${f1(14+(bx-30-14)*i/(coils*2))} ${fy-14+(i%2?-8:8)}`;d+=`L${f1(bx-15)} ${fy-14}`;
-  s+=`<path d="${d}" style="stroke:var(--mu);stroke-width:1.6;fill:none"/><rect x="${f1(bx-15)}" y="${fy-30}" width="30" height="30" rx="3" style="fill:var(--blue);stroke:none"/>`;
   s+=Ln(x0-v.A*S,fy-40,x0-v.A*S,fy+2,"var(--mu)",1,"2 3")+Ln(x0+v.A*S,fy-40,x0+v.A*S,fy+2,"var(--mu)",1,"2 3")+T(x0+v.A*S,fy-44,"A",{fs:10,w:700,c:"var(--mu)"})+T(x0-v.A*S,fy-44,"−A",{fs:10,w:700,c:"var(--mu)"});
+  s+=`<path d="${d}" style="stroke:var(--mu);stroke-width:1.6;fill:none"/><rect x="${f1(bx-15)}" y="${fy-30}" width="30" height="30" rx="3" style="fill:var(--blue);stroke:none"/>`;
   /* graph */
   const Fr=frame({x:"t (s)",y:"x (m)",xr:[0,TT],yr:[-.3,.3],xs:1,ys:.15,h:118,L:36,R:226,Tp:8}),X=Fr.X,Y=Fr.Y,pts=[];for(let i=0;i<=200;i++){const q=TT*i/200;if(q>t)break;pts.push([q,v.A*Math.cos(w*q)])}pts.push([t,x]);
   let gb=pts.length>1?`<path d="${path(pts,X,Y)}" style="stroke:var(--blue);stroke-width:2;fill:none"/>`:"";gb+=dot(X(t),Y(x),3.5,"var(--orange)");

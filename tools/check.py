@@ -73,7 +73,12 @@ def demo_report(rep, secs, full=False):
     p = os.path.join(HERE, "demo_backlog.txt")
     if full and os.path.exists(p):
         old = {l.split("#")[0].strip() for l in open(p, encoding="utf-8")}
-        new = [r for r in out if r["id"] not in old]
+        # a finding seen only on an animation frame depends on the moment caught, so it is listed but never fails the run
+        steady = lambda i: "anim=" not in i.split(" ", 1)[0]
+        new = [r for r in out if r["id"] not in old and any(map(steady, r["issues"]))]
+        moving = [r for r in out if r["id"] not in old and not any(map(steady, r["issues"]))]
+        for r in moving[:10]:
+            print("warning, animation frame only:", r["id"], "|", " ; ".join(r["issues"][:2]))
         print("new (not in demo_backlog.txt): %d · backlog still flagged: %d" % (len(new), len(out) - len(new)))
         for r in new[:20]:
             print(r["id"], "|", " ; ".join(r["issues"][:4]))

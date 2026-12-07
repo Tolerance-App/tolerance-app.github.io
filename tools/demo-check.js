@@ -21,6 +21,8 @@
      - shapes inside defs / marker / clipPath / mask / pattern are not painted where they sit.
      - a label's own background: an opaque shape drawn after a line and before the label, covering the whole label,
        hides the line. A label wholly inside a filled box, pill or circle is fine.
+     - an axis tick number under a data marker dot (circle up to 18 px): it is obvious where the axis crosses (Seth,
+       2026-12-07).
      - labels hidden by display, visibility or opacity 0.
    Clip-paths (b53): a line cut by a clip-path counts only where it shows; a label clipped away entirely is skipped if it
    lies over 16 px outside the clip (it labels something off screen); a label cut by the clip edge counts as clipped.
@@ -83,13 +85,15 @@ function scanSvg(svg,add){const R=svg.getBoundingClientRect(),pt=svg.createSVGPo
   if(!near.length)continue;
   const frac=new Map();for(const g of near){if(g.fa<.15||g.sbox)continue;let n=0;for(const [x,y] of a.P)if(inFill(g,x,y))n++;frac.set(g,n/a.P.length)}
   const covers=near.filter(g=>g.fa>.6&&frac.get(g)>.97);
+  const tick=/^([−-]?[\d.,]+( m)?|10\^[−-]?\d+)$/.test(a.s);
   for(const g of near){
    if(g.sbox)continue;
+   if(tick&&g.el.tagName=="circle"&&g.r.width<=18)continue;
    const f=frac.get(g)||0;
    const hidden=covers.some(c=>c!==g&&c.ord>g.ord&&c.ord<a.ord);
    if(hidden)continue;
    let hit=0;
-   if(g.sa>=.12&&!(a.halo&&g.ord<a.ord&&g.hw<=1.05*g.scale)){const pad=Math.min(5,g.hw+.5);
+   if(g.sa>=.12&&!(a.halo&&g.ord<a.ord&&g.hw<=1.05*g.scale)){const pad=Math.min(24,g.hw+.5);
     for(const [x,y] of stroke(g))if(a.has(x,y,pad)&&++hit>=2)break}
    if(hit>=2){add(g.straight?"text-line":"text-stroke",say(a.s)+" × "+shapeName(g.el,g.cs));continue}
    if(f>.12&&f<.88)add("text-fill-edge",say(a.s)+" × "+shapeName(g.el,g.cs));

@@ -1,6 +1,6 @@
 # Overlap plan: find and fix every text overlap in labs and demos (Dec 2026)
 
-**Status:** 2026-12-07: steps 1, 2, 3 and 5 done (b257, b258); step 4 partly: about 150 demos still flagged, listed in tools/demo_backlog.txt (not exemptions).
+**Status:** 2026-12-07: steps 1, 2, 3 and 5 done (b257, b258); step 4 partly (b259): about 75 demos still flagged, listed in tools/demo_backlog.txt (not exemptions).
 
 Seth: overlapping text "makes the app look really cheap". Fix them all, and make sure new labs can't ship with them.
 

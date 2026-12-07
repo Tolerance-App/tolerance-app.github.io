@@ -592,6 +592,9 @@ Plan, audit, before/after list and the Phase 2 Sonnet prompt: `docs/MOTION_PLAN.
     throws on `st.subj`.
   - To drive a lesson: `startId(id)`, call `nextCard()` until `SS.qs` exists, then `feedback(good,'',2); nextQ()`
     for each question. `feedback` adds to `SS.score` itself.
+- b259: `FIX259[id](q,v,svg)` in v259.js hand-places labels after every redraw (pin them in `PIN257`); `HALO259` halos any
+  label a thin line still crosses. Exempt (Seth, 2026-12-07): an axis tick number under a data dot. Findings seen only on an
+  animation frame are warnings, not failures. `tools/demo_backlog.txt` is the to-fix list, not exemptions.
 - **Every build that adds or changes a demo runs the layout check** (`tools/demo-check.js`; upgraded Dec 2026,
   docs/OVERLAP_PLAN.md). Seth: overlapping text "makes it feel cheap".
   `python tools/check.py demos <ids>` (or `demos all --jobs 6`, ~45 s), then `demosheet <ids> OUTDIR` and look.
