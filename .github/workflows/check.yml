@@ -1,5 +1,7 @@
 # Launch plan Phase 0: every push and pull request is checked before anything can ship.
 # Red = nothing moves. Runs on GitHub's free runners (public repo), not on Seth's PC or Claude.
+# The checks run side by side (one job per part): in a single job they took over 35 min, so on a busy day the next
+# push cancelled the run before it finished and nothing was ever checked.
 name: check
 on:
   push:
@@ -18,6 +20,10 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false   # every part reports, even after another one fails
+      matrix:
+        part: [lessons, progress, cards, devices, breakit]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,41 +34,42 @@ jobs:
           pip install playwright==1.65.2
           python -m playwright install --with-deps chromium webkit
       - name: Static checks (secrets, wiring, version.json, sizes, CSP)
+        if: matrix.part == 'lessons'
         run: python tools/sanity.py
       - name: Layer loads
-        if: success() || failure()   # every check reports, even after an earlier one fails
+        if: (success() || failure()) && matrix.part == 'lessons'   # every check reports, even after an earlier one fails
         run: python tools/check.py eval "FB.ver"
-      - name: Progress safety (old saves never shrink)
-        if: success() || failure()   # every check reports, even after an earlier one fails
-        run: python tools/progress_test.py
       - name: Every lesson and question
-        if: success() || failure()   # every check reports, even after an earlier one fails
+        if: (success() || failure()) && matrix.part == 'lessons'
         run: python tools/check.py all
+      - name: Progress safety (old saves never shrink)
+        if: matrix.part == 'progress'
+        run: python tools/progress_test.py
       - name: Reveal cards
-        if: success() || failure()   # every check reports, even after an earlier one fails
+        if: matrix.part == 'cards'
         run: python tools/check.py cards all
       - name: Device matrix (8 profiles; full 40 on manual runs)
-        if: success() || failure()   # every check reports, even after an earlier one fails
+        if: matrix.part == 'devices'
         run: python tools/devices.py ${{ inputs.full && '--full' || '' }}
       - uses: actions/setup-node@v4
-        if: success() || failure()
+        if: matrix.part == 'breakit'
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: tools/breakit/package-lock.json
       - uses: actions/setup-java@v4   # the Firestore emulator runs on Java
-        if: success() || failure()
+        if: matrix.part == 'breakit'
         with:
           distribution: temurin
           java-version: "21"
       - name: Break-it (rules attacks, poisoned inputs, monkey on 8 profiles; full 40 on manual runs)
-        if: success() || failure()   # every check reports, even after an earlier one fails
+        if: matrix.part == 'breakit'
         run: python tools/breakit.py all ${{ inputs.full && '--full' || '' }}
       - name: Keep the matrix report and screenshots
-        if: always()
+        if: always() && (matrix.part == 'devices' || matrix.part == 'breakit')
         uses: actions/upload-artifact@v4
         with:
-          name: device-matrix
+          name: ${{ matrix.part }}-report
           path: |
             tools/out/matrix/
             tools/out/breakit/
