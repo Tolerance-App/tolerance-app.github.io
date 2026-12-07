@@ -432,6 +432,9 @@ maintenance cost, not a review risk, so cleanup waits until after launch and the
 
 ## Phase 8 — Haptics
 
+**Status (2026-12-06, b228):** in the app (v228.js) with a Settings toggle; checked with a fake Capacitor only, the
+feel is untried on a phone. The haptics lab sheet stays deferred.
+
 Taptic Engine via `@capacitor/haptics` (iPhone Safari has no web vibration API, so real haptics need the wrapper).
 Calm and precise, like good tools: detents and clicks, not buzzing.
 
@@ -450,6 +453,9 @@ Calm and precise, like good tools: detents and clicks, not buzzing.
       Try button and 👍/👎 + note, sent to `fb/`. Seth rates them on his phone; Claude tunes from the ratings.
 
 ## Phase 9 — Notifications
+
+**Status (2026-12-06, b228):** v1.0 subset in the app (one daily local reminder, pre-screen, Settings on/off and time).
+Scheduling checked with a fake Capacitor only; delivery and tap-to-open are untried on a phone.
 
 Local notifications (`@capacitor/local-notifications`), scheduled on the phone: no server needed (Spark has none).
 

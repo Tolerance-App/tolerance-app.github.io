@@ -180,6 +180,9 @@ Seth's top rule: **a new build must never reset anyone's progress.**
 - Fonts, KaTeX and mathjs come from `app/www/vendor/` (tools/build_app.py; needs `npm ci` in `app/`).
 - `tol3` is mirrored to Capacitor Preferences (`tol3_mirror`). A blank start merges the mirror back (mergeP28) and
   reloads once. A blank copy never overwrites the mirror, and **account deletion must remove the mirror**.
+- Haptics and reminder (v228.js): `st.haptics` (on unless false), `st.rem` {on,time,from,n,asks,next}. The reminder is
+  asked after the first finished lesson (once more 3 lessons later at most), local only, days 1,2,3,5 then a pausing
+  note on day 7. Notification ids 7001–7007. Account deletion cancels them. `navigator.vibrate` is a light tap in the app.
 - Test with `python tools/check.py <mode> … --app` (fake Capacitor in tools/mockcap.js, serves app/www).
 
 ## Design decisions (don't undo without asking)

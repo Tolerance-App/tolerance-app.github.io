@@ -45,8 +45,8 @@ jobs:
       - name: Copy web files and sync Capacitor
         working-directory: app
         run: |
+          npm ci  # first: build_app.py copies the fonts and math libraries out of node_modules
           python3 ../tools/build_app.py
-          npm ci
           npx cap sync ios
       - name: Compile for the simulator (no signing)
         working-directory: app/ios/App

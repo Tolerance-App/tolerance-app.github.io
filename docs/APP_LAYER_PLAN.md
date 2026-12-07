@@ -143,6 +143,6 @@ support email on `about.html` (Seth picks the address); EU trader decision; iPad
 
 ## Status
 
-- [ ] Build A pushed (bNNN) · CI compile
-- [ ] Build B pushed (bNNN) · CI compile
+- [x] Build A pushed (b219) · CI compile: first run failed at the copy step (workflow order), fixed with Build B
+- [x] Build B pushed (b220) · CI compile
 - [ ] Step C screenshots sent to Seth
