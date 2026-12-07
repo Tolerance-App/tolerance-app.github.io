@@ -5,7 +5,8 @@
       velocity, growing gaps = speeding up). Graph below, x–t / v–t / a–t, drawn up to the time slider:
         x–t: tangent at t, its slope is v          v–t: shaded area 0→t is Δx (below the axis counts negative)
         a–t: shaded area 0→t is Δv
-      Labels follow the track (PH.mode): algebra says "slope", "area", calculus says "dx/dt", "∫v dt".
+      ph-pos and ph-vel (cfg.both) draw x–t and v–t on one graph with a shared number scale and the tangent on x–t.
+   Labels follow the track (PH.mode): algebra says "slope", "area", calculus says "dx/dt", "∫v dt".
    2. fall(): a ball thrown straight up from height h₀ (or dropped), y = h₀ + v₀t − ½gt², v = v₀ − gt, until it
       lands at t = (v₀ + √(v₀² + 2gh₀))/g. Rising dots on the left, falling dots on the right, so equal heights
       show equal speeds. Earth g = 9.8 m/s², Moon 1.62 m/s². Air resistance ignored.
@@ -44,8 +45,10 @@ function track(cfg){
    sc+=arrow(V(t)*7,TY-27,"var(--blue)","v")+arrow(a*14,TY-39,"var(--orange)","a");
    /* --- graph --- */
    const F=[X,V,()=>a][g],N=60,P=[];for(let i=0;i<=N;i++){const s=TT*i/N;P.push([s,F(s)])}
-   let ylo=Math.min(...P.map(p=>p[1]),0),yhi=Math.max(...P.map(p=>p[1]),0);const [y0,y1]=niceR(ylo,yhi,g==2?4:g==1?4:8);
-   const nm=["x (m)","v (m/s)","a (m/s²)"][g];
+   /* cfg.both: x(t) and v(t) share one number scale */
+   const Q=cfg.both?P.map(p=>[p[0],V(p[0])]):[],all=P.concat(Q).map(p=>p[1]);
+   let ylo=Math.min(...all,0),yhi=Math.max(...all,0);const [y0,y1]=niceR(ylo,yhi,g==2?4:g==1?4:8);
+   const nm=cfg.both?`<tspan style="fill:var(--blue)">x (m)</tspan> · <tspan style="fill:var(--orange)">v (m/s)</tspan>`:["x (m)","v (m/s)","a (m/s²)"][g];
    let note;if(g==0){const sl=V(t);note=(c?"dx/dt = v = ":"slope = v = ")+fx(sl)+" m/s"}
    else if(g==1){note=(c?"∫v dt = Δx = ":"area = Δx = ")+fx(X(t)-x0)+" m"}else{note=(c?"∫a dt = Δv = ":"area = Δv = ")+fx(a*t)+" m/s"}
    const Fr=frame({x:"t (s)",y:nm,xr:[0,TT],yr:[y0,y1],xs:1,h:178,Tp:24,note}),Xg=Fr.X,Yg=Fr.Y,id="phc"+(++CLIP);
@@ -58,7 +61,9 @@ function track(cfg){
     seg.forEach(S=>{const up=S.reduce((s,p)=>s+p[1],0)>=0;gb+=`<path d="M${f1(Xg(S[0][0]))} ${f1(Yg(0))}${S.map(p=>`L${f1(Xg(p[0]))} ${f1(Yg(p[1]))}`).join("")}L${f1(Xg(S[S.length-1][0]))} ${f1(Yg(0))}Z" style="fill:${up?"var(--blue)":"var(--orange)"};fill-opacity:.22;stroke:none"/>`})}
    gb+=`<path d="${path(P)}" style="stroke:var(--mu);stroke-width:1.6;fill:none;opacity:.6" stroke-dasharray="4 4"/>`;
    gb+=`<path d="${path(done)}" style="stroke:var(--blue);stroke-width:2.6;fill:none"/>`;
-   if(g==0){const m=V(t),d=TT*.2;gb+=`<g clip-path="url(#${id})"><path d="M${f1(Xg(t-d))} ${f1(Yg(X(t)-m*d))}L${f1(Xg(t+d))} ${f1(Yg(X(t)+m*d))}" style="stroke:var(--orange);stroke-width:2"/></g>`}
+   if(g==0){const m=V(t),d=TT*.2;gb+=`<g clip-path="url(#${id})"><path d="M${f1(Xg(t-d))} ${f1(Yg(X(t)-m*d))}L${f1(Xg(t+d))} ${f1(Yg(X(t)+m*d))}" style="stroke:${cfg.both?"currentColor":"var(--orange)"};stroke-width:2"/></g>`}
+   if(cfg.both){gb+=`<path d="${path(Q)}" style="stroke:var(--orange);stroke-width:1.4;fill:none;opacity:.45" stroke-dasharray="4 4"/><path d="${path(Q.filter(p=>p[0]<=t+1e-9).concat([[t,V(t)]]))}" style="stroke:var(--orange);stroke-width:2.6;fill:none"/>`
+    +Ln(Xg(t),Yg(X(t)),Xg(t),Yg(V(t)),"var(--mu)",1.1,"2 3")+`<circle cx="${f1(Xg(t))}" cy="${f1(Yg(V(t)))}" r="4" style="fill:var(--orange);stroke:var(--s1);stroke-width:1.6"/>`}
    gb+=`<circle cx="${f1(Xg(t))}" cy="${f1(Yg(F(t)))}" r="4" style="fill:var(--blue);stroke:var(--s1);stroke-width:1.6"/>`;
    const svg=`<svg viewBox="0 0 300 262">${sc}<g transform="translate(0,82)">${Fr.g}${gb}${Fr.ax}</g></svg>`;
    const out={t:fx(t,2)+" s",x:fx(X(t))+" m",dx:fx(X(t)-x0)+" m",d:fx(dist)+" m",v:fx(V(t))+" m/s",a:fx(a,2)+" m/s²",sp:fx(Math.abs(V(t)))+" m/s"};
@@ -114,10 +119,10 @@ function dots(){return {t:"Motion diagram",hint:"",ui:()=>"",ro:()=>"",
 
 /* ---------- variants (lesson ids are in docs/PHYSICS.md) ---------- */
 Object.assign(DEMOS,{
- "ph-pos":track({title:"Where is the cart?",T:6,x0:-6,v0:4,a:-1.5,g:0,graphs:[0,1],ro:["x","dx","d","v"],
+ "ph-pos":track({title:"Where is the cart?",T:6,x0:-6,v0:4,a:-1.5,g:0,both:1,ro:["x","dx","d","v"],
   hint:"The cart starts at x₀ = −6 m, rolls right, turns around and comes back. Displacement only cares where it ends up; distance counts every metre, both ways. Slide the time and watch the two split apart after the turnaround."}),
- "ph-vel":track({title:"Velocity is the slope",T:6,v0:-2,a:1,g:0,graphs:[0,1],ro:["x","v"],
-  hint:"Play it. Where the x–t curve is steep the dots spread out and the cart is fast; where the curve is flat (the bottom of the dip) the cart stops for an instant. The orange tangent's slope is the velocity at that moment."}),
+ "ph-vel":track({title:"Velocity is the slope",T:6,v0:-2,a:1,g:0,both:1,ro:["x","v"],
+  hint:"Play it. Where the x–t curve is steep the dots spread out and the cart is fast; where the curve is flat (the bottom of the dip) the cart stops for an instant. The tangent's slope is the velocity at that moment: the same number as the height of the orange v line."}),
  "ph-acc":track({title:"Acceleration on a v–t graph",T:6,v0:1,a:1.5,g:1,graphs:[1,2],ro:["v","dx"],
   hint:"On the v–t graph the slope is the acceleration and the shaded area is the displacement. Make a negative: the line tilts down, and once it crosses zero the new area is orange: the cart is going backward."}),
  "ph-suvat":track({title:"Constant acceleration, three graphs",T:6,v0:-3,a:1.5,g:0,graphs:[0,1,2],ro:["x","v"],
