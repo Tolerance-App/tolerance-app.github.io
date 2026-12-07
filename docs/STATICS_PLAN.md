@@ -132,7 +132,7 @@ version.json, NEWS line for testers, TF48, codemap), commit and push, then this 
    in the Pick 3 grid and on Home with its colour and a sensible course icon (find how other courses get theirs; the
    Engineering Basics course in `v181.js` is the newest example), and that the Eqns tab lists `st-fm`.
    Remove nothing from Physics.
-2. **Unit eq.** `statics/demos-supports.js` (st-supports, st-fbd, st-twoforce) and `statics/demos-beam.js` with
+2. ✓ b215 (2026-12-06) **Unit eq.** `statics/demos-supports.js` (st-supports, st-fbd, st-twoforce) and `statics/demos-beam.js` with
    st-beam (write the beam code so unit vm can extend it). `statics/st-eq.js`.
 3. **Unit tr.** `statics/demos-truss.js` with the general truss solver (st-truss + cut variant, st-frame, st-pliers).
    Test the solver against two hand-solved trusses in a comment. `statics/st-tr.js`.
