@@ -546,6 +546,20 @@ Plan and status: `docs/REFINE_PLAN.md`.
     is placed 8px under `.lhead` / `header.topbar` (CSS fallback `top:64px`). It may cover the breadcrumb, never a button.
   - **Settings footnotes** (`.d25`, `#ev34`) are 13px `--mu`.
 
+## Floating tab bar, "glass island" (b254, behind FLAG nav2, off for everyone)
+Plan, research and mockups: `docs/NAV_PLAN.md`, `design/nav/`. Seth picked option A on 2026-12-07.
+- `v254.js` wraps `nav`: on phones (< 960 px) with `FLAG("nav2")` the same tab buttons are regrouped into `.isl254`
+  (Learn, Practice, Lab) and `.orb254` (Field calc, round, right). `body.n254` turns the full-width bar off. Desktop sidebar
+  unchanged. Older nav wrappers (v174 keys, v252 Practice tab and badge, v253 colours) still apply because buttons are reused.
+- Shrink: on Learn, when `#curnode` leaves the screen, `body.nmin254` shrinks the pill to the active tab and shows
+  `#cnt254` "Continue · <lesson>" (calls `toCur()`; arrow flips when the lesson is above). It replaces `#fab` (hidden under
+  n254). The observer is wired from a `learn` wrapper after a 60 ms delay, because later layers rebuild the path after
+  `shell()`; wiring it in `shell` watched a stale node.
+- Glass uses `backdrop-filter` on the three small floating pieces only (b253 removed it from the full-width bar for perf);
+  solid `--s1` fallback without support and under `prefers-reduced-transparency`.
+- Keyboard: `body.kb254` slides the bar away while a text input has focus on coarse pointers.
+- Turn on: Settings → admin "Try new features" → Floating tab bar (`tol_f239` list, v239; not in the native app), or cfg.
+
 ## Motion (b234, 2026-12-07)
 Plan, audit, before/after list and the Phase 2 Sonnet prompt: `docs/MOTION_PLAN.md`.
 - **One spring.** CSS tokens in pairs: `var(--sp-t) var(--sp)` (170/21, default), `--sp-snap` (300/25, frequent and
