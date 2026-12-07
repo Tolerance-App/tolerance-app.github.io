@@ -203,6 +203,11 @@ Seth's top rule: **a new build must never reset anyone's progress.**
   itself; a one-time keypad hint (`st.tips.kp247`). Test out questions read "Test out · N of 8" and the result drops the
   safety-factor quip. A definition card moves off Continue. Lab first-visit tip is one step, on the first model of the
   user's course. Not changed: browser back leaves the page (the app has no history entries; blank page is the browser's).
+- **Lift slider smoothness and demo upgrades (b249, `v249.js`):** `demoU` for ids in `FAST249` (`lift`): a trusted slider input is batched
+  to one redraw per animation frame and patches the live svg in place (animated dots and their `<style>` are left running;
+  TIDY53 nudges are re-applied by label text). A full redraw runs at most every 450 ms during a drag and 110 ms after the last
+  input. Synthetic inputs (check.py) stay synchronous. feel.py --cpu 4 slider drag: frames over 20 ms 98/318 -> 26/329. Also
+  POSTDX redraws: ph-pair, ph-standing, ph-proj (and ph-proj-h), ph-inertia, piston.
 - **CI fixes (b248, `v248.js`, run 47775588481):** v42's 3 s `check42` can fire mid-load on a slow start (FB.ver still old), so a
   stale `UPD42.pend` later reloaded the app onto the same build (the 'Execution context was destroyed' breakit failures);
   `apply42` now drops a pending version that is not newer than the running `FB.ver`. The b247 'Tap anywhere to go on' cue
