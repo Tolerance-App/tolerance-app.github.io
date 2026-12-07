@@ -20,26 +20,62 @@ see REFERENCE → "Launch safety").
 | Return to Home | Away **15 min** or more → open Home, with an obvious "Pick up where you left off" card. Under 15 min → resume the lesson. |
 | Home redesign | **Mockups first.** Research award-winning apps, show 2–3 Home layouts, Seth picks, then build. |
 | Device testing | Our own ~40-device matrix (Playwright), not a plugin. The "mobile agent testers" plugin wasn't found; the GitHub plugin failed to connect (auth error). |
-| Apple account | Not enrolled yet: money is tight, Seth expects to enroll in 1–2 weeks (around 2026-12-11 to 12-18). Phases 0–5 don't need it; do those first. Everything native waits on it. |
+| Apple account | **Enrolled (Individual), 2026-12-06.** Free v1.0 first, paywall in v1.1: see "Fast track" below. |
 
-## Target date and weekly timeline (added 2026-12-06)
+## Fast track: free v1.0 now, paywall in v1.1 (decided 2026-12-06, replaces the ~Jan 20 timeline)
 
-**Live on the App Store about 2027-01-20** (early spring semester, before midterms). Why: Ohmie (EE-focused,
-launched 2026-06-16, ~50–80k downloads, no free tier) proves the market and more copies are appearing. Full
-research: `docs/MARKET.md`. Critical path: **Apple enrollment**.
+Seth is enrolled in the Apple Developer Program (Individual). Goal: **submit v1.0 by Fri Dec 11, live about
+Dec 14–18**, before Apple's holiday slowdown (reviews have run slow around Dec 20–26 in past years). The paywall comes in
+**v1.1, live before spring semester (~Jan 12)**. Why: App Store presence and reviews a month earlier against Ohmie
+(`docs/MARKET.md`). The cost is a few weeks of no revenue.
 
-| Week | Phases | Seth |
+**v1.0 scope: only what Apple requires plus what makes it more than a website**
+- Bundled web app inside Capacitor (no remote URL). **Anonymous accounts only**: no Google button in the app, so no
+  Sign in with Apple (4.8) yet. Account deletion already exists (b136). Every course is free.
+- Played-before path: the first-open "Played Tolerance before?" + progress code (already built) moves web
+  progress in (rule 3). It must work in the app.
+- Native value for "minimum functionality" (4.2): **haptics** (correct, wrong, lesson done), **one daily local
+  reminder** (asked after the first lesson, off when practiced). Offline lessons already work.
+- Store-build cleanup: no "beta" text, no price survey, no admin unlocks (`#fixes`, `?flag=`), no Home Screen guide,
+  no Safari text, no `version.json` reload.
+- **The paywall cannot turn on remotely in the app.** Today `FLAG("paywall")` can be switched on from Firestore
+  `cfg/app` or `?flag=` (`v164.js`). In a build without reviewed in-app purchases that would lock content people
+  can't buy: a broken app and a guideline 2.3.1/3.1.1 problem. Rule: in the app, `FLAG("paywall")` is false unless the
+  build itself says it includes purchases (`APP.iap`). The paywall arrives only through a reviewed update (v1.1).
+  Other remote flags (kill switches, fixes of reviewed features) stay.
+- **What changes for shipping:** the app bundles its files, so a push to `main` updates the website only. App users
+  get changes through a new build plus review (~1 day). Batch app updates, about weekly.
+- Store text says it plainly: "All courses free during launch; Premium is coming." This avoids "bait and switch"
+  1-star reviews when v1.1 adds locks. Finished lessons always stay open (Phase 6 rule).
+
+| Day | Claude | Seth |
 |---|---|---|
-| Dec 7–13 | Finish b173 polish. Phase 4 mockups **timeboxed to 3 days, Home only**. | Enroll in Apple Developer (Individual recommended, $99). Settle the store name (App Store + USPTO check). |
-| Dec 14–20 | Phase 5 (Home only). On Apple approval: Phase 7 start (reserve name, Capacitor, Actions → TestFlight, native sign-in, `APP.native`, strip beta/admin/price survey). | Make the App Store Connect API key. |
-| Dec 21–Jan 3 | Phase 6 paywall, Phase 9 basic notifications, Phase 8 haptics. TestFlight to Seth, then testers. | RevenueCat account, products, Small Business Program. |
-| Jan 4–10 | Tester fixes, store assets, privacy labels, testers' free year, website move screen. | Terms/privacy review (ask CU Law about a free startup clinic first). |
-| Jan 11–13 | Phase 10: submit (plan for one rejection round). | Phone pass on TestFlight. |
-| ~Jan 20 | Live. Free launch push (CU clubs, r/EngineeringStudents, lab demo clips). | — |
-| Feb–Mar | Android ($25), weekly updates, preview video, more ME/aero content. | — |
+| **Sun Dec 6** | This plan. | App Store Connect: register the **bundle ID** (permanent; suggested `io.github.tolerance-app`), create the app record with the **store name** (30 chars; can change later, the bundle ID can't). Make an **App Store Connect API key** (App Manager role) and put the key id, issuer id and `.p8` text into GitHub repo secrets (never in chat). Install TestFlight on your iPhone. Start the **Paid Apps agreement + bank + tax** now (only v1.1 needs it, but it can take days). |
+| **Mon Dec 7** | Capacitor project in `app/` (kept out of the site), copy script → `app/www` (Phase 7 list, no admin pages), GitHub Actions `ios.yml` on a macOS runner with **Xcode 26** (required for uploads since 2026-04-28): build, sign with the API key, upload to TestFlight. Goal: first build on Seth's phone Mon night. | Open the first build. Does it start, keep progress, work offline? |
+| **Tue Dec 8** | App layer: `APP.native`, the cleanup list, paywall hard-off, haptics, daily reminder, launch screen (b95 icon on dark), self-hosted fonts (Google Fonts fail offline in the app), `ITSAppUsesNonExemptEncryption=false`. | Phone pass on build 2. |
+| **Wed Dec 9** | Screenshots at 1320×2868 (`APP_STORE_ASSETS.md`), store text, keywords, privacy labels matching `privacy.html`, age rating, review notes (offline lessons, haptics, reminders, why there's no login). | Approve name, text and screenshots. Support URL (`about.html` + email). EU decision (below). |
+| **Thu Dec 10** | Fix phone findings. `check.py all`, `devices.py`, `progress_test.py`. **Submit** with manual release. | Final TestFlight pass, then press Submit in App Store Connect. |
+| Fri Dec 11 | Buffer; latest submit day. | — |
+| Dec 12–18 | Answer any rejection the same day. On approval Seth presses Release. Launch posts. | Release. Post to CU clubs, r/EngineeringStudents. |
+| Dec 19–Jan 3 | v1.1: RevenueCat + paywall (Phase 6), Sign in with Apple + native Google (Phase 7), testers' free year, `APP.iap` on. Nothing that must land during the holiday slowdown. | RevenueCat account, products in App Store Connect, Small Business Program. |
+| **Jan 4–6** | **Submit v1.1** with the purchase products attached for review. | Phone pass with a sandbox purchase. |
+| ~Jan 12 | v1.1 live before spring semester. Website plan (move screen) decided by then, or the free website undercuts the paywall. | Website decision. |
 
-**Deferred to hit the date:** redesign beyond Home, the `tolerance-staging` org (TestFlight is the app's staging),
-iPad, preview video, the haptics lab sheet, paid ads.
+**EU (decide by Wed).** Apps that will make money must show the developer's **address, phone and email** on EU store
+pages (Digital Services Act "trader" rule). As an Individual, that's your personal details. Options: (a) leave EU
+storefronts off for now and add them later with an LLC or a P.O. box and a separate number (recommended); (b) declare
+yourself a trader now with a P.O. box and a separate number. Claiming non-trader for v1.0 and switching at v1.1 isn't
+worth it.
+
+**Risks:** a 4.2 "website in a wrapper" rejection (answer: haptics, reminders, offline, review notes; reply the same
+day). The first CI signing run can take a day (fallback: Seth's API key with manual certificate setup steps from
+Claude). Firebase in the app's new origin: the web API key isn't origin-locked yet, so the app works. Lock it
+to both origins only with App Check (Phase 3).
+
+**Money:** $0 more for v1.0. RevenueCat is free under $2.5k/month.
+
+**Still deferred:** redesign beyond what's shipped, `tolerance-staging`, iPad, preview video, haptics lab sheet,
+Android (Feb), paid ads.
 
 ## Open — to discuss with Seth
 
@@ -335,6 +371,9 @@ keep it to one, and say it in a way that's true in every region.
 
 ## Phase 7 — iOS wrapper (Capacitor) — starts when Apple enrollment is approved
 
+**v1.0 (fast track):** wrapper, cleanup, haptics, one daily reminder, anonymous only. Native Google + Sign in
+with Apple move to v1.1 together with the paywall.
+
 - [ ] **Store assets: follow `docs/APP_STORE_ASSETS.md`** (icon 1024 no-alpha, iPhone-only v1, screenshot sizes
       and order, no prices or "Save 25%" in any image, preview video in v1.1).
 - [ ] **Mac build path:** Xcode needs macOS and Seth is on Windows. Recommended: GitHub Actions macOS runner builds
@@ -420,10 +459,10 @@ Local notifications (`@capacitor/local-notifications`), scheduled on the phone: 
 
 1. Phase 0 (workflow) → 2. Phase 1 (matrix) → 3. Phase 2 (quick fixes) → 4. Phase 3 (security, web parts) →
 5. Phase 4 (research + mockups; Seth picks) → 6. Phase 5 (redesign); Phase 5b (Codex cards) runs alongside 1–6 → 7. Phases 7, 6, 8, 9 once Apple approves →
-8. Phase 10. Dates: see "Target date and weekly timeline" above (live ~2027-01-20).
+8. Phase 10. Dates: see "Fast track" above (v1.0 submit by Dec 11, v1.1 with the paywall live ~Jan 12).
 
 **Seth's to-do list**
-- Enroll in the Apple Developer Program ($99/yr) **the week of Dec 7** (it's now the critical path for the ~Jan 20 date).
+- ~~Enroll in the Apple Developer Program~~ done 2026-12-06. Today: bundle ID, app record, API key → GitHub secrets, Paid Apps agreement (see "Fast track").
 - Settle the App Store name before the App Store Connect record.
 - Create the `tolerance-staging` GitHub org and the `tolerance-staging` Firebase project (Claude gives exact steps). Deferred until after launch (2026-12-06).
 - Send 3–5 loved / 2 hated app screens (Mobbin or your phone).
