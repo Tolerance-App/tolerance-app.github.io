@@ -78,6 +78,8 @@ accent, monospace numbers. Never lock scrolling with `body{position:fixed}` (bre
   badly in tap order; `python tools/fillpick.py course <sub>` picks the Fill word per card or says there's none
   (LEARNING_DESIGN â†’ "Auditing cards").
 - `python tools/perf.py`: boot, timers, observers, listeners, memory growth (audit in `docs/UNTANGLE.md`).
+- Feel (motion and haptics): `python tools/feel.py [--cpu 4] [--reduced] [--only sheet,slider]` measures response, frames, long tasks,
+  animations and every vibrate call against `docs/FEEL.md` targets (exit 1 on FAIL; WARN = look). Run it after any motion or haptic change.
 - Persona playtests: "playtest <persona>" runs the `playtester` agent (`design/playtest/README.md`).
 - `python tools/sanity.py` (static: secrets, wiring, version.json), `python tools/progress_test.py` (old saves never
   shrink), `python tools/devices.py [--full]` (device matrix, failures-only report in `tools/out/matrix/report.txt`).

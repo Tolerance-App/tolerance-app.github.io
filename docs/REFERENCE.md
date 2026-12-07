@@ -183,6 +183,9 @@ Seth's top rule: **a new build must never reset anyone's progress.**
 - Haptics and reminder (v228.js): `st.haptics` (on unless false), `st.rem` {on,time,from,n,asks,next}. The reminder is
   asked after the first finished lesson (once more 3 lessons later at most), local only, days 1,2,3,5 then a pausing
   note on day 7. Notification ids 7001–7007. Account deletion cancels them. `navigator.vibrate` is a light tap in the app.
+- Slider haptics, web (v242.js): one 5 ms `navigator.vibrate` per step change, >= 60 ms apart, trusted input only, off when
+  `st.haptics===false` or reduced motion; does nothing when `APP.native` (v228 does the Taptic version). Feel targets and the
+  measuring tool: `docs/FEEL.md`, `python tools/feel.py`.
 - Test with `python tools/check.py <mode> … --app` (fake Capacitor in tools/mockcap.js, serves app/www).
 
 ## Design decisions (don't undo without asking)
