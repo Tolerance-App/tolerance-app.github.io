@@ -91,6 +91,9 @@ function pair(cfg){const TT=4,tp=.5;
    s+=`<rect x="0" y="${FY}" width="300" height="8" style="fill:#9BD7F5;opacity:.3;stroke:none"/>`;
    const fig=(x,m,dir,c)=>{const h=30+m*.32,w=10+m*.12;return `<g stroke="none"><circle cx="${f1(x)}" cy="${f1(FY-h-7)}" r="7" style="fill:${c}"/><rect x="${f1(x-w/2)}" y="${f1(FY-h)}" width="${f1(w)}" height="${f1(h)}" rx="${f1(w/2.5)}" style="fill:${c}"/></g>`+T(x,FY+20,m+" kg",{fs:10,mono:1,c:"var(--mu)"})};
    s+=fig(xa,v.m1,-1,"var(--blue)")+fig(xb,v.m2,1,"var(--orange)");
+   /* arms reach to one shared point while they push, so the two visibly touch */
+   if(on){const hx=(xa+xb)/2,hy=FY-28,arm=(x,c)=>`<path d="M${f1(x)} ${hy}L${f1(hx)} ${hy}" style="stroke:${c};stroke-width:5;stroke-linecap:butt;fill:none"/>`;
+    s+=arm(xa,"var(--blue)")+arm(xb,"var(--orange)")+`<circle cx="${f1(hx)}" cy="${hy}" r="4" style="fill:var(--tx);stroke:none"/>`}
    if(on){const L=v.F*.11;s+=force(xa-6,FY-40,L,180,"var(--blue)","F on A")+force(xb+6,FY-40,L,0,"var(--orange)","F on B")}
    else{const v1=a1*tp,v2=a2*tp;s+=Ar(xa,FY-82,xa-v1*12,FY-82,"var(--blue)",2)+Ar(xb,FY-82,xb+v2*12,FY-82,"var(--orange)",2)+T(xa,FY-92,fx(v1,2)+" m/s",{fs:10,mono:1,c:"var(--blue)"})+T(xb,FY-92,fx(v2,2)+" m/s",{fs:10,mono:1,c:"var(--orange)"})}
    return {svg:`<svg viewBox="0 0 300 150">${s}</svg>`,lab:{m1:v.m1+" kg",m2:v.m2+" kg",F:v.F+" N",t:fx(t,2)+" s"},

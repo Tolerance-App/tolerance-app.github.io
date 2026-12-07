@@ -60,7 +60,7 @@ function proj(cfg){
 function river(cfg){const W=60;
  const fl=v=>{const ph=v.ph*deg,ax=v.vb*Math.sin(ph)+v.u,ay=v.vb*Math.cos(ph);return {ax,ay,tc:W/ay}};
  return {t:cfg.title,hint:cfg.hint,
-  ui:()=>slider("vb","Boat speed through the water",1,6,.5,cfg.vb)+slider("u","Current speed",0,4,.5,cfg.u)
+  ui:()=>slider("vb","Boat speed through the water",1,6,.5,cfg.vb)+slider("u","Water speed",0,4,.5,cfg.u)
    +slider("ph","Heading (0° = across, − = upstream)",-60,60,5,cfg.ph)+slider("t","Time t",0,1,.002,.45)+PH.ctl(),
   ro:()=>rof([["Crossing time","tc"],["Drift downstream","d"],["Speed over the ground","sg"]]),
   rate:v=>{const tc=fl(v).tc;return 1/tc*(tc/6)},
@@ -79,7 +79,7 @@ function river(cfg){const W=60;
    const k=9;s+=Ar(bx,by,bx+v.vb*Math.sin(v.ph*deg)*k,by-v.vb*Math.cos(v.ph*deg)*k,"var(--blue)",2.2);
    if(v.u>0)s+=Ar(bx+v.vb*Math.sin(v.ph*deg)*k,by-v.vb*Math.cos(v.ph*deg)*k,bx+ax*k,by-ay*k,"var(--orange)",2.2);
    s+=Ar(bx,by,bx+ax*k,by-ay*k,"var(--ok)",2.6);
-   s+=T(4,12,"blue: boat through water · orange: current · green: sum",{a:"start",fs:9.5,c:"var(--mu)"});
+   s+=T(4,12,"blue: boat through water · orange: water · green: sum",{a:"start",fs:9.5,c:"var(--mu)"});
    return {svg:`<svg viewBox="0 0 300 214">${s}</svg>`,lab:{vb:fx(v.vb)+" m/s",u:fx(v.u)+" m/s",ph:v.ph+"°",t:fx(t,1)+" s (sped up)"},
     out:{tc:fx(tc)+" s",d:fx(drift)+" m",sg:fx(Math.hypot(ax,ay),2)+" m/s"}}}}}
 
@@ -91,6 +91,6 @@ Object.assign(DEMOS,{
  "ph-proj-h":proj({title:"Dropped or thrown sideways",drop:1,h:1,t0:.55,v0:8,h0:20,ro:["tf","R","x","y"],
   hint:"The grey ball is dropped; the blue one is thrown sideways at the same moment. They stay level the whole way down and land together. Throw faster: the blue ball lands further away, but not a moment sooner."}),
  "ph-river":river({title:"Crossing a river",vb:3,u:2,ph:0,
-  hint:"Head straight across and the current carries you downstream, but the crossing time only depends on the across part of your velocity. Point upstream until the green arrow points straight across: you land opposite, but it takes longer."})
+  hint:"Head straight across and the water carries you downstream, but the crossing time only depends on the across part of your velocity. Point upstream until the green arrow points straight across: you land opposite, but it takes longer."})
 });
 })();
