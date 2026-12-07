@@ -155,3 +155,11 @@ x:ml-nn-2
 x:ml-overfitting-validation-1
 odrive
 x:mfg-additive-1
+# flagged with Linux fonts (CI), clean on Windows:
+laspan
+lasolve
+rc
+c1box
+c2alt
+c3vec
+c1func
