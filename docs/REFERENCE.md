@@ -524,6 +524,27 @@ Plan and status: `docs/REFINE_PLAN.md`.
 - **Show-arounds and dots:** `tour176` points at the flame, the Practice tab and the first lesson. `coachShow176` skips
   any step whose target is missing (after trying its `before`); if none remain it ends and runs `end`. `dots178` adds the
   orange dots to the Practice tab (key `practice`) and the flame (key `friends`).
+- **b253 visual refinement (`v253.js`, CSS-led, `<style id="css253">`).** Plan: `docs/REFINE_PLAN.md`.
+  - **Unit cards are flat** (replaces v235's glow): fill `color-mix(uc 14%, s1)` (10% light), 1px hairline, 3px `--ucd`
+    ledge as `box-shadow`, no backdrop-filter. "Test out" (`button.tout179`) and "Guide" (`.gbk`) are plain unit-coloured
+    text buttons, no outline (light mode darkens the text to `uc 62% + black` for contrast). Same rules cover the in-path
+    and the sticky bottom banner (`.unit.bu .ubar`).
+  - **Tab bar:** solid `--bg`, hairline top, no pill (active = blue icon + label), no backdrop-filter. Practice badge = small
+    orange count circle with a ring in the bar colour (orange stays the "needs you" colour, not red).
+  - **Corners:** tokens `--r-ctl 10`, `--r-card 16`, `--r-sheet 22`, scale `--k253` (1, or 1.3 inside
+    `@supports (corner-shape:squircle)`, where `corner-shape:superellipse(1.6)` is set). Applied to unit banners, cards
+    (`.cardbox`, `.pcard`, `.seccard`, `.sechead`, `.daily`, `.nextsec`), `.group`, `.btn`, Lab/Practice rows, sheets, text
+    inputs, toasts. Never nodes, avatars, pills, demos or canvas. **Safari and WKWebView (the iPhone app) may not
+    support `corner-shape` yet; they keep plain round corners at the base radii, which looks fine.** Chrome shows the
+    continuous corners. Old layers' radii are overridden by v253's later rules, not edited.
+  - **Quiet icon tiles:** Lab beakers (`.labflask.bk237`, also finished `.dn237`) = tinted fill + unit-coloured glyph, no
+    outline; locked (`.lk204`) dim. Practice tiles (`.pic`) already had no outline.
+  - **No dashed lines in chrome:** `.nextsec` (Section box) is a solid hairline card; today's cell in the week strip
+    (`.wk .now`) is a solid orange ring. Dashes inside demos, figures and lesson cards (`.slot`, `.workbtn`, `.rev239`,
+    `.fold98`) were left alone on purpose.
+  - **Flag** (`.fbflag`) is `--mu` grey on every screen incl. the lesson header. **Toasts:** `toast172` is wrapped; the stack
+    is placed 8px under `.lhead` / `header.topbar` (CSS fallback `top:64px`). It may cover the breadcrumb, never a button.
+  - **Settings footnotes** (`.d25`, `#ev34`) are 13px `--mu`.
 
 ## Motion (b234, 2026-12-07)
 Plan, audit, before/after list and the Phase 2 Sonnet prompt: `docs/MOTION_PLAN.md`.

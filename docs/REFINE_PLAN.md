@@ -89,3 +89,4 @@ dark + light, at 2×. `codemap.py`, `check.py export`.
 
 ## Status
 - 2026-12-07: plan written (Opus). b252 and b253 handed to Sonnet agents.
+- 2026-12-07: b253 built (Sonnet, `v253.js`): all nine items done; checks: FB.ver, sanity, gears lessons + demos, feel (0 FAIL), devices. Screenshots dark + light reviewed. Corners are progressive (Chrome only until Safari ships `corner-shape`).
