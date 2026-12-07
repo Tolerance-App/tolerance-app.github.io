@@ -592,14 +592,21 @@ Plan, audit, before/after list and the Phase 2 Sonnet prompt: `docs/MOTION_PLAN.
     throws on `st.subj`.
   - To drive a lesson: `startId(id)`, call `nextCard()` until `SS.qs` exists, then `feedback(good,'',2); nextQ()`
     for each question. `feedback` adds to `SS.score` itself.
-- **Every build that adds or changes a demo runs the layout check** (`tools/demo-check.js`, b52). Seth: overlapping
-  text "makes it feel cheap". Load the app locally at 375 px wide (stub `fbsdk.js` so nothing reaches Firebase), add
-  the script, then `await demoCheck(["demoId"])` or `await demoCheck(null,{lessons:["lesson-id"]})`. It mounts each
-  demo at default, every slider's min and max, and every pill option, and reports labels that overlap each other
-  (`text-text`), sit on a straight line (`text-line`), or run off the picture (`clipped`). Ship with an empty report
-  for the demos you touched. Move labels beside their lines rather than on them; class `h52` (a halo in the card
-  colour, v52) is only for labels that must cross a gridline. Remember the `.demo svg` CSS strokes every shape with
-  `currentColor`, so picture layers go inside `<g stroke="none">` and set strokes explicitly.
+- **Every build that adds or changes a demo runs the layout check** (`tools/demo-check.js`; upgraded Dec 2026,
+  docs/OVERLAP_PLAN.md). Seth: overlapping text "makes it feel cheap".
+  `python tools/check.py demos <ids>` (or `demos all --jobs 6`, ~45 s), then `demosheet <ids> OUTDIR` and look.
+  - Kinds: `text-text`, `text-crowd`, `text-line`, `text-stroke` (curves, circles, arrows, outlines),
+    `text-fill-edge`, `clipped`, `overflow` (375 and 360 px), `html-text`.
+  - Sweep: every slider at 5 points, every pill, 16 seeded combinations, 6 frames for animated demos. Each line starts
+    with its state (`fz=0.2,r=0.3`); `demoshot` accepts the same `key=value` pairs.
+  - Exemptions are listed in the file header; `tools/demo_ignore.txt` is only for ones Seth approved.
+  - It cannot see canvas drawings (nozzle lab v177, v57), so those need their own screenshots.
+  - Calibration (2026-12-07): 15 random flagged demos checked by eye, 1 false flag; clean samples turned up three
+    misses (second svg in a demo ignored, near-touching labels, halo exemption too wide), all fixed.
+  - `v257.js` `FREE257` moves a colliding label to the nearest free spot after every redraw. `PIN257` lists labels it
+    must leave alone (moving them named the wrong thing). Axis tick numbers are never moved off a marker dot.
+  Remember the `.demo svg` CSS strokes every shape with `currentColor`, so picture layers go inside
+  `<g stroke="none">` and set strokes explicitly.
   - As of b53 all 312 demos pass. b53 (`v53.js`) moves mk2D colour keys and y-axis names into a strip above the
     plot, and `TIDY53` (wraps `demoU`) nudges any label that still collides after each redraw, so a new demo
     usually passes on its own. Don't lean on that: place labels sensibly in the demo itself, and look at it at
