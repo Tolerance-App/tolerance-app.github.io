@@ -74,7 +74,20 @@ service cloud.firestore {
                     && (!('t' in request.resource.data) || (request.resource.data.t is string && request.resource.data.t.size() <= 120))
                     && (!('ok' in request.resource.data) || (request.resource.data.ok is list && request.resource.data.ok.size() <= 40))
                     && (!('miss' in request.resource.data) || (request.resource.data.miss is list && request.resource.data.miss.size() <= 40))
-                    && request.resource.data.ts is number;
+                    && request.resource.data.ts is number
+                    // breakit (b222): every other field typed and capped, so one script can't push ~1 MB per
+                    // write and burn the free daily quota. The app clips strings to 120 chars (v34 evLog34).
+                    && (!('sub' in request.resource.data) || (request.resource.data.sub is string && request.resource.data.sub.size() <= 120))
+                    && (!('br' in request.resource.data) || (request.resource.data.br is string && request.resource.data.br.size() <= 120))
+                    && (!('end' in request.resource.data) || (request.resource.data.end is string && request.resource.data.end.size() <= 20))
+                    && (!('v' in request.resource.data) || (request.resource.data.v is string && request.resource.data.v.size() <= 20))
+                    && (!('d' in request.resource.data) || (request.resource.data.d is string && request.resource.data.d.size() <= 20))
+                    && (!('at' in request.resource.data) || request.resource.data.at is number)
+                    && (!('lv' in request.resource.data) || request.resource.data.lv is number)
+                    && (!('n' in request.resource.data) || request.resource.data.n is number)
+                    && (!('sc' in request.resource.data) || request.resource.data.sc is number)
+                    && (!('sec' in request.resource.data) || request.resource.data.sec is number)
+                    && (!('pass' in request.resource.data) || request.resource.data.pass is bool);
     }
 
     // Anything else is closed.

@@ -1,0 +1,11 @@
+{
+  "name": "tolerance-breakit",
+  "private": true,
+  "description": "Attack tests for firestore.rules (run by tools/breakit.py rules). Dev tool only, never shipped.",
+  "type": "module",
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
+    "firebase": "^11.0.0",
+    "firebase-tools": "^14.0.0"
+  }
+}

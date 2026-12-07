@@ -227,10 +227,14 @@ support bot, biometrics, payments on the web.
       readable "connection problem, retry" states for the Firestore/version checks; image/figure placeholders;
       a global "something broke, tap to reload" screen instead of a blank page; deep links (later: notification taps)
       check the lesson still exists. Purchase reconnect handling lands in Phase 6.
+- [x] **Break-it tool (b222):** `python tools/breakit.py` in CI: ~70 rules attacks in the emulator, poisoned outside data
+      (friend cards, import links, progress codes, Author-tools lessons, saves, fill answers, address bar), and monkey
+      testing on the device profiles in parallel. First run: no script injection found; `ev` quota gap capped in
+      firestore.rules (**publish by hand**); a wrong-typed save crashing start-up fixed (boot222.js).
 - [ ] **Honeypot:** optional, last. A fake admin path in rules that alerts if hit. Detection only.
 
 **Done when:** rules diff reviewed with Seth (rules are published by hand — **ask before any rules change**),
-matrix green, offline + slow-3G checks pass. **Status:** web parts started, merged to main in b164: secrets
+matrix green, offline + slow-3G checks pass. **Status:** b222 adds the break-it tool and the `ev` caps (rules file; publish by hand). Web parts started, merged to main in b164: secrets
 sweep, zoom unlock, SVG labels, version timeout, crash screen, drafted rules. Left: App Check (wrapper), fonts (with
 Phase 5), keyboard/contrast/VoiceOver, quota counters, honeypot.
 

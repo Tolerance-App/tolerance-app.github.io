@@ -44,10 +44,26 @@ jobs:
       - name: Device matrix (8 profiles; full 40 on manual runs)
         if: success() || failure()   # every check reports, even after an earlier one fails
         run: python tools/devices.py ${{ inputs.full && '--full' || '' }}
+      - uses: actions/setup-node@v4
+        if: success() || failure()
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tools/breakit/package-lock.json
+      - uses: actions/setup-java@v4   # the Firestore emulator runs on Java
+        if: success() || failure()
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Break-it (rules attacks, poisoned inputs, monkey on 8 profiles; full 40 on manual runs)
+        if: success() || failure()   # every check reports, even after an earlier one fails
+        run: python tools/breakit.py all ${{ inputs.full && '--full' || '' }}
       - name: Keep the matrix report and screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: device-matrix
-          path: tools/out/matrix/
+          path: |
+            tools/out/matrix/
+            tools/out/breakit/
           retention-days: 14

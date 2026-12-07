@@ -23,3 +23,6 @@ app/ios/App/App/capacitor.config.json
 app/ios/App/App/config.xml
 app/ios/DerivedData/
 app/ios/build/
+tools/breakit/node_modules/
+tools/breakit/firebase.json
+tools/breakit/*.log

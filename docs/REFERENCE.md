@@ -47,7 +47,7 @@ don't rename anything in code or UI unless Seth asks.
   The last wrapper loaded wins, and every wrapper must call through to the one before it.
 - **A new build is a new file:** `vNN.js`, plus one `<script src="vNN.js">` tag placed after the previous one
   and before the boot line `<script>applyTheme();build();home();netInit();</script>`. Current order:
-  `fbsdk.js → fbnet.js → v32.js → v33.js → v34.js → v35.js → v36.js → v37.js → v38.js → v39.js → v40.js → v41.js → v42.js → v43.js → v44.js → v45.js → v46.js → v47.js → v48.js → v49.js → v50.js → v51.js → v52.js → v53.js → v54.js → v55.js → v56.js → v57.js → v58.js → v59.js → v60.js → v61.js → v62.js → v63.js → v64.js → v65.js → v66.js → v67.js → v68.js → v69.js → v70.js → v71.js → v72.js → v73.js → v74.js → v75.js → v76.js → v77.js → v78.js → v79.js → v80.js → v81.js → v82.js → v83.js → v84.js → v85.js → v86.js → v87.js → v88.js → v89.js → v90.js → v91.js → v92.js → v93.js → v94.js → v95.js → v96.js → v97.js → v98.js → v99.js → v100.js → v101.js → v102.js → v103.js → v104.js → v105.js → v106.js → v107.js → v108.js → v109.js → v110.js → v111.js → v112.js → v113.js → v114.js → v115.js → v116.js → v117.js → v118.js → v119.js → phys/kit.js → phys/demos-motion.js → phys/p1-1d.js → v120.js → v121.js → v122.js → v123.js → v124.js → v125.js → v126.js → v127.js → v128.js → v129.js → v130.js → v131.js → v132.js → v133.js → v134.js → v135.js → v136.js → v137.js → v138.js → v139.js → v140.js → v141.js → v142.js → boot`. `boot135.js` and `boot137.js` load before the base script (see Launch safety).
+  `fbsdk.js → fbnet.js → v32.js → v33.js → v34.js → v35.js → v36.js → v37.js → v38.js → v39.js → v40.js → v41.js → v42.js → v43.js → v44.js → v45.js → v46.js → v47.js → v48.js → v49.js → v50.js → v51.js → v52.js → v53.js → v54.js → v55.js → v56.js → v57.js → v58.js → v59.js → v60.js → v61.js → v62.js → v63.js → v64.js → v65.js → v66.js → v67.js → v68.js → v69.js → v70.js → v71.js → v72.js → v73.js → v74.js → v75.js → v76.js → v77.js → v78.js → v79.js → v80.js → v81.js → v82.js → v83.js → v84.js → v85.js → v86.js → v87.js → v88.js → v89.js → v90.js → v91.js → v92.js → v93.js → v94.js → v95.js → v96.js → v97.js → v98.js → v99.js → v100.js → v101.js → v102.js → v103.js → v104.js → v105.js → v106.js → v107.js → v108.js → v109.js → v110.js → v111.js → v112.js → v113.js → v114.js → v115.js → v116.js → v117.js → v118.js → v119.js → phys/kit.js → phys/demos-motion.js → phys/p1-1d.js → v120.js → v121.js → v122.js → v123.js → v124.js → v125.js → v126.js → v127.js → v128.js → v129.js → v130.js → v131.js → v132.js → v133.js → v134.js → v135.js → v136.js → v137.js → v138.js → v139.js → v140.js → v141.js → v142.js → boot`. `boot135.js`, `boot137.js` and `boot222.js` load before the base script (see Launch safety).
   - Don't rewrite or reformat old layers inside `index.html`. Prefer small, targeted wrappers in the new file.
   - Set `FB.ver="bNN"`, and add a "What's new" entry with `NEWS.unshift({d, t:[…]})` when testers would notice the change.
   - **Bump `version.json` to `{"v":"bNN"}`** with every build. Since v42 the app fetches it (no-store) on open
@@ -509,6 +509,18 @@ Plan, decisions and status: `docs/REDESIGN_PLAN.md`.
   regression). `python tools/devices.py [--full]` (device matrix, 8 or 40 profiles, Chromium + WebKit when
   installed; failures-only report in tools/out/matrix/report.txt, screenshots + contact sheet index.html there;
   triaged items in tools/matrix_ignore.txt). GitHub Actions runs all of them on every push (`.github/workflows/check.yml`).
+- **Break-it tool (b222):** `python tools/breakit.py [rules|inputs|monkey]` (all three by default; CI runs it).
+  `rules`: ~70 attacks on `firestore.rules` in the Firestore emulator (demo project, never the live one; needs Node +
+  Java, `npm ci` in tools/breakit/ runs once); each `deny` must be refused, each `allow` control is something the app
+  really does. Add a line to tools/breakit/rules.test.mjs with every rules change. `inputs`: hostile data through
+  every way outside data gets in (friend cards, `#import=` links, progress codes, Author-tools lessons, wrong-shaped
+  saves, junk fill answers, the address bar), with a `window.__p` tripwire every payload calls; payloads fit the
+  30-char nick cap. `monkey [--full] [--seed S] [--steps N] [--only …]`: random taps/typing/rotate/offline/reload on the
+  device-matrix profiles in parallel (destructive buttons skipped); fails on page errors, blank screens, leaving the
+  app, or progress going down; replay a run with its seed. Report: tools/out/breakit/report.txt. Its local server is
+  serve.py with keep-alive (HTTP/1.0 ran Windows out of ports after hundreds of loads and scripts failed at random).
+  First run found: `ev` fields `sub br end v d` uncapped and `at lv n sc sec pass` untyped (quota abuse, capped in
+  firestore.rules, published by hand) and a wrong-typed save crashing every start (boot222.js repairs types).
 - Run `check.html` on the live site to test the real Firebase connection.
 - Report exactly what ran: mock tests, real Firebase, or a real phone. Never say something was tested or
   deployed unless it was.
