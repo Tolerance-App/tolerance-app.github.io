@@ -343,6 +343,8 @@ fixes). code shipped b143 (16 question fixes). ml shipped b144 (38 question fixe
 
 ## Phase 6 — Paywall (needs the wrapper + Apple account)
 
+Research (2026-12-07): `docs/PAYWALL_RESEARCH.md` covers benchmarks, patterns from the best paywalls, and Tolerance-specific ideas.
+
 **Rules:** must be in place the day the App Store build goes live. Never hides or deletes progress: a locked lesson
 still shows its stars/done state; anything finished stays reviewable.
 
@@ -382,6 +384,13 @@ keep it to one, and say it in a way that's true in every region.
       bypass it. Normal for this kind of app.
 
 ## Phase 7 — iOS wrapper (Capacitor) — Apple enrollment approved 2026-12-07
+
+**Status (2026-12-07, later):** first TestFlight upload worked: 1.0.0 (8), run 47887756379. What it took: (1) Apple-silicon
+runners (`macos-26`, `macos-15`) had no capacity in the daytime, so `ios.yml` takes a `runner` input and this run used
+`macos-15-intel` (Xcode 26.3). (2) A signed archive asks for a development profile, which needs a registered device, and
+forcing "Apple Distribution" conflicts with automatic signing, so the archive is built unsigned
+(`CODE_SIGNING_ALLOWED=NO`) and the export signs it for the App Store. Run: `gh workflow run ios -f version=1.0.0
+-f runner=macos-15-intel` (or the default `macos-26` when it's free). Next: Seth's phone pass on build 8.
 
 **Status (2026-12-07):** Apple approved the account. Not done yet: bundle ID, app record, API key and GitHub secrets.
 `gh secret list` is empty, so the last `ios` run (47751533222) compiled for the simulator and skipped the archive and
