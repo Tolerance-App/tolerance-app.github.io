@@ -144,5 +144,6 @@ support email on `about.html` (Seth picks the address); EU trader decision; iPad
 ## Status
 
 - [x] Build A pushed (b219) · CI compile: first run failed at the copy step (workflow order), fixed with Build B
-- [x] Build B pushed (b220) · CI compile
-- [ ] Step C screenshots sent to Seth
+- [x] Build B pushed (b228) · CI compile BUILD SUCCEEDED (run 47751533222, covers A; upload skipped: no secrets)
+- [ ] Step C screenshots sent to Seth for approval (`python tools/storeshots.py` → `design/store/shots/`, 8 at 1320×2868;
+  not committed until approved; the 6.3" 1206×2622 set is still to make)
