@@ -1,6 +1,6 @@
 # New first units: Electrical, Drawings and GD&T, Design review
 
-**Status (2026-12-06):** plan written by Opus. Chunks 1–3 to do. Mark each `✓ bNNN` when it ships.
+**Status (2026-12-06):** plan written by Opus. Chunk 1 shipped (b208); 2–3 to do. Mark each `✓ bNNN` when it ships.
 
 ## Why
 With pick-3, unit 1 of each picked course is the free one and most people's first impression
@@ -41,7 +41,7 @@ This is the **Lessons and cards** job. Other jobs hold Physics (`phys/*`), Tools
 
 ## Chunks
 
-### Chunk 1: Electrical → "Batteries and power" (`elec-power-1…4`, sub `elec`) — to do
+### Chunk 1: Electrical → "Batteries and power" (`elec-power-1…4`, sub `elec`) — ✓ b208
 Hook: every rocket, rover and drone team needs this, and nothing covers it (NEW_CONTENT item 15). Reuse ideas from
 `elec-circuits-3` (power and wire sizing) and the Motors and drives demos.
 | id | lv | title | core |
@@ -85,3 +85,10 @@ case-file voice of `case-bracket` and `review-types`.
 (Fill in as chunks ship: one REFERENCE note per unit like the b180 Gears note, NEW_CONTENT ✓ marks for items
 15/6/14 (partial for 14 and 6 if anything was left out), FIRST_LESSONS_AUDIT new rows and "decide" item 1 resolved
 for Electrical and Design review.)
+
+**b208 (Electrical).**
+- REFERENCE note: "b208 Batteries and power": `elec-power-1…4` (section Power, branch "Batteries and power", unit 1 of
+  Electrical via a `build` wrapper), demos `power208v` (illustrative discharge curve), `power208c`, `power208p`,
+  `power208r` (linear vs buck), `EQB.power`. Old Electrical lessons untouched.
+- NEW_CONTENT item 15: ✓ b208.
+- FIRST_LESSONS_AUDIT: add a row for `elec-power-1`; "decide" item 1 resolved for Electrical.
