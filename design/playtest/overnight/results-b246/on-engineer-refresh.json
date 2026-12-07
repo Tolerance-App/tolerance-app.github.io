@@ -1,0 +1,9 @@
+{"persona":"on-engineer-refresh","build":"b246","start":"--home Electrical","minutes_used":10,"actions":61,"words_read":1148,
+ "lessons_started":1,"lessons_finished":1,"questions":7,"correct_first_try":7,
+ "quit":{"did":false,"where":"Lesson complete (Volts, amp-hours and watt-hours)","why":"Finished the lesson; budget nominally used up around the demo"},
+ "issues":[
+ {"sev":"minor","kind":"slow","where":"Volts, amp-hours and watt-hours ideas 1-5","what":"Tap-anywhere reveals one line at a time (about 25 taps before the first question); slow for a fast reader","evidence":"idea 1: Volts, Ah, Wh each on a separate tap"},
+ {"sev":"minor","kind":"confusing","where":"Home screen, Electrical","what":"Opens scrolled to the bottom, Section 2 unit stacked above Unit 1, Start bubble near the Unit card","evidence":"tools/playtest_out/on-engineer-refresh/shot01.png"},
+ {"sev":"polish","kind":"feel","where":"Lesson complete","what":"XP bonuses and 'Within tolerance.' read a bit gamified for a 7-year engineer","evidence":"Lesson complete screen"}],
+ "delights":["Practical drone/pack framing with distractor explanations naming the series-cell mistake","Cell voltage demo with load slider shows I*R sag","Calculator Work it out chip prefilled with the givens","Lesson under 3 minutes"],
+ "app_errors":[],"nps":7}

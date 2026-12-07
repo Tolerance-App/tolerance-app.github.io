@@ -1,0 +1,11 @@
+{"persona":"on-demo-lover","build":"b246","start":"--home \"Physics 1 (algebra)\"","minutes_used":10,"actions":47,"words_read":2202,
+ "lessons_started":1,"lessons_finished":0,"questions":1,"correct_first_try":1,
+ "quit":{"did":false,"where":"projectile lesson idea 6 of 6 (Fill chip)","why":"10-minute budget used up"},
+ "issues":[
+ {"sev":"minor","kind":"bug","where":"Home, course picker sheet open","what":"browser back with the sheet open led to a blank page with no controls (may be a driver artifact)","evidence":"tools/playtest_out/on-demo-lover/shot03.png"},
+ {"sev":"minor","kind":"confusing","where":"Lab tab first open","what":"two stacked tip bubbles dim the list; each needs a tap; first tip says start with rocket nozzle, which is not a physics 1 model","evidence":"Models to play with: Start with the rocket nozzle"},
+ {"sev":"minor","kind":"layout","where":"Projectile model, compare on, 60 deg","what":"vx/vy labels and 30 deg label cramped near landing marker","evidence":"tools/playtest_out/on-demo-lover/shot03.png"},
+ {"sev":"polish","kind":"content","where":"Launched horizontally lesson idea 3 vs Lab models","what":"g = 9.8 in card, 9.81 in demo; range 23.0 m vs 22.9 m","evidence":"t = sqrt 2 x 20.0 / 9.8"},
+ {"sev":"polish","kind":"feel","where":"Lab model sliders","what":"sliders have no accessible name","evidence":"slider value=15 (min 2, max 30)"}],
+ "delights":["Instant slider response in rocket nozzle","Compare 90 - theta toggle shows equal ranges","Dropped vs thrown ball demo","PREDICT card with immediate feedback"],
+ "app_errors":[],"nps":8}

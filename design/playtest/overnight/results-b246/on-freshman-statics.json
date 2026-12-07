@@ -1,0 +1,11 @@
+{"persona":"on-freshman-statics","build":"b246","start":"--home Statics --done 1","minutes_used":9,"actions":29,"words_read":470,
+ "lessons_started":1,"lessons_finished":0,"questions":1,"correct_first_try":0,
+ "quit":{"did":false,"where":"Moment of a force, idea 5 of 6","why":"8-minute budget ran out before any graded question; no quit from frustration"},
+ "issues":[
+ {"sev":"major","kind":"bug","where":"Learn path, Moment of a force node","what":"First tap on the open lesson node did nothing (a 'Start' bubble was showing); only a second tap opened the lesson sheet","evidence":"tools/playtest_out/on-freshman-statics/shot01.png"},
+ {"sev":"major","kind":"confusing","where":"Moment of a force, idea 3 PREDICT after answering","what":"After the predict answer both buttons are disabled and no 'tap anywhere' hint or Continue shows; explanation only appears after tapping empty space","evidence":"shot03.png"},
+ {"sev":"minor","kind":"confusing","where":"idea 4 Varignon, word 'equals'","what":"Already-filled boxed word looks tappable, tapping does nothing, no hint to tap elsewhere to continue","evidence":"shot04.png"},
+ {"sev":"minor","kind":"content","where":"idea 4 M = x Fy - y Fx","what":"Component cross-product formula appears at idea 4 before the plain d method is practised; heavy for a 2/5 freshman","evidence":"M = x Fy − y Fx"},
+ {"sev":"minor","kind":"slow","where":"Moment of a force, ideas 1-5","what":"Many tap-anywhere reveals; about 25 taps with no graded question yet, hard to get exam-style practice quickly","evidence":"29 actions before first question"}],
+ "delights":["Prediction card with 0.20 vs 0.36 m is exactly the exam trap","Statics course matches class (moments, Varignon, FBD unit next)","Words in text are tied to a short fill interaction"],
+ "app_errors":[],"nps":6}

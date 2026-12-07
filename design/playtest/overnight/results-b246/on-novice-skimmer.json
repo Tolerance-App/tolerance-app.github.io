@@ -1,0 +1,11 @@
+{"persona":"on-novice-skimmer","build":"b246","start":"--fresh","minutes_used":4,"actions":16,"words_read":745,
+ "lessons_started":1,"lessons_finished":0,"questions":1,"correct_first_try":0,
+ "quit":{"did":false,"where":"SI units and prefixes, idea 3 of 4","why":"4-minute budget ran out (words plus taps), still in first lesson cards"},
+ "issues":[
+ {"sev":"major","kind":"confusing","where":"Teaser question after Pick 3 (rocket nozzle) explanation + demo","what":"After answering, a dense demo (4 shape pills, graph toggle, 3 sliders, Mach/exit pressure readouts, tiny model footnote) appears before Continue. A non-engineer has no idea what Mach, kPa log scale or expansion ratio mean; skimmer just scrolls to Continue.","evidence":"tools/playtest_out/on-novice-skimmer/shot02.png"},
+ {"sev":"major","kind":"slow","where":"Start of first lesson: SI units and prefixes","what":"Reaching the first real lesson took ~10 screens (identity, Pick 3, teaser, demo, Today tip, Start-here tip). Then lesson cards are mostly tap-to-reveal pieces, so 4 min ended before any practice question.","evidence":"12-16 actions to idea 3 of 4"},
+ {"sev":"minor","kind":"confusing","where":"Pick 3 courses","what":"'3 of 3' badge shows with three courses already ticked; 30+ courses listed. Long list is a wall of names for a novice, but pre-selection lets them just tap Continue.","evidence":"shot01.png"},
+ {"sev":"minor","kind":"content","where":"SI units idea 2 of 4","what":"Table of units/symbols (A, K, kg, 'kg·m/s2') with no picture; 'newton' tappable definition is unmarked at first.","evidence":"Other units are built from these. A newton is kg·m/s2."},
+ {"sev":"polish","kind":"layout","where":"Home, learn path","what":"Home opens scrolled to the bottom, showing 'End of Engineering Basics for now' first, which reads like the course is finished.","evidence":"Home screen text"}],
+ "delights":["Identity screen is 4 big plain choices","Pick 3 pre-selected sensibly and Continue is huge","Teaser with a picture, short answer explanation","Tip bubbles are short and say what to tap"],
+ "app_errors":[],"nps":5}

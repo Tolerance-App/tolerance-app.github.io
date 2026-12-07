@@ -1,0 +1,12 @@
+{"persona":"on-junior-mom","build":"b246","start":"--home \"Mechanics of materials\" --done 2","minutes_used":5,"actions":53,"words_read":1158,
+ "lessons_started":1,"lessons_finished":0,"questions":6,"correct_first_try":5,
+ "quit":{"did":true,"where":"Statically indeterminate bars, after question 6 of 10","why":"5-minute budget spent; lesson was mostly recap-level, with about 25 taps of card drip-feed before Q1"},
+ "issues":[
+  {"sev":"minor","kind":"boring","where":"Statically indeterminate bars Q1-Q3, Q5","what":"Early questions restate the card just read. Too easy for a junior who took the course.","evidence":"Q1 'Why can't statics alone find the forces...'"},
+  {"sev":"minor","kind":"slow","where":"cards 1-6","what":"Every card is drip-fed with 'Tap anywhere' then Continue, about 25 taps before the first question.","evidence":"53 actions for 6 questions"},
+  {"sev":"minor","kind":"confusing","where":"Q6 'What is the left wall's force?'","what":"No sign convention stated; 60 kN magnitude accepted, a junior would hesitate over -60.","evidence":"R_L = P x b/L = 90 x 800/1200 = 60 kN"},
+  {"sev":"polish","kind":"feel","where":"first lesson tap from Learn","what":"Beta role picker popped up over the lesson tap and swallowed it.","evidence":"'Welcome to the beta / Which describes you?'"},
+  {"sev":"polish","kind":"feel","where":"Q3/Q5 tip bubbles","what":"'See something off?' and 'Need to crunch numbers?' tips appear mid-question over the choices.","evidence":"Tap anywhere to close"}
+ ],
+ "delights":["Q4 follow-up probes a real misconception","Worked numbers correct and traceable","Wrong-answer why names the exact mistake"],
+ "app_errors":[],"nps":6}

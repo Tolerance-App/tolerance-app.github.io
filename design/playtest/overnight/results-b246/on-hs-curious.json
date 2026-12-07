@@ -1,0 +1,12 @@
+{"persona":"on-hs-curious","build":"b246","start":"--fresh","minutes_used":9,"actions":16,"words_read":789,
+ "lessons_started":1,"lessons_finished":0,"questions":1,"correct_first_try":1,
+ "quit":{"did":true,"where":"Engineering Basics > SI units and prefixes, idea 3 of 4 (prefix table)","why":"Budget used up, and the first lesson was a unit table, then a prefix table, then tap-through screens: felt like homework after the fun nozzle demo."},
+ "issues":[
+  {"sev":"major","kind":"boring","where":"SI units and prefixes ideas 1-3","what":"After a fun nozzle teaser with sliders, the first real lesson is plain text, a base-unit table and a prefix table with no interaction. A 16-year-old quits here.","evidence":"tools/playtest_out/on-hs-curious/shot04.png"},
+  {"sev":"minor","kind":"confusing","where":"Pick 3 courses, header '3 of 3'","what":"Shows '3 of 3' on a fresh screen with no visible selected courses; unclear if three are already chosen.","evidence":"Pick 3 courses 3 of 3"},
+  {"sev":"minor","kind":"layout","where":"Pick 3 courses","what":"Drawings and GD&T reported covered by something on top; the list is 30 long with a lot to scroll.","evidence":"controls list: covered by something on top"},
+  {"sev":"minor","kind":"confusing","where":"Learn path (first load)","what":"Path opens scrolled to the bottom under a 'Your day' tip; Unit 3 is at the top and Unit 1 at the bottom, so the first lesson is not obvious.","evidence":"Tap to continue 'Your day' tip"},
+  {"sev":"polish","kind":"feel","where":"Nozzle teaser","what":"Dense: answer feedback plus a lot of demo text and a long model-assumption footnote that a teen skips.","evidence":"tools/playtest_out/on-hs-curious/shot02.png"}
+ ],
+ "delights":["Rocket nozzle teaser: right answer, then four shape buttons and three sliders to play with","Quick onboarding: 3 taps to a question"],
+ "app_errors":[],"nps":5}

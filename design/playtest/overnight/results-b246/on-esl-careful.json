@@ -1,0 +1,12 @@
+{"persona":"on-esl-careful","build":"b246","start":"--fresh","minutes_used":12,"actions":32,"words_read":920,
+ "lessons_started":1,"lessons_finished":0,"questions":1,"correct_first_try":1,
+ "quit":{"did":true,"where":"Spur gears and their parts, idea 5 of 8","why":"12-minute budget used up (about 920 words plus 32 actions) before the first lesson's questions"},
+ "issues":[
+ {"sev":"minor","kind":"bug","where":"lesson Spur gears and their parts, idea 1, word 'teeth'","what":"Underlined 'teeth' looks tappable but three taps showed no definition; other defined words (pitch circle) did open one","evidence":"tools/playtest_out/on-esl-careful/shot04.png"},
+ {"sev":"minor","kind":"slow","where":"first run, Pick 3 courses then Mechanical Learn path","what":"About 20 actions and 450 words (incl. long nozzle demo notes) before the first lesson idea; Today-card tip then Start-here tip each need a tap","evidence":"shot02.png"},
+ {"sev":"minor","kind":"confusing","where":"teaser nozzle demo","what":"Dense model footnote (gamma, isentropic, Mach, kPa log scale) after a one-line question is heavy for a second-language reader","evidence":"Model: 1-D isentropic flow, γ = 1.20, chamber 3300 K ..."},
+ {"sev":"polish","kind":"feel","where":"Pick 3 courses","what":"Course list is 30+ rows with Drawings and GD&T partly hidden behind the Continue button; pre-selection of 3 works but reader may not know they can change it","evidence":"shot01.png"},
+ {"sev":"polish","kind":"content","where":"lesson idea 5","what":"'The two pitch circles just touch' is slightly idiomatic","evidence":"The two pitch circles just touch."}
+ ],
+ "delights":["Predict question now says 'Pick an answer to go on', so no stuck tap-anywhere","Short one-sentence cards with defined words and everyday analogy (rolling pins) suit slow literal reading","Teaser question text about the nozzle is plain and clear"],
+ "app_errors":[],"nps":7}

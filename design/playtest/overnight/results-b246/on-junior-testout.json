@@ -1,0 +1,12 @@
+{"persona":"on-junior-testout","build":"b246","start":"--home Mechanical","minutes_used":7,"actions":52,"words_read":1085,
+ "lessons_started":0,"lessons_finished":0,"questions":8,"correct_first_try":8,
+ "quit":{"did":true,"where":"Test out passed screen, Unit 1","why":"Budget used up after passing Unit 1 test out (2:06 in-app); did not start Unit 2 test out"},
+ "issues":[
+ {"sev":"minor","kind":"confusing","where":"Test out question header","what":"Test out questions are labelled 'Practice' with the lesson breadcrumb and show no 'question N of 8' progress, so it is unclear it is the test. Only the last one says 'Last one'.","evidence":"'Practice · Type your answer'"},
+ {"sev":"minor","kind":"layout","where":"Test out questions, tip bubbles","what":"Tips ('Need to crunch numbers?', 'See something off?') pop up mid-test.","evidence":"Got it / Tap anywhere to close"},
+ {"sev":"minor","kind":"bug","where":"Match question after feedback","what":"A definition card opened from a term in the feedback covers Continue; tapping the Continue spot does nothing until it is dismissed.","evidence":"Continue 'covered by something on top'"},
+ {"sev":"polish","kind":"content","where":"Test out passed screen","what":"Line 'Factor of safety: comfortable.' under the title is an odd flourish for a gears test; reads like a safety verdict.","evidence":"shot02.png"},
+ {"sev":"polish","kind":"content","where":"Test out rules sheet","what":"'Mostly typed answers' but only 4 of 8 were typed (3 match, 1 spot).","evidence":"sheet text"},
+ {"sev":"polish","kind":"layout","where":"Keypad","what":"The 'M' key sits beside the digits and is easy to hit by mistake (entry became '20M').","evidence":"text box currently '20M'"}],
+ "delights":["Test out button right on the unit header","Rules sheet states the rule clearly (7 of 8, no penalty, retry tomorrow)","Typed questions were fair and feedback named the slips","Passed in 2:06 and the unit was marked done"],
+ "app_errors":[],"nps":8}

@@ -1,0 +1,10 @@
+{"persona":"on-grad-controls","build":"b246","start":"--home Controls --done 3","minutes_used":6,"actions":30,"words_read":653,
+ "lessons_started":1,"lessons_finished":0,"questions":1,"correct_first_try":1,
+ "quit":{"did":false,"where":"Damping and overshoot, question 1 of 5","why":"time budget ran out, not a quit"},
+ "issues":[
+ {"sev":"minor","kind":"content","where":"Damping and overshoot idea 1","what":"'Damping ratio: how fast oscillation dies out' is loose; decay rate is zeta*wn, zeta alone sets overshoot. 'Many closed loops' has no dominant-pole caveat.","evidence":"zeta card text"},
+ {"sev":"minor","kind":"confusing","where":"Fill question 1 (overshoot at zeta 0.5)","what":"Control labelled 'Work it out 0.5' is unclear. A 'Need to crunch numbers?' tip bubble also appears over the keypad.","evidence":"controls list: 'Work it out 0.5'"},
+ {"sev":"minor","kind":"slow","where":"first screen","what":"Beta 'Which describes you?' sheet covers Home on first load and Done is below the fold.","evidence":"start screen"}
+ ],
+ "delights":["Formulas render properly with stated assumptions","All numbers checked are correct (16.3%, 4.6%, 2.9 s, 0.152% at zeta 0.9)","Predict card, Kp/Kd table and slider demo with live readouts"],
+ "app_errors":[],"nps":7}

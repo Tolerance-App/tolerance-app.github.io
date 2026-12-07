@@ -1,0 +1,12 @@
+{"persona":"on-novice-careful","build":"b246","start":"--fresh","minutes_used":12,"actions":52,"words_read":1383,
+ "lessons_started":1,"lessons_finished":0,"questions":7,"correct_first_try":2,
+ "quit":{"did":false,"where":"SI units and prefixes, question 5 (order lengths)","why":"time budget ran out (about 26 persona-minutes by the words+taps rule)"},
+ "issues":[
+ {"sev":"major","kind":"content","where":"First-run teaser, rocket nozzle result","what":"Feedback after the teaser dumps ~217 words plus 3 sliders, 4 shape pills, a graph and jargon (isentropic, expansion ratio, Mach, under-expanded, gamma) on a novice who just guessed wrong. Overwhelming before any lesson.","evidence":"tools/playtest_out/on-novice-careful/shot03.png"},
+ {"sev":"minor","kind":"confusing","where":"SI units and prefixes, try-it demo","what":"Demo jumps from prefixes to area/volume conversion with unexplained 1.00 x 10^6 cm3 notation; scientific notation never taught.","evidence":"shot05.png; text '1.00 × 10⁶ cm³'"},
+ {"sev":"minor","kind":"confusing","where":"Numeric keypad","what":"Keys k, M and x10^n are unexplained to a novice.","evidence":"keypad on 'How many metres are in 2.5 km?'"},
+ {"sev":"minor","kind":"confusing","where":"Continue button after wrong answer","what":"Label changes to quirky text ('The good part is above', 'Read the explanation first', 'Explanation first, then glory'); unclear if disabled, and on match nothing new is 'above'.","evidence":"match and fill wrong-answer screens"},
+ {"sev":"minor","kind":"layout","where":"Order question","what":"Chips start below the fold under the Check bar; needs scrolling and the list shifts after every tap.","evidence":"80 cm covered, 900 um below fold"},
+ {"sev":"polish","kind":"layout","where":"Lesson header breadcrumbs","what":"Truncated to 'Engineering Ba... > Units and num... > SI units and pref...'.","evidence":"shot04.png"}],
+ "delights":["Pick-3 screen preselected and clear, Engineering Basics free and not counted","Tap-anywhere cards with tables appearing piece by piece are easy to follow","Tip bubbles are short and well timed","Explanations name the specific mistake (dividing by 100 gives 3.5 m)","Order and match feedback gives the correct answer plus reasoning in metres"],
+ "app_errors":[],"nps":6}
