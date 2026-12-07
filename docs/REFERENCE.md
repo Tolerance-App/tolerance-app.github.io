@@ -414,6 +414,30 @@ Plan and checklist: `docs/UI_POLISH_PLAN.md`.
   `st.cur`, and is for the Phase 6 paywall. No fake waiting on the plan screen. If the app reloads mid-way, the user
   lands on the plain level screen.
 
+## Redesign round (b174–b180, 2026-12-06)
+Plan, decisions and status: `docs/REDESIGN_PLAN.md`.
+- **b174 home.** 3 tabs (Field calc | Learn | Lab); Practice and Friends live in the Today card `#day174`, which
+  slides down when `#curnode` is in view (IntersectionObserver) and folds to a pill; a manual fold sticks
+  (`DAY174.shut`). Soft stop: CSS `scroll-snap-type:y proximity` on `#curnode` only. Nodes 72×66. Touch hover fix for
+  the "Lab tab brighter" bug: `@media (hover:none)`.
+- **b175 card anchor.** A new reveal piece's bottom lands at `innerHeight − 132` (bottom mode) or its top at 28 %
+  (top mode, admin toggle in Settings, localStorage `tol_anchor175`). Scrolled up? The first tap refocuses, the next
+  reveals. A spacer exists only while revealing so `fit121`/card-check still see the real height.
+- **b176 first run and unlock model.** `who176` → `pick176` (exactly 3; `REC176` pre-ticks by who) → `intro177`
+  nozzle → `tour176` coach marks → first lesson → `goal176`. `st.ob176`: "tour" → "goal" → "done". Coach marks:
+  `coach176(steps,end)`; they end quietly when the view changes (b178). Unlock: `open176`/`lock176`/`paySheet176`.
+- **b177 nozzle lab.** `nzMount177`, quasi-1D isentropic, γ 1.2, 4 nozzle shapes, Summerfield separation at
+  pe/pa < 0.4; in the first run and as the Lab's featured card.
+- **b178 show-arounds.** First visit of Field calc, Lab, Practice, Friends and the first typed-number question
+  (calculator) runs a short tour once (`st.seen178`). `st.opens178` counts cold starts and returns after 15 min;
+  from 5 opens, unvisited tabs/buttons get an orange dot.
+- **b179 Test out.** `toutAsk179`/`toutGo179`; 8 questions, non-MC first, ≤2 MC, one from the unit's top level; 7/8
+  marks every lesson in the unit done (`st.tout179`), a fail locks that unit's test for 24 h (`st.toutF179`). Runs as
+  a practice session with `logged34` (no `ev` record, no rules change).
+- **b180 Gears.** `mech-gear-1…4` (branch "Gears") moved ahead of the first Mechanical lesson in `LS` by a build
+  wrapper, so Gears is Mechanical's unit 1. Demos `gears180p/s/h/x` draw true involute teeth (`gp180`); `EQB.gears`.
+  Existing Mechanical players see Gears as a new first unit (nothing of theirs changes; they can Test out).
+
 ## Testing
 
 - No test suite is checked in. What has worked: Playwright with Chrome (`/usr/bin/google-chrome` or the local

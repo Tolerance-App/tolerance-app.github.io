@@ -1,6 +1,6 @@
 # Redesign round: home, tabs, first run, paywall model, placement, card reveal, gears, nozzle lab
 
-**Status:** O1–O6 done (b174–b179). Next: O7 gears (v180), then O8 checks and the Sonnet handoff.
+**Status:** O1–O8 done (b174–b180), 2026-12-06. Next: Sonnet S1–S5 (prompt at the end of this file).
 
 ## Context
 Seth sent a large batch of design changes (2026-12-06). The aims:
@@ -250,6 +250,34 @@ Verify: eval passes and fails a test-out, and `progress_test.py`.
   - Regenerate CODEMAP, check NEWS wording for the round, update the LAUNCH_PLAN status lines, and remove the price survey (`pqAsk`) entry point.
   - LAUNCH_PLAN:344 already lists the price survey for removal. Confirm with Seth first, since that's a beta feature.
 - **S5: device matrix and playtests.** Run `devices.py --full` and the 4 playtest personas on the new first run. Report the findings to Seth without fixing anything big.
+
+## Paste-ready prompt for Sonnet (S1–S5)
+
+```
+Read CLAUDE.md, then docs/REDESIGN_PLAN.md ("Sonnet builds" and the Status line). Opus shipped O1–O7 (b174–b180).
+Do S1–S5 in order, one build file per shipped change (new-build skill), and commit+push each once its checks pass.
+
+S1 Engineering Basics course. New lessons with sub:"basics", subName "Engineering Basics", field "Start here",
+   levels 1–2, ids basics-<unit>-<n>. v176 already treats sub "basics" as always free, not a pick, and shows it as
+   "free, recommended" on the Pick 3 screen once it exists (BASICS176, REC176 in v176.js): check that it appears.
+   3 units x 4 lessons as listed in the plan. Use the lesson-cards skill and read docs/LEARNING_DESIGN.md first
+   (follow its current Guess/Fill ratios). Every lesson: a demo (reuse DEMOS or the v17 engine; demo-visual skill)
+   and at least one numeric fill question (the calculator show-around fires on the first one). Re-derive every
+   number in a comment. Run the content-checker agent on the whole course, then
+   python tools/check.py course "Engineering Basics", cards course "Engineering Basics", demolessons <ids>.
+   The "simple machines and gears" lesson links to Mechanical → Gears (mech-gear-1…4, v180.js).
+S2 Hover-guard sweep: wrap every :hover on a tappable element in @media (hover:hover) and (pointer:fine), the way
+   v174.js fixed .nav .tab (grep ':hover{' in index.html and v*.js). New build file; no other changes.
+S3 First-lesson audit → docs/FIRST_LESSONS_AUDIT.md: lesson 1 of each course (tree(sid)[0].units[0].ls[0]):
+   has a demo? has a numeric fill? hook score 1–10 with one line why. Append a numeric fill question at the END
+   of a lesson only where none exists (never insert mid-lesson). List everything else for Seth.
+S4 Docs: python tools/codemap.py; check this round's NEWS wording (v174–v180) reads well for testers; update the
+   LAUNCH_PLAN Status lines. Do NOT remove the price survey (pqAsk) until Seth says yes: ask him.
+S5 python tools/devices.py --full, then the playtester agent for all personas with --fresh. Report findings to
+   Seth; fix only small, clear bugs.
+
+Rules: never reset progress (CLAUDE.md "Progress"), never reorder questions, new ids only. Report exactly what ran.
+```
 
 ## Verification (end to end)
 - After each build: `python tools/sanity.py`, `python tools/progress_test.py`, `python tools/check.py all`, and `python tools/devices.py`.

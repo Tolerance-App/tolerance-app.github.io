@@ -20,7 +20,7 @@ try{const s=document.createElement("style");s.id="css178";s.textContent=`
 function seen178(k){try{return !!(st.seen178&&st.seen178[k])}catch(e){return true}}
 function mark178(k){try{if(!st.seen178||typeof st.seen178!="object")st.seen178={};if(!st.seen178[k]){st.seen178[k]=1;save()}}catch(e){}}
 function quiet178(){try{return st.ob176=="tour"||(typeof CO176!="undefined"&&CO176)||!!$("#scrim")||!!SS}catch(e){return true}}
-function tour178(k,steps,delay){if(seen178(k))return;setTimeout(()=>{if(seen178(k)||quiet178()&&k!="calc"&&k!="friends")return;
+function tour178(k,steps,delay,still){if(seen178(k))return;setTimeout(()=>{if(seen178(k)||quiet178()&&k!="calc"&&k!="friends")return;if(still&&!still())return;
  mark178(k);try{dots178()}catch(e){}try{coach176(steps)}catch(e){}},delay||450)}
 
 /* ---- 1. first visits ---- */
@@ -37,8 +37,9 @@ try{const _fs178=friendsSheet;friendsSheet=function(){const r=_fs178.apply(this,
 
 /* ---- 2. calculator, on the first typed-number question ---- */
 try{const _sq178=showQ;showQ=function(){const r=_sq178.apply(this,arguments);
- try{const x=SS&&SS.qs&&SS.qs[SS.i];if(!seen178("calc")&&x&&x.t=="fill"&&typeof x.a=="number"&&$("#tbtn")&&st.ob176!="tour")
-  tour178("calc",[{el:"#tbtn",t:"Your calculator",p:"Numbers to work out? Tap here for the calculator, the equations for this lesson and its cards.",cta:"Tap to continue"}],700)}catch(e){}return r}}catch(e){}
+ try{const x=SS&&SS.qs&&SS.qs[SS.i];if(!seen178("calc")&&!(st.tips&&st.tips.tools)&&x&&x.t=="fill"&&typeof x.a=="number"&&$("#tbtn")&&st.ob176!="tour")
+  {const q0=x;tour178("calc",[{el:"#tbtn",t:"Your calculator",p:"Numbers to work out? Tap here for the calculator, the equations for this lesson and its cards.",cta:"Tap to continue"}],700,
+   ()=>{try{const ok=SS&&SS.qs&&SS.qs[SS.i]===q0&&!!$("#tbtn")&&!(st.tips&&st.tips.tools)&&!$("#coach");if(ok){st.tips=st.tips||{};st.tips.tools=1}return ok}catch(e){return false}})}}catch(e){}return r}}catch(e){}
 
 /* ---- 3. opens and nudge dots ---- */
 let HID178=0;

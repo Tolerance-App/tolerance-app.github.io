@@ -298,14 +298,16 @@ fixes). code shipped b143 (16 question fixes). ml shipped b144 (38 question fixe
 **Rules:** must be in place the day the App Store build goes live. Never hides or deletes progress: a locked lesson
 still shows its stars/done state; anything finished stays reviewable.
 
-**Model**
-- Onboarding: "Pick up to 3 courses" → "Which one is your **main focus**?" The main-focus course is free in full.
-  Asking for a main focus is normal personalization (it also sets the Learn order), so it doesn't feel like
-  "choose your freebie". Other picks: first unit free, then the paywall.
-- Changing the main-focus course: allowed once every 30 days (stops hopping through all courses for free).
-- Field calculator, placement and the Lab demos inside free lessons: always free.
+**Model** (changed 2026-12-06, redesign round; see `docs/REDESIGN_PLAN.md`)
+- First run (b176): Who are you → **pick exactly 3 courses** → nozzle lab → home tour → first lesson. **Unit 1 of
+  each picked course is free**; Basics (`sub:'basics'`, Sonnet S1) is always free and doesn't count as a pick. No
+  course is free in full (replaces the old "main focus free in full"). `st.picks` is set once; `open176(l)` decides
+  (flag off, Basics, unit 1 of a pick, already done, or `st.prem===1`). Built behind `FLAG("paywall")`, still off.
+- Placement test is gone from onboarding (b179): everyone starts at lesson 1; each unit has a "Test out" (8
+  questions, 7 to pass).
+- Field calculator, Test out and the Lab demos inside free lessons: always free.
 - Where the paywall appears: (1) a soft, skippable offer right after the first lesson in onboarding (high-intent
-  moment; most conversions happen in onboarding); (2) a hard stop when opening unit 2 of a non-main course;
+  moment; most conversions happen in onboarding); (2) a hard stop when opening unit 2 of any course (or a course not picked);
   (3) Settings → Premium. Never mid-lesson.
 - Research note (RevenueCat 2026): hard paywalls convert ~5× better by day 35, but 1-year retention is about equal
   (27% vs 28%) and freemium keeps converting for weeks. Seth's free-course model is a sound middle; measure it.
