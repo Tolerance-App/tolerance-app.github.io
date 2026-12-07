@@ -1,6 +1,6 @@
 # Mechanics of materials course: plan for Sonnet
 
-**Status (2026-12-06):** plan written by Opus. Chunk 1 shipped (b213). Each chunk, when shipped, gets `✓ bNNN (date)`
+**Status (2026-12-06):** plan written by Opus. Chunks 1–2 shipped (b213, b217). Each chunk, when shipped, gets `✓ bNNN (date)`
 on its line in "Chunks" below.
 
 Why this course: `docs/NEW_CONTENT.md` item 2 (P0, score 9). It's the next core course after Statics (being built from
@@ -126,7 +126,7 @@ version.json, NEWS line for testers, TF48, codemap), commit and push, then this 
    course shows under Mechanical in the course list, in the Pick 3 grid and on Home with its colour and a sensible
    course icon (see how b191 gave Statics its icon), and that the Eqns tab lists `mo-ax`. Physics and Statics
    unchanged (`check.py course Statics` still clean).
-2. **Unit to.** `mom/demos-torsion.js` (mo-torsion, mo-twist, mo-power, mo-hollow), `mom/mo-to.js`.
+2. **Unit to.** ✓ b217 (2026-12-06) `mom/demos-torsion.js` (mo-torsion, mo-twist, mo-power, mo-hollow), `mom/mo-to.js`.
 3. **Unit be.** `mom/demos-bending.js` (mo-bend, mo-section, mo-shear, mo-composite), `mom/mo-be.js`. Check the
    section properties (I, S, Q, transformed-section neutral axis) against hand calcs for 2 sections in a comment.
 4. **Unit de.** `mom/demos-deflect.js` (mo-deflect, mo-superpose, mo-limits, mo-buckle), `mom/mo-de.js`. Check the
