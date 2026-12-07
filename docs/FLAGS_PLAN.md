@@ -1,8 +1,11 @@
 # Flags round (pulled 2026-12-06 from flags.html)
 
-**Status:** the redesign has pushed (O1–O8, S1–S5), so every track is unblocked. Sonnet's order and worktree rules are
-in docs/SCROLL_PLAN.md (worktree `C:\Users\sethi\code\tol-scroll`, branch `scroll-day`); those rules replace rules 1–3
-below. D7 is replaced by SCROLL_PLAN build S1. B1, B3 and Track C stay with Opus. Nothing built yet (2026-12-06).
+**Status (2026-12-06):** built and pushed: A1–A9, B2, B4, D1, D2, D4 (build numbers in docs/SCROLL_PLAN.md). D6 done by
+the day card; D7 replaced by b199. D3 and D5: mockups sent, waiting on Seth's pick. Left: B1, B3 and Track C (Opus),
+content items. "Fixed in bNN" has not been set on flags.html yet.
+
+B4 leftovers (not changed): other Numerical methods cards whose variable list order differs from the equation:
+numm-opt-1 card 2, numm-opt-3 card 3, numm-opt-4 card 4, numm-reg-1 cards 2 and 3, numm-fin-3 card 2.
 
 ## Context
 flags.html had 25 open items: 23 of Seth's flags (b134–b177) and 2 old price-survey replies (ignored). About a third are

@@ -1,6 +1,10 @@
 # Learn path scroll + Today card, then the flags queue (planned 2026-12-06 by Opus, built by Sonnet)
 
-**Status:** planned. Nothing built. Worktree `C:\Users\sethi\code\tol-scroll`, branch `scroll-day` (from origin/main b194).
+**Status (2026-12-06):** S1 shipped as b199. Queue shipped: A1 b200 · D1 b201 · A2+A3 b202 · D2 b203 · D4 b204 · A4 b206 ·
+A5 b207 · A6 b209 · A7 b211 · B4 b223 · A8 b226 · B2 `docs/MULTISTEP_AUDIT.md` · A9 b229. D6 checked: Practice and
+Friends are in the Today card at the top. **Waiting on Seth:** pick D3 (A side light / B corner glow + edge) and D5
+(A row and beaker fill / B liquid in the beaker). Unverified on a real phone: the scroll glide feel, and all of the above.
+S1 note: the card is 117 px, 135 px when the streak message shows (target was 120).
 
 ## Seth's request (2026-12-06)
 "The new UI with the friends card is too big when it is fully sized. It takes a bunch of force to pull down and hide
