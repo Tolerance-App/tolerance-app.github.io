@@ -507,6 +507,24 @@ Plan, decisions and status: `docs/REDESIGN_PLAN.md`.
 - **b205 gentler Gears cards** (docs/GEARS_PLAN.md). Targets for Gears: ≤2 new terms and ≤1 equation per card, bold = a
   defined term with a `gl89` entry. Figures `tooth205`/`invol205` (`FIG205` by card index); short screens (≤720 px) shrink them.
 
+## Refinement round (b252–b253)
+Plan and status: `docs/REFINE_PLAN.md`.
+- **b252 navigation (`v252.js`). The Today card is retired; do not bring it back without asking Seth.** `#day174`, its
+  Practice|Friends pill and v199's scroll glide/settle fought native scrolling and held five things on one screen.
+  Old layers are untouched: `day174HTML` returns "", `day174Wire` only calls `off199()` (no scroll listeners),
+  `day174Open` is a no-op. `--tb174` (top bar height) is now set by v252's `learn` wrapper for the sticky unit banner.
+- **Four tabs: Field calc, Learn, Practice, Lab.** `nav` is wrapped: Practice (`data-tab="practice"`, `onclick="practice(true)"`)
+  goes after Learn with the mistake-count badge (`miss174()`); Learn no longer lights on Practice. `practice(true)`
+  (tab) drops "Back to path" and "Continue your path" (#cont172); other callers (lesson flows) keep both.
+- **Flame and XP chips open `streakSheet()`.** v252 wraps it: the streak message from `msg174()` replaces the body line
+  when there is one, and a Friends row (`.fr252`, opens `friendsSheet()`) follows the goal buttons. XP chip gets
+  onclick/role/tabindex in a `shell` wrapper. Week strip, goal bar and `setGoal` are the old ones.
+- **Resume row (b141):** still sticky on Learn after a 15-minute return, and also the first row of Practice.
+- **Sections** (old Section button in the Today card) now live in the course menu (`subSheet`): a Sections row (`.sc252`).
+- **Show-arounds and dots:** `tour176` points at the flame, the Practice tab and the first lesson. `coachShow176` skips
+  any step whose target is missing (after trying its `before`); if none remain it ends and runs `end`. `dots178` adds the
+  orange dots to the Practice tab (key `practice`) and the flame (key `friends`).
+
 ## Motion (b234, 2026-12-07)
 Plan, audit, before/after list and the Phase 2 Sonnet prompt: `docs/MOTION_PLAN.md`.
 - **One spring.** CSS tokens in pairs: `var(--sp-t) var(--sp)` (170/21, default), `--sp-snap` (300/25, frequent and
