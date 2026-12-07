@@ -8,10 +8,17 @@
     "sync": "npm run copy && npx cap sync ios"
   },
   "dependencies": {
+    "@capacitor/browser": "^9.0.2",
     "@capacitor/core": "^9.1.0",
-    "@capacitor/ios": "^9.1.0"
+    "@capacitor/ios": "^9.1.0",
+    "@capacitor/preferences": "^9.0.2"
   },
   "devDependencies": {
-    "@capacitor/cli": "^9.1.0"
+    "@capacitor/cli": "^9.1.0",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/stix-two-text": "^5.3.1",
+    "katex": "^0.16.9",
+    "mathjs": "^15.2.0"
   }
 }

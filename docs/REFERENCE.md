@@ -172,6 +172,16 @@ Seth's top rule: **a new build must never reset anyone's progress.**
   suggest categories, and set "Fixed in bNN" after a fix ships. Ask Seth before marking another tester's flag
   won't-fix.
 
+## App layer (iOS wrapper, b219+; docs/APP_LAYER_PLAN.md)
+- Everything app-only is gated by `APP.native` (v219.js). The website must behave the same with or without these layers.
+- `APP.iap` is a build constant (false): `FLAG("paywall")` can't be turned on remotely in the app. `?flag=` ignored.
+- Hidden in the app: beta wording, `#fixes`/7-tap checklist, Home Screen guide, Google sign-in (4.8), Updates row,
+  version.json checks, service worker, question Skip. What's new restarts at "Version 1.0".
+- Fonts, KaTeX and mathjs come from `app/www/vendor/` (tools/build_app.py; needs `npm ci` in `app/`).
+- `tol3` is mirrored to Capacitor Preferences (`tol3_mirror`). A blank start merges the mirror back (mergeP28) and
+  reloads once. A blank copy never overwrites the mirror, and **account deletion must remove the mirror**.
+- Test with `python tools/check.py <mode> … --app` (fake Capacitor in tools/mockcap.js, serves app/www).
+
 ## Design decisions (don't undo without asking)
 
 - **Engineering Basics** (b181, `v181.js`): free starting course, sub `basics`, field "Start here" (first in

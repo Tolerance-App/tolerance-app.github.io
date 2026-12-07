@@ -383,6 +383,10 @@ archive + TestFlight upload once the four ASC secrets exist). Not run on a Mac y
 test. Store text draft: `docs/STORE_LISTING.md`. Next: the app layer (`APP.native`, cleanup, paywall hard-off,
 haptics, reminder, bundled fonts/libs, privacy.html app edits).
 
+**Status (2026-12-06, b219):** app shell on main (`APP.native`, paywall hard-off, cleanup list, Google button
+hidden, in-app browser, bundled fonts/libs, progress mirror, privacy.html). Haptics + reminder next. Not tried on a
+phone.
+
 **v1.0 (fast track):** wrapper, cleanup, haptics, one daily reminder, anonymous only. Native Google + Sign in
 with Apple move to v1.1 together with the paywall.
 

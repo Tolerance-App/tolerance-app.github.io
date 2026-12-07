@@ -7,8 +7,10 @@ import http.server, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 MOCK = os.path.join(HERE, "mockfb.js")
+if os.environ.get("TOL_APP"): ROOT = os.path.join(ROOT, "app", "www")  # check.py --app: serve the real app bundle
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8766
 class H(http.server.SimpleHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"  # keep-alive: 200+ scripts a page ran Windows out of ports (ERR_ADDRESS_IN_USE)
     def __init__(s, *a, **k): super().__init__(*a, directory=ROOT, **k)
     def end_headers(s):
         s.send_header("Cache-Control", "no-store"); super().end_headers()

@@ -9,3 +9,4 @@ h1{font-size:26px;margin:10px 0 2px}h2{font-size:18px;margin:28px 0 8px;color:va
 a{color:var(--acc)}.mut{color:var(--mut)}ul{padding-left:20px}li{margin:6px 0}
 .box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:10px;padding:12px 14px;margin:14px 0}
 .box p:first-child{margin-top:0}.box p:last-child{margin-bottom:0}
+.app .webonly{display:none}

@@ -14,6 +14,7 @@
 #   python tools/check.py cards aero2 | cards course Aerospace | cards all   -> cardCheck (reveal cards, 375 x 812)
 #   python tools/check.py cardshot aero2 1 3 out.png [light]   -> reveal card 1 after 3 taps (2x, 375 x 812);
 #        taps: a number, "end" (finished), or "g0"/"g1"… (tap to the Guess and answer that option)
+#   Any mode: --app runs the built iOS bundle (tools/build_app.py -> app/www) with a fake Capacitor (tools/mockcap.js).
 #   Any mode: --extra codex/cards/calc1.js[,more.js] loads staged scripts as the newest layer (before build()).
 # Exit code 1 if anything is reported, so it works as a pass/fail gate. Needs: pip install playwright (already here).
 import json, os, subprocess, sys, time
@@ -27,6 +28,10 @@ mode, args = sys.argv[1], sys.argv[2:]
 lo = "1x" in args  # 1x screenshot (~440 tokens vs ~1,500 at 2x): for shots only Claude looks at
 args = [a for a in args if a != "1x"]
 env = dict(os.environ)
+APPM = "--app" in args
+if APPM:
+    args.remove("--app"); env["TOL_APP"] = "1"
+    subprocess.run([sys.executable, os.path.join(HERE, "build_app.py")], check=True, stdout=subprocess.DEVNULL)
 if "--extra" in args:
     i = args.index("--extra"); env["TOL_EXTRA"] = args[i + 1]; del args[i:i + 2]
 srv = subprocess.Popen([sys.executable, os.path.join(HERE, "serve.py"), str(PORT)], env=env)
@@ -39,6 +44,7 @@ try:
         cardm = mode in ("cards", "cardshot")
         w = 375 if mode.startswith("demo") or cardm else 390
         pg = b.new_page(viewport={"width": w, "height": 812 if cardm else 844}, device_scale_factor=2 if mode in ("shot", "cardshot", "demoshot") and not lo else 1)
+        if APPM: pg.add_init_script(path=os.path.join(HERE, "mockcap.js"))
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(f"http://127.0.0.1:{PORT}/?b=test", wait_until="load")

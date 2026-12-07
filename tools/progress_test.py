@@ -13,6 +13,8 @@
 #   merge      tol3 = F, cloud holds another fixture G     -> nothing in F or G is lower (sync only adds)
 #   play       tol3 = F, finish one more lesson, reload    -> still nothing lower, and the new lesson is kept
 #   corrupt    tol3 = unreadable text                      -> app boots, the bad copy is kept in tol3_bad
+#   appmirror  iOS app (tools/mockcap.js): tol3 purged, native Preferences mirror holds F -> F comes back, with or
+#              without a cloud copy; deleting the account also removes the mirror, so it stays deleted
 # Both the local save and the cloud copy the app pushes afterwards are checked.
 # "Lower" = any key of done/best/blind lower or missing, xp lower, a day in days missing, a key of doneAt or miss missing.
 import json, os, shutil, subprocess, sys, tempfile, time, socket
@@ -45,19 +47,21 @@ def browser(p):
 
 BOOT_WAIT = "typeof LS!=='undefined'&&LS.length>0&&typeof st!=='undefined'"
 
-def page(b, port, local=None, cloud=None, raw=None):
+def page(b, port, local=None, cloud=None, raw=None, app=False, mirror=None):
     """New page with localStorage tol3 = local (dict) or raw (string), and the mock cloud progress doc = cloud."""
     ctx = b.new_context(viewport={"width": 390, "height": 844})
-    init = "(()=>{try{if(sessionStorage.getItem('pt_seeded'))return;sessionStorage.setItem('pt_seeded','1');localStorage.clear();"
+    init = "(()=>{try{if(location.protocol!='about:'&&!window.name.includes('pt_seeded')){window.name+=' pt_seeded';localStorage.clear();"
     if local is not None: init += f"localStorage.setItem('tol3',{json.dumps(json.dumps(local))});"
     if raw is not None: init += f"localStorage.setItem('tol3',{json.dumps(raw)});"
-    init += "}catch(e){}"
+    if mirror is not None: init += f"localStorage.setItem('mockprefs',{json.dumps(json.dumps({'tol3_mirror': json.dumps(mirror)}))});"
+    init += "}}catch(e){}"  # seed once; the mock cloud below is set again after every reload, like a real one
     if cloud is not None:
         doc = {"st": json.dumps(cloud), "ts": cloud.get("ts", int(time.time() * 1000))}  # the app stores st as a JSON string (v32)
         init += ("const PRE={%s:%s};let ms;Object.defineProperty(window,'MOCKSTORE',{configurable:true,get:()=>ms,set:v=>{Object.assign(v,PRE);ms=v}});"
                  % (json.dumps(f"data/users/{UID}/progress"), json.dumps(doc)))
     init += "})()"
     ctx.add_init_script(init)
+    if app: ctx.add_init_script(path=os.path.join(HERE, "mockcap.js"))
     pg = ctx.new_page()
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
@@ -186,6 +190,23 @@ def run():
                 if not (mid.get("done") or {}).get("mech-shear-1"): fails.append(f"{n}/play: finished lesson not recorded")
                 pg.reload(wait_until="load"); pg.wait_for_function(BOOT_WAIT, timeout=30000); pg.wait_for_timeout(2500)
                 check(f"{n}/play", {**F, "done": {**(F.get("done") or {}), **(mid.get("done") or {})}}, pg, errs); ctx.close()
+            # iOS app mirror (v204)
+            n, F = max(fx.items(), key=lambda kv: kv[1].get("xp") or 0)
+            noMiss = {k: v for k, v in F.items() if k != "miss"}
+            ctx, pg, errs = page(b, port, app=True, mirror=F); pg.wait_for_function(BOOT_WAIT); check(f"{n}/appmirror", noMiss, pg, errs); ctx.close()
+            others = [m for m in names if m != n]
+            G = dict(fx[others[0]]); G["ts"] = int(time.time() * 1000) + 30000
+            ctx, pg, errs = page(b, port, app=True, mirror=F, cloud=G); check(f"{n}/appmirror+cloud", union(noMiss, G), pg, errs); ctx.close()
+            ctx, pg, errs = page(b, port, app=True, local=F)
+            runs += 1
+            has_mirror = "()=>!!JSON.parse(localStorage.getItem('mockprefs')||'{}').tol3_mirror"
+            if not pg.evaluate(has_mirror): fails.append(f"{n}/appmirror: no mirror written for an existing save")
+            pg.evaluate("()=>{del136Ev=async()=>{};const P=Capacitor.Plugins.Preferences,r=P.remove;P.remove=a=>{window.name+=' mirror-removed';return r(a)};del136Sheet();document.querySelector('#del136in').value='DELETE';return del136Go()}")
+            pg.wait_for_timeout(4000)
+            if "mirror-removed" not in pg.evaluate("()=>window.name"): fails.append(f"{n}/appdelete: mirror not removed")
+            if (state(pg).get("xp") or 0) > 0: fails.append(f"{n}/appdelete: deleted progress came back")
+            fails.extend(f"{n}/appdelete: page error: {e[:160]}" for e in errs)
+            ctx.close()
             ctx, pg, errs = page(b, port, raw='{"done":{"mech1":3},"xp":40,')
             runs += 1
             if pg.evaluate("()=>localStorage.getItem('tol3_bad')") is None: fails.append("corrupt: unreadable tol3 not kept in tol3_bad")

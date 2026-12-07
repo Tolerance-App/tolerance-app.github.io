@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="legal.css"></head><body><main>
 <p><a href="./">‹ Back to Tolerance</a></p>
 <h1>Privacy policy</h1>
-<p class="mut">Effective December 3, 2026</p>
+<p class="mut">Effective December 6, 2026</p>
 
 <p>Tolerance is a learning app for engineering students and engineers, made by Seth Jacob, a student at the University of
-Colorado Boulder. It is in beta. This page lists everything the app keeps about you, where it goes, and how to delete it.
+Colorado Boulder. It runs as a website and as an iPhone app. This page lists everything the app keeps about you, where it goes, and how to delete it.
 The short version: no ads, no selling or sharing your data for marketing, no tracking cookies, and you don't need to give a
 name or email to use it.</p>
 
@@ -30,7 +30,9 @@ you were on, your screen size and theme.</li>
 and screen size) to the same place as feedback, at most a few a day.</li>
 <li><b>Your friend card, if you use Friends.</b> The nickname you choose, your streak, XP, the last day you studied and the
 title of today's lesson. Anyone you give your friend code to can see it.</li>
-<li><b>Google sign-in, only if you choose it.</b> Linking a Google account lets you keep progress across devices. Firebase
+<li><b>In the iPhone app, a second copy of your progress</b> in the app's own settings storage on the phone, so it
+survives if iOS clears the app's web storage. It stays on the phone (and in your phone backups).</li>
+<li><b>Google sign-in, on the website only, and only if you choose it.</b> Linking a Google account lets you keep progress across devices. Firebase
 then knows that Google account's email and name; Tolerance only shows them to you in Settings.</li>
 </ul>
 
@@ -41,12 +43,16 @@ then knows that Google account's email and name; Tolerance only shows them to yo
 <li>No tracking cookies. The app stores its own data in your browser's or phone's local storage so it works offline.</li>
 </ul>
 
+<h2>Reminders and haptics (iPhone app)</h2>
+<p>If you turn on the daily reminder, it is a local notification scheduled on your phone. Nothing is sent to a server to
+deliver it. Haptics (the small taps you feel) collect nothing.</p>
+
 <h2>Services the app uses</h2>
 <ul>
 <li><b>Google Firebase</b> (authentication and the Firestore database) stores the data above.</li>
-<li><b>GitHub Pages</b> hosts the app. Like any web host it sees your IP address when the app loads.</li>
-<li><b>Google Fonts and Cloudflare's cdnjs</b> serve a math font and the calculator and equation libraries. They see your
-IP address when those files load.</li>
+<li><b>GitHub Pages</b> hosts the website. Like any web host it sees your IP address when the site loads.</li>
+<li><b>Google Fonts and Cloudflare's cdnjs</b> (website only; the iPhone app carries these files itself) serve the fonts
+and the calculator and equation libraries. They see your IP address when those files load.</li>
 <li><b>Google Forms</b> is a backup way to send feedback if the in-app one can't connect; it opens only if you tap it.</li>
 </ul>
 
@@ -56,7 +62,7 @@ lesson stats, feedback and progress backups to fix bugs and improve lessons; nob
 your friend card. Data may be stored on Google's servers in the United States.</p>
 
 <h2>How long it's kept, and deleting it</h2>
-<p>Data is kept while the beta runs, unless you delete it. To delete everything, open <b>Settings → Delete my account and
+<p>Data is kept until you delete it. To delete everything, open <b>Settings → Delete my account and
 data</b>. That removes your progress and its backup, your lesson stats, your feedback and error reports, your friend card
 and your account, then clears the app on that device. It can't be undone. Copies on other phones or browsers stay there
 until you delete them there too.</p>
