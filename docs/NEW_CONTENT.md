@@ -81,6 +81,7 @@ Lesson ids and question positions are permanent, so "merge" means hide or re-hom
 ## P0: build next
 
 ### 1. Statics (new course, `sub: statics`) — score 9
+**Plan:** `docs/STATICS_PLAN.md` (6 units × 4 lessons, Sonnet chunks; started 2026-12-06).
 **Why:** the course sophomores fail most (the `behind-statics` persona exists for this), and the base for mechanics of
 materials, dynamics and every structure. Today: one "static equilibrium" lesson in Physics 1, one truss lesson in
 Civil, two beam lessons in Mechanical. No FBDs of rigid bodies, no supports, no frames, no centroids, no

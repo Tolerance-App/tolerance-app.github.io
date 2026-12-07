@@ -33,7 +33,9 @@
 var PH=(function(){
 const H=location.hostname,DEV=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(H)||/\.(localhost|test)$/.test(H);
 const COURSE={p1:{a:{sub:"phys1a",n:"Physics 1 (algebra)"},c:{sub:"phys1c",n:"Physics 1 (calculus)"}},
-              p2:{a:{sub:"phys2a",n:"Physics 2 (algebra)"},c:{sub:"phys2c",n:"Physics 2 (calculus)"}}};
+              p2:{a:{sub:"phys2a",n:"Physics 2 (algebra)"},c:{sub:"phys2c",n:"Physics 2 (calculus)"}},
+              /* b182: other new courses can use the loader too. One track ("a"), f = field, g = Eqns-tab group. Ids st-<unit>-<n>. */
+              st:{a:{sub:"statics",n:"Statics",f:"Mechanical",g:"Mechanics and structures"}}};
 const FIELD="Physics",errs=[],needs=[],units=[],CORE={};
 const err=s=>{errs.push(s);if(DEV)console.warn("PH: "+s)};
 
@@ -69,16 +71,16 @@ function unit(meta,ls){meta=meta||{};const C=COURSE[meta.course];
  if(!C){err("unit "+meta.branch+": unknown course "+meta.course);return}
  units.push({...meta,n:(ls||[]).length});
  if(meta.ready===false&&!DEV)return;
- Object.entries(meta.eqb||{}).forEach(([k,b])=>eqb(k,b[0],b[1]));
+ Object.entries(meta.eqb||{}).forEach(([k,b])=>eqb(k,b[0],b[1],C.a.g||C.a.f||FIELD));
  const core=CORE[meta.course+"|"+meta.branch]=CORE[meta.course+"|"+meta.branch]||[];
  (ls||[]).forEach(L=>{try{
-  const m=/^(p\d)([ac]?)-[a-z0-9]+-\d+$/.exec(L.id||"");
-  if(!m||m[1]!=meta.course){err(L.id+": id doesn't match p1-<unit>-<n> / p1c-… / p1a-… for course "+meta.course);return}
+  const m=/^(p\d|st)([ac]?)-[a-z0-9]+-\d+$/.exec(L.id||"");
+  if(!m||m[1]!=meta.course){err(L.id+": id doesn't match "+meta.course+"-<unit>-<n> (or p1c-…/p1a-…) for course "+meta.course);return}
   if(BUNDLE.some(b=>b.id==L.id)){err(L.id+": duplicate id");return}
-  const tr=m[2]?[m[2]]:(L.tracks||meta.tracks||["a","c"]),home=tr[0],rc=Array.isArray(L.rc)?L.rc:[];
+  const tr=m[2]?[m[2]]:(L.tracks||meta.tracks||Object.keys(C)),home=tr[0],rc=Array.isArray(L.rc)?L.rc:[];
   const cards=Array.isArray(L.cards)&&L.cards.length?L.cards:rc.map(txt);
   if(!cards.length)err(L.id+": no cards");
-  const o={id:L.id,sub:C[home].sub,subName:C[home].n,field:FIELD,section:meta.section,branch:meta.branch,lv:L.lv||1,title:L.title,
+  const o={id:L.id,sub:C[home].sub,subName:C[home].n,field:C[home].f||FIELD,section:meta.section,branch:meta.branch,lv:L.lv||1,title:L.title,
    req:(L.req||[]).slice(),cards,eqs:L.eqs||[],qs:L.qs||[],ph:{course:meta.course,tracks:tr}};
   if(rc.length){o.rc={};rc.forEach((s,i)=>{if(s)o.rc[i]=s})}
   if(L.demo)o.demo=L.demo;
@@ -94,7 +96,7 @@ function unit(meta,ls){meta=meta||{};const C=COURSE[meta.course];
 
 /* equation banks for the Eqns tab and solver, from a unit's meta: eqb:{"p1-kin":["Motion in a line",[[name, formula, legend], …]]}
    (registered only when the unit loads, so a hidden unit's equations stay hidden too) */
-function eqb(key,t,e){try{EQB[key]={t,e};e.forEach(([n,f,d])=>{if(!EQX[f]){const q=eqParse25(n,f,d);if(q)EQX[f]=q;else err("eqb "+key+": solver can't parse "+f)}});const g=EQG62.find(g=>g[0]=="Physics")||(EQG62.splice(0,0,["Physics",[]]),EQG62[0]);if(!g[1].includes(key))g[1].push(key)}catch(x){err("eqb "+key+": "+x.message)}}
+function eqb(key,t,e,grp){grp=grp||FIELD;try{EQB[key]={t,e};e.forEach(([n,f,d])=>{if(!EQX[f]){const q=eqParse25(n,f,d);if(q)EQX[f]=q;else err("eqb "+key+": solver can't parse "+f)}});const g=EQG62.find(g=>g[0]==grp)||(EQG62.splice(0,0,[grp,[]]),EQG62[0]);if(!g[1].includes(key))g[1].push(key)}catch(x){err("eqb "+key+": "+x.message)}}
 
 /* ---------- demo helpers ---------- */
 /* which track the learner is in right now: the course on screen (st.cur) */
@@ -166,7 +168,7 @@ return {unit,eqb,mode,play,reset,ctl,plot,frame,txt,T,Ln,Ar,f1,step,num,COL,DEV,
 
 /* field, colours, course picker order */
 try{if(!FIELD_ORDER.includes("Physics"))FIELD_ORDER.splice(Math.max(0,FIELD_ORDER.indexOf("Math")),0,"Physics")}catch(e){}
-try{Object.assign(SC,{phys1a:"#22D3EE",phys1c:"#A78BFA",phys2a:"#2DD4BF",phys2c:"#FB7185"})}catch(e){}
+try{Object.assign(SC,{phys1a:"#22D3EE",phys1c:"#A78BFA",phys2a:"#2DD4BF",phys2c:"#FB7185",statics:"#F59E0B"})}catch(e){}
 try{document.head.insertAdjacentHTML("beforeend",`<style>
 .ph-ctl{display:flex;gap:8px;margin-top:2px}.ph-ctl .pill{color:var(--tx)}.ph-ctl .ph-play{min-width:78px}.ph-ctl .ph-play.on{background:var(--blue);border-color:var(--blue);color:#fff}
 </style>`)}catch(e){}

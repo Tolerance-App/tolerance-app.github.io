@@ -86,7 +86,7 @@ What the loader fixes compared with older content (see the comment at the top of
 - `PH.errs` lists loader problems (bad id, duplicate, no cards, bad equation); `PH.needs` lists open figure requests.
   Both must be empty before a unit is marked ready.
 
-If this works well, the same loader can carry other new courses (it only needs a course table entry).
+The same loader carries other new courses (a course table entry in `COURSE`, optional `f` field and `g` Eqns group). First one: Statics (`st`, `docs/STATICS_PLAN.md`).
 
 ## Lesson ids (permanent)
 
