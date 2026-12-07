@@ -41,12 +41,12 @@ Guess or Fill. Progress tracker: `docs/CARD_CONVERSION.md`. Renderer, format and
   sub/superscripts, `√{…}` radical with a bar (b106: the bar clears superscripts, so `√{a^2 + b^2}` is fine). Table
   headers and formula labels are uppercased: put symbols there as `$ρ$` so they keep their case. Never stack scripts two deep: `exp(Δv / v_e)`. Write `vars` symbols,
   `eq`, `f`, `v`, `u` in this syntax; they render serif.
-- **Guess:** at most one, on about a third of cards, `at ≥ 1` (never the first piece), placed right before the piece
+- **Guess:** at most one, on about a quarter of cards, `at ≥ 1` (never the first piece), placed right before the piece
   that answers it, and that piece states the answer as a relation (highlighted table cell, `rel` line, takeaway).
   2 or 3 short options, exactly one correct; each `why` names the mistake behind that option.
-- **Fill:** at most one, on about a third of cards, only a relation word or short phrase ("more than twice",
+- **Fill:** at most one, on 50–60% of cards (only where a good word exists; `tools/fillpick.py` scores them), only a relation word or short phrase ("more than twice",
   "exponentially", "subsonic"), never a number, symbol or formula, and the piece that gives it away comes after.
-  A card has a Guess or a Fill, not both; about half the cards have neither.
+  A card has a Guess or a Fill, not both; the rest have neither. Check fluency with `python tools/fluency.py`.
 - **Catalogue (short):** Legend → formula (vars → eq with cap → meaning, Fill → rearranged eq) · Worked example (giv →
   one step per piece, fin last → closing note; no interaction) · Scaling table (what's fixed → Guess → tbl → ∝ line) ·
   Rule in words → formula (p with Fill → eq → second eq with vars → vt) · Process chain (p → chain → why → vt) ·

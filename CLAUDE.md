@@ -73,6 +73,9 @@ accent, monospace numbers. Never lock scrolling with `body{position:fixed}` (bre
   It can't see canvas/SVG drawings, overlaps, colour or spacing, so **visual work always gets a real screenshot
   before "done"** (2× when fine detail matters, e.g. small demo labels; `1x` otherwise, ~440 vs ~1,500 tokens).
   Keep 2× for shots sent to Seth. Saving tokens must never mean missing bugs.
+- Card reading audits (read-only, from `content-export/`): `python tools/fluency.py course <sub>` ranks cards that read
+  badly in tap order; `python tools/fillpick.py course <sub>` picks the Fill word per card or says there's none
+  (LEARNING_DESIGN → "Auditing cards").
 - Persona playtests: "playtest <persona>" runs the `playtester` agent (`design/playtest/README.md`).
 - `python tools/sanity.py` (static: secrets, wiring, version.json), `python tools/progress_test.py` (old saves never
   shrink), `python tools/devices.py [--full]` (device matrix, failures-only report in `tools/out/matrix/report.txt`).

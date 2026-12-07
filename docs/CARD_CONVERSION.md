@@ -66,8 +66,8 @@ Steps:
    (`go:["lesson","<first lesson id>"]`), a one-line `NEWS` entry. Cards only: `rc98(id, ci, spec)` calls; never
    touch `cards`, `qs`, ids or question order.
 3. **Convert every card** of every lesson in the course (lesson-cards skill: catalogue, Guess/Fill rules, rewriting
-   notes in `docs/LEARNING_DESIGN.md`). Re-derive every number in a comment above the card. About a third of cards
-   get a Guess, a third a Fill, the rest neither; never both on one card.
+   notes in `docs/LEARNING_DESIGN.md`). Re-derive every number in a comment above the card. About a quarter of cards
+   get a Guess, 50–60% a Fill (where a good word exists), the rest neither; never both on one card.
 4. **Checks**, all clean: `python tools/check.py cards course "<Name>"`, `python tools/check.py course "<Name>"`,
    `python tools/check.py demolessons <the course's lesson ids>`, `python tools/check.py eval "FB.ver"`.
 5. **Review.** Screenshot every card finished (`cardshot <id> <ci> end <scratchpad>/x.png`) and every Guess open

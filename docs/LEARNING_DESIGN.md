@@ -41,8 +41,9 @@ symbols and units inside the sentences, and without a figure the rest of the scr
 3. **Math font: upright serif** (STIX Two Text upright). The math-italic/cursive look was hard to
    read. Text stays sans; serif is for math only. Seth wants a reading-font setting later so
    engineers can pick what they're used to (Sans, Mono, Serif); keep fonts behind a token.
-4. **Guess and Fill, used sparingly.** At most one per card, and about half the cards get none (the
-   mockup: 3 Guess, 3 Fill, 3 with nothing). Both work on **relations**: faster/slower,
+4. **Guess and Fill.** At most one per card. Target (Seth, 2026-12-06): a Fill on 50–60% of cards, a Guess on
+   about a quarter, never both, the rest none; a card with no good relation word gets no Fill (`tools/fillpick.py`). The
+   first mockup had 3 Guess, 3 Fill, 3 with nothing. Both work on **relations**: faster/slower,
    higher/lower, more/less, halves/quarter/eighth, true/false. Not on variables or symbol names,
    unless one is really needed, and then late in the card. Pick by the answer's shape:
    - **Guess** when there are only a few possible answers. Ask it *before* the piece that answers
@@ -108,6 +109,34 @@ the same problems will turn up across the content:
 - Value panels read label → condition → value; don't let the label read as a broken sentence
   ("Every key collides / O(n) / a lookup can take" became "Worst case / every key in one bucket / O(n)").
 
+## Auditing cards: fluency and Fill picks (2026-12-06)
+
+Two read-only tools read each card in tap order (Guess before its piece, a Fill shown blank and then filled),
+from `content-export/` (run `python tools/check.py export` first). Shared reader: `tools/cardread.py`. Both take
+`all | course <sub> | <lessonId> …` and write `tools/out/<tool>/report.md` (worst first) plus `report.json`.
+Setup: torch + transformers, `python -m pip install language_tool_python` (needs Java); GPT-2, RoBERTa and
+LanguageTool (~1 GB together) download on first run. A course takes about a minute; `all` about 8 minutes.
+Full-catalogue run (b180): Fill on 459 of 1,887 cards (24%); taking every keep/swap/add gets 555 (29%); 513 cards
+have a Guess, so 73% is the ceiling. The 787 "none" cards need rewording to give them a relation word, which is
+how to reach the 50–60% target.
+
+- `python tools/fluency.py …` ranks cards that read badly: odd word order (GPT-2 surprised by a common word,
+  given everything already on the card), dense sentences, grammar (LanguageTool, local; spelling and style off),
+  sentences over 25 words, 4+ math chips in one sentence, a first piece that opens on "This/It", a Fill already on
+  screen when its blank opens, a Guess whose right option is already shown. A triage list for a person or agent to
+  reword, not a verdict. Machine elements trial: 154 cards, 15 flagged, most worth a look.
+- `python tools/fillpick.py …` picks the relation word to blank on each card, or says there's none. RoBERTa sees
+  only what's on screen when the blank opens. A good blank is in a slot that calls for a relation (the model
+  weighs faster vs slower), isn't too obvious (model probability ≤ 0.6), isn't already on screen and doesn't start
+  its piece. Change, comparison and scaling words (faster, halves, rises, less X) rank above state words (same,
+  constant, parallel), and state words count only as the predicate ("stays constant", not "constant density").
+  Keep-biased: an existing Fill stays unless it's too obvious, a giveaway, or a non-relation word with a clearly
+  better relation on the card. Actions: keep, swap, drop, add, none (no good word), guess (card has a Guess).
+  `letters` is a hint for partial-word reveal (FLAGS_PLAN B3).
+- Workflow: run both on a course, reword the flagged cards (rewording can open up a good relation word for a
+  Fill), take the picker's adds and swaps after reading them, re-export, rerun, then the normal card checks.
+  Changes ship as a new build of `rc98` entries; ids and question order never change.
+
 ## What the research says
 
 | Finding | What it means for cards | Source |
@@ -132,7 +161,7 @@ primary source before quoting an effect size.
 - **Order.** Symbols before the formula. Givens before steps. The fact a Guess asks about comes
   right after the Guess.
 - **Guess (prediction).**
-  - At most one per card, on roughly a third of cards. 2–3 short options, exactly one correct; two
+  - At most one per card, on about a quarter of cards. 2–3 short options, exactly one correct; two
     options sit side by side.
   - Each option's `why` names the specific mistake behind it (same rule as question `why`s).
   - Feedback: show the chosen option and the correct one only; drop the others.
@@ -146,7 +175,8 @@ primary source before quoting an effect size.
     "If it's asking a question why is it hiding the variables"). Only a card that would not fit folds them into one
     bar ("The card so far · N pieces · tap to look back").
 - **Fill (word blank).**
-  - One per card, on roughly a third of cards. Only a relation word or short phrase.
+  - One per card, on 50–60% of cards (was a third; Seth, 2026-12-06). Only a relation word or short phrase, and
+    only where a good one exists: `python tools/fillpick.py` scores candidates and says when to skip.
   - The gap is the hidden word's width. Tap the gap, or tap anywhere, to fill it; never skipped unseen.
 - **Keep it quick.** A card with its pieces, its Guess and the feedback must fit 375 × 812 without
   scrolling, including the Continue button once it appears.
