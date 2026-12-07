@@ -13,7 +13,8 @@
 # role, or App Manager with "Access to Cloud Managed Distribution Certificate" turned on.
 # The archive is built unsigned and the export signs it for App Store distribution: a signed archive uses a development
 # profile, which needs a registered device, and forcing "Apple Distribution" conflicts with automatic signing (2026-12-07).
-# Apple has required Xcode 26+ for uploads since 2026-04-28; the newest non-beta Xcode 26 on the runner is picked.
+# The newest non-beta Xcode on the runner is picked. Apple requires Xcode 26+ now and Xcode 27 (iOS 27 SDK) from April
+# 2027 (ITMS-90725 warning on build 8, 2026-12-07); macos-15-intel only has Xcode 26, so prefer macos-26.
 name: ios
 on:
   workflow_dispatch:
@@ -44,9 +45,12 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: app/package-lock.json
-      - name: Pick Xcode 26
+      - name: Pick the newest Xcode
         run: |
-          X=$(ls -d /Applications/Xcode_26*.app | grep -vi beta | sort -V | tail -1)
+          ls -d /Applications/Xcode_*.app
+          X=$(ls -d /Applications/Xcode_2[6-9]*.app /Applications/Xcode_[3-9]*.app 2>/dev/null | grep -vi beta | sort -V | tail -1 || true)
+          [ -n "$X" ] || { echo "::error::No Xcode 26+ on this runner"; exit 1; }
+          case "$X" in *Xcode_26*) echo "::warning::$X is older than Xcode 27; Apple refuses iOS 26 SDK uploads from April 2027 (use runner macos-26)";; esac
           echo "Using $X"; sudo xcode-select -s "$X"; xcodebuild -version
       - name: Copy web files and sync Capacitor
         working-directory: app
