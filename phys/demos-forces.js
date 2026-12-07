@@ -61,18 +61,19 @@ function push(cfg){const TT=6;
 /* ---------- ph-fbd ---------- */
 function fbd(cfg){return {t:cfg.title,hint:cfg.hint,
  ui:()=>slider("m","Mass m",1,10,.5,cfg.m)+slider("F","Applied force F",0,100,2,cfg.F)+slider("th","Angle θ (+ pulls up, − pushes down)",-60,60,5,cfg.th),
- ro:()=>rof([["Weight mg","w"],["Normal force N","n"],["Net force (sideways)","fn"],["Acceleration","a"]]),
+ ro:()=>rof([["Weight mg","w"],["Normal force N","n"],["Net force (sideways)","fn"],["Acceleration (sideways)","a"]]),
  run(v){const W=v.m*g,Fy=v.F*Math.sin(v.th*deg),Fx=v.F*Math.cos(v.th*deg),N=Math.max(0,W-Fy),lift=Fy>W;
   const k=64/Math.max(30,W+Math.abs(Fy),v.F,W);/* px per N, shared by both panels */
   let s=T(4,12,"The box on a frictionless floor",{a:"start",fs:10,c:"var(--mu)",w:700})+T(296,12,"Free-body diagram",{a:"end",fs:10,c:"var(--mu)",w:700});
   /* picture */
-  const FY=150,bw=46,bh=34,bx=72-bw/2,by=FY-bh;s+=Ln(8,FY,146,FY,"var(--mu)",2);for(let x=12;x<146;x+=10)s+=Ln(x,FY,x-6,FY+6,"var(--mu)",1);
+  const FY=150,bw=46,bh=34,bx=72-bw/2,by=FY-17-bh-(lift?10:0);/* the box sits on a scale; it leaves it when N reaches 0 */s+=Ln(8,FY,146,FY,"var(--mu)",2);for(let x=12;x<146;x+=10)s+=Ln(x,FY,x-6,FY+6,"var(--mu)",1);
+  s+=`<g stroke="none"><rect x="${72-33}" y="${FY-17}" width="66" height="3" rx="1.5" style="fill:var(--mu)"/><rect x="${72-28}" y="${FY-14}" width="56" height="14" rx="3" style="fill:var(--s3)"/></g>`+T(72,FY-3.5,fx(N)+" N",{fs:10,mono:1,w:700,c:lift?"var(--orange)":"var(--ok)"});
   s+=box(bx,by,bw,bh);
   /* rope or pole from the box toward the force direction (pull up = rope from right side, push down = pole from upper left) */
   const ang=v.th,ax0=v.th>=0?bx+bw:bx,ay0=v.th>=0?by+bh/2:by;
   if(v.F>0){if(v.th>=0)s+=Ln(ax0,ay0,ax0+40*Math.cos(ang*deg),ay0-40*Math.sin(ang*deg),"var(--mu)",1.6);
    else s+=Ln(ax0-34*Math.cos(ang*deg),ay0+34*Math.sin(ang*deg),ax0,ay0,"var(--mu)",3)}
-  s+=T(72,FY+18,lift?"it lifts off: N = 0":"",{fs:10,c:"var(--orange)",w:700});
+  s+=T(72,FY+19,lift?"lifted off the scale":"scale: apparent weight",{fs:10,c:lift?"var(--orange)":"var(--mu)",w:700})+T(72,FY+32,"true weight "+fx(W)+" N",{fs:10,c:"var(--mu)"});
   /* FBD: dot at (222, 92) */
   const cx=222,cy=112;s+=Ln(160,22,160,196,"var(--line)",1);
   s+=`<circle cx="${cx}" cy="${cy}" r="5" style="fill:currentColor;stroke:none"/>`;
@@ -125,7 +126,7 @@ Object.assign(DEMOS,{
  "ph-push":push({title:"Force makes acceleration",p:0,F:10,m:4,
   hint:"Double the push: the v–t line gets twice as steep. Double the mass: half as steep. Set the push to last 2 s and play: once the push stops, the cart doesn't slow down. It keeps the velocity it reached."}),
  "ph-fbd":fbd({title:"Forces on one box",m:5,F:40,th:30,
-  hint:"Pull upward at an angle: the normal force drops below mg, because the rope holds up part of the box. Push down at an angle: the normal force grows. Only the forces on the box go in its diagram, and there's no \"force of motion\"."}),
+  hint:"Pull upward at an angle: the normal force drops below mg, because the rope holds up part of the box, and the scale under it reads less. Pull hard enough and the box lifts off: the scale reads zero. Push down at an angle: the normal force grows. Only the forces on the box go in its diagram, and there's no \"force of motion\"."}),
  "ph-pair":pair({title:"Equal and opposite",m1:80,m2:40,F:200,
   hint:"Play it. During the push, both arrows are the same length: each skater pushes the other exactly as hard. The lighter skater gets the bigger acceleration (a = F/m) and glides away faster."}),
  "ph-elevator":elev({title:"What does the scale read?",a:0,v:0,
