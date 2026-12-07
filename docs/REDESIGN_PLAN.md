@@ -1,6 +1,6 @@
 # Redesign round: home, tabs, first run, paywall model, placement, card reveal, gears, nozzle lab
 
-**Status:** O1 done (b174). Next: O2 card reveal anchor.
+**Status:** O1–O4 done (b174–b177). Next: O5 tours (v178), O6 Test out (v179), O7 gears (v180).
 
 ## Context
 Seth sent a large batch of design changes (2026-12-06). The aims:
