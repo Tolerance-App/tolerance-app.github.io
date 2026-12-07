@@ -56,7 +56,7 @@ GOTO_Q = r"""async(key)=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const [id
  for(let i=0;i<40&&SS&&SS.qs&&SS.qs[SS.i]&&SS.qs[SS.i].key!=key;i++){feedback(true,'',2);nextQ();await W(30)}
  return !!(SS&&SS.qs&&SS.qs[SS.i]&&SS.qs[SS.i].key==key)}"""
 SETUP = r"""()=>{try{st.welcomed=typeof WLLOC!='undefined'?WLLOC:1}catch(e){st.welcomed=1}
- st.subj=['mech','elec','aero','calc1','dig'];st.cur='mech';st.who='skip';try{st.seenNews=NEWS[0].d}catch(e){}st.oneday=0;st.placed=1;['mech1','mech2'].forEach(id=>st.done[id]=Math.max(st.done[id]||0,3));save();SS=null;closeSheet&&closeSheet()}"""
+ st.subj=['mech','elec','aero','calc1','dig'];st.cur='mech';st.who='skip';try{st.seenNews=NEWS[0].d}catch(e){}st.oneday=0;st.placed=1;st.ob176='done';st.seen178={field:1,lab:1,practice:1,friends:1,calc:1};['mech1','mech2'].forEach(id=>st.done[id]=Math.max(st.done[id]||0,3));save();SS=null;closeSheet&&closeSheet()}"""
 SCREENS = [
  ("welcome", None),  # the fresh first-run screen, before SETUP
  ("onboard", "()=>{const s=st.subj;st.subj=[];onboard();st.subj=s;return true}"),
