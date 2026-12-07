@@ -137,6 +137,8 @@ swaps ~2 in 3, so read each one):
 - Code, CS, ML, Vocabulary, Basics, Plain, b196: 62 cards; Fill 29/28/33/32/31/29% → 54/55/51/46/53/43%. The picker
   found few words in these courses (Code: 2 adds), so most Fills were hand-picked. Vocabulary and Plain stay under 50%:
   their quote cards ("how it sounds at work") stay without blanks, and the rest are term definitions or scene openers.
+- Calc 1, Calc 2, Calc 3, b197: 100 cards; Fill 31/19/25% → 53/52/51%. Eight new blanks were dropped on the rerun
+  because the rest of their sentence gave them away (p > 0.85, e.g. "negative on the left … positive on the right").
 
 - `python tools/fluency.py …` ranks cards that read badly: odd word order (GPT-2 surprised by a common word,
   given everything already on the card), dense sentences, grammar (LanguageTool, local; spelling and style off),
