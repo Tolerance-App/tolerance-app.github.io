@@ -134,6 +134,9 @@ swaps ~2 in 3, so read each one):
   the finished card under Continue (always rerun `check.py cards` after adding blanks).
 - Diff eq, Linear algebra, Numerical methods, b195: 90 cards; Fill 31/25/13% → 53/53/38%. Numerical methods is about
   40 exam code drills (code blocks, "Write it on paper first") with no relation sentence, so it stays below 50%.
+- Code, CS, ML, Vocabulary, Basics, Plain, b196: 62 cards; Fill 29/28/33/32/31/29% → 54/55/51/46/53/43%. The picker
+  found few words in these courses (Code: 2 adds), so most Fills were hand-picked. Vocabulary and Plain stay under 50%:
+  their quote cards ("how it sounds at work") stay without blanks, and the rest are term definitions or scene openers.
 
 - `python tools/fluency.py …` ranks cards that read badly: odd word order (GPT-2 surprised by a common word,
   given everything already on the card), dense sentences, grammar (LanguageTool, local; spelling and style off),
