@@ -134,7 +134,7 @@ version.json, NEWS line for testers, TF48, codemap), commit and push, then this 
    Remove nothing from Physics.
 2. ✓ b215 (2026-12-06) **Unit eq.** `statics/demos-supports.js` (st-supports, st-fbd, st-twoforce) and `statics/demos-beam.js` with
    st-beam (write the beam code so unit vm can extend it). `statics/st-eq.js`.
-3. **Unit tr.** `statics/demos-truss.js` with the general truss solver (st-truss + cut variant, st-frame, st-pliers).
+3. ✓ b218 (2026-12-06) **Unit tr.** `statics/demos-truss.js` with the general truss solver (st-truss + cut variant, st-frame, st-pliers).
    Test the solver against two hand-solved trusses in a comment. `statics/st-tr.js`.
 4. **Unit dl.** `statics/demos-areas.js` (st-distload, st-centroid, st-inertia, st-gate). `statics/st-dl.js`.
 5. **Unit vm.** Extend `statics/demos-beam.js` (st-cut, st-vm with point/uniform/cantilever/overhang presets).
