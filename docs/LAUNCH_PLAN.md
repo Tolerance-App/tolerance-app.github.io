@@ -259,6 +259,10 @@ which apps you open every day and enjoy using.
 
 ## Phase 5 — Apply the redesign
 
+**Status:** the 2026-12-06 redesign round (`docs/REDESIGN_PLAN.md`) shipped in b174–b184: home, 3 tabs, first run,
+pick-3 model (flag off), Test out, nozzle lab, gears, Basics course, hover guard. The boxes below (tokens layer,
+native-feel tests, `newHome` flag) are not done as written.
+
 - [ ] Tokens layer first (CSS variables), then screen by screen: Home → Learn path → lesson cards → questions →
       Field calc → Lab → Settings. One build per screen group, each through staging.
 - [ ] Native-feel tests from round 2 (each pass/fail in the matrix or on a phone): swipe-back follows the thumb,
@@ -401,7 +405,7 @@ maintenance cost, not a review risk, so cleanup waits until after launch and the
       (`index.html:3963`, `:4110`), and the `version.json` reload (harmless when bundled, but dead).
 - [ ] **No "beta" in the store build** (guideline 2.2): "Welcome to the beta", "Beta feedback", the tester-type
       sheet, "Beta · bNN" in What's new (`index.html:2424–2522`). Keep feedback, renamed ("Report a problem").
-- [ ] **Remove the price survey** (`index.html:4019`, v22) from the app; it clashes with the real paywall.
+- [x] **Remove the price survey**: done in b184 (2026-12-06, `v184.js`); old answers stay in `st.pq`.
 - [ ] **Strip admin unlocks** from the store build (guideline 2.3.1 hidden features): `#fixes` / "Test recent fixes"
       (`v48.js`, `v49.js`) and any other hash or tap shortcut. Admin tools stay on the website build only.
 - [ ] **Copy step for the bundle:** only app files go into the Capacitor `www/` (index.html, v*.js, phys/, fbsdk.js,

@@ -171,7 +171,7 @@ Seth's top rule: **a new build must never reset anyone's progress.**
 - **Engineering Basics** (b181, `v181.js`): free starting course, sub `basics`, field "Start here" (first in
   FIELD_ORDER), 3 units × 4 lessons `basics-<units|force|how>-<n>`. Never counts as a pick (v176).
 - **Survey sheets (b167, Seth):** "Which describes you?" and the price question open on Home only, never on the
-  result screen, one per app load, and none before 2 finished lessons. Phase 7 removes the price question.
+  result screen, one per app load, and none before 2 finished lessons. The price question is gone (b184).
 - **Look back and return (b167):** `rwReturn` puts the saved live DOM back, so Poke and other handlers survive.
 - **rc card indices are `LS` indices** (b140): `build()` puts "In plain English: …" at `cards[0]` (and a "How it sounds
   at work" card last when `talk` exists), so `rc98(id, 0, …)` is that plain card, not the first authored card. b138/b139
