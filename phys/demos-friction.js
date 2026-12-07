@@ -69,12 +69,12 @@ function atwood(cfg){const TT=3;
  return {t:cfg.title,hint:cfg.hint,
   ui:()=>pickc("su","Setup",[[0,"Two hanging"],[1,"Cart on a table"]],cfg.su||0)+slider("m1",cfg.su?"Mass m₁ (left or cart)":"Mass m₁",.5,10,.5,cfg.m1)+slider("m2","Mass m₂ (hanging, right)",.5,10,.5,cfg.m2)+slider("t","Time t",0,TT,.02,0)+ctl(),
   ro:()=>rof([["Acceleration","a"],["Tension T","T"],["Weight of m₂","w2"]]),
-  run(v){const {a,T:Tn}=acc(v),tab=+v.su,t=v.t;let x=a*t*t/2;const lim=tab?2:1.2;x=Math.max(-lim,Math.min(lim,x));const sc=52;
+  run(v){const {a,T:Tn}=acc(v),tab=+v.su,t=v.t;let x=a*t*t/2;const lim=tab?2:.9;x=Math.max(-lim,Math.min(lim,x));const sc=52;
    let s=T(4,12,"light string, frictionless pulley · g = 9.8",{a:"start",fs:10,c:"var(--mu)",w:700});
    const blk=(cx,cy,m,c)=>{const w=18+m*2.6,h=14+m*1.6;return `<rect x="${f1(cx-w/2)}" y="${f1(cy)}" width="${f1(w)}" height="${f1(h)}" rx="3" style="fill:${c};stroke:none"/>`+T(cx,cy+h/2+4,fx(m,1).replace(".0","")+" kg",{fs:9.5,w:700,c:"#fff"})};
    if(!tab){const px=150,py=40,r=22;s+=`<circle cx="${px}" cy="${py}" r="${r}" style="fill:var(--s2);stroke:var(--mu);stroke-width:2"/>`+Ln(px,18,px,py,"var(--mu)",2)+Ln(110,18,190,18,"var(--mu)",3);
-    const y1=110+x*sc,y2=110-x*sc;s+=Ln(px-r,py,px-r,y1,"var(--mu)",1.5)+Ln(px+r,py,px+r,y2,"var(--mu)",1.5)+blk(px-r,y1,v.m1,"var(--blue)")+blk(px+r,y2,v.m2,"var(--orange)");
-    if(Math.abs(a)>.01){const dir=a>0?1:-1;s+=Ar(88,120,88,120+dir*-1*(-22),"var(--ok)",2.2)+T(80,128,"a",{a:"end",fs:11,w:700,c:"var(--ok)"})+Ar(212,120,212,120+dir*-22,"var(--ok)",2.2)}}
+    const y1=110-x*sc,y2=110+x*sc;/* a > 0: the heavier m₂ goes down, m₁ up */s+=Ln(px-r,py,px-r,y1,"var(--mu)",1.5)+Ln(px+r,py,px+r,y2,"var(--mu)",1.5)+blk(px-r,y1,v.m1,"var(--blue)")+blk(px+r,y2,v.m2,"var(--orange)");
+    if(Math.abs(a)>.01){const dir=a>0?1:-1;s+=Ar(88,120,88,120-dir*22,"var(--ok)",2.2)+T(80,128,"a",{a:"end",fs:11,w:700,c:"var(--ok)"})+Ar(212,120,212,120+dir*22,"var(--ok)",2.2)}}
    else{const ty=90,px=246,r=14;s+=`<rect x="20" y="${ty}" width="${px-20}" height="8" style="fill:var(--mu);opacity:.5;stroke:none"/><rect x="${px-24}" y="${ty+8}" width="10" height="90" style="fill:var(--mu);opacity:.3;stroke:none"/>`;
     s+=`<circle cx="${px}" cy="${ty+r-2}" r="${r}" style="fill:var(--s2);stroke:var(--mu);stroke-width:2"/>`;
     const cxp=110+x*sc;const w=18+v.m1*2.6,h=14+v.m1*1.6;s+=blk(cxp,ty-h,v.m1,"var(--blue)")+Ln(cxp+w/2,ty-2-0,px,ty-2,"var(--mu)",1.5);
