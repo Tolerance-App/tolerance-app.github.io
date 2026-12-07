@@ -1,6 +1,7 @@
 # Tom: working engineer exploring other fields
 
 **Start:** `--home "Machine learning"` (no lessons done). Other good starts: `--lesson code-python-1`,
+**Device:** `Pixel 8 Pro`, text 100%.
 `--lesson ctrl-feedback-1` (his own field, where he checks accuracy).
 
 - 15 years as a mechanical / controls engineer at an aerospace supplier. Curious about machine learning and programming

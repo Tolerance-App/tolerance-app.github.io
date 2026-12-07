@@ -1,6 +1,7 @@
 # Maya: behind in statics
 
 **Start:** `--lesson civil-struct-2 --done 1` (trusses; she found the app through a classmate and skipped onboarding on a
+**Device:** `Galaxy A03` (budget Android, 360 x 760), text 100%.
 friend's phone). Other good starts: `--lesson mat-basics-1`, `--lesson mech4`.
 
 - Sophomore, mechanical engineering, large state school. Got a 58 on her first statics midterm; second one in 9 days.

@@ -617,6 +617,12 @@ Plan, audit, before/after list and the Phase 2 Sonnet prompt: `docs/MOTION_PLAN.
   ~2 min; `make <ref> <name> [ids]` adds a fixture from any old commit; `--extra bad.js` proves it catches a
   regression). `python tools/devices.py [--full]` (device matrix, 8 or 40 profiles, Chromium + WebKit when
   installed; failures-only report in tools/out/matrix/report.txt, screenshots + contact sheet index.html there;
+  **Determination sweep (2026-12-07):** each run has a determination D 1–10; the tester logs friction per screen with
+  `feel <-1..3> "why"` and quits above 2·D. One D 10 run per persona gives, in `log`, the screen where every lower D
+  would have quit (checked against real D 3/D 4 runs: same cards). Also `--device <devices.py profile>`, `--text <%>`,
+  `--theme`. Returning-user starts set the b176+ onboarding flags (else they landed on the first-run hook); every
+  screen read waits for finite animations (fade-ins hid buttons); unrevealed Fill words (`.bl98`) print as `[____]`
+  (innerText showed them, so the reveal tap looked dead). 13 personas, each with its own phone and text scale.
   triaged items in tools/matrix_ignore.txt). GitHub Actions runs all of them on every push (`.github/workflows/check.yml`).
 - **Break-it tool (b222):** `python tools/breakit.py [rules|inputs|monkey]` (all three by default; CI runs it).
   `rules`: ~70 attacks on `firestore.rules` in the Firestore emulator (demo project, never the live one; needs Node +

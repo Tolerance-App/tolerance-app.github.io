@@ -1,6 +1,7 @@
 # Priya: curious first-year
 
 **Start:** `--fresh` (new install, from an Instagram post). Other good start: `--lesson math-found-1`.
+**Device:** `iPhone 15`, text 100%.
 
 - First semester, undeclared engineering. AP Physics 1 and Calculus AB in high school; no statics, circuits or
   programming yet.

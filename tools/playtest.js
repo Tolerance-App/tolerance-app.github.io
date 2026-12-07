@@ -16,6 +16,7 @@ function label(e){
  if(e.tagName=='TEXTAREA')return 'text area'+(e.value?' currently "'+e.value.slice(0,60)+'"':'');
  if(e.tagName=='SELECT')return 'dropdown: '+[...e.options].map(o=>(o.selected?'*':'')+o.text).join(' | ');
  if(e.tagName=='CANVAS')return 'drawing (canvas '+Math.round(e.getBoundingClientRect().width)+'x'+Math.round(e.getBoundingClientRect().height)+'; use tapxy, see the screenshot)';
+ if(e.matches('.bl98:not(.open)'))return 'hidden word [____] (tap it, or tap anywhere, to show it)';
  const t=(e.innerText||'').replace(/\s+/g,' ').trim();
  return (t||e.getAttribute('aria-label')||e.title||'(icon, no text)').slice(0,90)}
 window.ptSee=function(){
@@ -29,9 +30,12 @@ window.ptSee=function(){
   e.setAttribute('data-pt',++n);
   ctl.push(n+'. '+label(e)+(e.disabled?' (disabled)':'')+(b.top>innerHeight?'  (below the fold: scroll down to see it)':b.bottom<0?'  (above: scrolled past)':covered(e,b)?'  (covered by something on top: tapping hits that instead)':'  @'+Math.round(b.left+b.width/2)+','+Math.round(b.top+b.height/2)))});
  let blank=null;  // an empty spot for "tap anywhere" screens
- for(const y of [760,700,640,580,520,460,400,340])for(const x of [195,60,330]){if(blank)break;
+ for(const fy of [.9,.83,.76,.69,.62,.55,.47,.4])for(const fx of [.5,.15,.85]){if(blank)break;const x=Math.round(innerWidth*fx),y=Math.round(innerHeight*fy);
   const e=document.elementFromPoint(x,y);if(e&&!e.closest('[data-pt],input,button,a,canvas,svg'))blank=x+' '+y}
+ // hidden Fill words (.bl98, transparent text until tapped) would read as visible in innerText: mask them while reading
+ const hid=[...document.querySelectorAll('.bl98:not(.open)')].map(e=>[e,e.textContent]);hid.forEach(([e])=>e.textContent='[____]');
  const d=document.scrollingElement,txt=document.body.innerText.replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim();
- return {scroll:Math.round(d.scrollTop)+' of '+Math.max(0,d.scrollHeight-innerHeight)+' px'+(d.scrollHeight>innerHeight+4?' (more below or above: scroll)':''),
+ hid.forEach(([e,t])=>e.textContent=t);
+ return {size:innerWidth+' x '+innerHeight,scroll:Math.round(d.scrollTop)+' of '+Math.max(0,d.scrollHeight-innerHeight)+' px'+(d.scrollHeight>innerHeight+4?' (more below or above: scroll)':''),
   blank:blank,words:(txt.match(/\S+/g)||[]).length,text:txt.slice(0,3500),controls:ctl}};
 })();

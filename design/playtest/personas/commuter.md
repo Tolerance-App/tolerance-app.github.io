@@ -1,6 +1,7 @@
 # Dev: 5-minute commuter
 
 **Start:** `--home Mechanical --done 4` (returning user, a few lessons in). Other good start: `--home Controls --done 2`.
+**Device:** `iPhone 13 mini` (one thumb, small screen), text 100%.
 
 - Junior, aerospace engineering. Uses the app on the bus: about 5 minutes between stops, one thumb, sometimes standing.
 - Knows: solid through second-year courses; average student.

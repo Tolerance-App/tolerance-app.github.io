@@ -4,10 +4,11 @@
 #   python tools/playtest.py start <name> --fresh                       -> first-run screens, like a new install
 #   python tools/playtest.py start <name> --home Mechanical [--done 3]  -> past onboarding, that course picked, N lessons done
 #   python tools/playtest.py start <name> --lesson civil-struct-2 [--done 1]  -> straight into that lesson
-#   (any start: --extra codex/cards/x.js loads staged scripts, as in check.py)
+#   (any start: --extra codex/cards/x.js loads staged scripts, as in check.py; --device "iPhone SE (3rd)" picks a phone
+#    from tools/devices.py (default iPhone 12, 390 x 844); --text 135 sets the text scale in %; --theme light)
 #   python tools/playtest.py <name> see            -> screen text, numbered controls, scroll, word count
 #   python tools/playtest.py <name> tap 3          -> tap control 3 (numbers come from the last see/action)
-#   python tools/playtest.py <name> tapxy 190 400  -> tap a point (canvas demos; coordinates from the screenshot, 390 wide)
+#   python tools/playtest.py <name> tapxy 190 400  -> tap a point (canvas demos; coordinates from the screenshot, 1 px = 1 CSS px)
 #   python tools/playtest.py <name> type 2 "0.25"  -> type into control 2 (replaces what is there)
 #   python tools/playtest.py <name> key Enter      -> press a key
 #   python tools/playtest.py <name> slide 4 12     -> set slider 4 to 12
@@ -15,7 +16,10 @@
 #   python tools/playtest.py <name> back           -> the browser/phone back gesture
 #   python tools/playtest.py <name> wait 3         -> let 3 s pass (timers, animations)
 #   python tools/playtest.py <name> shot           -> 1x screenshot of the current screen; prints its path
-#   python tools/playtest.py <name> log            -> run summary: actions, screens, words read, app errors
+#   python tools/playtest.py <name> feel 2 "why"   -> log friction on this screen: -1 delight, 0 fine, 1 annoyed, 2 frustrated,
+#                                                     3 deal-breaker (the determination sweep in log is built from these)
+#   python tools/playtest.py <name> log            -> run summary: actions, screens, words read, app errors, friction and
+#                                                     where each determination level 1-10 would have quit
 #   python tools/playtest.py <name> stop
 # Every action prints the new screen (same as see). Output and transcripts: tools/playtest_out/<name>/ (ignored).
 # A session stops itself after 30 idle minutes. Nothing here touches real Firebase or anyone's progress.
@@ -33,11 +37,12 @@ def _print(r):
     if "error" in r: print("ERROR:", r["error"])
     if r.get("saved"): print("saved", r["saved"])
     if "eval" in r: print("eval:", json.dumps(r["eval"], ensure_ascii=False)[:3000])
+    if "feel_total" in r: print(f"friction so far: {r['feel_total']} (a determination-D persona quits above 2*D)"); return
     if r.get("summary"): print(json.dumps(r["summary"], indent=1, ensure_ascii=False)); return
     s = r.get("screen")
     if not s: return
     if r.get("app_errors"): print("APP ERRORS (the app threw; worth reporting):", *r["app_errors"], sep="\n  ")
-    print(f"--- screen ({s['words']} words, scroll {s['scroll']}) ---")
+    print(f"--- screen {s.get('size', '')} ({s['words']} words, scroll {s['scroll']}) ---")
     print(s["text"])
     print("--- controls ---")
     print("\n".join(s["controls"]) or "(none)")
@@ -79,6 +84,24 @@ def client_quiet(name, cmd):
     port = json.load(open(os.path.join(_dir(name), "session.json")))["port"]
     urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{port}/", data=json.dumps({"cmd": cmd, "args": []}).encode(), method="POST"), timeout=5)
 
+# ---------- determination sweep ----------
+# A persona with determination D (1-10) puts up with 2*D friction points. Friction is what the tester logs with `feel`
+# (1 annoyed, 2 frustrated, 3 deal-breaker); a delight (-1) wins one point back, never below 0. One high-determination
+# run that logs friction on every screen therefore shows where each lower level would have quit.
+def _total(f):
+    t = 0
+    for x in f: t = max(0, t + x["v"])
+    return t
+
+def sweep(f):
+    out, t, q = {}, 0, {}
+    for x in f:
+        t = max(0, t + x["v"])
+        for D in range(1, 11):
+            if D not in q and t > 2 * D: q[D] = f"screen {x['screen']} (action {x['action']}): {x['at']} -- {x['why']}"
+    return {"friction_total": t, "friction_log": [f"{x['v']:+d} s{x['screen']} {x['at']}: {x['why']}" for x in f if x["v"]],
+            "would_quit_by_determination": {D: q.get(D, "stayed to the end of this run") for D in range(1, 11)}}
+
 # ---------- driver side (background process) ----------
 def run(name, args):
     import http.server
@@ -93,11 +116,21 @@ def run(name, args):
     srv = subprocess.Popen([sys.executable, os.path.join(HERE, "serve.py"), str(sport)], env=env)
     time.sleep(0.8)
     tr = open(os.path.join(d, "transcript.jsonl"), "w", encoding="utf-8")
-    state = {"last": time.time(), "prev": "", "actions": 0, "screens": 0, "new_words": 0, "errors": [], "t0": time.time(), "shots": 0}
+    state = {"last": time.time(), "prev": "", "actions": 0, "screens": 0, "new_words": 0, "errors": [], "t0": time.time(), "shots": 0, "feel": []}
     p = sync_playwright().start()
     try: b = p.chromium.launch()
     except Exception: b = p.chromium.launch(channel="chrome")
-    pg = b.new_context(viewport={"width": 390, "height": 844}, screen={"width": 390, "height": 844}, device_scale_factor=1, has_touch=True, is_mobile=True).new_page()
+    W, Hh, mob, dev = 390, 844, True, "iPhone 12"
+    if opt("--device"):
+        sys.path.insert(0, HERE); from devices import P as DEV
+        m = [x for x in DEV if opt("--device").lower() in x[0].lower()]
+        if not m: raise SystemExit("no device matching " + opt("--device"))
+        dev, W, Hh, mob = m[0][0], m[0][1], m[0][2], bool(m[0][4])
+    state["device"] = dev if str(W) in dev else f"{dev} {W}x{Hh}"
+    text = opt("--text"); text = int(text) if text and text is not True else 100; state["text"] = text
+    theme = opt("--theme") if opt("--theme") in ("light", "dark") else "dark"
+    pg = b.new_context(viewport={"width": W, "height": Hh}, screen={"width": W, "height": Hh}, device_scale_factor=1, has_touch=mob, is_mobile=mob,
+                       color_scheme=theme).new_page()
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
     pg.on("dialog", lambda dl: (errs.append("dialog: " + dl.message[:200]), dl.accept()))
@@ -110,13 +143,22 @@ def run(name, args):
         pg.evaluate("""([course,lesson,done])=>{
           const L=lesson?LS.find(l=>l.id==lesson):null; if(lesson&&!L) throw new Error('no such lesson '+lesson);
           const sub=L?L.sub:(LS.find(l=>l.sub==course||l.subName==course)||{}).sub; if(!sub) throw new Error('no such course '+course);
-          st.welcomed=WLLOC; st.placed=1; st.subj=[sub]; st.picks=[sub]; st.ob176="done"; st.splash=today();
+          try{st.welcomed=typeof WLLOC!='undefined'?WLLOC:1}catch(e){st.welcomed=1}  // past every first-run screen, as tools/devices.py SETUP
+          st.placed=1; st.subj=[sub]; st.picks=[sub]; st.cur=sub; st.who='skip'; st.oneday=0; st.ob176='done'; st.splash=today();
+          st.seen178={field:1,lab:1,practice:1,friends:1,calc:1}; try{st.seenNews=NEWS[0].d}catch(e){}
           const list=LS.filter(l=>l.sub==sub&&(!L||l.id!=L.id)); list.slice(0,done).forEach(l=>st.done[l.id]=1);
           save(); if(L) startId(L.id); else home();}""", [course if course is not True else None, lesson if lesson is not True else None, done])
         pg.wait_for_timeout(500)
 
+    def settle():  # let sheets, slides and fade-ins finish (finite animations only), so nothing is read half-faded
+        for _ in range(10):
+            if not pg.evaluate("document.getAnimations().some(a=>a.playState=='running'&&isFinite(a.effect&&a.effect.getComputedTiming().endTime))"): break
+            pg.wait_for_timeout(200)
+
     def see():
+        settle()
         if not pg.evaluate("typeof ptSee=='function'"): pg.add_script_tag(path=os.path.join(HERE, "playtest.js"))
+        if text != 100: pg.evaluate(f"document.documentElement.style.fontSize='{text}%'")  # same way as tools/devices.py; re-set after any reload
         return pg.evaluate("ptSee()")
 
     def act(cmd, a):
@@ -138,12 +180,14 @@ def run(name, args):
         elif cmd == "back": pg.go_back(timeout=4000)
         elif cmd == "eval": state["eval"] = pg.evaluate(a[0])  # debugging only (not for personas)
         elif cmd == "wait": pg.wait_for_timeout(min(30, float(a[0])) * 1000)
+        elif cmd == "feel":
+            v = int(a[0]); assert -1 <= v <= 3, "feel takes -1, 0, 1, 2 or 3"
+            state["feel"].append({"screen": state["screens"], "action": state["actions"], "v": v, "why": " ".join(a[1:])[:200],
+                                  "at": state["prev"].split("\n")[0][:60]})
         elif cmd not in ("see", "shot", "log"): raise ValueError("unknown command " + cmd)
-        if cmd not in ("see", "shot", "log", "wait"):
+        if cmd not in ("see", "shot", "log", "wait", "feel"):
             pg.wait_for_timeout(500)
-            for _ in range(10):  # let sheets and slides finish moving (finite animations only)
-                if not pg.evaluate("document.getAnimations().some(a=>a.playState=='running'&&isFinite(a.effect&&a.effect.getComputedTiming().endTime))"): break
-                pg.wait_for_timeout(200)
+            settle()
             for _ in range(8):  # placeholder buttons ("Wisdom loading…") turn into the real one after a moment
                 if not pg.evaluate(r"/loading(…|\.\.\.)/i.test(document.body.innerText)"): break
                 pg.wait_for_timeout(500)
@@ -160,6 +204,7 @@ def run(name, args):
                 el = time.time() - state["t0"]
                 r = {"summary": {"build": pg.evaluate("typeof FB!='undefined'&&FB.ver||'?'"), "actions": state["actions"], "screens_seen": state["screens"], "new_words_read": state["new_words"],
                                  "real_minutes": round(el / 60, 1), "screenshots": state["shots"], "app_errors": state["errors"][:20],
+                                 "device": state["device"], "text_scale": state["text"], **sweep(state["feel"]),
                                  "transcript": os.path.join(d, "transcript.jsonl")}}
                 s._send(r); return
             n0 = len(errs)
@@ -169,7 +214,8 @@ def run(name, args):
                     state["shots"] += 1; path = os.path.join(d, f"shot{state['shots']:02d}.png"); pg.screenshot(path=path); r["saved"] = path
                 if cmd == "eval": r["eval"] = state.pop("eval", None)
                 sc = see(); r["screen"] = sc
-                if cmd not in ("see", "shot"): state["actions"] += 1
+                if cmd not in ("see", "shot", "feel"): state["actions"] += 1
+                if cmd == "feel": r["feel_total"] = _total(state["feel"])
                 if sc["text"] != state["prev"]:
                     state["screens"] += 1
                     added = [l for l in difflib.ndiff(state["prev"].split("\n"), sc["text"].split("\n")) if l.startswith("+ ")]

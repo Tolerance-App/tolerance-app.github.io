@@ -1,6 +1,7 @@
 # Jayden: high schooler deciding on engineering
 
 **Start:** `--fresh` (new install; a counselor mentioned it). Other good start: `--home "Engineer, translated"`.
+**Device:** `Galaxy A14` (cheap Android), text 100%.
 
 - High school junior. Algebra II, starting physics, no calculus. Likes building things and video games; not sure if
   engineering is "for him" or which kind.

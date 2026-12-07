@@ -9,6 +9,11 @@ are more patient and more knowledgeable than real people, so treat "would quit" 
   Starts are mixed on purpose: some fresh installs, some returning users, some dropped into a lesson that suits them.
 - `reports/`: one report per run, `<date>-<persona>-<start>.md`.
 
+**Determination sweep:** each persona also gets a determination D (1-10): how much friction they swallow before
+quitting (2 x D points; the tester logs friction per screen with `playtest.py <run> feel`). Run each persona at D 10 so
+they get deep into the app; `log` then shows where every lower level would have quit. Re-run a few at low D to check
+that prediction. Each persona has a **Device** line (phone, text scale) so the set covers small, large and budget phones.
+
 **Run:** in a Claude chat, "playtest commuter", "playtest Maya on mat-basics-1", or "playtest all" (one playtester
 agent per persona, in parallel). Afterwards ask Claude to summarize the reports into what to fix.
 
