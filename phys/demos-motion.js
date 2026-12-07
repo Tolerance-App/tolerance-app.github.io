@@ -89,9 +89,10 @@ function fall(cfg){
    const gr=+v.gr||0,F=gr?V:Y,N=60,P=[];for(let i=0;i<=N;i++){const s=th*i/N;P.push([s,F(s)])}
    const [x0,x1,xs]=niceR(0,th,2),[y0,y1]=niceR(Math.min(0,...P.map(p=>p[1])),Math.max(0,...P.map(p=>p[1])),gr?8:6);
    const note=gr?(c?"dv/dt = −g = ":"slope = −g = ")+"−"+num(g)+" m/s²":(t<=tp?"rising":"falling")+", v = "+fx(V(t))+" m/s";
-   const Fr=frame({x:"t (s)",y:gr?"v (m/s)":"y (m)",xr:[0,x1],yr:[y0,y1],xs,h:262,L:136,R:292,Tp:30,note}),Xg=Fr.X,Yg=Fr.Y;
+   const Fr=frame({x:"t (s)",y:gr?"v (m/s)":"y (m)",xr:[0,x1],yr:[gr?y0:0,y1],xs,h:262,L:136,R:292,Tp:30,note}),Xg=Fr.X,Yg=Fr.Y;
    const path=Q=>Q.map((p,k)=>(k?"L":"M")+f1(Xg(p[0]))+" "+f1(Yg(p[1]))).join("");
-   let gb=`<path d="${path(P)}" style="stroke:var(--mu);stroke-width:1.6;fill:none;opacity:.6" stroke-dasharray="4 4"/>`+`<path d="${path(P.filter(p=>p[0]<=t+1e-9).concat([[t,F(t)]]))}" style="stroke:var(--blue);stroke-width:2.6;fill:none"/>`;
+   /* the graph is traced as the ball moves: a dotted line that only reaches the present time */
+   let gb=`<path d="${path(P.filter(p=>p[0]<=t+1e-9).concat([[t,F(t)]]))}" style="stroke:var(--blue);stroke-width:3.2;stroke-linecap:round;fill:none" stroke-dasharray="0.1 6"/>`;
    if(v0>0&&!gr)gb+=Ln(Xg(tp),Yg(ym),Xg(tp),Yg(Math.max(y0,0)),"var(--mu)",1.1,"3 3");
    gb+=`<circle cx="${f1(Xg(t))}" cy="${f1(Yg(F(t)))}" r="4" style="fill:var(--blue);stroke:var(--s1);stroke-width:1.6"/>`;
    const svg=`<svg viewBox="0 0 300 262">${sc}${Fr.g}${gb}${Fr.ax}</svg>`;
