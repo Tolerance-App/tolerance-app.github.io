@@ -139,7 +139,7 @@ version.json, NEWS line for testers, TF48, codemap), commit and push, then this 
 4. ✓ b220 (2026-12-06) **Unit dl.** `statics/demos-areas.js` (st-distload, st-centroid, st-inertia, st-gate). `statics/st-dl.js`.
 5. ✓ b224 (2026-12-06) **Unit vm.** Extend `statics/demos-beam.js` (st-cut, st-vm with point/uniform/cantilever/overhang presets).
    Check the diagrams against hand calcs for 3 load cases. `statics/st-vm.js`.
-6. **Unit fr + course wrap-up.** `statics/demos-friction.js` (st-tip, st-ladder, st-wedge, st-capstan),
+6. ✓ b227 (2026-12-06) **Unit fr + course wrap-up.** `statics/demos-friction.js` (st-tip, st-ladder, st-wedge, st-capstan),
    `statics/st-fr.js`. Then the whole course: `fluency.py` and `fillpick.py` on `statics`, act on what's worth it;
    run the `playtester` agent as `behind-statics` with `--home Statics` and fix what it finds (raise big things with
    Seth); mark item 1 done in `docs/NEW_CONTENT.md`; add a "Statics course" note to `docs/REFERENCE.md`.
