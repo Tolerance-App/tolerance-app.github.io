@@ -109,15 +109,30 @@ function loop(ts){raf=0;const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;let
  Object.keys(RUN).forEach(p=>{const r=RUN[p],i=document.getElementById(p+"t");
   if(!i||!i.isConnected||document.hidden){delete RUN[p];return}
   const box=document.querySelector(`.demo[data-p="${p}"]`),D=box&&DEMOS[box.dataset.id],rate=D&&D.rate?D.rate(demoVals(p)):(r.speed||1);
-  const mx=+i.max,v=Math.min(mx,+i.value+dt*rate);i.value=v;try{demoU(p)}catch(e){}
+  /* keep the exact time here: a slider rounds to its step, and one frame can be less than half a step */
+  if(r.set!==i.value)r.at=+i.value;
+  const mx=+i.max,v=r.at=Math.min(mx,r.at+dt*rate);i.value=v;r.set=i.value;try{demoU(p)}catch(e){}
   if(v>=mx){delete RUN[p];btn(p,false)}else any=true});
  if(any)raf=requestAnimationFrame(loop);else last=0}
-function btn(p,on){const b=document.getElementById(p+"play");if(b){b.textContent=on?"Pause":"Play";b.classList.toggle("on",on)}}
+function btn(p,on){const b=document.getElementById(p+"play");if(b){b.textContent=on?"Pause":b.dataset.lbl||"Play";b.classList.toggle("on",on)}}
 function play(p,speed){const i=document.getElementById(p+"t");if(!i)return;
  if(RUN[p]){delete RUN[p];btn(p,false);return}
  if(+i.value>=+i.max-1e-9){i.value=i.min;demoU(p)}
  RUN[p]={speed:speed||1};btn(p,true);if(!raf){last=0;raf=requestAnimationFrame(loop)}}
 function reset(p){delete RUN[p];btn(p,false);const i=document.getElementById(p+"t");if(i){i.value=i.min;demoU(p)}}
+/* Launch: for demos where something is set up and let go. The object waits at the start, Play reads "Launch", and
+   changing an input puts it back at the start. Spinning, repeating and process demos keep Play. */
+const LAUNCH=new Set("ph-pos ph-vel ph-acc ph-suvat ph-fall ph-shadows ph-proj ph-proj-h ph-river ph-puck ph-push ph-pair ph-atwood ph-drag ph-brake ph-skate ph-carts ph-com ph-race ph-pulley".split(" "));
+const VIEW_ONLY=["t","g","gr","sh","gh"];/* time and view switches don't send it back to the start */
+try{const _md=mountDemo;mountDemo=function(el,id){const r=_md.apply(this,arguments);
+ try{if(!LAUNCH.has(id)||!el)return r;const box=el.querySelector(".demo"),p=box&&box.dataset.p,b=p&&document.getElementById(p+"play");if(!b)return r;
+  b.dataset.lbl=b.textContent="Launch";box.dataset.launch=1;
+  box.innerHTML.includes("Play it")&&box.querySelectorAll("*").forEach(n=>n.childNodes.forEach(c=>{if(c.nodeType==3&&c.nodeValue.includes("Play it"))c.nodeValue=c.nodeValue.replace(/Play it/g,"Launch it")}));
+  reset(p)}catch(e){}return r}}catch(e){}
+function rewind(el,k){const box=el.closest(".demo[data-launch]");if(box&&k&&!VIEW_ONLY.includes(k))reset(box.dataset.p)}
+document.addEventListener("input",e=>{try{rewind(e.target,e.target.dataset.k)}catch(x){}});
+document.addEventListener("click",e=>{try{const b=e.target.closest&&e.target.closest(".pill[onclick^='demoPick']");if(!b)return;
+ const m=/demoPick\(this,'[^']*','([^']*)'/.exec(b.getAttribute("onclick"));if(m)rewind(b,m[1])}catch(x){}});
 /* the control row; call inside a demo's ui() (CUR_P is the demo's prefix while ui() runs) */
 const ctl=(speed)=>`<div class="ph-ctl"><button class="pill ph-play" id="${CUR_P}play" onclick="PH.play('${CUR_P}',${speed||1})">Play</button><button class="pill" onclick="PH.reset('${CUR_P}')">Reset</button></div>`;
 
