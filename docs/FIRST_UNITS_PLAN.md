@@ -1,6 +1,6 @@
 # New first units: Electrical, Drawings and GD&T, Design review
 
-**Status (2026-12-06):** plan written by Opus. Chunks 1–2 shipped (b208, b210); 3 to do. Mark each `✓ bNNN` when it ships.
+**Status (2026-12-06):** plan written by Opus. All three chunks shipped (b208, b210, b214). Mark each `✓ bNNN` when it ships.
 
 ## Why
 With pick-3, unit 1 of each picked course is the free one and most people's first impression
@@ -61,7 +61,7 @@ the `x:gdt-datums-1` 3-2-1 demo style.
 | gdt-read-3 | 1 | Dimensions, tolerances and the title block | ± and limit tolerances (Ø10.00 ±0.05 = 9.95–10.05 mm), basic vs reference dimensions, title block: units, scale, default tolerances, revision |
 | gdt-read-4 | 2 | Hole, thread and finish callouts | counterbore ⌴ and countersink ⌵, depth ↧, M6×1.0 thread callout (diameter × pitch), tap drill ≈ D − P = 5.0 mm, surface finish Ra in µm (rougher = bigger number) |
 
-### Chunk 3: Design review → "Design process" (`design-proc-1…4`, sub `design`) — to do
+### Chunk 3: Design review → "Design process" (`design-proc-1…4`, sub `design`) — ✓ b214
 Hook: decide between real concepts with numbers (NEW_CONTENT item 14). Senior design students need it. Reuse the
 case-file voice of `case-bracket` and `review-types`.
 | id | lv | title | core |
@@ -100,3 +100,12 @@ for Electrical and Design review.)
 - NEW_CONTENT item 6: ✓ b210 for views, sections, dimensions, title block and hole/thread/finish callouts;
   anything else in item 6 is still open.
 - FIRST_LESSONS_AUDIT: add a row for `gdt-read-1`.
+
+**b214 (Design review).**
+- REFERENCE note: "b214 Design process": `design-proc-1…4` (section and branch "Design process", unit 1 of Design
+  review via a `build` wrapper), demos `proc214m` (decision matrix), `proc214f` (RPN), `proc214w` (5 whys,
+  fishbone), `proc214v` (pass/fail), `EQB.design`. Old design lessons and case files untouched.
+- NEW_CONTENT item 14: ✓ b214 for decision matrix, FMEA, root cause, V&V and test plans; anything else in item 14
+  is still open (partial).
+- FIRST_LESSONS_AUDIT: add a row for `design-proc-1`; "decide" item 1 resolved for Design review.
+- Not refreshed by this job: `content-export/` and the REFERENCE script-order line / CLAUDE.md "Current latest".
