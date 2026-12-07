@@ -1,6 +1,6 @@
 # Gears made gentler + nozzle intro without shocks (planned 2026-12-06 by Opus, built by Sonnet)
 
-**Status:** planned. Nothing built. Worktree `C:\Users\sethi\code\tol-gears`, branch `gears-easy` (from origin/main b201).
+**Status:** G1 built (b205). G2, N1 not yet. Worktree `C:\Users\sethi\code\tol-gears`, branch `gears-easy` (from origin/main b201).
 
 ## Seth's request (2026-12-06)
 "I feel like the gears card reads super hard, especially for the first intro [lesson]. Do all the cards now read at this

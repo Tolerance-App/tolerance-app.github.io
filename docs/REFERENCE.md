@@ -449,6 +449,8 @@ Plan, decisions and status: `docs/REDESIGN_PLAN.md`.
 - **b180 Gears.** `mech-gear-1…4` (branch "Gears") moved ahead of the first Mechanical lesson in `LS` by a build
   wrapper, so Gears is Mechanical's unit 1. Demos `gears180p/s/h/x` draw true involute teeth (`gp180`); `EQB.gears`.
   Existing Mechanical players see Gears as a new first unit (nothing of theirs changes; they can Test out).
+- **b205 gentler Gears cards** (docs/GEARS_PLAN.md). Targets for Gears: ≤2 new terms and ≤1 equation per card, bold = a
+  defined term with a `gl89` entry. Figures `tooth205`/`invol205` (`FIG205` by card index); short screens (≤720 px) shrink them.
 
 ## Testing
 
