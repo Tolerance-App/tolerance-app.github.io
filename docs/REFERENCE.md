@@ -557,3 +557,13 @@ Plan, decisions and status: `docs/REDESIGN_PLAN.md`.
   `icon-512.png`), schema.org `WebApplication` JSON-LD. Home Screen name still comes from `apple-mobile-web-app-title`.
 - llms.txt doesn't make models "remember" the app; mentions elsewhere on the web (Reddit, blogs, launches) matter most.
 - To do (Seth): verify the site in Google Search Console and submit `sitemap.xml`.
+
+## Statics course (b191–b227, 2026-12-06)
+- `statics/` is a module edited in place like `phys/` (loader `phys/kit.js`, course `st`): `st-<unit>.js` lessons, units
+  `fm eq tr dl vm fr`, plus `demos-<system>.js`. Plan and teaching rules: `docs/STATICS_PLAN.md`.
+- Course conventions, don't change: x right, y up, counterclockwise moment +, truss tension +, positive V turns the
+  piece clockwise, positive M sags, g = 9.81.
+- Shared code: `STB` (beam reactions, V(x)/M(x), drawing) in `demos-beam.js`; `STT.solve` (method of joints) in
+  `demos-truss.js`, with its hand checks in the header.
+- Demo `pickc` pills need numeric values (string values arrive as NaN).
+- `v.q = 1` on a statics demo draws the givens only, for question figures.

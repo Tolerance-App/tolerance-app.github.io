@@ -1,7 +1,6 @@
 # Statics course: plan for Sonnet
 
-**Status (2026-12-06):** plan written by Opus; loader ready (b182 prep, `phys/kit.js` carries course `st`). Chunk 1 shipped; chunks 2–6
-not started. Each chunk, when shipped, gets `✓ bNNN (date)` on its line in "Chunks" below.
+**Status (2026-12-06):** all six chunks shipped (b191–b227); course complete.
 
 Why this course: `docs/NEW_CONTENT.md` item 1 (P0, score 9). Statics is the course sophomores fail most
 (`design/playtest/personas/behind-statics.md`), and the base for mechanics of materials, dynamics and every structure.
