@@ -1,6 +1,6 @@
 # New first units: Electrical, Drawings and GD&T, Design review
 
-**Status (2026-12-06):** plan written by Opus. Chunk 1 shipped (b208); 2–3 to do. Mark each `✓ bNNN` when it ships.
+**Status (2026-12-06):** plan written by Opus. Chunks 1–2 shipped (b208, b210); 3 to do. Mark each `✓ bNNN` when it ships.
 
 ## Why
 With pick-3, unit 1 of each picked course is the free one and most people's first impression
@@ -51,7 +51,7 @@ Hook: every rocket, rover and drone team needs this, and nothing covers it (NEW_
 | elec-power-3 | 2 | Series and parallel packs | S adds volts, P adds amp-hours, Wh = cells × cell Wh either way; 4S2P names; balance; demo: build a pack from cells |
 | elec-power-4 | 2 | Fuses, BMS and regulators | fuse sized above normal and below wire limit, BMS cuts over/under-voltage and over-current, thermal runaway in words; linear regulator wastes (Vin−Vout)·I, buck converter ~85–95 % efficient; demo: linear vs buck heat at the same load |
 
-### Chunk 2: Drawings and GD&T → "Reading drawings" (`gdt-read-1…4`, sub `gdt`) — to do
+### Chunk 2: Drawings and GD&T → "Reading drawings" (`gdt-read-1…4`, sub `gdt`) — ✓ b210
 Hook: you'll be handed a drawing on day one (NEW_CONTENT item 6). Reuse ideas from `vocab3` (Gears and drawings) and
 the `x:gdt-datums-1` 3-2-1 demo style.
 | id | lv | title | core |
@@ -92,3 +92,11 @@ for Electrical and Design review.)
   `power208r` (linear vs buck), `EQB.power`. Old Electrical lessons untouched.
 - NEW_CONTENT item 15: ✓ b208.
 - FIRST_LESSONS_AUDIT: add a row for `elec-power-1`; "decide" item 1 resolved for Electrical.
+
+**b210 (Drawings and GD&T).**
+- REFERENCE note: "b210 Reading drawings": `gdt-read-1…4` (section Drawings, branch "Reading drawings", unit 1 of
+  Drawings and GD&T via a `build` wrapper), demos `read210v` (third/first angle views), `read210s` (cutting plane),
+  `read210t`, `read210h` (hole callouts), `EQB.drawings`. Datums lessons untouched.
+- NEW_CONTENT item 6: ✓ b210 for views, sections, dimensions, title block and hole/thread/finish callouts;
+  anything else in item 6 is still open.
+- FIRST_LESSONS_AUDIT: add a row for `gdt-read-1`.
