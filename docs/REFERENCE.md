@@ -425,9 +425,13 @@ Plan and checklist: `docs/UI_POLISH_PLAN.md`.
 ## Redesign round (b174–b180, 2026-12-06)
 Plan, decisions and status: `docs/REDESIGN_PLAN.md`.
 - **b174 home.** 3 tabs (Field calc | Learn | Lab); Practice and Friends live in the Today card `#day174`, which
-  slides down when `#curnode` is in view (IntersectionObserver) and folds to a pill; a manual fold sticks
-  (`DAY174.shut`). Soft stop: CSS `scroll-snap-type:y proximity` on `#curnode` only. Nodes 72×66. Touch hover fix for
-  the "Lab tab brighter" bug: `@media (hover:none)`.
+  folds to a pill; a manual fold sticks (`DAY174.shut`). Nodes 72×66. Touch hover fix for the "Lab tab brighter" bug:
+  `@media (hover:none)`.
+- **b199 Today card follows the scroll** (replaces b174's CSS scroll-snap and IntersectionObserver; don't bring back
+  snap). Any scroll > 8 px folds the card. When scrolling settles within 0.45 screen heights of `#curnode`, one eased
+  420 ms glide lands on it and opens the card (`settle199`/`glide199`); it re-arms, and a manual fold resets, only
+  after leaving that zone. Touch/wheel/key cancel the glide; reduced motion never glides. No JS momentum. No
+  `backdrop-filter` on the card or pill. Path gap 28 px.
 - **b175 card anchor.** A new reveal piece's bottom lands at `innerHeight − 132` (bottom mode) or its top at 28 %
   (top mode, admin toggle in Settings, localStorage `tol_anchor175`). Scrolled up? The first tap refocuses, the next
   reveals. A spacer exists only while revealing so `fit121`/card-check still see the real height.
