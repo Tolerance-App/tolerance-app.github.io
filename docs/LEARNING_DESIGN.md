@@ -132,6 +132,8 @@ swaps ~2 in 3, so read each one):
 - GD&T, CAD, CAM, b193: 14 cards; Fill 24/30/28% → 42/36/36%; 5 long sentences split. Procedure-heavy, few relations.
 - Design, Digital, DAQ, b194: 13 cards; Fill 21/33/31% → 31/38/38%. One Fill skipped because its blank chip pushed
   the finished card under Continue (always rerun `check.py cards` after adding blanks).
+- Diff eq, Linear algebra, Numerical methods, b195: 90 cards; Fill 31/25/13% → 53/53/38%. Numerical methods is about
+  40 exam code drills (code blocks, "Write it on paper first") with no relation sentence, so it stays below 50%.
 
 - `python tools/fluency.py …` ranks cards that read badly: odd word order (GPT-2 surprised by a common word,
   given everything already on the card), dense sentences, grammar (LanguageTool, local; spelling and style off),
