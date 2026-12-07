@@ -129,6 +129,7 @@ swaps ~2 in 3, so read each one):
 - Manufacturing, b189: 13 cards; Fill 16% → 39% (20 of 51; 14 Guess). Many cards are vocabulary or process lists with
   no relation worth blanking; reaching 50% there needs new relation sentences, not forced blanks.
 - Materials, Civil, Engineering math, b190: 14 cards; Fill 25/31/19% → 56/56/38%.
+- GD&T, CAD, CAM, b193: 14 cards; Fill 24/30/28% → 42/36/36%; 5 long sentences split. Procedure-heavy, few relations.
 
 - `python tools/fluency.py …` ranks cards that read badly: odd word order (GPT-2 surprised by a common word,
   given everything already on the card), dense sentences, grammar (LanguageTool, local; spelling and style off),
