@@ -131,4 +131,4 @@ system encryption), so TestFlight won't ask on every build.
 ## Length check
 
 Counted by script on 2026-12-06: name 28/30, subtitle 30/30, promotional text 162/170, keywords 99/100,
-description ~1,600/4,000. Re-count after any edit.
+description ~1,600/4,000. Re-count after any edit: `python tools/store_text.py` (limits + banned words, exit 1 on a problem).

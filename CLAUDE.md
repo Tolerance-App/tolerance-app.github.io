@@ -81,6 +81,7 @@ accent, monospace numbers. Never lock scrolling with `body{position:fixed}` (bre
 - Feel (motion and haptics): `python tools/feel.py [--cpu 4] [--reduced] [--only sheet,slider]` measures response, frames, long tasks,
   animations and every vibrate call against `docs/FEEL.md` targets (exit 1 on FAIL; WARN = look). Run it after any motion or haptic change.
 - Persona playtests: "playtest <persona>" runs the `playtester` agent (`design/playtest/README.md`).
+- `python tools/store_text.py`: App Store text in `docs/STORE_LISTING.md` vs Apple's limits and banned words.
 - `python tools/sanity.py` (static: secrets, wiring, version.json), `python tools/progress_test.py` (old saves never
   shrink), `python tools/devices.py [--full]` (device matrix, failures-only report in `tools/out/matrix/report.txt`).
   `python tools/breakit.py [rules|inputs|monkey]` (security + crash attacks; REFERENCE â†’ Testing).
