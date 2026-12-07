@@ -90,6 +90,7 @@ Mockups first for D1, D3 and D5. One build per row. Order is lowest risk first.
 | D7 | Day card motion: when open, scrolling toward the current lesson scales it uniformly about its centre; near fully collapsed it slides up into the top bar. | Refines redesign decision 3 (snap + pull-down). Reduced-motion fallback. Device matrix plus a real phone. |
 
 ## Content left for after launch (or for Sonnet when free)
+- Aerospike nozzle (Seth, 2026-12-06): for a later propulsion lesson, not the intro nozzle demo.
 - mech1#0 "make this harder, maybe a carriage nut": append a harder question at the end of `mech1`. Wait until the
   redesign's gears unit (O7, which inserts before `mech1`) has pushed.
 - gdt-datums-1 "show a photo of one with some things": a drawn figure of a part with datum features A/B/C and a
