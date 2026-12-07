@@ -25,7 +25,7 @@ PH.unit({course:"mo",section:"Axial and torsion",branch:"Axial load",ready:true,
   /* 1 · stress. 10000/(π·10²/4) = 127.3 */
   {p:[{t:"p",x:"**Stress** is the internal force spread over the area that carries it."},
       {t:"eq",eq:"σ = P / A",cap:"axial load, away from the ends · tension +, compression −"},
-      {t:"vt",l:"10 kN on a 10 mm rod, A = 78.5 mm²",v:"127",u:"MPa"},
+      {t:"vt",l:"10 kN on a 10 mm diameter rod, A = 78.5 mm²",v:"127",u:"MPa"},
       {t:"take",x:"1 MPa is 1 N on each mm²."}]},
   /* 2 · thicker rod · Guess */
   {p:[{t:"p",x:"Take two steel rods of the same grade and length, one with twice the area, under the same load."},
@@ -58,7 +58,7 @@ PH.unit({course:"mo",section:"Axial and torsion",branch:"Axial load",ready:true,
   {t:"fill",q:"A 0.80 m rod stretches by 1.2 mm. What is its strain in microstrain (µε)?",a:1500,tol:0.02,unit:"µε",
    why:"ε = 1.2/800 = 0.0015 = 1500 µε. 1.2/0.8 = 1.5 mixes mm with m: put both in mm."},
   /* 69000×800e-6 = 55.2 */
-  {t:"fill",q:"An aluminium 6061 strut (E = 69 GPa) shows a strain of 800 µε, still elastic. What is the stress?",a:55.2,tol:0.02,unit:"MPa",
+  {t:"fill",q:"An aluminium strut (E = 69 GPa) shows a strain of 800 µε, still elastic. What is the stress?",a:55.2,tol:0.02,unit:"MPa",
    why:"σ = Eε = 69 000 × 0.0008 = 55.2 MPa. 160 MPa would use steel's 200 GPa."},
   {t:"mc",q:"Under our sign convention, what does a normal stress of −40 MPa mean?",ans:"40 MPa of compression",wrong:["40 MPa of tension","40 MPa of shear","The material has yielded"],
    why:"Tension is positive, so a negative normal stress is a squeeze. The sign says nothing about shear or yield."},

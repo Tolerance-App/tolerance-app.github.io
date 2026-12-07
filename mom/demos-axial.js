@@ -28,7 +28,8 @@ function axial(cfg){return {t:cfg.title,hint:cfg.hint,
   g+=dim(x0,x0+w,cy+h/2+14,"L = "+fx(v.L,2)+" m");
   if(v.q)g+=T(x0,cy+h/2+48,"d = "+v.d+" mm",{a:"start",fs:11,w:700});
   else g+=T(x0,cy+h/2+48,"σ = "+fx(s)+" MPa",{a:"start",fs:12,w:700,c:"var(--blue)"})+T(296,cy+h/2+48,"δ = "+fx(dl,2)+" mm",{a:"end",fs:12,w:700,c:"var(--orange)"});
-  return {svg:`<svg viewBox="0 0 300 ${f1(cy+h/2+58)}">${g}</svg>`,lab:{P:v.P+" kN",d:v.d+" mm",L:fx(v.L,2)+" m"},
+  const hot=!v.q&&s>(v.m==1?250:276);if(hot)g+=T(x0,cy+h/2+66,"past yield: δ = PL/AE no longer holds",{a:"start",fs:10.5,w:700,c:"var(--orange)"});
+  return {svg:`<svg viewBox="0 0 300 ${f1(cy+h/2+(hot?74:58))}">${g}</svg>`,lab:{P:v.P+" kN",d:v.d+" mm",L:fx(v.L,2)+" m"},
    out:{A:fx(A)+" mm²",s:fx(s)+" MPa",e:fx(e*1e6,0)+" µε",dl:fx(dl,2)+" mm"}}}}}
 
 /* ---------- mo-stepped: wall | segment 1 (500 mm, A1) | step B | segment 2 (400 mm, A2) | tip C ---------- */

@@ -83,7 +83,7 @@ PH.unit({course:"mo",section:"Beams",branch:"Deflection and buckling",ready:true
     ["Only if they're at the same spot",1,"The two peaks must be at one x for their sum to be a real deflection."],
     ["Yes, always",0,"Peaks at different places never happen together at one point."]]}},
   /* 4 · stresses too */
-  {p:[{t:"p",x:"Stresses add the same way: bending stresses from each load at one point simply [[add]]."},
+  {p:[{t:"p",x:"Stresses add the same way: bending stresses from each load at one point simply add."},
       {t:"take",x:"The same linearity covers reactions, moments, slopes and deflections."}]},
   /* 5 · limits */
   {p:[{t:"p",x:"It breaks down once part of the beam yields, or when deflections are large enough to change the geometry."},
@@ -140,7 +140,7 @@ PH.unit({course:"mo",section:"Beams",branch:"Deflection and buckling",ready:true
   {p:[{t:"p",x:"A stronger steel grade raises the allowable stress, but its $E$ is still about 200 GPa."},
       {t:"p",x:"So it does [[nothing]] for deflection."}]},
   /* 5 · what helps */
-  {p:[{t:"p",x:"For stiffness: add depth, shorten the span, add a support, or use a material with a higher E."},
+  {p:[{t:"p",x:"For stiffness: add depth, shorten the span, add a support, or use a material with a [[higher]] E."},
       {t:"take",x:"Depth is usually the cheapest lever: I grows with its cube."}]}
  ],
  qs:[

@@ -209,7 +209,7 @@ PH.unit({course:"mo",section:"Beams",branch:"Bending stress",ready:true,
       {t:"step",f:"σ_{steel} = n M × 69.6 / I",v:"89.4",u:"MPa",fin:1},
       {t:"take",x:"Multiply by n only for the steel, the part you widened."}]},
   /* 5 · concrete */
-  {p:[{t:"p",x:"Reinforced concrete works the same way: concrete cracks in tension, so steel bars sit on the [[tension]] side."},
+  {p:[{t:"p",x:"Reinforced concrete works the same way: concrete cracks in tension, so steel bars sit on the tension side."},
       {t:"p",x:"This assumes the layers are bonded so they can't slip."}]}
  ],
  qs:[

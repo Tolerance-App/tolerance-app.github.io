@@ -1,6 +1,6 @@
 # Mechanics of materials course: plan for Sonnet
 
-**Status (2026-12-06):** plan written by Opus. Chunks 1–4 shipped (b213, b217, b221, b225). Each chunk, when shipped, gets `✓ bNNN (date)`
+**Status (2026-12-06):** plan written by Opus. All 5 chunks shipped (b213, b217, b221, b225, b230). Each chunk, when shipped, gets `✓ bNNN (date)`
 on its line in "Chunks" below.
 
 Why this course: `docs/NEW_CONTENT.md` item 2 (P0, score 9). It's the next core course after Statics (being built from
@@ -131,7 +131,7 @@ version.json, NEWS line for testers, TF48, codemap), commit and push, then this 
    section properties (I, S, Q, transformed-section neutral axis) against hand calcs for 2 sections in a comment.
 4. **Unit de.** ✓ b225 (2026-12-06) `mom/demos-deflect.js` (mo-deflect, mo-superpose, mo-limits, mo-buckle), `mom/mo-de.js`. Check the
    deflection curves against the table formulas at 3 points each.
-5. **Unit cf + course wrap-up.** `mom/demos-combined.js` (mo-vessel, mo-combined, mo-mohr, mo-failure, mo-kt),
+5. **Unit cf + course wrap-up.** ✓ b230 (2026-12-06) `mom/demos-combined.js` (mo-vessel, mo-combined, mo-mohr, mo-failure, mo-kt),
    `mom/mo-cf.js`. Then the whole course: `fluency.py` and `fillpick.py` on `mom`, act on what's worth it; run the
    `playtester` agent as `behind-statics` and as `working-engineer` with `--home "Mechanics of materials"` and fix what
    they find (raise big things with Seth); mark item 2 ✓ in `docs/NEW_CONTENT.md`; add a "Mechanics of materials

@@ -75,7 +75,7 @@ PH.unit({course:"mo",section:"Axial and torsion",branch:"Torsion",ready:true,
   /* 1 · formula */
   {p:[{t:"eq",eq:"φ = T L / (G J)",cap:"φ in radians · uniform round shaft, elastic, constant T"},
       {t:"p",x:"$G$ is the **shear modulus**: steel 77 GPa, aluminium 26 GPa."},
-      {t:"p",x:"A shaft twice as long twists [[twice]] as far."}]},
+      {t:"p",x:"With the same torque and section, doubling the length [[doubles]] the twist."}]},
   /* 2 · diameter · Guess */
   {p:[{t:"p",x:"Double a solid shaft's diameter, with torque, length and material fixed."},
       {t:"take",x:"$J$ goes as $d^4$, so the twist falls to 1/16."}],

@@ -39,7 +39,7 @@ PH.unit({course:"mo",section:"Combined loads",branch:"Combined loads and failure
       {t:"eq",eq:"σ = p r / (2 t)",cap:"thin sphere"},
       {t:"p",x:"So for the same radius, pressure and allowed stress, a sphere needs [[half]] the wall a cylinder does."}]},
   /* 5 · limits */
-  {p:[{t:"p",x:"These ignore the through-wall variation. With a thick wall (r / t below about 10), or near nozzles and caps, use the [[thick-wall]] or detailed analysis."},
+  {p:[{t:"p",x:"Both formulas ignore how stress varies through the wall. With a thick wall (r / t below about 10), or near nozzles and caps, use thick-wall or detailed analysis."},
       {t:"take",x:"Pressure vessel codes add more rules than this."}]}
  ],
  qs:[
@@ -77,7 +77,7 @@ PH.unit({course:"mo",section:"Combined loads",branch:"Combined loads and failure
       {t:"p",x:"Add loads at one point at a time."}]},
   /* 1 · superpose */
   {p:[{t:"p",x:"While everything is elastic, normal stresses from separate loads add at the **same point**."},
-      {t:"p",x:"Shear stresses from torsion and shear force add among themselves, but a normal stress and a shear stress don't simply [[add]]."},
+      {t:"p",x:"Shear stresses from torsion and shear force add among themselves, but a normal stress and a shear stress don't simply add."},
       {t:"take",x:"Combine those with principal stresses or a failure rule."}]},
   /* 2 · eccentric */
   {p:[{t:"p",x:"A force offset by $e$ from the centroid is the same as the force at the centre plus a moment $P e$."},
@@ -135,7 +135,7 @@ PH.unit({course:"mo",section:"Combined loads",branch:"Combined loads and failure
   /* 2 · principal */
   {p:[{t:"eq",eq:"σ_{1,2} = C ± R",cap:"plane stress, C = (σ_x + σ_y)/2"},
       {t:"eq",eq:"R = √{((σ_x − σ_y)/2)^2 + τ_{xy}^2}",cap:"radius of Mohr's circle"},
-      {t:"p",x:"On the principal planes, the shear stress is zero."}]},
+      {t:"p",x:"On the principal planes, the shear stress is [[zero]]."}]},
   /* 3 · biggest · Guess */
   {p:[{t:"p",x:"Take σ_x = 80, σ_y = −20 and τ_{xy} = 30 MPa."},
       {t:"take",x:"σ_1 = 88.3 MPa, bigger than 80, on a face turned 15.5° counterclockwise."}],

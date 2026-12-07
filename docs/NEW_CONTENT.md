@@ -100,6 +100,7 @@ worth it: a drag-the-load truss with member forces coloured tension/compression;
 point/distributed load.
 
 ### 2. Mechanics of materials (new course, `sub: mom`) — score 9
+**✓ Done 2026-12-06 (b230): 21 lessons live.** Plan: `docs/MOM_PLAN.md`.
 **Why:** the next core course after statics, and what most ME design work rests on. The pieces exist but are scattered
 and lack the spine: axial deformation, bending stress, beam deflection, pressure vessels, failure theories. Existing
 lessons (`mat` stress–strain, Mechanical Shear, Mohr's circle, Shafts in torsion, Civil buckling) can be listed in

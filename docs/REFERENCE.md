@@ -570,3 +570,12 @@ Plan, decisions and status: `docs/REDESIGN_PLAN.md`.
   `demos-truss.js`, with its hand checks in the header.
 - Demo `pickc` pills need numeric values (string values arrive as NaN).
 - `v.q = 1` on a statics demo draws the givens only, for question figures.
+
+## Mechanics of materials course (b213–b230, 2026-12-06)
+- `mom/` is a module edited in place like `phys/` (loader `phys/kit.js`, course `mo`, `sub: mom`): `mo-<unit>.js` lessons,
+  units `ax to be de cf`, plus `demos-<system>.js`. 21 lessons, own lessons only (nothing listed from other courses).
+  Plan: `docs/MOM_PLAN.md`.
+- Course conventions, don't change: tension +, sagging moment +, Mohr's circle plots τxy upward for the x face,
+  steel E = 200 GPa, G = 77 GPa. Stress is compared with a stated criterion, never called safe.
+- `v.q = 1` on a demo draws the givens only, for question figures.
+- `tools/cardread.py` reads `vars` blocks as pairs, so `fluency.py` and `fillpick.py` crash on three-part `vars`.
