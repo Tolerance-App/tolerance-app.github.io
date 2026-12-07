@@ -1,6 +1,6 @@
 # Redesign round: home, tabs, first run, paywall model, placement, card reveal, gears, nozzle lab
 
-**Status:** O1–O8 done (b174–b180), 2026-12-06. Next: Sonnet S1–S5 (prompt at the end of this file).
+**Status:** O1–O8 done (b174–b180), 2026-12-06. S1 done (b181). Next: Sonnet S2–S5 (prompt at the end of this file).
 
 ## Context
 Seth sent a large batch of design changes (2026-12-06). The aims:
