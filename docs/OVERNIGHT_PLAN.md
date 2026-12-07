@@ -18,11 +18,11 @@ Seth is asleep and pre-approved everything below. Each worker ships its own buil
 ## Phases (Status lines updated as they finish)
 0. **b233 Test out freeze** — Status: done, shipped.
 1. **Loose ends** (Sonnet `loose-ends`): sessions ending on a question to Seth + `C:\Users\sethi\code\loose-ends\FOCUS.md`
-   "Claude next". Answer the question with his likely decision and resume, or fix it directly. Status: running.
+   "Claude next". Answer the question with his likely decision and resume, or fix it directly. Status: done — b234–b237, b239, b240; `docs/LOOSE_ENDS_OVERNIGHT.md`.
 2. **Untangle audit** (Sonnet `untangle`): `docs/UNTANGLE.md` report (wrap chains, dead code, slow paths, branches/
-   worktrees), plus low-risk fixes. Status: pending.
+   worktrees), plus low-risk fixes. Status: done — b238; `docs/UNTANGLE.md`.
 3. **Feel lab** (Sonnet `feel-lab`): research haptics/motion quality, build `tools/feel.py` (measures menu close
-   timing, scroll smoothness, frame drops, haptic call patterns), add light slider haptics. Status: pending.
-4. **Demo upgrades** (Sonnet `demos`): worst ~10 demos by an objective score, restyled, before/after shots. Status: pending.
+   timing, scroll smoothness, frame drops, haptic call patterns), add light slider haptics. Status: done — b242; `docs/FEEL.md`, `tools/feel.py`.
+4. **Demo upgrades** (Sonnet `demos`): worst ~10 demos by an objective score, restyled, before/after shots. Status: done — 16 demos in b241, b243–b245; `design/demos-overnight/`.
 5. **Mock testers** (after 1–4): many personas with varied traits, structured JSONL results in
-   `design/playtest/overnight/`, quality analysis, fixes, rerun of checks. Status: pending.
+   `design/playtest/overnight/`, quality analysis, fixes, rerun of checks. Status: done — round 1 on b245 → fixes b246 → rerun → fixes b247; `COMPARISON.md`, `CLUSTERS*.md`.
