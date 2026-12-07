@@ -35,7 +35,8 @@ const H=location.hostname,DEV=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(H)||/\.(
 const COURSE={p1:{a:{sub:"phys1a",n:"Physics 1 (algebra)"},c:{sub:"phys1c",n:"Physics 1 (calculus)"}},
               p2:{a:{sub:"phys2a",n:"Physics 2 (algebra)"},c:{sub:"phys2c",n:"Physics 2 (calculus)"}},
               /* b182: other new courses can use the loader too. One track ("a"), f = field, g = Eqns-tab group. Ids st-<unit>-<n>. */
-              st:{a:{sub:"statics",n:"Statics",f:"Mechanical",g:"Mechanics and structures"}}};
+              st:{a:{sub:"statics",n:"Statics",f:"Mechanical",g:"Mechanics and structures"}},
+              mo:{a:{sub:"mom",n:"Mechanics of materials",f:"Mechanical",g:"Mechanics and structures"}}};
 const FIELD="Physics",errs=[],needs=[],units=[],CORE={};
 const err=s=>{errs.push(s);if(DEV)console.warn("PH: "+s)};
 
@@ -74,7 +75,7 @@ function unit(meta,ls){meta=meta||{};const C=COURSE[meta.course];
  Object.entries(meta.eqb||{}).forEach(([k,b])=>eqb(k,b[0],b[1],C.a.g||C.a.f||FIELD));
  const core=CORE[meta.course+"|"+meta.branch]=CORE[meta.course+"|"+meta.branch]||[];
  (ls||[]).forEach(L=>{try{
-  const m=/^(p\d|st)([ac]?)-[a-z0-9]+-\d+$/.exec(L.id||"");
+  const m=/^(p\d|st|mo)([ac]?)-[a-z0-9]+-\d+$/.exec(L.id||"");
   if(!m||m[1]!=meta.course){err(L.id+": id doesn't match "+meta.course+"-<unit>-<n> (or p1c-…/p1a-…) for course "+meta.course);return}
   if(BUNDLE.some(b=>b.id==L.id)){err(L.id+": duplicate id");return}
   const tr=m[2]?[m[2]]:(L.tracks||meta.tracks||Object.keys(C)),home=tr[0],rc=Array.isArray(L.rc)?L.rc:[];
