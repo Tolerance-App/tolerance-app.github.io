@@ -10,3 +10,4 @@ slow start (3G, uncompressed local server)  # known: first web load is ~1.4 MB g
 tap target under 44px · button.pl174 (  # b174: the Today pill is a 44 px button; the day card opens and folds while the matrix scrolls each target into view, so the measured span varies run to run
 tap target under 44px · button.dh174 (  # b174: same as the pill (44 px fold handle inside the day card, which animates during the matrix's scrolling)
 button covered · button.btn.ghost under header.topbar · on home-resume  # b174: on tall screens the soft stop at today's lesson (scroll-snap) moves the matrix's centring scroll; scrolling by hand brings the button clear
+button covered · span.btn.sm under header.topbar · on home-resume  # b240: same cause as the btn.ghost line above (day card button part-way under the header at the scrolled-to-bottom position; scrolling by hand brings it clear)

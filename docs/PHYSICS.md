@@ -36,6 +36,8 @@ Riemann strips, variable force) where the idea needs them.
 
 ## Progress: Physics 1 (algebra)
 
+**2026-12-06: unit `td` shipped (b240); every algebra unit is now in.**
+
 **2026-12-04: Claude is writing every Physics 1 algebra unit (Seth: "write the content for physics one, algebra first,
 don't clash with Codex").** Codex does not take any p1 unit; `codex/tasks/physics.md` says so. Calculus-only lessons
 (`p1c-…`) are not part of this pass. Each unit goes live in its own build once its checks pass and its demos are built.
