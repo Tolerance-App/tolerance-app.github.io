@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tolerance testers</title>
+<!-- Admin-only tester access list (b270, docs/TESTER_ACCESS.md). testers/{uid} {name, note, at, by, until?} is the only
+     thing that grants tester access; blocked/{uid} {note, at, by} makes the app ignore Premium and tester access on that
+     ID. Both are readable and writable only by isAdmin() devices (a device may read its own entry), like stats.html.
+     The audit reads each device's progress doc for the app's own report (st.acc270). Website only: never copied into
+     the app (tools/build_app.py NEVER). window.TESTERS_MOCK lets it be tested without Firebase. -->
+<style>
+:root{--bg:#101214;--card:#1a1d21;--line:#2a2f35;--tx:#e8eaed;--mut:#9aa1a9;--ok:#5cc98a;--bad:#ff7b7b;--acc:#6aa8ff;--or:#ffa94d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}h1{font-size:20px;margin:4px 0 2px}h2{font-size:16px;margin:24px 0 8px}
+a{color:var(--acc)}.mut{color:var(--mut)}.bad{color:var(--bad)}.ok{color:var(--ok)}.or{color:var(--or)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+select,button,input[type=text],input[type=date],textarea{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit}
+input[type=date]{color-scheme:dark}
+button{cursor:pointer}button.pri{background:var(--acc);border-color:var(--acc);color:#06101f;font-weight:600}button.dng{color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.tile small{color:var(--mut);display:block}.tile b{font-size:22px;font-variant-numeric:tabular-nums}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px}.form .full{grid-column:1/-1}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mut)}.form label input{color:var(--tx)}
+.tr{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:12px;margin:10px 0}
+.tr.exp{border-left-color:var(--line);opacity:.75}.tr.off{border-left-color:var(--or)}.tr.blk{border-left-color:var(--bad)}
+.tr .nm{font-size:15px;font-weight:600}.tr .meta{color:var(--mut);font-size:12.5px;margin-top:4px}.tr .meta b{color:var(--tx);font-weight:600}
+.tr .act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-left:6px;vertical-align:1px}
+.chip.ok{color:var(--ok);border-color:var(--ok)}.chip.bad{color:var(--bad);border-color:var(--bad)}.chip.or{color:var(--or);border-color:var(--or)}
+code{background:#000;padding:2px 6px;border-radius:5px;word-break:break-all;font-size:12.5px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.sv{font-size:12.5px;color:var(--mut);min-height:1.4em}
+.note{font-size:13px;color:var(--mut);border-left:3px solid var(--line);padding-left:10px;margin:8px 0}
+@media (max-width:560px){.form{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Tolerance testers</h1>
+<p class="mut" id="who">Signing in…</p>
+<p class="mut"><a href="stats.html">Stats</a> · <a href="flags.html">Flags</a></p>
+<div id="setup" hidden></div>
+<div id="ui" hidden>
+ <div class="tiles" id="tiles"></div>
+
+ <h2>Add a tester</h2>
+ <div class="box">
+  <div class="form">
+   <label class="full">ID (paste what they sent: the "Tolerance tester ID: …" line or just the ID)<input type="text" id="aid" autocomplete="off" spellcheck="false" placeholder="e.g. Tolerance tester ID: 7Hq… (Sam) · iOS app"></label>
+   <label>Name<input type="text" id="anm" maxlength="60" placeholder="Who this is"></label>
+   <label>Note<input type="text" id="ant" maxlength="300" placeholder="e.g. TestFlight, CU class, iPhone"></label>
+   <label>Ends (optional)<input type="date" id="aun"></label>
+   <div class="bar" style="margin:0;align-self:end"><button id="a1y" type="button">1 year from today</button><button id="a0" type="button">No end</button></div>
+  </div>
+  <div class="bar"><button class="pri" id="add">Add tester</button><span class="sv" id="asv"></span></div>
+  <p class="note">IDs belong to one device: the iOS app and each browser have different IDs, unless the person signed in with Google on the website (then their website ID follows their Google account). Add the ID from where they want access. Removing someone ends their access the next time their app is online (at most 7 days later if it stays offline).</p>
+ </div>
+
+ <h2 id="lh">Testers</h2>
+ <div class="bar"><input type="text" id="fq" placeholder="Filter by name, note, ID, build…" style="flex:1;min-width:180px">
+  <select id="fs"><option value="all">All</option><option value="active">Active</option><option value="expired">Ended</option></select>
+  <button id="cpy">Copy list as text</button></div>
+ <p class="mut" id="cnt"></p>
+ <div id="list"></div>
+
+ <h2 id="bh">Blocked</h2>
+ <div id="blist"></div>
+
+ <h2>Access audit</h2>
+ <div class="box">
+  <p style="margin:0 0 6px">Lessons ship inside the app and the lock is on the phone, so a determined person can open it on their own copy, and no server can stop that. What this page can do: every real unlock (this list, and later a purchase) is on the server, and the app reports how its lock is open, so anything else shows up here.</p>
+  <p class="mut" style="margin:0">The app's report is only as honest as the app: a modified app can stay quiet. Today the paywall is off, so "locked lesson opened" can't happen yet.</p>
+  <div class="bar"><button id="aud">Check every device</button><span class="sv" id="ausv"></span></div>
+ </div>
+ <div id="audit"></div>
+</div>
+</main>
+<script type="module">
+const SDK="https://www.gstatic.com/firebasejs/13.4.0/";
+const CFG={apiKey:"AIzaSyAWUOQLmKE26fCbYYNNuc1VffDaWgqrpCE",authDomain:"tolerance-fe244.firebaseapp.com",projectId:"tolerance-fe244",storageBucket:"tolerance-fe244.firebasestorage.app",messagingSenderId:"1009554687061",appId:"1:1009554687061:web:d2caeebf8155b19a0540dc"};
+/* Seth's own devices (same IDs as isAdmin() in firestore.rules) */
+const SETH=["KhHhrtcswfejYKHTPfpC3BiUiTk2","P2jBBhX9biR9oE6z9bZtLtGGnUf2","u0izSBG81pVQ2pqO1EGF8RDzB3m2","2XLhCOa10YY7DrCgB9CyG3a6Awn2","Qpuv5OLWVcSYxi6055NJi3TyfgI2"];
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DAY=864e5,YEAR=365*DAY;
+let FS,fs,ME,T={},BL={},PR={},AUD=null,EDIT="";
+/* Sign in with Google: same as flags.html / stats.html (admin access follows Seth's Google account) */
+let GA=null;
+function gBtn(){if(!GA)return;const u=GA.auth.currentUser,g=u&&(u.providerData||[]).find(p=>p&&p.providerId=="google.com");
+ $("#who").insertAdjacentHTML("beforeend",g?` <span class="mut">· Google: ${esc(g.email||"signed in")}</span>`:` <button id="gsi">Sign in with Google</button> <span id="gsm" class="mut"></span>`);
+ const btn=$("#gsi");if(btn)btn.onclick=gGo}
+async function gGo(){const {b,auth}=GA,p=new b.GoogleAuthProvider(),m=$("#gsm"),u=auth.currentUser;p.setCustomParameters({prompt:"select_account"});
+ try{if(u&&u.isAnonymous)await b.linkWithPopup(u,p);else await b.signInWithPopup(auth,p);location.reload()}
+ catch(e){const c=(e&&e.code)||"";
+  if(c=="auth/credential-already-in-use"||c=="auth/email-already-in-use"){const cr=b.GoogleAuthProvider.credentialFromError(e);if(cr){try{await b.signInWithCredential(auth,cr);location.reload();return}catch(x){e=x}}}
+  if(m)m.textContent="Couldn't sign in: "+((e&&e.code)||(e&&e.message)||e)}}
+
+async function boot(){
+ if(window.TESTERS_MOCK){({FS,fs,ME}=await window.TESTERS_MOCK());}
+ else{const [a,b,c]=await Promise.all([import(SDK+"firebase-app.js"),import(SDK+"firebase-auth.js"),import(SDK+"firebase-firestore.js")]);
+  const app=a.initializeApp(CFG),auth=b.getAuth(app);try{await auth.authStateReady()}catch(e){}
+  const u=auth.currentUser||(await b.signInAnonymously(auth)).user;ME=u.uid;FS=c;fs=c.getFirestore(app);GA={b,auth}}
+ $("#who").innerHTML=`This device's ID: <code>${esc(ME)}</code> <button id="cp">Copy</button>`;
+ $("#cp").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(ME);
+ gBtn();
+ try{await load()}catch(e){
+  if(/permission/i.test(e.code||e.message||"")){$("#setup").hidden=false;$("#setup").innerHTML=`<h2>Not an admin device, or the rules aren't published</h2>
+<p>This browser's ID isn't in <code>isAdmin()</code> in <code>firestore.rules</code>, or the rules with the <code>testers</code> and <code>blocked</code> sections haven't been published yet.
+Paste the rules from the repo into Firebase console → Firestore → Rules, press Publish, then reload (docs/TESTER_ACCESS.md).</p>`}
+  else $("#who").insertAdjacentHTML("beforeend",`<br><span class="bad">Couldn't load: ${esc(e.code||e.message||e)}</span>`)}
+}
+/* the app's own report in each progress doc: st.acc270 {g, b, v, at, lk}; plus st.nick and the doc's save time */
+async function prog(id){try{const s=await FS.getDoc(FS.doc(fs,"data","users",id,"progress"));if(!s.exists())return null;const r=s.data()||{};
+ let st={};try{st=typeof r.st=="string"?JSON.parse(r.st):(r.st||{})}catch(e){}const a=st.acc270&&typeof st.acc270=="object"?st.acc270:{};
+ return {ts:+r.ts||0,nick:typeof st.nick=="string"?st.nick.slice(0,30):"",g:typeof a.g=="string"?a.g:"",b:a.b?1:0,v:typeof a.v=="string"?a.v.slice(0,20):"",at:+a.at||0,
+  lk:(Array.isArray(a.lk)?a.lk:[]).filter(x=>x&&typeof x=="object"&&(!x.u||x.u==id)).slice(-20)}}catch(e){return null}}
+async function load(){
+ const [ts,bs]=await Promise.all([FS.getDocs(FS.collection(fs,"testers")),FS.getDocs(FS.collection(fs,"blocked"))]);
+ T={};ts.docs.forEach(d=>T[d.id]=d.data()||{});BL={};bs.docs.forEach(d=>BL[d.id]=d.data()||{});
+ const ids=Object.keys(T).concat(Object.keys(BL)).filter(id=>!(id in PR));
+ await Promise.all(ids.slice(0,300).map(async id=>{PR[id]=await prog(id)}));
+ $("#ui").hidden=false;render()}
+
+const day=ms=>{const d=new Date(+ms);return !ms||isNaN(d)?"":d.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"})};
+const ago=ms=>{if(!ms)return "never";const d=Math.floor((Date.now()-ms)/DAY);return d<=0?"today":d==1?"yesterday":d<60?d+" days ago":day(ms)};
+const byName=u=>!u?"":SETH.includes(u)?"Seth":u==ME?"this device":u.slice(0,6)+"…";
+const live=t=>typeof t.until!="number"||t.until>Date.now();
+function shown(){const q=$("#fq").value.trim().toLowerCase(),f=$("#fs").value;
+ return Object.entries(T).filter(([id,t])=>(f=="all"||(f=="active")==live(t))&&(!q||[id,t.name,t.note,(PR[id]||{}).v,(PR[id]||{}).nick].join(" ").toLowerCase().includes(q)))
+  .sort((a,b)=>(+b[1].at||0)-(+a[1].at||0))}
+function render(){
+ const all=Object.values(T),act=all.filter(live).length;
+ const tiles=[["Testers with access",act],["Ended",all.length-act],["Blocked",Object.keys(BL).length]];
+ if(AUD)tiles.push(["Access not on the list",AUD.length]);
+ $("#tiles").innerHTML=tiles.map(([n,v])=>`<div class="tile"><small>${esc(n)}</small><b class="mono">${v}</b></div>`).join("");
+ const L=shown();$("#lh").textContent=`Testers (${all.length})`;
+ $("#cnt").textContent=`${L.length} shown · ${act} with access now`;
+ $("#list").innerHTML=L.length?L.map(([id,t])=>EDIT==id?editCard(id,t):card(id,t)).join(""):`<p class="mut">${all.length?"Nothing matches.":"No testers yet. Add one above."}</p>`;
+ $("#list").querySelectorAll("[data-id]").forEach(el=>{const id=el.dataset.id;
+  el.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>act2(b.dataset.a,id,el))});
+ const B=Object.entries(BL).sort((a,b)=>(+b[1].at||0)-(+a[1].at||0));$("#bh").textContent=`Blocked (${B.length})`;
+ $("#blist").innerHTML=B.length?B.map(([id,b])=>{const p=PR[id]||{};return `<div class="tr blk" data-b="${esc(id)}"><div class="nm">${esc(p.nick||id.slice(0,8)+"…")}<span class="chip bad">Blocked</span></div>
+  <div class="meta">ID <code>${esc(id)}</code></div><div class="meta">Blocked ${esc(day(b.at))} by ${esc(byName(b.by))}${b.note?` · ${esc(b.note)}`:""} · last seen ${esc(ago(p.ts))}</div>
+  <div class="act"><button data-u="${esc(id)}">Unblock</button><span class="sv"></span></div></div>`}).join(""):`<p class="mut">Nobody is blocked.</p>`;
+ $("#blist").querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>unblock(b.dataset.u,b));
+ renderAudit()}
+function card(id,t){const p=PR[id],on=live(t),exp=typeof t.until=="number";
+ const rep=!p?`<span class="mut">no progress saved yet</span>`:`last seen <b>${esc(ago(p.ts))}</b>${p.v?` · build <b class="mono">${esc(p.v)}</b>`:""} · app says ${!p.at?`<span class="mut">nothing yet (older build)</span>`:on?(p.g=="tester"?`<span class="ok">tester access on</span>`:`<span class="or">not on yet</span> (it checks on its next online start)`):(p.g=="tester"?`<span class="or">still on</span> (ends on its next online start)`:`access off`)}`;
+ return `<div class="tr${on?"":" exp"}${BL[id]?" blk":""}" data-id="${esc(id)}"><div class="nm">${esc(t.name||"(no name)")}${p&&p.nick&&p.nick!=t.name?` <span class="mut" style="font-weight:400">“${esc(p.nick)}”</span>`:""}
+  ${on?`<span class="chip ok">Active</span>`:`<span class="chip">Ended</span>`}${BL[id]?`<span class="chip bad">Blocked</span>`:""}</div>
+ ${t.note?`<div class="meta">${esc(t.note)}</div>`:""}
+ <div class="meta">ID <code>${esc(id)}</code></div>
+ <div class="meta">Added ${esc(day(t.at))} by ${esc(byName(t.by))} · ${exp?(on?"ends ":"ended ")+`<b>${esc(day(t.until))}</b>`:"no end date"}</div>
+ <div class="meta">${rep}</div>
+ <div class="act"><button data-a="edit">Edit</button><button data-a="y1">+1 year</button><button class="dng" data-a="rm">Remove</button><span class="sv"></span></div></div>`}
+function editCard(id,t){const d=typeof t.until=="number"?new Date(t.until).toISOString().slice(0,10):"";
+ return `<div class="tr" data-id="${esc(id)}"><div class="meta">ID <code>${esc(id)}</code></div>
+ <div class="form" style="margin-top:8px"><label>Name<input type="text" class="enm" maxlength="60" value="${esc(t.name||"")}"></label>
+ <label>Note<input type="text" class="ent" maxlength="300" value="${esc(t.note||"")}"></label>
+ <label>Ends (empty = no end)<input type="date" class="eun" value="${d}"></label></div>
+ <div class="act"><button class="pri" data-a="save">Save</button><button data-a="cancel">Cancel</button><span class="sv"></span></div></div>`}
+/* "Tolerance tester ID: <uid> (nick) · iOS app" or a bare uid. Firebase uids are 28 letters/digits. */
+function parseId(s){s=String(s||"").trim();const m=s.match(/tester ID:\s*([A-Za-z0-9]{10,128})/i)||s.match(/\b([A-Za-z0-9]{20,128})\b/);
+ const nk=s.match(/\(([^)]{1,30})\)/),wh=s.match(/·\s*(iOS app|website)/i);return m?{id:m[1],nick:nk?nk[1]:"",where:wh?wh[1]:""}:null}
+const endOf=v=>v?new Date(v+"T23:59:59").getTime():null;
+function body(name,note,until,old){const o={name:String(name||"").trim().slice(0,60)||"Tester",note:String(note||"").trim().slice(0,300),at:old&&+old.at||Date.now(),by:old&&old.by||ME};
+ if(typeof until=="number"&&isFinite(until))o.until=until;return o}
+async function put(id,o){await FS.setDoc(FS.doc(fs,"testers",id),o);T[id]=o}
+async function add(){const sv=$("#asv"),p=parseId($("#aid").value);sv.className="sv";
+ if(!p){sv.textContent="That doesn't look like an ID.";sv.className="sv bad";return}
+ if(T[p.id]&&!confirm(`${T[p.id].name||p.id} is already on the list. Replace their entry?`))return;
+ const nm=$("#anm").value.trim()||p.nick,nt=$("#ant").value.trim()||(p.where?p.where:"");
+ try{sv.textContent="Saving…";await put(p.id,body(nm,nt,endOf($("#aun").value)));PR[p.id]=await prog(p.id);
+  sv.textContent=`Added ${nm||p.id}. Their app picks it up on its next online start.`;["#aid","#anm","#ant","#aun"].forEach(s=>$(s).value="");render()}
+ catch(e){sv.textContent="Not saved: "+(e.code||e.message);sv.className="sv bad"}}
+async function act2(a,id,el){const t=T[id],sv=el.querySelector(".sv");
+ try{if(a=="edit"){EDIT=id;render();return}
+  if(a=="cancel"){EDIT="";render();return}
+  if(a=="save"){const u=el.querySelector(".eun").value;sv.textContent="Saving…";await put(id,{...body(el.querySelector(".enm").value,el.querySelector(".ent").value,endOf(u),t)});EDIT="";render();return}
+  if(a=="y1"){const base=Math.max(Date.now(),typeof t.until=="number"?t.until:Date.now());sv.textContent="Saving…";await put(id,body(t.name,t.note,base+YEAR,t));render();return}
+  if(a=="rm"){if(!confirm(`Remove ${t.name||id} from the tester list?\n\nTheir app loses tester access on its next online start (at most 7 days if it stays offline). Their progress is not touched.`))return;
+   sv.textContent="Removing…";await FS.deleteDoc(FS.doc(fs,"testers",id));delete T[id];render()}}
+ catch(e){if(sv){sv.textContent="Not saved: "+(e.code||e.message);sv.className="sv bad"}}}
+async function block(id,b){const note=prompt("Block this ID? The app will ignore Premium and tester access on it (finished lessons stay open). Optional note:","");if(note===null)return;
+ try{b.disabled=true;const o={note:String(note).trim().slice(0,300),at:Date.now(),by:ME};await FS.setDoc(FS.doc(fs,"blocked",id),o);BL[id]=o;render()}
+ catch(e){b.disabled=false;b.insertAdjacentHTML("afterend",` <span class="bad">${esc(e.code||e.message)}</span>`)}}
+async function unblock(id,b){if(!confirm("Unblock this ID?"))return;try{b.disabled=true;await FS.deleteDoc(FS.doc(fs,"blocked",id));delete BL[id];render()}
+ catch(e){b.disabled=false;b.insertAdjacentHTML("afterend",` <span class="bad">${esc(e.code||e.message)}</span>`)}}
+/* audit: every device with a friend card (everyone signed in writes one), then its progress doc */
+async function audit(){const sv=$("#ausv"),btn=$("#aud");btn.disabled=true;sv.textContent="Reading…";
+ try{const ps=await FS.getDocs(FS.collection(fs,"people"));const ids=ps.docs.map(d=>d.id);sv.textContent=`Reading ${ids.length} devices…`;
+  await Promise.all(ids.slice(0,500).map(async id=>{if(!(id in PR))PR[id]=await prog(id)}));
+  AUD=[];ids.forEach(id=>{const p=PR[id];if(!p)return;const t=T[id],ok=t&&live(t),why=[];
+   if(p.g=="tester"&&!ok)why.push(t?"says tester access, but their entry has ended":"says tester access, but isn't on the list");
+   if(p.g=="paid")why.push("says Premium, but purchases aren't on yet (no RevenueCat entitlement exists)");
+   const lk=p.lk.filter(x=>!ok);if(lk.length)why.push(`opened locked lessons without access: ${[...new Set(lk.map(x=>x.id))].slice(0,6).join(", ")}${lk.length>6?"…":""}`);
+   if(why.length)AUD.push({id,p,why,last:Math.max(p.ts,p.at,...p.lk.map(x=>+x.t||0))})});
+  AUD.sort((a,b)=>b.last-a.last);sv.textContent=`Checked ${Math.min(ids.length,500)} devices · ${new Date().toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})}`;render()}
+ catch(e){sv.textContent="Couldn't read: "+(e.code||e.message);sv.className="sv bad"}finally{btn.disabled=false}}
+function renderAudit(){const el=$("#audit");if(!AUD){el.innerHTML="";return}
+ el.innerHTML=`<h2>Access not on the list (${AUD.length})</h2>
+ <p class="note">There is nothing to remove on the server for these: their access isn't on the list, it lives on their own device. What's real: block the ID (the app then ignores Premium and tester access on it), or add them to the list if they should have it.</p>`+
+ (AUD.length?AUD.map(({id,p,why,last})=>`<div class="tr off${BL[id]?" blk":""}" data-x="${esc(id)}"><div class="nm">${esc(p.nick||id.slice(0,8)+"…")}${BL[id]?`<span class="chip bad">Blocked</span>`:`<span class="chip or">Not on the list</span>`}</div>
+  <div class="meta">ID <code>${esc(id)}</code></div>
+  ${why.map(w=>`<div class="meta">${esc(w)}</div>`).join("")}
+  <div class="meta">last seen <b>${esc(ago(last))}</b>${p.v?` · build <b class="mono">${esc(p.v)}</b>`:""}</div>
+  <div class="act">${BL[id]?"":`<button class="dng" data-k="${esc(id)}">Block this ID</button>`}<button data-p="${esc(id)}">Add as tester</button></div></div>`).join(""):`<p class="mut">Every device's access matches the list.</p>`);
+ el.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>block(b.dataset.k,b));
+ el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const p=PR[b.dataset.p]||{};$("#aid").value=b.dataset.p;$("#anm").value=p.nick||"";$("#aid").scrollIntoView({block:"center"});$("#anm").focus()})}
+/* console hook (like flags.html): Firestore rules still decide what this device may read or write */
+window.TESTERS={list:()=>Object.entries(T).map(([id,t])=>({id,...t,active:live(t),seen:(PR[id]||{}).ts||0,v:(PR[id]||{}).v||"",acc:(PR[id]||{}).g||""})),audit:()=>audit().then(()=>AUD),reload:()=>load()};
+$("#add").onclick=add;$("#a1y").onclick=()=>{$("#aun").value=new Date(Date.now()+YEAR).toISOString().slice(0,10)};$("#a0").onclick=()=>{$("#aun").value=""};
+$("#aid").oninput=()=>{const p=parseId($("#aid").value);if(p&&p.nick&&!$("#anm").value)$("#anm").value=p.nick};
+$("#fq").oninput=render;$("#fs").onchange=render;$("#aud").onclick=audit;
+$("#cpy").onclick=()=>{const txt=shown().map(([id,t])=>{const p=PR[id]||{};return `${t.name||"(no name)"} · ${live(t)?"active":"ended"} · ${typeof t.until=="number"?"ends "+day(t.until):"no end"}
+${id}${t.note?"\n"+t.note:""}
+Added ${day(t.at)} by ${byName(t.by)} · last seen ${ago(p.ts)}${p.v?" · "+p.v:""}${p.g?" · app says "+p.g:""}`}).join("\n\n");
+ navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{$("#cpy").textContent="Copied";setTimeout(()=>$("#cpy").textContent="Copy list as text",1500)})};
+boot().catch(e=>{$("#who").innerHTML=`<span class="bad">Couldn't sign in: ${esc(e.code||e.message||e)}</span>`});
+</script></body></html>

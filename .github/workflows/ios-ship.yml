@@ -1,0 +1,37 @@
+# Dispatches the `ios` workflow and retries across macOS runner labels when GitHub can't acquire a hosted runner
+# (job "not acquired ... even after multiple attempts"). Logic lives in .github/ios_ship.py (source: tools/ios_ship.py).
+# Run: gh workflow run ios-ship -R Tolerance-App/tolerance-app.github.io -f version=1.0.1
+# Uses the built-in GITHUB_TOKEN (actions: write); a workflow_dispatch it starts is allowed to trigger ios.yml.
+# If it fails with "Resource not accessible by integration", check Settings > Actions > General > Workflow permissions.
+name: ios-ship
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Marketing version (CFBundleShortVersionString)"
+        default: "1.0.0"
+        required: true
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        default: "1.0.0"
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: ios-ship
+  cancel-in-progress: false
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          sparse-checkout: .github
+      - name: Dispatch ios.yml, retrying runner labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: python3 .github/ios_ship.py "$VERSION" --repo "$GITHUB_REPOSITORY"
