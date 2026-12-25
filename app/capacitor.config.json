@@ -1,0 +1,12 @@
+{
+  "appId": "io.github.toleranceapp",
+  "appName": "Tolerance",
+  "webDir": "www",
+  "backgroundColor": "#0B0E13",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": true,
+    "limitsNavigationsToAppBoundDomains": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

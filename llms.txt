@@ -1,0 +1,12 @@
+# Tolerance
+
+> Tolerance is a learning app for engineering students and engineers: short daily lessons (a few minutes each) with interactive demos and practice questions. About 480 lessons across 29 courses and about 470 demos. Web app that installs to a phone's Home Screen. Made by an engineering student at CU Boulder.
+
+Subjects: mechanical (statics, mechanics of materials, strength of materials, fatigue, materials, machine elements, CAD, drawings and GD&T, manufacturing, CNC/CAM), aerospace (aerodynamics, flight mechanics, propulsion, orbits), electrical (circuits, motors, digital hardware, measurement, controls), computing (programming, machine learning), civil (structures), math (Calculus I-III, differential equations, linear algebra, numerical methods with MATLAB), physics (Physics 1, algebra and calculus tracks), and a free Engineering Basics starter course.
+
+## Links
+
+- [Open the app](https://tolerance-app.github.io/): start learning, no sign-up needed
+- [About Tolerance](https://tolerance-app.github.io/about.html): what it covers and how it teaches
+- [Privacy policy](https://tolerance-app.github.io/privacy.html)
+- [Terms](https://tolerance-app.github.io/terms.html)
