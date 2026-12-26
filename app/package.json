@@ -1,0 +1,28 @@
+{
+  "name": "tolerance-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Tolerance iOS wrapper (Capacitor). Web files are copied into www/ by tools/build_app.py; never edit www/.",
+  "scripts": {
+    "copy": "python ../tools/build_app.py",
+    "sync": "npm run copy && npx cap sync ios",
+    "postinstall": "node scripts/patch-revenuecat.js"
+  },
+  "dependencies": {
+    "@capacitor/browser": "^9.0.2",
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.1.0",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/preferences": "^9.0.2",
+    "@revenuecat/purchases-capacitor": "^15.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.0",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/stix-two-text": "^5.3.1",
+    "katex": "^0.16.9",
+    "mathjs": "^15.2.0"
+  }
+}
