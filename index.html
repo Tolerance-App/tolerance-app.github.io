@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tolerance is now an app</title>
+<meta name="description" content="Tolerance, engineering in one small lesson a day, now lives in the App Store.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0E13">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0B0E13;color:#E8ECF3;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:480px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 22px max(40px,env(safe-area-inset-bottom))}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.logo{width:72px;height:72px;border-radius:16px;display:block;margin:12px 0 18px}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px}
+h2{font-size:18px;margin:0 0 6px}
+p{margin:0 0 14px;color:#B7C0CF}
+.kick{font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:#FF9A3D;margin:0 0 10px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:14px;padding:15px 16px;font:600 17px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#3B8BFF;color:#fff;cursor:pointer}
+.btn.off{background:#1B222D;color:#8995A8;cursor:default}
+.btn.ghost{background:#161C26;color:#E8ECF3;border:1px solid #2A3342}
+.card{background:#121821;border:1px solid #232C3A;border-radius:16px;padding:18px;margin:26px 0 0}
+.stat{display:flex;gap:22px;margin:4px 0 14px}
+.stat b{display:block;font:600 24px/1.1 ui-monospace,Menlo,Consolas,monospace;color:#E8ECF3}
+.stat span{font-size:12px;color:#8995A8}
+textarea{width:100%;height:96px;resize:none;border-radius:12px;border:1.5px solid #2A3342;background:#0B0E13;color:#E8ECF3;padding:10px;font:500 13px/1.4 ui-monospace,Menlo,Consolas,monospace;margin:0 0 12px}
+ol{margin:0 0 14px;padding-left:22px;color:#B7C0CF}ol li{margin:0 0 6px}
+small,.note{color:#8995A8;font-size:13px}
+a{color:#3B8BFF}
+footer{margin-top:34px;font-size:13px;color:#8995A8;display:flex;gap:16px;flex-wrap:wrap}
+</style></head><body><main>
+<img class="logo" src="icon-192.png" alt="" width="72" height="72">
+<p class="kick">Tolerance</p>
+<h1>Tolerance is now an app</h1>
+<p>Short engineering lessons, one a day, now live in the App Store. The website no longer runs lessons.</p>
+<a class="btn" id="store" href="#">Get it on the App Store</a>
+<p class="note" id="storeNote" style="margin-top:10px;display:none">The App Store link is not live yet. Search for Tolerance in the App Store when it is.</p>
+
+<section class="card" id="prog" hidden>
+ <h2>Bring your progress with you</h2>
+ <div class="stat"><div><b id="nLes">0</b><span>lessons finished</span></div><div><b id="nXp">0</b><span>XP</span></div><div><b id="nStr">0</b><span>day streak</span></div></div>
+ <p>This is the progress saved in this browser. Copy the code, then paste it in the app.</p>
+ <textarea id="code" readonly spellcheck="false" aria-label="Progress code"></textarea>
+ <button class="btn ghost" id="copy">Copy progress code</button>
+ <ol>
+  <li>Install Tolerance from the App Store and open it.</li>
+  <li>Do the short start, then open Settings.</li>
+  <li>Go to Account and backup, then Move to another device, and paste the code.</li>
+ </ol>
+ <p class="note">Nothing here changes your progress. Pasting it in the app only adds, it never lowers anything. In an older version of the app the same thing is in Settings under Account and progress, Restore progress.</p>
+</section>
+<section class="card" id="none" hidden>
+ <h2>No progress in this browser</h2>
+ <p>If you played Tolerance on this website before, open this page in the same browser or Home Screen app you used then. A new install in the app starts fresh.</p>
+</section>
+
+<footer><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></footer>
+</main>
+<script>
+// App Store id: put the number here when the listing is live (apps.apple.com/app/id<number>). Blank = button shows as not live.
+var APP_STORE_ID="6844150388";
+(function(){
+ var b=document.getElementById("store");
+ if(APP_STORE_ID){b.href="https://apps.apple.com/app/id"+APP_STORE_ID}
+ else{b.className+=" off";b.removeAttribute("href");b.setAttribute("aria-disabled","true");b.textContent="Coming to the App Store";document.getElementById("storeNote").style.display="block"}
+ // Read only: this page never writes, edits or clears localStorage.
+ var st=null;try{st=JSON.parse(localStorage.getItem("tol3")||"null")}catch(e){}
+ function num(v,max){v=+v;return isFinite(v)?Math.max(0,Math.min(v,max||1e15)):0}
+ var KEY=/^[A-Za-z0-9_.:#\/+\-| ]{1,160}$/,DAY=/^\d{4}-\d{2}-\d{2}$/;   // b413 (2026-12-28): "|" allowed, unit-review keys are "rv:<course>|<unit>" (sync413.js B3)
+ function map(o,re,val){var r={};if(!o||typeof o!="object"||Array.isArray(o))return r;var n=0;
+  Object.keys(o).forEach(function(k){if(n>=50000||!re.test(k))return;var v=val(o[k]);if(v===undefined)return;r[k]=v;n++});return r}
+ // Same fields and limits as the app's progress code (clean137Code in v137.js, codeText28 in index.html)
+ function clean(p){var t=Date.parse(typeof p.last=="string"?p.last.slice(0,40):"");
+  return {tolerance:"progress",xp:num(p.xp,1e8),streak:num(p.streak,1e5),best:num(p.best,1e5),last:isNaN(t)?"":String(p.last).slice(0,40),
+   done:map(p.done,KEY,function(v){return num(v)}),miss:map(p.miss,KEY,function(v){return num(v)}),days:map(p.days,DAY,function(v){return num(v)||1}),
+   blind:map(p.blind,KEY,function(v){return typeof v=="boolean"?v:typeof v=="number"&&isFinite(v)?v:undefined})}}
+ var c=null;
+ if(st&&typeof st=="object"){var raw={tolerance:"progress"};["xp","streak","best","last","done","miss","days","blind"].forEach(function(k){if(st[k]!==undefined)raw[k]=st[k]});c=clean(raw)}
+ if(c&&(Object.keys(c.done).length||c.xp)){
+  var txt=JSON.stringify(c);
+  document.getElementById("nLes").textContent=Object.keys(c.done).length;
+  document.getElementById("nXp").textContent=c.xp;document.getElementById("nStr").textContent=c.streak;
+  var ta=document.getElementById("code");ta.value=txt;
+  ta.addEventListener("focus",function(){ta.select()});
+  document.getElementById("copy").addEventListener("click",function(){var me=this;
+   function ok(){me.textContent="Copied";setTimeout(function(){me.textContent="Copy progress code"},1800)}
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){ta.focus();ta.select()})}
+   else{ta.focus();ta.select();try{document.execCommand("copy");ok()}catch(e){}}});
+  document.getElementById("prog").hidden=false;
+ }else document.getElementById("none").hidden=false;
+})();
+</script></body></html>
